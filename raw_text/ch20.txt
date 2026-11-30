@@ -1,0 +1,6526 @@
+
+--- [PDF PAGE 899] ---
+Chapter 20
+Path Integration
+20.1
+Feynman Path Integral
+We will begin by developing the path-integral formulation of quantum mechanics,1 at least for the evolution
+of a single particle in a potential. Recall that we introduced the propagator [Eq. (15.17)] as the matrix
+representation of the evolution operator,
+K(β, t; α, t0) := ⟨β|U(t, t0)|α⟩,
+(20.1)
+(propagator)
+where the evolution operator corresponds to a time-independent Hamiltonian H(x, p):
+U(t, t0) = e−iH(x,p)(t−t0)/ℏ.
+(20.2)
+Here we will work more speciﬁcally with the position-representation propagator
+K(x, t; x0, t0) := ⟨x|U(t, t0)|x0⟩= ⟨x, t|x0, t0⟩,
+(20.3)
+(propagator)
+where in the last form, the evolution operator has been “hidden” inside the Heisenberg-picture states |x, t⟩=
+exp(−iHt/ℏ)|x⟩. Thus, the propagator here is roughly a “transition amplitude” from x0 at time t0 to x at
+time t. More precisely, if we recall that
+|ψ(t)⟩= U(t, t0)|ψ(t0)⟩,
+(20.4)
+projecting into the position basis by applying ⟨x| and then inserting an identity gives
+⟨x|ψ(t)⟩= ⟨x|U(t, t0)|ψ(t0)⟩=
+Z
+dx0⟨x|U(t, t0)|x0⟩⟨x0|ψ(t0)⟩,
+(20.5)
+or
+ψ(x, t) =
+Z
+dx0 K(x, t; x0, t0)ψ(x0, t0),
+(20.6)
+(evolution via propagator)
+so that K(x, t; x0, t0) is a convolution kernel corresponding to the evolution (i.e., K(x, t; x0, t0) is a repre-
+sentation of the Green function for the Schrödinger equation).
+A key technique in the construction of the path integral is the splitting of the propagator at an
+intermediate time. This is easy to do, we simply insert the identity operator, expanded in the position basis
+1R. P. Feynman, “Space-Time Approach to Non-Relativistic Quantum Mechanics,” Reviews of Modern Physics 20, 367
+(1948) (doi: 10.1103/RevModPhys.20.367); Richard P. Feynman and A. R. Hibbs, “Quantum Mechanics and Path Integrals,”
+(McGraw–Hill, 1965).
+
+
+--- [PDF PAGE 900] ---
+900
+Chapter 20. Path Integration
+at some intermediate time t′, into the propagator inner product,
+K(x, t; x0, t0) = ⟨x, t|x0, t0⟩
+=
+Z
+dx′⟨x, t|x′, t′⟩⟨x′, t′|x0, t0⟩,
+(20.7)
+with the result
+K(x, t; x0, t0) =
+Z
+dx′K(x, t; x′, t′)K(x′, t′; x0, t0).
+(composition property of propagator)
+(20.8)
+This is the analogue of the Chapman–Kolmogorov equation (17.133) for conditional probability densities
+in diﬀusion problems. This relation basically says that we can regard the transition from x0 to x at the
+corresponding times to be as if the particle “passed through” the intermediate x′ point, so long as we sum
+the amplitude over all possible intermediate points x′.
+20.1.1
+Dividing the Evolution
+Now the idea is to do the same thing, but split the time interval (t −t0) into N equal subintervals of length
+δt = (t −t0)/N, and inserting an identity between each of the split factors of the evolution operator. We
+will assume N to be large (such that we will suppose δt to be inﬁnitesimal). Sticking to the speciﬁc form
+(20.2) for the evolution operator, we ﬁnd2
+K(x, t; x0, t0) = ⟨x|e−iH(x,p)(t−t0)/ℏ|x0⟩
+= ⟨xN|e−iH(Nδt)/ℏ|x0⟩
+= ⟨xN|e−iHδt/ℏ
+Z
+dxN−1|xN−1⟩⟨xN−1|
+
+e−iHδt/ℏ· · · e−iHδt/ℏ
+Z
+dx1|x1⟩⟨x1|
+
+e−iHδt/ℏ|x0⟩.
+(20.9)
+Then we have an (N −1)-dimensional integral over a product of N matrix elements,
+K(x, t; x0, t0) =
+Z N−1
+Y
+j=1
+dxj
+!
+⟨x|e−iHδt/ℏ|xN−1⟩⟨xN−1|e−iHδt/ℏ|xN−2⟩· · · ⟨x1|e−iHδt/ℏ|x0⟩.
+(20.10)
+This is now an inﬁnite-dimensional integral, since we have in mind the limit N −→∞.
+20.1.2
+Splitting the Evolution Operator
+To continue, we will assume a standard particle Hamiltonian of the form
+H = p2
+2m + V (x) = T(p) + V (x),
+(20.11)
+where p = (ℏ/i)∂x as usual, and while we are treating only one dimension, the generalization to multiple
+dimensions is straightforward. The Baker–Campbell–Hausdorﬀexpansion3 allows us to split the evolution
+operator with this Hamiltonian according to
+e−iHδt/ℏ= e−iT (p)δt/ℏe−iV (x)δt/ℏ+ O(δt2).
+(20.12)
+(For more on this operator splitting, see Section 26.1.) The correction term here is negligible in the following
+sense: there are N such correction terms that add together, which gives an error Nδt2 = δt, which vanishes
+2We are following here the phase-space construction of the path integral, as in Mark Srednicki, Quantum Field Theory
+(Cambridge, 2007), Chapter 6 (draft available at http://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf).
+3R. M. Wilcox, “Exponential Operators and Parameter Diﬀerentiation in Quantum Physics,” Journal of Mathematical
+Physics 8, 962 (1967) (doi: 10.1063/1.1705306).
+
+
+--- [PDF PAGE 901] ---
+20.1 Feynman Path Integral
+901
+as δt −→0. Then considering any one of the matrix elements in the integrand of (20.10), we have
+⟨x2|e−iHδt/ℏ|x1⟩= ⟨x2|e−iT (p)δt/ℏe−iV (x)δt/ℏ|x1⟩
+=
+Z
+dp1 ⟨x2|e−iT (p)δt/ℏ|p1⟩⟨p1|e−iV (x)δt/ℏ|x1⟩,
+(20.13)
+where we have inserted a momentum-space identity operator between the operators. We should be careful
+to emphasize that the position and momentum appearing in the exponentials are operators. Since we have
+inner products of eigenstates of these operators, we can simply replace by the appropriate eigenvalues,
+⟨x2|e−iHδt/ℏ|x1⟩=
+Z
+dp1 ⟨x2|p1⟩⟨p1|x1⟩e−iT (p2)δt/ℏe−iV (x1)δt/ℏ
+=
+1
+2πℏ
+Z
+dp1 eip1(x2−x1)/ℏe−iT (p1)δt/ℏe−iV (x1)δt/ℏ,
+(20.14)
+where we have used the inner product
+⟨x|p⟩= eipx/ℏ
+√
+2πℏ
+,
+(20.15)
+which is just the momentum eigenstate expressed in the position basis. Note that in introducing the momen-
+tum integral, we have also introduced a Fourier transformation. In fact, by tacking on an extra |x2⟩on the
+front of Eq. (20.13) and then integrating over x2, we have the recipe for propagating the initial state |x2⟩over
+a small time δt: ﬁrst propagate using the potential-energy exponential operator, which is diagonal in x, then
+Fourier transform to momentum space, where we may apply the kinetic operator, and ﬁnally transform back
+to position space to express the result in the x2 basis. This is in fact the basis for split-operator methods
+for numerically solving the Schrödinger equation (Chapter 26).
+Since T(p) is quadratic, the momentum integral in the mini-propagator (20.14) is a Gaussian integral,
+so we will go ahead and carry it out by completing the square. Letting δx1 := x2 −x1,
+⟨x2|e−iHδt/ℏ|x1⟩=
+1
+2πℏ
+Z
+dp1 eip1δx1/ℏe−ip 2
+1 δt/2mℏe−iV (x1)δt/ℏ
+=
+1
+2πℏe−iV (x1)δt/ℏ
+Z
+dp2 e−i(p1−mδx1/δt)2δt/2mℏeim(δx1)2/2ℏ(δt)
+=
+1
+2πℏeim(δx1)2/2ℏ(δt)e−iV (x1)δt/ℏ
+Z
+dp1 e−ip 2
+1 δt/2mℏ,
+(20.16)
+where we have shifted away the constant oﬀset in the Gaussian integrand. The integral here is not strictly
+convergent, but we can help it by nudging it into the territory of convergent Gaussian integrals:
+Z ∞
+−∞
+dx e−iαx2 = lim
+β→0
+Z ∞
+−∞
+dx e−(β+iα)x2 = lim
+β→0
+r
+π
+β + iα =
+r π
+iα.
+(20.17)
+Thus,
+⟨x2|e−iHδt/ℏ|x1⟩=
+1
+2πℏeim(δx1)2/2ℏ(δt)e−iV (x1)δt/ℏ
+r
+2πmℏ
+iδt
+=
+r
+m
+i2πℏδt eim(δx1)2/2ℏ(δt)e−iV (x1)δt/ℏ
+=
+r
+m
+i2πℏδt eim ˙x 2
+1 (δt)/2ℏe−iV (x1)δt/ℏ
+=
+r
+m
+i2πℏδt eiL(x1, ˙x1)δt/ℏ,
+(20.18)
+where we have taken
+˙x = δx
+δt
+(20.19)
+
+
+--- [PDF PAGE 902] ---
+902
+Chapter 20. Path Integration
+in view of the δt −→0 limit, and we have identiﬁed
+L(x, ˙x) = 1
+2m ˙x2 −V (x)
+(20.20)
+as the classical Lagrangian.
+20.1.3
+Functional Integral
+Now collecting all N matrix elements (20.18) and putting them into the propagator (20.10), we have
+K(x, t; x0, t0) =
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+eiL(xN−1, ˙xN−1)δt/ℏeiL(xN−2, ˙xN−2)δt/ℏ· · · eiL(x0, ˙x0)δt/ℏ
+=
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+! N−1
+Y
+j=0
+eiL(xj, ˙xj)δt/ℏ
+!
+.
+(20.21)
+Deﬁning the path-integral diﬀerential
+Dx :=
+
+m
+i2πℏδt
+N/2 N
+Y
+j=1
+dxj,
+(20.22)
+(functional-integral diﬀerential)
+we can simplify the notation in Eq. (20.21) and recombine the exponentials to write
+K(x, t; x0, t0) =
+Z
+Dx exp
+ i
+ℏ
+Z t
+t0
+dt L(x, ˙x)
+
+,
+(20.23)
+(Feynman propagator)
+where the time integral in the exponential is shorthand for the operator product in Eq. (20.21). This is a
+functional integral or path integral, as we are integrating the action functional
+S[x(t)] =
+Z t
+t0
+dt′ L[x(t′), ˙x(t′)],
+(20.24)
+(action functional)
+in terms of which the propagator has the even simpler form
+K(x, t; x0, t0) =
+Z
+Dx exp
+ i
+ℏS[x]
+
+,
+(20.25)
+(Feynman propagator)
+noting that the integration is with respect to the trajectory (or function) x(t). Recall that we discussed the
+related functional diﬀerentiation in Section 8.2.1, and we discussed the Lagrangian and classical variational
+principles in Section 8.2.2. Note that the normalization factor in (20.22) is highly divergent, but it is typically
+hidden inside the diﬀerential here since it typically drops out of calculations on the way to a physical result.
+20.1.4
+Phase-Space Path Integral
+An alternate form of the path integral, before carrying out the momentum integrals, comes about by rewriting
+the ﬁrst line of Eq. (20.16) in terms of ˙x1 = δx1/δt and the Hamiltonian H(x, p) as
+⟨x2|e−iHδt/ℏ|x1⟩=
+1
+2πℏ
+Z
+dp1 eip1 ˙x1δt/ℏe−iH(x1,p1)δt/ℏ.
+(20.26)
+Then collecting all the matrix elements, we can now write the phase-space path integral4
+K(x, t; x0, t0) =
+Z
+Dx Dp exp
+ i
+ℏ
+Z t
+t0
+dt [p ˙x −H(x, p)]
+
+,
+(phase-space propagator)
+(20.27)
+4this general form of the path integral in phase space was given by H. Davies, “Hamiltonian approach to the method of
+summation over Feynman histories,” Mathematical Proceedings of the Cambridge Philosophical Society 59, 147 (1963) (doi:
+10.1017/S0305004100002097).
+
+
+--- [PDF PAGE 903] ---
+20.1 Feynman Path Integral
+903
+where the integration measure in phase space is
+Dx Dp :=
+1
+(2πℏ)(N−1)/2
+ N−1
+Y
+j=1
+dxj
+! N−1
+Y
+j=0
+dpj
+!
+.
+(functional-integration measure)
+(20.28)
+This looks similar to before, except that we now have the phase-space action—the integral of p ˙x−H—in the
+propagator instead of the Lagrangian action, and the integration is over both positions and momenta. (Note
+that like in the classical application of the phase-space action, as in Section 8.2.2, the endpoints of x(t) are
+pinned to x0 and x, while the momentum endpoints are not similarly restricted.) At this point, in the case
+of a Hamiltonian quadratic in p, the integral is Gaussian and can be carried out analytically as above. The
+stationary-phase condition on the p integral gives the classical Hamilton equation
+∂p [p ˙x −H(x, p)] = ˙x −∂pH(x, p) = 0,
+(20.29)
+which can be used to eliminate p in favor of ˙x in p ˙x −H(x, p) to reproduce the Lagrangian, and thus the
+Lagrangian form of the propagator (20.23).
+Note that while the positions and momenta were introduced in similar ways, there is a fundamental
+asymmetry between them.5 In the inﬁnitesimal propagator from xj to xj+1, we regard the position as moving
+smoothly between these two coordinates in a time δt. However, the momentum is a constant pj over the
+same time interval. So in this time-slicing construction (the construction with ﬁnite N), the path position
+follows a continuous, polygonal path, while the momentum is discontinuous and piecewise constant.
+20.1.5
+Example: Free-Particle Propagator
+To evaluate the propagator (20.23) for the free particle, L(x, ˙x) = m ˙x2/2, it is easiest to go back to the
+discrete form (20.21), which we can write explicitly as
+K(x, t; x0, t0) =
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+! N−1
+Y
+j=0
+eim ˙x 2
+j δt/2ℏ
+!
+=
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+! N−1
+Y
+j=0
+eim(xj+1−xj) 2/2ℏδt
+!
+.
+(20.30)
+Now let
+xj = ¯xj + δj,
+(20.31)
+where ¯xj is the straight-line path from x0 to x = xN,
+¯xj = x0 +
+x −x0
+t −t0
+
+(tj −t0) =: x0 + ¯v(tj −t0),
+(20.32)
+where ¯v = (x −x0)/(t −t0) is the mean velocity of the path, and the δj are the “ﬂuctuations” about this
+average. In particular, note that
+δ0 = δN = 0.
+(20.33)
+For the increments in the path integral, we may write
+xj+1 −xj = (¯xj+1 + δj+1) −(¯xj + δj) = (δj+1 −δj) + ¯vδt,
+(20.34)
+and thus the Gaussian factors in the path integral (20.30) involve squared diﬀerences of the form
+(xj+1 −xj)2 = (δj+1 −δj + ¯vδt)2 = (δj+1 −δj)2 + 2(δj+1 −δj)¯vδt + ¯v2δt2.
+(20.35)
+5H. Davies, op. cit.; Claude Garrod, “Hamiltonian Path-Integral Methods,” Reviews of Modern Physics 38, 483 (1966)
+(doi: 10.1103/RevModPhys.38.483); M. S. Marinov, “Path integrals in quantum theory: An outlook of basic concepts,” Physics
+Reports 60, 1 (1980) (doi: 10.1016/0370-1573(80)90111-8).
+
+
+--- [PDF PAGE 904] ---
+904
+Chapter 20. Path Integration
+This means that the path integral (20.30) splits into a product of three components, each involving Gaussian
+functions of each of these terms. For example, the last term leads to the product
+N−1
+Y
+j=0
+eim¯v2δt/2ℏ= eim¯v2Nδt/2ℏ= eim¯v2(t−t0)/2ℏ= eim(x−x0)2/2ℏ(t−t0),
+(20.36)
+while the second term
+N−1
+Y
+j=0
+eim(δj+1−δj)¯v/ℏ= eim(δN−δ0)¯v/ℏ= 1,
+(20.37)
+in view of Eq. (20.33). Collecting these with the remaining product leads to the path integral
+K(x, t; x0, t0) =
+
+m
+i2πℏδt
+N/2
+eim(x−x0)2/2ℏ(t−t0)
+Z N−1
+Y
+j=1
+dδj
+! N−1
+Y
+j=0
+eim(δj+1−δj) 2/2ℏδt
+!
+,
+(20.38)
+where we should keep in mind that δ0 = δN = 0 in the j = 0 and j = N −1 factors. Also, note that since
+the coordinate transformation from xj to δj was just a coordinate shift, there is no Jacobian factor to worry
+about. Also, note that in making this coordinate transformation, we have reduced the problem of computing
+K(x, t; x0, t0) to that of a periodic path integral K(0, t; 0, t0).
+To ﬁnish up the path integral, we can begin by examining the δj integral, which involves the terms
+(δ2 −δ1)2 + (δ1 −δ0)2 = δ 2
+2 −2δ2δ1 + 2δ 2
+1
+(δj+1 −δj)2 + (δj −δj−1)2 = δ 2
+j+1 −2δj+1δj + 2δ 2
+j −2δjδj−1 −δ 2
+j−1
+(δN −δN−1)2 + (δN−1 −δN−2)2 = 2δ 2
+N−1 −2δN−1δN−2 −δ 2
+N−2
+(20.39)
+If we add up these contributions, we have an integral of the form
+K(x, t; x0, t0) =
+
+m
+i2πℏδt
+N/2
+eim(x−x0)2/2ℏ(t−t0)
+Z N−1
+Y
+j=1
+dδj
+!
+exp
+ im
+2ℏδt (δαMαβδβ)
+
+,
+(20.40)
+where now Mαβ is a matrix of dimension (N −1)×(N −1), and has twos along the diagonal, and −1’s along
+the adjacent diagonals:
+(Mαβ) =
+
+
+2
+−1
+0
+· · ·
+0
+0
+−1
+2
+−1
+· · ·
+0
+0
+0
+−1
+2
+· · ·
+0
+0
+...
+...
+...
+...
+...
+...
+0
+0
+0
+· · ·
+2
+−1
+0
+0
+0
+· · ·
+−1
+2
+
+
+.
+(20.41)
+This matrix has determinant
+det(Mαβ) = N,
+(20.42)
+as we will now show. Let detn denote the determinant of the n × n version of the same matrix. Then
+expanding the determinant in terms of minors along the ﬁrst row gives the recursion relation
+detn = 2detn−1 −detn−2.
+(20.43)
+With the initial values det1 = 2 and det2 = 3, we can see that the recursion and initial conditions are
+satisﬁed by
+detn = n + 1.
+(20.44)
+This establishes the determinant (20.42).
+
+
+--- [PDF PAGE 905] ---
+20.2 Classical Limit
+905
+Now to ﬁnish up with the path integral, we can use the Gaussian integration formula
+Z
+dNz exp [−zαSαβzβ] =
+πN/2
+p
+det(Sαβ)
+,
+(20.45)
+for an N × N matrix Sαβ [see, for example, the normalized Gaussian function in Eq. (4.165)], and adapt it
+for complex Gaussians as in Eq. (20.17). The result is
+K(x, t; x0, t0) =
+
+m
+i2πℏδt
+N/2
+eim(x−x0)2/2ℏ(t−t0)
+i2πℏδt
+m
+(N−1)/2
+1
+√
+N
+=
+r
+m
+i2πℏNδt eim(x−x0)2/2ℏ(t−t0)
+(20.46)
+or ﬁnally,
+K(x, t; x0, t0) =
+r
+m
+i2πℏ(t −t0) exp
+im(x −x0)2
+2ℏ(t −t0)
+
+(20.47)
+(free-particle propagator)
+Note that the removal of the mean ¯x(t) from the path x(t) to focus on the ﬂuctuations δ(t) here is the same
+idea as the Brownian-bridge construction B(t) = W(t) −tW(1) [Eq. (17.287)], where the (linear) mean drift
+is subtracted away to produce a periodic path.
+20.2
+Classical Limit
+One nice feature of the path integral is that it gives a clear path to the classical limit, at least in a heuristic
+argument.6 Returning to the propagator (20.25),
+K(x, t; x0, t0) =
+Z
+Dx exp
+ i
+ℏS[x]
+
+,
+(20.48)
+note that as ℏ−→0, the exponential becomes highly oscillatory. Except, that is, where the rest of the expo-
+nent, S[x], vanishes. Thus, we might expect the oscillatory paths to roughly cancel, and the integral should
+be dominated by the “stationary” paths, for which slight variations don’t change the action. Dropping all
+but these stationary paths is known as the stationary-phase approximation, and amounts to restricting
+the path integral to classical paths satisfying
+δS[x] = 0,
+(20.49)
+(stationary-phase condition)
+which is just the variational principle that generates the Euler-Lagrange equation. That is, when ℏis small
+compared to the action of the system, the path integral is dominated by the contribution from the classical
+path. Paths that deviate from the classical path by even a small amount on the classical scale are suppressed
+because they oscillate wildly and cancel other, slightly deviant paths. When ℏis larger relative to the action,
+the paths have more leeway to “explore” around the classical path without suﬀering the fate of cancellation.
+20.2.1
+Semiclassical Propagator
+With this picture in mind, we can go on and develop an approximate form for the propagator in the
+semiclassical regime.7 Since we expect the classical path xc to be important, we will consider small deviations
+δx from it:
+x(t) = xc(t) + δx(t).
+(20.50)
+6Richard P. Feynman and A. R. Hibbs, Quantum Mechanics and Path Integrals (McGraw–Hill, 1965), Section 2-3, p. 29.
+7L. S. Schulman, Techniques and Applications of Path Integration (Wiley, 1981), Chapter 13; Hagen Kleinert, Path Integrals
+in Quantum Mechanics, Statistics, Polymer Physics, and Financial Markets, 5th ed. (World Scientiﬁc, 2009), Chapter 4.
+
+
+--- [PDF PAGE 906] ---
+906
+Chapter 20. Path Integration
+Then expanding the action in a functional Taylor series around the classical path, we ﬁnd
+S[x] = S[xc] + δS[xc] + 1
+2δ2S[xc] + · · ·
+(20.51)
+(series expansion of the action)
+up to second order. Note that by deﬁnition, δS[xc] = 0, but we leave the ﬁrst-order term here to illustrate
+the general pattern.
+Let’s take a moment to examine the notation here. Given the action functional (20.24),
+S[x(t)] =
+Z t
+t0
+dt′ L[x(t′), ˙x(t′)],
+(20.52)
+recall that we deﬁne the ﬁrst variation δS[x] of the functional as
+δS[x; δx] := lim
+ǫ→0
+S[x + ǫ δx] −S[x]
+ǫ
+= ∂ǫS[x + ǫ δx]
+
+ǫ=0
+,
+(20.53)
+(ﬁrst variation)
+in analogy to the usual derivative, but the perturbation to the argument is a function δx(t). Note that this
+variation is, roughly speaking, proportional to δx, and hence why we can use it in the series expansion. Then
+the second variation is the variation of the ﬁrst variation:
+δ2S[x; δx] := lim
+ǫ→0
+δS[x + ǫ δx] −S[x]
+ǫ
+= ∂ǫδS[x + ǫ δx]
+
+ǫ=0
+= ∂2
+ǫ S[x + ǫ δx]
+
+ǫ=0
+.
+(second variation)
+(20.54)
+This pattern of deﬁnitions can obviously continue indeﬁnitely for higher-order variations.
+The variations can then serve as the deﬁnition for functional derivatives. In terms of the ﬁrst variation,
+the ﬁrst functional derivative δS/δx is deﬁned such that the inner product with the perturbation δx gives
+the ﬁrst variation:
+δS
+δx , δx
+
+:=
+Z t
+t0
+dt′
+δS
+δx(t′) δx(t′) := δS[x; δx].
+(20.55)
+(ﬁrst functional derivative)
+The second functional derivative is similarly deﬁned in terms of the second variation as
+
+δx,
+δ2S
+δx2 , δx
+
+:=
+Z t
+t0
+dt′
+Z t
+t0
+dt′′ δx(t′)
+δ2S
+δx(t′) δx(t′′) δx(t′′) := δ2S[x; δx].
+(second functional derivative)
+(20.56)
+Note that these are all reasonably straightforward generalizations of the same derivatives for a scalar-valued
+function of a vector S(xj), where the ﬁrst derivative is a vector of partial derivatives ∂S/∂xj, and the second
+derivative is a matrix of derivatives ∂2S/∂xj∂xk.
+In terms of the functional derivatives, we can write the series expansion (20.51) for the action as
+S[x] = S[xc] +
+Z t
+t0
+dt′
+δS
+δx(t′)
+
+x=xc
+δx(t′) + 1
+2
+Z t
+t0
+dt′
+Z t
+t0
+dt′′
+δ2S
+δx(t′) δx(t′′)
+
+x=xc
+δx(t′) δx(t′′) + · · ·
+(series expansion of the action)
+(20.57)
+as an alternative to Eq. (20.51). Again, δS/δx vanishes when evaluated at xc, and again this just generalizes
+the discrete form of the Taylor series.
+Inserting this latter expansion into the path integral (20.48), we note again that the ﬁrst-order term
+is zero, and we also note that the second-order term gives a Gaussian factor in the ﬂuctuations δx(t):
+Ksc(x, t; x0, t0) = eiS[xc]/ℏ
+Z
+Dx exp
+ 
+i
+2ℏ
+Z
+dt
+Z
+dt′ δx(t)
+δ2S
+δx(t) δx(t′)
+
+x=xc
+δx(t′)
+!
+.
+(20.58)
+
+
+--- [PDF PAGE 907] ---
+20.2 Classical Limit
+907
+We will be careful and go back to the discrete (time-sliced) form for the path integral to evaluate it, as in
+Eq. (20.21):
+Ksc(x, t; x0, t0) =
+
+m
+i2πℏδt
+N/2
+eiS[xc]/ℏ
+Z N−1
+Y
+j=1
+dδxj
+!
+exp
+
+i
+2ℏ
+N−1
+X
+j=1
+N−1
+X
+j′=1
+δxj
+∂2S
+∂xj ∂xj′
+
+x=xc
+δxj′
+
+. (20.59)
+Note that the sums in the exponential only run from 1 to N −1 because we regard the endpoints x0 and xN
+to be ﬁxed. Then using the Gaussian-integral formula (20.45),
+Ksc(x, t; x0, t0) =
+r
+m
+i2πℏδt
+m
+δt
+(N−1)/2
+det−1/2
+
+∂2S
+∂xj ∂xj′
+
+exp
+ i
+ℏS[xc]
+
+,
+(20.60)
+where the determinant is over an (N −1) × (N −1) matrix. In continuous language, we can write this result
+in terms of a functional determinant as
+Ksc(x, t; x0, t0) =
+r
+m
+i2πℏδt det−1/2
+δt
+m
+δ2S
+δx2
+
+exp
+ i
+ℏS[xc]
+
+,
+(semiclassical propagator)
+(20.61)
+where we may take the determinant to be deﬁned by the discrete expression (20.60). Note that in deriving
+this propagator, we have considered lowest-order quantum ﬂuctuations about the classical trajectory, in what
+amounts to making a Gaussian approximation for the ﬂuctuations. While the exponential gives the quantum
+phase factor along the classical path, the determinant gives the correction to the amplitude as the size of
+the Gaussian ﬂuctuations stretches or compresses in phase space.
+For the action (20.52), we can write out the ﬁrst action variation
+δS[x; δx] =
+Z t
+t0
+dt′
+∂L
+∂x δx + ∂L
+∂˙x δ ˙x
+
+=
+Z t
+t0
+dt′
+∂L
+∂x −d
+dt
+∂L
+∂˙x
+
+δx
+(20.62)
+and the second variation
+δ2S[x; δx] =
+Z t
+t0
+dt′
+∂2L
+∂x2 δx δx + 2 ∂L
+∂x∂˙x δx δ ˙x + ∂2L
+∂˙x2 δ ˙x δ ˙x
+
+,
+=
+Z t
+t0
+dt′
+Z t
+t0
+dt′′ δ(t′ −t′′)
+×
+
+∂2L
+∂x(t′) ∂x(t′′) δx(t′) δx(t′′) + 2
+∂L
+∂x(t′) ∂˙x(t′′) δx(t′) δ ˙x(t′′) +
+∂2L
+∂˙x(t′) ∂˙x(t′′) δ ˙x(t′) δ ˙x(t′′)
+
+,
+(20.63)
+and thus the functional derivatives
+δS[x]
+δx(t) = ∂L
+∂x −d
+dt
+∂L
+∂˙x
+(20.64)
+and
+δ2S[x]
+δx(t) δx(t′) = δ(t −t′)
+ ∂2L
+∂x2(t) + 2
+∂L
+∂x(t) ∂˙x(t)
+d
+dt′
+
+−d
+dtδ(t −t′) ∂2L
+∂˙x2(t)
+d
+dt′ .
+(20.65)
+In this last expression, note that all derivative operators d/dt operate on everything to the right.
+For a particle Lagrangian (20.20),
+L(x, ˙x) = 1
+2m ˙x2 −V (x),
+(20.66)
+the ﬁrst functional derivative is
+δS[x]
+δx(t) = −V ′(x) −m¨x,
+(20.67)
+
+
+--- [PDF PAGE 908] ---
+908
+Chapter 20. Path Integration
+while the second derivative becomes
+δ2S[x]
+δx(t) δx(t′) = −δ(t −t′) V ′′(x) −m d
+dtδ(t −t′) d
+dt′ ,
+(20.68)
+in which case the functional determinant in the propagator (20.61) becomes
+det−1/2
+δt
+m
+δ2S
+δx2
+
+= δt−(N−1)/2 det−1/2
+
+−d
+dtδ(t −t′) d
+dt′ −δ(t −t′) V ′′(xc)
+m
+
+= δt−(N−1) det−1/2
+
+−∂2
+t −V ′′(xc)
+m
+
+,
+(20.69)
+where we have used the discrete form of the delta function, which is the identity times δt−1. In fact, we have
+already evaluated the last determinant here in the case V (x) = 0 for the free particle. By noting that the
+second-order, ﬁnite-diﬀerence operator for the second derivative can be written
+∆(2)
+t ψ(t) := ψ(t + δt) −2ψ(t) + ψ(t −δt)
+δt2
+,
+(20.70)
+such that
+∂2
+t ψ(t) = ∆(2)
+t ψ(t) + O(δt3),
+(20.71)
+the matrix M in Eq. (20.41) is the discrete representation for the operator −δt2∂2
+t . Recalling from Eq. (20.42)
+that det M = N, then
+det
+ −∂2
+t
+
+= δt−2(N−1)N,
+(20.72)
+and this means, for example, that we can write the propagator (20.61) in continuous notation in terms of a
+“renormalized” determinant:
+Ksc(x, t; x0, t0) =
+r
+m
+i2πℏ(t −t0)
+s
+det(−∂2
+t )
+det[−∂2
+t −V ′′(xc)/m] exp
+ i
+ℏS[xc]
+
+,
+(semiclassical propagator)
+(20.73)
+where we used t −t0 = Nδt.
+20.2.1.1
+Gel’fand–Yaglom Method
+To evaluate the functional determinant further here, we can extend the recursion method that we used in
+Section 20.1.5 for the free-particle determinant. In place of the matrix (20.41) for the operator −δt∂2
+t , we
+can compute the determinant we need in terms of a similar (N −1) × (N −1) matrix:
+det
+
+−∂2
+t −V ′′(xc)/m
+
+det(−∂2
+t )
+= 1
+N det
+
+
+2 −δt2ω 2
+N−1
+−1
+0
+· · ·
+0
+0
+−1
+2 −δt2ω 2
+N−2
+−1
+· · ·
+0
+0
+0
+−1
+2 −δt2ω 2
+N−3 · · ·
+0
+0
+...
+...
+...
+...
+...
+...
+0
+0
+0
+· · · 2 −δt2ω 2
+2
+−1
+0
+0
+0
+· · ·
+−1
+2 −δt2ω 2
+1
+
+
+,
+(20.74)
+where
+ω 2
+j := V ′′(xc,j)
+m
+= V ′′[xc(tj)]
+m
+(20.75)
+deﬁnes an eﬀective, time-dependent, harmonic-oscillator frequency based on the curvature of the potential
+along the classical path. As in the free-particle case, the n × n version of the determinant satisﬁes the
+recursion relation
+detn =
+
+2 −δt2ω 2
+n
+
+detn−1 −detn−2,
+(20.76)
+
+
+--- [PDF PAGE 909] ---
+20.2 Classical Limit
+909
+with initial values
+det1 = 2 −δt2ω 2
+1
+det2 = (2 −δt2ω 2
+2 )(2 −δt2ω 2
+1 ) −1.
+(20.77)
+To cast this recursion into continuous form, note that we can rewrite Eq. (20.76) as
+detn −2detn−1 + detn−2
+δt2
++ ω 2
+ndetn−1 = 0.
+(20.78)
+Deﬁning
+Dn := δt detn,
+(20.79)
+the recursion is the same,
+Dn −2Dn−1 + Dn−2
+δt2
+−ω 2
+nDn−1 = 0.
+(20.80)
+but we can recast the initial conditions as
+D1 = δt(2 −δt2ω 2
+1 )
+D2 −D1
+δt
+= (2 −δt2ω 2
+2 )(2 −δt2ω 2
+1 ) −3 + δt2ω 2
+1 .
+(20.81)
+In the continuum limit δt −→0, D(t) then satisﬁes the diﬀerential equation
+
+∂2
+t + ω2(t)
+
+D(t) = 0
+D(0) = 0
+˙D(0) = 1.
+(continuous representation of the determinant)
+(20.82)
+The determinant then is simply D(t)/δt, where t here is the ﬁnal time of the propagator. This recasting of
+the functional determinant into the solution of an ordinary diﬀerential equation is speciﬁc to determinants
+of Schrödinger-type operators −∂2
+x + V (x) in one dimension, and this is the Gel’fand–Yaglom method
+for computing functional determinants.8
+20.2.1.2
+Van Vleck–Morette Determinant
+Now we will use the Gel’fand–Yaglom method to establish a simple form for the semiclassical functional
+determinant.9 Using the classical equation of motion m¨xc = −V ′(xc) and diﬀerentiating with respect to
+time leads to
+
+∂2
+t + V ′′(xc)
+m
+
+˙xc = 0.
+(20.83)
+This in turn implies that ˙xc(t) is a solution to the diﬀerential equation (20.82). To emphasize this, we will
+write the solution
+D1(t) = ˙xc(t).
+(20.84)
+Since we have a second-order diﬀerential equation, there are two independent solutions D1 and D2, and the
+Wronskian determinant
+W := det
+ D1
+D2
+˙D1
+˙D2
+
+= D1 ˙D2 −D2 ˙D1
+(20.85)
+8 I. M. Gel’fand and A. M. Yaglom, “Integration in Functional Spaces and its Applications in Quantum Physics,” Journal
+Mathematical Physics 1, 48 (1960) (doi: 10.1063/1.1703636); Hagen Kleinert, Path Integrals in Quantum Mechanics, Statistics,
+Polymer Physics, and Financial Markets, 5th ed. (World Scientiﬁc, 2009), Section 2.4; M. Chaichian and A. Demichev, Path
+Integrals in Physics, Volume I: Stochastic Processes in Quantum Mechanics (Institute of Physics, 2001), p. 168.
+9Here we are mainly following M. Chaichian and A. Demichev, op. cit., Section 2.2.3; see also Hagen Kleinert, op. cit.,
+Sections 2.4.5 and 4.3.
+
+
+--- [PDF PAGE 910] ---
+910
+Chapter 20. Path Integration
+is constant, because the coeﬃcient of ∂2
+t is constant and the coeﬃcient of ∂t vanishes. Dividing through by
+D 2
+1 ,
+˙D2
+D1
+−D2
+D 2
+1
+˙D1 = W
+D 2
+1
+,
+(20.86)
+and noting that the left-hand side is the derivative of D2/D1, we can integrate both sides to obtain
+D2(t)
+D1(t) −D2(t0)
+D1(t0) =
+Z t
+t0
+dt′
+W
+D 2
+1 (t′),
+(20.87)
+or to simplify,
+D2(t) = D2(t0)
+D1(t0)D1(t) + WD1(t)
+Z t
+t0
+dt′
+D 2
+1 (t′).
+(20.88)
+The general solution D(t) can be written as a superposition c1D1 + c2D2, or
+D(t) = c1 ˙xc(t) + c2 ˙xc(t)
+Z t
+t0
+dt′
+˙x 2c (t′),
+(20.89)
+where we have absorbed some of the t0-dependent constants in the coeﬃcients. The initial conditions from
+(20.82) give c1 = 0 from D(t0) = 0, and c2 = ˙xc(t0) from ˙D(t0) = 1. Thus, we have the solution
+D(t) = ˙xc(t) ˙xc(t0)
+Z t
+t0
+dt′
+˙x 2c (t′)
+(20.90)
+to represent the functional derivative.
+We will continue by transforming this into a simpler form. First, recall that a classical particle in one
+dimension, by virtue of the conserved energy
+E = 1
+2m ˙x 2
+c + V (xc) = p 2
+c
+2m + V (xc),
+(20.91)
+can always be solved in the sense of obtaining an integral for t(x):
+t −t0 =
+Z x
+x0
+dx′
+m
+p
+2m[E −V (x′)]
+=
+Z x
+x0
+dx′ m
+p(x′).
+(20.92)
+Diﬀerentiating this gives
+∂t
+∂E = −
+Z x
+x0
+dx′
+m2
+ 2m[E −V (x′)]
+3/2 = −
+Z x
+x0
+dx′ m2
+p3(x′).
+(20.93)
+Then we can use this result to simplify the integral
+Z t
+t0
+dt′
+˙x 2c (t′) = m2
+Z t
+t0
+dt′
+p 2c (t′)
+= m3
+Z t
+t0
+˙xc dt′
+p 3c (t′)
+= m3
+Z x
+x0
+dxc
+p 3c (xc)
+= −m ∂t
+∂E .
+(20.94)
+Now to calculate ∂E∂t. Starting with the phase-space action, we have
+S[xc] =
+Z t
+t0
+dt′ 
+pc(t′) ˙xc(t′) −H(xc, pc)
+i
+=
+Z x
+x0
+dxc pc(xc) −(t −t0)E.
+(20.95)
+
+
+--- [PDF PAGE 911] ---
+20.2 Classical Limit
+911
+Diﬀerentiating with respect to the endpoint x,
+∂S[xc]
+∂x
+= pc(x) +
+Z x
+x0
+dxc
+∂pc
+∂x −(t −t0)∂E
+∂x
+= pc(x) +
+ Z x
+x0
+dxc
+∂pc
+∂E −(t −t0)
+∂E
+∂x ,
+(20.96)
+where we pulled ∂E/∂x out of the integral, since we regard E as only depending on boundary conditions
+(e.g., on x0 and ˙x0, or x0 and x). Then
+∂pc
+∂E =
+ ∂E
+∂pc
+−1
+=
+∂pc
+m
+−1
+= 1
+˙xc
+,
+(20.97)
+and so the second term in Eq. (20.96) vanishes, so that
+∂S[xc]
+∂x
+= pc(x).
+(20.98)
+Diﬀerentiating with respect to the initial coordinate,
+∂2S[xc]
+∂x0∂x = ∂pc(x)
+∂x0
+=
+∂
+∂x0
+p
+2m[E −V (x)] =
+m
+pc(x)
+∂E
+∂x0
+.
+(20.99)
+To ﬁnd ∂E/∂x0, we can diﬀerentiate Eq. (20.95) with respect to x0 to obtain
+∂S[xc]
+∂x0
+= −pc(x0) −(t −t0) ∂E
+∂x0
+,
+(20.100)
+and then diﬀerentiate with respect to t to obtain
+∂E
+∂x0
+= −∂2S[xc]
+∂t∂x0
+.
+(20.101)
+From Eq. (20.95), we can diﬀerentiate with respect to x0
+∂S[xc]
+∂x0
+= −pc(x0) +
+Z x
+x0
+dxc
+∂pc
+∂x0
+−(t −t0) ∂E
+∂x0
+= −pc(x0) +
+ Z x
+x0
+dxc
+∂pc
+∂E −(t −t0)
+ ∂E
+∂x0
+= −pc(x0),
+(20.102)
+in analogy to Eq. (20.98). Thus, Eq. (20.101) becomes
+∂E
+∂x0
+= ∂pc(x0)
+∂t
+= ∂pc(x0)
+∂E
+∂E
+∂t =
+m
+pc(x0)
+∂E
+∂t ,
+(20.103)
+and putting this in Eq. (20.99) we have
+∂2S[xc]
+∂x0∂x =
+m2
+pc(x0)pc(x)
+∂E
+∂t .
+(20.104)
+Solving for ∂E/∂t,
+∂E
+∂t = ˙xc(x0) ˙xc(x)∂2S[xc]
+∂x0∂x .
+(20.105)
+
+
+--- [PDF PAGE 912] ---
+912
+Chapter 20. Path Integration
+Putting this into Eq. (20.94),
+Z t
+t0
+dt′
+˙x 2c (t′) = −m
+
+˙xc(x0) ˙xc(x)∂2S[xc]
+∂x0∂x
+−1
+,
+(20.106)
+so the determinant solution D(t) in Eq. (20.90) ﬁnally becomes
+D(t) = −m
+∂2S[xc]
+∂x0∂x
+−1
+(20.107)
+The original determinant that we needed in Eq. (20.74) becomes
+det
+
+−∂2
+t −V ′′(xc)/m
+
+det(−∂2
+t )
+=
+1
+NδtD(t) =
+m
+(t −t0)
+
+−∂2S[xc]
+∂x0∂x
+−1
+(20.108)
+At long last, the semiclassical propagator (20.73) simpliﬁes to
+Ksc(x, t; x0, t0) =
+1
+√
+2πiℏ
+s
+−∂2S[xc]
+∂x0∂x
+exp
+ i
+ℏS[xc]
+
+,
+(semiclassical propagator)
+(20.109)
+so that the determinant reduces to a derivative of the classical action at the propagator endpoints.
+More generally, in multiple dimensions, this result generalizes to
+Ksc(x, t; x0, t0) =
+1
+√
+2πiℏ
+det1/2
+
+−∂2S[xc]
+∂x0∂x
+
+exp
+ i
+ℏS[xc]
+
+,
+(semiclassical propagator)
+(20.110)
+The determinant here,
+det
+
+−∂2S[xc]
+∂x0∂x
+
+= det
+
+−∂p0
+∂x
+
+= det
+
+−∂p
+∂x0
+
+,
+(Van Vleck–Morette determinant)
+(20.111)
+is called the Van Vleck–Morette determinant.10 This determinant has an interpretation as follows. In
+the variational spirit of the path integral, the classical trajectory xc is speciﬁed in terms of its endpoints
+x0 and x. Alternately, it can be speciﬁed in terms of the initial conditions (x0, p0) or the end conditions
+(x, p). The Van Vleck–Morette determinant is the determinant of the coordinate transformation between
+the variational and initial/end speciﬁcations. Since the phase-space area of a small bundle of paths around
+the classical path is invariant along the path (classically, at least), roughly speaking the determinant maps
+this area into position space, to represent the eﬀect of local convergence or divergence of classical trajectories
+on the amplitude. (In optics terminology, this is akin to using Gaussian beams instead of rays for tracing
+optical systems, and the spreading or converging of the beam waist inﬂuences the intensity at the beam
+center.)
+We are also glossing over what happens if the functional determinant in Eq. (20.61) vanishes, such
+that the Van Vleck–Morette determinant diverges. This corresponds to the formation of caustics in the
+classical trajectories, and requires more careful treatment.11
+20.2.2
+Example: Semiclassical Propagator for the Harmonic Oscillator
+As an example of the semiclassical propagator, we will evaluate this explicitly for a harmonic oscillator of
+frequency ω. Note that for this case, the semiclassical propagator (20.61) is exact, because it was based on
+10The determinant was introduced in the semiclassical context by J. H. Van Vleck, Proceedings of the National Academy of
+Sciences 14, 178 (1928) (doi: 10.1073/pnas.14.2.178); and introduced in the context of path integration by C. DeWitt-Morette,
+Physical Review 81, 848 (1951) (doi: 10.1103/PhysRev.81.848). See also, for example, Bryce DeWitt, The Global Approach to
+Quantum Field Theory, vol. 1 (Oxford, 2003), Chapter 14.
+11M. V. Berry and K. E. Mount, “Semiclassical approximations in wave mechanics,” Reports on Progress in Physics 35, 315
+(1972) (doi: 10.1088/0034-4885/35/1/306).
+
+
+--- [PDF PAGE 913] ---
+20.2 Classical Limit
+913
+a truncation at the second derivative, and higher derivatives will vanish anyway for the harmonic oscillator,
+which has a quadratic Lagrangian.
+20.2.2.1
+Classical Action
+Thus, starting with the classical action,
+S[xc] =
+Z t
+t0
+dt′
+m ˙x2
+2
+−mω2x2
+2
+
+,
+(20.112)
+we will integrate by parts on the ﬁrst term to obtain
+S[xc] = mx ˙x
+2
+
+t
+t0
+−m
+2
+Z t
+t0
+dt′ x
+ ¨x + ω2x
+
+.
+(20.113)
+The second factor in the integrand vanishes under the classical equations of motion, so we only have the
+boundary term
+S[xc] = m
+2 x ˙x
+t
+t0.
+(20.114)
+We will then use the classical trajectory
+xc(t) = x0 cos ω(t −t0) + ˙x0
+ω sin ω(t −t0)
+(20.115)
+to evaluate the action integral, with the result
+S[xc] = m
+2
+
+x0 ˙x0
+
+cos2 ω(t −t0) −sin2 ω(t −t0)
+
++
+ ˙x 2
+0
+ω −ωx 2
+0
+
+cos ω(t −t0) sin ω(t −t0)
+
+−m
+2 x0 ˙x0
+= m
+2
+ ˙x 2
+0
+ω −ωx 2
+0
+
+cos ω(t −t0) sin ω(t −t0) −2x0 ˙x0 sin2 ω(t −t0)
+
+.
+(20.116)
+Now rearranging the general solution (20.112) to obtain ˙x0 at the ﬁnal spacetime coordinates (x, t),
+˙x0 = ω(x −x0 cos ωt)
+sin ωt
+(20.117)
+we can eliminate the initial derivative. After a bit of algebra we ﬁnd
+S[xc] =
+mω
+2 sin ω(t −t0)
+h x 2
+0 + x2
+cos ω(t −t0) −2x0x
+i
+(harmonic-oscillator action)
+(20.118)
+for the classical action in terms of only the time interval and the end coordinates x0 = xc(t0) and x = xc(t).
+20.2.2.2
+Determinant
+Then to obtain the Van Vleck–Morette determinant for the harmonic oscillator, we simply diﬀerentiate the
+action:
+∂2S[xc]
+∂x0∂x = −
+mω
+sin ω(t −t0).
+(Van Vleck–Morette determinant, harmonic-oscillator)
+(20.119)
+Then assembling the parts of the semiclassical propagator (20.109), we have
+K(x, t; x0, t0) =
+r
+mω
+2πiℏsin ω(t −t0) exp
+
+imω
+2ℏsin ω(t −t0)
+h x 2
+0 + x2
+cos ω(t −t0) −2x0x
+i
+.
+(propagator, harmonic oscillator)
+(20.120)
+
+
+--- [PDF PAGE 914] ---
+914
+Chapter 20. Path Integration
+Again, though we derived this expression via the semiclassical propagator, this is identical to the fully
+quantum propagator. Any higher-order corrections to the path integral go as higher powers of ℏ−1, and as
+functional derivatives of the action beyond second order. It is also easy to check that this expression reduces
+correctly to the free-particle propagator (20.47) in the limit ω −→0. In deriving that result, we also used
+the classical (straight-line) path to simplify the calculation.
+20.3
+Monte-Carlo Methods in Quantum Statistical Mechanics
+One nice connection of the path-integral formulation of quantum mechanics is to statistical mechanics,12 as
+we will now review. This connection comes by recalling the deﬁnition of the partition function
+Z := Tr
+
+e−βH
+,
+(20.121)
+(partition function)
+where β := 1/kBT for temperature T and Boltzmann constant kB.
+We can then compare this to the
+propagator from combining Eqs. (20.1) and (20.2):
+K(β, t; α, t0) = ⟨β|e−iH(x,p)(t−t0)/ℏ|α⟩.
+(20.122)
+In particular, choosing the initial and ﬁnal states to be the same, and then choosing imaginary times t0 = 0
+and t = −iℏβ, we have
+K(α, −iℏβ; α, 0) = ⟨α|e−βH|α⟩.
+(20.123)
+This imaginary-time replacement is called a Wick rotation of the propagator. Summing over all states |α⟩
+gives the trace we require to complete the partition function, so we identify
+Z =
+X
+α
+K(α, −iℏβ; α, 0),
+(imaginary-time propagator as partition function)
+(20.124)
+or in the position representation,
+Z =
+Z
+dx K(x, −iℏβ; x, 0) =
+Z
+dx ⟨x, −iℏβ|x, 0⟩.
+(imaginary-time propagator as partition function)
+(20.125)
+In particular, from the path integral (20.23), we can make the same replacement to obtain
+Z =
+Z
+dx
+Z
+Dx exp
+ i
+ℏ
+Z t
+0
+dt L(x, ˙x)
+
+t→−iℏβ
+.
+(partition function as path integral)
+(20.126)
+We can absorb the dx integral into the path integral as follows. Recall that in the integration path measure
+(20.22), we had path coordinates x1 . . . xN−1 for the integration, with initial and ﬁnal coordinates x0 and
+x ≡xN. For the purposes of the diﬀusion integral (20.126), recall that we should identify the endpoints
+x = x0 = xN,
+(20.127)
+which is the subject of the last integration dx. Alternately, for reasons we will come to, we can enforce this
+by keeping the integral over x, calling it an integral over x0, and then introducing an integral over xN, so
+long as we also introduce a δ(xN −x0) in the integrand to enforce xN = x0. Thus, we can write
+Z =
+Z
+˜Dx δ[x(ℏβ) −x0] exp
+ i
+ℏ
+Z t
+0
+dt L(x, ˙x)
+
+t→−iℏβ
+,
+(partition function as path integral)
+(20.128)
+12Richard P. Feynman and A. R. Hibbs, Quantum Mechanics and Path Integrals (McGraw–Hill, 1965), Chapter 10.
+
+
+--- [PDF PAGE 915] ---
+20.3 Monte-Carlo Methods in Quantum Statistical Mechanics
+915
+where we have modiﬁed the integration measure to read
+˜Dx :=
+
+m
+2πℏ2δβ
+N/2 N
+Y
+j=0
+dxj,
+(functional-integral diﬀerential for periodic paths)
+(20.129)
+and in the continuum limit, we have identiﬁed the endpoint xN ≡x(t) −→x(ℏβ).
+To see what all this means, note that the Hamiltonian (20.11) implies the Schrödinger equation
+iℏ∂tψ = −ℏ2
+2m∂2
+x ψ + V (x)ψ,
+(20.130)
+which under the same imaginary-time replacement becomes
+∂βψ = ℏ2
+2m∂2
+x ψ −V (x)ψ,
+(20.131)
+(diﬀusion equation in imaginary time)
+which is a diﬀusion equation in the imaginary time β, with a damping term (corresponding to a space-
+dependent cooling in a heat equation) due to V (x). Thus, we expect the paths in Eq. (20.126) to correspond
+to diﬀusive paths that as a whole satisfy the diﬀusion equation (20.131). We will develop this notion further
+in the next section, but this is also the content of the Feynman–Kac formula, as we developed in the form
+of Eqs. (17.447) and (17.448) in the context of stochastic calculus.
+20.3.1
+Path Integral as Ensemble Average
+Now we will explore in more detail the paths in the diﬀusive path integral (20.126).
+Writing out the
+Lagrangian explicitly in the path integral, we have
+Z =
+Z
+˜Dx δ[x(ℏβ) −x0] exp
+ i
+ℏ
+Z t
+0
+dt
+1
+2m ˙x2 −V (x)
+
+t→−iℏβ
+=
+Z
+˜Dx δ[x(ℏβ) −x0] exp
+"
+−1
+ℏ
+Z ℏβ
+0
+d˜β
+m
+2 (∂˜βx)2 + V (x)
+#
+,
+(20.132)
+where ˜β := ℏβ. Now the idea is to split the two terms in the exponential, giving diﬀerent interpretations to
+each one.
+Suppose that f(x) is a unit-normalized, nonnegative distribution:
+Z
+dx f(x) = 1.
+(20.133)
+Then we may write any integral involving the product of f(x) with another function as an average,
+Z
+dx f(x) g(x) = ⟨⟨g(x)⟩⟩f(x),
+(20.134)
+where the expectation value is an ensemble average chosen from the “probability” distribution f(x). We can
+apply this to the path integral (20.132)
+Z =
+Z
+˜Dx δ[x(ℏβ) −x0] exp
+"
+−m
+2ℏ
+Z ℏβ
+0
+d˜β (∂˜βx)2
+#
+exp
+"
+−1
+ℏ
+Z ℏβ
+0
+d˜β V (x)
+#
+,
+(20.135)
+where, after appropriate normalization, the ﬁrst exponential factor (the kinetic factor) will play the role of
+the probability measure f(x).
+
+
+--- [PDF PAGE 916] ---
+916
+Chapter 20. Path Integration
+This probability measure will be normalized by introducing a normalization constant η, such that the
+resulting path integral is normalized. Then the generalization of Eq. (20.133) is
+Z
+˜D′x f[x(t)] = 1
+η
+Z
+˜D′x exp
+"
+−m
+2ℏ
+Z ℏβ
+0
+d˜β (∂˜βx)2
+#
+= 1,
+(20.136)
+where ˜D′x is the same as ˜Dx, but omits the integration over the endpoint x(ℏβ) (or xN), because this
+integration is already taken care of by the δ function. In discrete form, this reads
+η =
+Z
+˜D′x exp
+"
+−m
+2ℏ
+Z ℏβ
+0
+d˜β (∂˜βx)2
+#
+=
+
+m
+2πℏ2δβ
+N/2 Z
+N−1
+Y
+j=0
+dxj exp
+
+−
+m
+2ℏ2δβ (xj+1 −xj)2
+
+,
+(20.137)
+where δβ = β/N. Note that this has the form of N −1 Gaussian convolutions with one ﬁnal integral over
+the result. We can proceed by carrying out ﬁrst the x0 integral, which is a Gaussian integral of the form
+Z
+dx0 exp
+
+−
+m
+2ℏ2δβ (x1 −x0)2
+
+=
+r
+2πℏ2δβ
+m
+,
+(20.138)
+where we have simply recentered the x0 integration by x0 −→x0 −x1 and performed the Gaussian integral.
+Then Eq. (20.137) becomes
+η =
+
+m
+2πℏ2δβ
+N/2 r
+2πℏ2δβ
+m
+Z
+N−1
+Y
+j=1
+dxj exp
+
+−
+m
+2ℏ2δβ (xj+1 −xj)2
+
+.
+(20.139)
+Iterating this procedure N −1 more times, we have
+η =
+
+m
+2πℏ2δβ
+N/2 2πℏ2δβ
+m
+N/2
+= 1,
+(20.140)
+and we see that we already have a normalized integral from keeping the momentum-integration factors (had
+we dropped these factors, we could easily use this normalization procedure to restore them). Then applying
+Eq. (20.134) to the path integral (20.135),
+Z =
+Z
+dx0
+**
+δ[x(ℏβ) −x0] exp
+"
+−1
+ℏ
+Z ℏβ
+0
+d˜β V (x)
+#++
+,
+(20.141)
+where we changed the remaining xN integration over to an integration over x0 via the δ function, and the
+double brackets here refer to an ensemble average over x(˜β) chosen from the probability functional f[x(t)]
+deﬁned in Eq. (20.136).
+Now before proceeding, we can interpret things a bit. The probability functional f[x(t)] that deﬁnes
+the ensemble average is, in its ﬁnite representation in Eq. (20.137), a product of Gaussian factors of the form
+exp
+
+−
+m
+2ℏ2δβ (xj+1 −xj)2
+
+.
+(20.142)
+This factor is a Gaussian probability density for the separation of neighboring points xj+1 and xj, and says
+that a pair of such points will only be chosen with signiﬁcant probability if |xj+1 −xj| is small, of the order
+of the standard deviation
+p
+ℏ2δβ/m or less. Thus, the points xj deﬁne a continuous path in the N −→∞
+limit, of random, Gaussian steps of variance ℏ2δβ/m. This is just a Wiener process (or Brownian motion).
+However, a standard Wiener path W(t) takes a step of variance dt in a time interval dt, so we can identify
+x(˜β) as a scaled, displaced Wiener process:
+x(˜β) = x0 +
+r
+ℏ
+m W(˜β),
+(20.143)
+
+
+--- [PDF PAGE 917] ---
+20.3 Monte-Carlo Methods in Quantum Statistical Mechanics
+917
+since dW(˜β) has an rms average of √ℏδβ. Furthermore, the δ function in the expectation value ties the
+endpoint x(ℏβ) of the path to the initial point x0. This is just a Brownian bridge tied down at “time” ℏβ
+to its initial position. We have in fact already worked out the conversion of the δ function to a bridge in
+Eq. (17.561), with result
+
+δ[W(T)] F[W(t)]
+
+=
+1
+√
+2πT
+
+F[BT (t)]
+
+,
+(20.144)
+where F is some functional, and BT (t) is a Brownian bridge that is “tied down,” BT (t = T) = 0, at time
+t = T. To adapt this to our paths x(˜β), we can note that the tie-down time is ℏβ, but this should really be
+a factor ℏ/m longer in view of Eq. (20.143). Thus, the path integral (20.141) becomes
+Z =
+r
+m
+2πℏ2β
+Z
+dx0
+**
+exp
+"
+−1
+ℏ
+Z ℏβ
+0
+d˜β V (x)
+#++
+x( ˜β)=x0+√
+ℏ/m Bℏβ( ˜β)
+,
+(partition function as ensemble average over Brownian bridges)
+(20.145)
+where now, the ensemble average is over Wiener loops or Brownian bridges that start and end at x0, where
+we sum over all possible x0. The exponential factor involves an integral of the potential V evaluated along
+the stochastic loop. Note that the overal β-dependent normalization factor can be dropped, as overall factors
+in partition functions are ignorable. Also, note that since we have deﬁned the Brownian bridges or stochastic
+loops to be periodic in ˜β, with period ℏβ, we may regard the “imaginary time” ˜β itself to be periodic (i.e.,
+representing a compact time dimension), with the same period.
+20.3.1.1
+Alternate Normalization of the Periodic Path
+It is constructive to consider alternate ways to compute the normalization of the path integral (20.135). We
+already covered one method in Section 20.1.5, where we evaluated a determinant as part of a direct matrix-
+Gaussian integration to integrate a periodic path integral. Another way is to simply normalize against the
+free-particle partition function, obtained by simply setting V = 0 in Eq. (20.135):
+Z0 =
+Z
+˜Dx δ[x(ℏβ) −x0] exp
+"
+−m
+2ℏ
+Z ℏβ
+0
+d˜β (∂˜βx)2
+#
+=
+Z
+˜D′x exp
+"
+−m
+2ℏ
+Z ℏβ
+0
+d˜β (∂˜βx)2
+#
+.
+(20.146)
+This second form looks superﬁcially the same as the integral (20.137) that we computed before, but because
+the xN integral changed the δ function into a pinned endpoint on the path, this integral also includes the
+contribution that we obtained from the δ function in Eq. (20.144). Rather than deal with the path integral,
+we will go back to the original partition function (20.121), writing out the free-space Hamiltonian and the
+momentum-space trace:
+Z0 =
+Z
+dx ⟨x| exp
+
+−βp2
+2m
+
+|x⟩.
+(20.147)
+To evaluate this, we insert a momentum-space identity, to reduce the momentum operators in the exponential
+to eigenvalues:
+Z0 =
+Z
+dx
+Z
+dp ⟨x|p⟩⟨p| exp
+
+−βp2
+2m
+
+|x⟩
+=
+1
+2πℏ
+Z
+dx
+Z
+dp exp
+
+−βp2
+2m
+
+=
+r
+m
+2πℏ2β
+Z
+dx.
+(20.148)
+The remaining position integral is a divergent volume factor, which is telling us that we shouldn’t normalize
+with respect to Z0, but rather to the free-partition-function density Z0(x), which is just Z0 without the extra
+
+
+--- [PDF PAGE 918] ---
+918
+Chapter 20. Path Integration
+integration factor:
+Z0(x) =
+r
+m
+2πℏ2β .
+(20.149)
+This gives the proper normalization of the kinetic part of the partition function (20.135), including the δ
+function, but without the integral over x0. Thus, in converting Eq. (20.135) to an ensemble average, we
+associate a factor of 1/Z0(x) (i.e., 1/η in our previous notation) with the probability functional f[x(t)],
+leaving a factor of Z0(x) in the remaining ensemble average. The result is
+Z =
+r
+m
+2πℏ2β
+Z
+dx0
+**
+exp
+"
+−1
+ℏ
+Z ℏβ
+0
+d˜β V (x)
+#++
+x(ℏβ)=x0
+,
+(ensemble average via alternate normalization)
+(20.150)
+which agrees exactly with Eq. (20.150), implementing the normalization due to the change to an ensemble
+average and the loop-closure δ function all in one go. However, we don’t get the clear distinction of the
+factor here as being due to the pinning of the loop end.
+20.3.1.2
+YANPP (Yet Another Normalization of the Periodic Path)
+Finally, we will compute the normalization yet another way, illustrating how to perform the explicit, iterated
+convolution with the δ function up front (this method is more along the lines of Section 20.1.5, but with
+direct evaluation of the individual integrals). We need to compute the free-partition-function density, which
+we can infer from Eqs. (20.146):
+Z0(x) =
+Z
+˜D′x δ[x(ℏβ) −x0] exp
+"
+−m
+2ℏ
+Z ℏβ
+0
+d˜β (∂˜βx)2
+#
+.
+(20.151)
+In discrete form, this expression becomes
+Z0(x) =
+
+m
+2πℏ2δβ
+N/2 Z
+N−1
+Y
+j=0
+dxj δ(xN −x0) exp
+
+−
+m
+2ℏ2δβ (xj+1 −xj)2
+
+,
+(20.152)
+Note that this is the same as η in Eqs. (20.137), but now with the loop-closure δ-function included. Carrying
+out the x0 integral implements the δ function, leaving a somewhat more complicated integrand than before:
+Z0(x) =
+
+m
+2πℏ2δβ
+N/2 Z 
+
+
+N−1
+Y
+j=1
+dxj exp
+
+−
+m
+2ℏ2δβ (xj+1 −xj)2
+
+
+exp
+
+−
+m
+2ℏ2δβ (x1 −xN)2
+
+.
+(20.153)
+We can then carry out the x1 integral
+Z
+dx1 exp
+
+−
+m
+2ℏ2δβ (x2 −x1)2
+
+exp
+
+−
+m
+2ℏ2δβ (x1 −xN)2
+
+=
+Z
+dx1 exp
+
+−
+m
+2ℏ2δβ (x2 −x1)2
+
+exp
+
+−
+m
+2ℏ2δβ (x1 −xN)2
+
+=
+Z
+dx1 exp
+
+−m
+ℏ2δβ x 2
+1
+
+exp
+
+−
+m
+4ℏ2δβ (x2 −xN)2
+
+=
+r
+πℏ2δβ
+m
+exp
+
+−
+m
+4ℏ2δβ (x2 −xN)2
+
+,
+(20.154)
+where we complete the square via
+(x2 −x1)2 + (x1 −xN)2 = 2x 2
+1 −2x1(x2 + xN) + x 2
+2 + x 2
+N
+= 2[x1 −(x2 + xN)/2]2 −(x2 + xN)2/2 + x 2
+2 + x 2
+N
+= 2[x1 −(x2 + xN)/2]2 + (x2 −xN)2/2.
+(20.155)
+
+
+--- [PDF PAGE 919] ---
+20.3 Monte-Carlo Methods in Quantum Statistical Mechanics
+919
+For the x2 integral, we then complete a square (x3 −x2)2 + (x2 −xN)2/2, so let’s guess that the general case
+will be a square of the form
+(xj+1 −xj)2 + (xj −xN)2/j = (1 + 1/j)x 2
+j −2xj(xj+1 + xN/j) + x 2
+j+1 + x 2
+N/j
+= [(j + 1)/j][xj −(xj+1 + xN/j)j/(j + 1)]2
+−(xj+1 + xN/j)2j/(j + 1) + x 2
+j+1 + x 2
+N/j
+= [(j + 1)/j][xj −(xj+1 + xN/j)j/(j + 1)]2 + (xj+1 −xN)2/(j + 1).
+(20.156)
+Therefore, the jth integral will contribute a factor of
+p
+j2πℏ2δβ/(j + 1)m, and change the “outside expo-
+nential” from an argument of (xj −xN)2/j to (xj+1 −xN)2/(j + 1). After the (N −1)th integral, all the
+exponential factors vanish, leaving
+Z0(x) =
+
+m
+2πℏ2δβ
+N/2 2πℏ2δβ
+m
+(N−1)/2 N−1
+Y
+j=1
+s
+j
+j + 1
+=
+r
+m
+2πℏ2Nδβ
+=
+r
+m
+2πℏ2β .
+(20.157)
+This is, of course, the same factor we obtained in Eq. (20.149) in the previous section, but with distinctly
+more work. In fact, we have just reproduced the Brownian-bridge construction via square-completion of
+Section 17.7.1, suitably scaled for the present stochastic paths.The normalization of the partition function
+then proceeds as in the previous section.
+20.3.2
+Feynman–Kac Formula
+The Feynman–Kac formula that we treated before in Section 17.11 is an equivalent formalism for diﬀusive
+path integrals, though we derived it before with a quite diﬀerent approach using It¯o calculus. In particular,
+the form we will consider here is the solution (17.448)
+f(x, t) =
+**
+f0[x + W(t)] exp
+
+−
+Z t
+0
+dt′ V [x + W(t′), t −t′]
+ ++
+(20.158)
+to the diﬀusion equation (17.447)
+∂tf = 1
+2∂2
+x f −V (x, t)f.
+(20.159)
+To demonstrate the equivalence of this formula with the present formalism, we will need to transform this
+equation into precisely the same diﬀusion equation as Eq. (20.131), which we will write as
+∂˜βψ = 1
+2∂2
+˜x ψ −
+V
+
+˜x
+p
+ℏ/m
+
+ℏ
+ψ,
+(20.160)
+where ˜β = ℏβ as usual, and ˜x =
+p
+m/ℏx. Then the solution of this equation according to Eq. (20.158) is at
+x0 [i.e., f0(x) = δ(x −x0)]:
+f(˜x, ℏβ) =
+**
+δ[˜x −˜x0 + W(ℏβ)] exp
+ 
+−1
+ℏ
+Z ℏβ
+0
+d˜β V
+hp
+ℏ/m ˜x0 +
+p
+ℏ/m W(˜β)
+i!++
+.
+(20.161)
+Note that what we have here is already the diﬀusive propagator, giving the probability density (amplitude)
+at (˜x, ℏβ), given that the ensemble started at (˜x0, 0). What remains from Eq. (20.124) is to set the ﬁnal
+
+
+--- [PDF PAGE 920] ---
+920
+Chapter 20. Path Integration
+point x equal to the initial point x0, and then integrate over the initial point to obtain the partition function:
+Z =
+Z
+d˜x0 f(˜x0, ℏβ) =
+Z
+d˜x0
+**
+δ[W(ℏβ)] exp
+ 
+−1
+ℏ
+Z ℏβ
+0
+d˜β V
+hp
+ℏ/m ˜x0 +
+p
+ℏ/m W(˜β)
+i!++
+.
+(20.162)
+Then applying Eq. (20.144), we have
+Z =
+1
+√2πℏβ
+Z
+d˜x0
+**
+exp
+ 
+−1
+ℏ
+Z ℏβ
+0
+d˜β V
+hp
+ℏ/m ˜x0 +
+p
+ℏ/m Bℏβ(˜β)
+i!++
+,
+(20.163)
+and putting ˜x0 =
+p
+m/ℏx0, we ﬁnd
+Z =
+r
+m
+2πℏ2β
+Z
+dx0
+**
+exp
+ 
+−1
+ℏ
+Z ℏβ
+0
+d˜β V
+h
+x0 +
+p
+ℏ/m Bℏβ(˜β)
+i!++
+,
+(20.164)
+which is exactly equivalent to the partition-function expression (20.145) that we already derived. Thus, the
+Feynman–Kac formula reproduces what we derived quite diﬀerently from the imaginary-time propagator,
+and in fact it indicates somewhat more generality in allowing for time dependence of the potential, which is
+more useful in the Schrödinger propagator rather than the (equilibrium) partition function.
+20.3.3
+Thermal Density Matrix
+To review the utility of the partition function, recall that the canonical partition function is given in terms
+of the energies Ej of a system as
+Z :=
+X
+n
+e−βEn,
+(20.165)
+where the exponential terms in this sum represent the relative probabilities (according to the Boltzmann
+distribution) of an element of the canonical ensemble to occupy state n. The partition function neatly gives
+the normalization factor for the Boltzmann probabilities, such that the normalized probability of occupying
+state n is
+P(n) = e−βEn
+Z
+,
+(20.166)
+and useful quantities such as the thermal energy may be computed as derivatives of Z:
+−∂β log Z = −∂βZ
+Z
+=
+X
+n
+En
+e−βEn
+Z
+=
+X
+n
+EnP(n) =⟨E⟩.
+(20.167)
+For a quantum system, the deﬁnition (20.121) follows by identifying state energies as expectation values
+En = ⟨n|H|n⟩with respect to energy eigenstates |n⟩, such that
+Z =
+X
+n
+e−β⟨n|H|n⟩=
+X
+n
+⟨n|e−βH|n⟩= Tr
+
+e−βH
+.
+(20.168)
+Then note also that in thermal equilibrium, the quantum state, or thermal density operator is closely related,
+as
+ρ =
+X
+n
+P(n)|n⟩⟨n| = 1
+Z
+X
+n
+e−βEn|n⟩⟨n| = 1
+Z
+X
+n
+e−βH|n⟩⟨n|.
+(20.169)
+This is an expression of ρ in the energy basis; the basis-independent expression is therefore
+ρ = e−βH
+Z
+.
+(20.170)
+(thermal density operator)
+
+
+--- [PDF PAGE 921] ---
+20.3 Monte-Carlo Methods in Quantum Statistical Mechanics
+921
+In the position representation, the density matrix is then simply
+⟨x|ρ|x′⟩= ⟨x|e−βH|x′⟩
+Z
+.
+(20.171)
+(thermal density operator)
+Examining the steps leading up to Eq. (20.124), we see that the exponential matrix element is precisely the
+Wick-rotated propagator:
+ρ(x, x′)Z = K(x, −iℏβ; x′, 0),
+(imaginary-time propagator as thermal density matrix)
+(20.172)
+and thus the propagator gives the thermal state of a system, up to a factor of Z, or simply the unnormalized
+thermal density matrix. The next step in computing the partition function in terms of the propagator was
+to carry out the spatial trace, which follows here as the simple normalization of the density operator:
+Z = ZTrρ = Z
+Z
+dx ⟨x|ρ|x⟩=
+Z
+dx ⟨x|e−βH|x⟩.
+(20.173)
+Thus, all of the above path-integration results apply also to Zρ(x, x′), if we drop the overall spatial integral
+and interpret the paths as traveling from x′ to x in imaginary time from 0 to ℏβ.
+Thus, for example,
+Eq. (20.126) becomes
+ρ(x, x0) = 1
+Z
+Z
+Dx exp
+ i
+ℏ
+Z t
+0
+dt L(x, ˙x)
+
+t→−iℏβ
+,
+(partition function as path integral)
+(20.174)
+where as in the original propagator, the paths run from x0 to x. Similarly, the ensemble-averaged expression
+(20.145) translates to
+ρ(x, x0) = 1
+Z
+r
+m
+2πℏ2β e−m(x−x0)2/2ℏ2β
+**
+exp
+"
+−1
+ℏ
+Z ℏβ
+0
+d˜β V (x)
+#++
+x( ˜β)
+,
+(partition function as ensemble average over Brownian bridges)
+(20.175)
+where x(˜β) travels from x0 to x as ˜β goes from 0 to ℏβ with steps of variance ℏδ ˜β/m in each time step δ ˜β.
+The extra exponential factor here bears a bit more explanation. Because we want to pin the endpoint
+of the path at x, and not x0, we must still carefully handle this pinning. To do this, we can take Eq. (20.174)
+and introduce an integration over the endpoint xN as in Eq. (20.128), inserting a δ function to ﬁx the
+endpoint,
+ρ(xℏβ, x0) = 1
+Z
+Z
+dxN Dx δ[xN −xℏβ] exp
+"
+−m
+2ℏ
+Z ℏβ
+0
+d˜β (∂˜βx)2
+#
+exp
+"
+−1
+ℏ
+Z ℏβ
+0
+d˜β V (x)
+#
+,
+(20.176)
+in mixed continuous-discrete notation, and where we have changed the notation for the endpoint from x to
+xℏβ to avoid confusion with the paths x(˜β) in the path integral. There are N integrals implied by dxN Dx,
+and the normalization factor in Dx is again the appropriate normalization factor for the kinetic term to act
+as the probability density, so that the analogue of Eq. (20.141) becomes
+ρ(xℏβ, x0) = 1
+Z
+**
+δ[x(ℏβ) −xℏβ] exp
+"
+−1
+ℏ
+Z ℏβ
+0
+d˜β V (x)
+#++
+.
+(20.177)
+Now we can evaluate the contribution of the δ function here by modifying Eq. (20.144) to handle the oﬀset
+δ function here. Examining the derivation of this relation, we can see that the factor of 1/
+√
+2πt there came
+from the probability density for W(t), evaluated at W(t) = 0. If we instead evaluate this at some other ﬁnal
+point Wt, then we have [cf. Eq. (17.592)]
+
+δ[W(t) −Wt] F[W(t)]
+
+= e−W 2
+t /2t
+√
+2πt
+
+F[Bt(t)]
+
+,
+(20.178)
+which is what we require here.
+As in Eq. (20.145), to adapt this to the (unpinned) paths x(t), we set
+t −→ℏ2β/m, and then count W(t) as the (scaled) separation of xℏβ from the initial point x0, which yields
+Eq. (20.175).
+
+
+--- [PDF PAGE 922] ---
+922
+Chapter 20. Path Integration
+20.3.3.1
+Example: Free-Particle Thermal State
+The simplest application of the formalism here is to work out the thermal density operator for a free particle.
+Setting V = 0 in Eq. (20.175), the ensemble average becomes trivial, and thus
+ρ(x, x′) = 1
+Z
+r
+m
+2πℏ2β e−m(x−x′)2/2ℏ2β.
+(20.179)
+(free particle thermal state)
+Note that the partition function here involves a divergent volume integral over a constant, so we won’t bother
+to write it down. Note also that the density operator here agrees with the free-space propagator (20.47)
+under the replacement (t −t0) −→−iℏβ (if we take away the factor of Z).
+20.3.3.2
+Example: Partition Function of an Inﬁnite Square Well
+Consider an inﬁnite square well, open from x = 0 to L,
+V (x) =
+lim
+V0→∞V0 [Θ(x −L) + Θ(−x)] ,
+(20.180)
+and let’s use world lines to compute the partition function (20.145). In that expression, we have an ensemble
+average over a particular statistic: the exponentiated line integral of −V (x) over each path. If the path
+touches either wall of the potential, we have exp(−∞) = 0, and if the path does not touch either wall, then
+we have exp(−0) = 1. Thus, the ensemble average is just counting the probability that each path does not
+touch either wall of the well. In the language of stochastic processes, this can be phrased in terms of the
+escape probability of a Brownian bridge from the interval (−a, L −a) [see Eq. (17.415)]:
+Pescape = 1 +
+∞
+X
+j=−∞
+h
+e−2(a+jL)2 −e−2(jL)2i
+.
+(20.181)
+Then the partition function is
+Z =
+r
+m
+2πℏ2β
+Z
+dx0
+
+1 −Pescape[x(˜β)]
+	
+.
+(20.182)
+To adapt the escape probability here, we should let a −→x0, but since we are dealing with a bridge that is
+eﬀectively pinned at time ℏ2β/m, we should compensate by setting a −→x0/ℏ
+p
+β/m and L −→L/ℏ
+p
+β/m:
+Z =
+r
+m
+2πℏ2β
+Z L
+0
+dx0
+∞
+X
+j=−∞
+h
+e−2m(jL)2/ℏ2β −e−2m(x0+jL)2/ℏ2βi
+.
+(20.183)
+The integral over the second term vanishes, because it is of the form
+Z 1
+0
+dx e−a(x+j)2 =
+r π
+4a
+
+erf
+
+(j + 1)√a
+
+−erf
+
+j√a
+	
+,
+(20.184)
+which vanishes under an inﬁnite sum over j. (Note that the individual terms technically give rise to divergent
+sums, which vanish independently if deﬁned in the sense of a Cauchy principal value.) Then the partition
+function is
+Z =
+r
+m
+2πℏ2β L
+∞
+X
+j=−∞
+e−2m(jL)2/ℏ2β,
+(20.185)
+which is technically correct, but we will take this a bit further.
+Starting with the Poisson sum rule in the form13
+∞
+X
+n=−∞
+δ(t −n) =
+∞
+X
+n=−∞
+ei2πnt =
+∞
+X
+n=−∞
+cos(2πnt),
+(20.186)
+(Poisson sum rule)
+13Daniel A. Steck, Classical and Modern Optics (2006), available online at http://steck.us/teaching.
+
+
+--- [PDF PAGE 923] ---
+20.3 Monte-Carlo Methods in Quantum Statistical Mechanics
+923
+we multiply by exp(−at2) and integrate over t,
+∞
+X
+n=−∞
+e−an2 =
+∞
+X
+n=−∞
+Z
+dt e−at2 ei2πnt,
+(20.187)
+so that
+∞
+X
+n=−∞
+e−an2 =
+rπ
+a
+∞
+X
+n=−∞
+e−n2π2/a.
+(20.188)
+(Poisson sum rule for Gaussians)
+Using this formula, Eq. (20.185) becomes
+Z = 1
+2
+∞
+X
+j=−∞
+e−π2ℏ2βj2/2mL2,
+(20.189)
+or ﬁnally after simplifying the sum,
+Z =
+∞
+X
+n=1
+e−βn2π2ℏ2/2mL2 =
+∞
+X
+n=1
+e−βEn,
+(partition function of inﬁnite square well)
+(20.190)
+which is what we expect for a partition function for a set of states with energies En = n2π2ℏ2/2mL2. This
+is the just another way to derive the eigenenergies for the inﬁnite square well! Note that we just needed the
+escape probability for a Brownian bridge here; we can also derive the density matrix with this technique,
+using the more general formula (17.415) for a nonperiodic Brownian bridge.
+20.3.4
+Propagator Paths
+In developing path integrals in statistical mechanics, due to the imaginary-time identiﬁcation t = −iℏβ
+leading to Eq. (20.124), each step in the path integral has a factor of the form exp[−m(δx)2/2ℏ|δt|], where
+|δt| = ℏβ. In Section 20.3.1, this allowed us to develop the path integral as a Monte-Carlo average over
+Wiener paths, where adjacent steps in the path were close, with δx ∼
+√
+δt.
+However, the original quantum propagator has oscillatory factors of the form exp[im(δx)2/2ℏ(δt)]
+in Eq. (20.16), and it is less obvious that a similar interpretation in terms of diﬀusive paths is possible
+there. The two amplitude distributions are contrasted in the plot below (showing the real Gaussian in the
+imaginary-time case, and the real part of the imaginary Gaussian in the real-time case).
+real
+imaginary
+dx/(2h-o|dt|/m)1/2
+-5
+5
+0
+amplitude
+1
+0
+-1
+
+
+--- [PDF PAGE 924] ---
+924
+Chapter 20. Path Integration
+Even though the factor exp[im(δx)2/2ℏ(δt)] oscillates without decaying, note that it is possible to integrate
+it in the sense of normalizing it, because the tail oscillations increase in frequency [in the same sense that the
+Fresnel integrals C(x) and S(x) converge to well-deﬁned values as x −→∞]. Nevertheless, the undamped,
+oscillatory character of the step amplitudes cause problems for rigorous handling of the propagator path
+integral, and there has been a great deal of work in establishing rigorous foundations for the complex path
+integral.14
+In a heuristic approach, we can still say that for a Gaussian distribution,
+f(x) =
+1
+√παe−x2/α2
+(20.191)
+the convolution of multiple Gaussians for successive steps in the path integral
+(f ∗f)(x) =
+1
+√
+2παe−x2/2α2.
+(20.192)
+still works whether the phase of α is 0 or −π/4, so the complex Gaussian still works out as a stable “step”
+distribution. In the imaginary-time (real Gaussian) case, the Wiener-path interpretation came from the
+decay of the Gaussian tails for large steps. In the real-time (imaginary Gaussian) case, the “unlikely” paths
+from the diﬀusion picture still have large amplitude, but being in the oscillatory tails, they have a rapidly
+oscillating phase, and tend not to contribute via cancellation with other unlikely paths. This is an argument
+similar to the one used in Section 20.2.2 for the semiclassical limit of the path integral. In this heuristic way
+we can still think of the important paths for the propagator as being the Wiener paths.
+A reasonably safe and less heuristic approach to the propagator path integral is to realize that from
+the treatment of path integrals for statistical mechanics in Section 20.3, propagators in imaginary time,
+K(x2, −iτ2; x1, −iτ1), are mathematically well-deﬁned objects with an interpretation in Wiener paths. The
+quantum-mechanical propagators in real time, K(x2, t2; x1, t1), can then be deﬁned via analytic continuation
+of the imaginary-time function. (Similar arguments are possible for analytic continuation of imaginary mass
+or ℏ.)
+In this sense, even the quantum propagator is calculated in terms of Wiener paths.
+This gives
+another way to think about how the important quantum paths are diﬀusive in nature despite the oscillatory
+amplitude factors.
+20.4
+Ordering Issues
+Going back to the derivation of the path-integral propagator (20.23), we made the assumption of a particle
+Hamiltonian (20.11), where the Gaussian integration changed the momentum kinetic term into the velocity
+kinetic term—but with the opposite sign—in the exponential. The question is, what happens if we have a
+more general Hamiltonian H(x, p) that doesn’t separate out into position and momentum terms so easily?
+That is, what if there is an ordering ambiguity, as in pxp, where diﬀerent orderings are connected by correction
+terms given in terms of commutators?
+20.4.1
+Model Problem
+As an example, let us work out path integrals for a one-degree-of-freedom Hamiltonian of the form
+H(x, p) = p
+1
+2mg(x)p + V (x),
+(20.193)
+(variable-mass Hamiltonian)
+for some “space-dependent mass” or “metric” function g(x), and consider the case of various orderings of the
+kinetic-energy term. The various orderings are equivalent up to commutator terms, which we will indicate.
+Then, we will continue with a particular ordering (Weyl ordering) and work out the path integral in more
+detail. We will keep the particular symmetric ordering here on the kinetic-energy term in mind as a reference
+14Sergio Albeverio and Sonia Mazzucchi, Scholarpedia 6, 8832 (2011) (doi: 10.4249/scholarpedia.8832).
+
+
+--- [PDF PAGE 925] ---
+20.4 Ordering Issues
+925
+case. Actually, what turns out to be a more natural ordering is what we will refer to as “Laplace–Beltrami”
+or “covariant” ordering,
+H△(x, p) :=
+1
+2m
+ 1
+g1/4 p 1
+√g p 1
+g1/4
+
++ V (x),
+(Laplace–Beltrami Hamiltonian)
+(20.194)
+as we will see below [Eq. (20.232)]; despite the more complicated form, the path-integral representations in
+this ordering are more natural and simple, so this will be our more important reference case.
+20.4.1.1
+Basic Structure
+The reason we need to be somewhat speciﬁc about the form of the Hamiltonian is that it will aﬀect some
+of the basic rules in quantum mechanics (normalization integrals, form of the plane wave, etc.). Before
+continuing with the path integral, then, we will take a moment to work out the consequences of having a
+Hamiltonian of the form (20.193), or one of its reorderings.
+Starting with the classical Lagrangian
+L(x, ˙x) = m
+2 g(x) ˙x2 −V (x),
+(20.195)
+(classical Lagrangian)
+we can deﬁne the canonical momentum
+p := ∂L
+∂˙x = mg(x) ˙x
+(20.196)
+and the classical Hamiltonian
+H(x, p) = p ˙x −L =
+p2
+2mg(x) + V (x).
+(20.197)
+In quantizing this Hamiltonian, there is an ambiguity in the ordering of the kinetic-energy term. We can
+regard the ordering in Eq. (20.193) as an arbitrary choice for the sake of an example, with other orderings
+obtainable by commuting operators.
+The classical Poisson bracket then has the form
+[f, g]P := ∂f
+∂x
+∂g
+∂p −∂f
+∂p
+∂g
+∂x,
+(20.198)
+provided (x, p) are canonical coordinates. Thus, the bracket of the canonical coordinates is still [x, p]P = 1,
+which means that in quantum mechanics we still have the commutator
+[x, p] = iℏ.
+(20.199)
+This will deﬁne the form of the quantum-mechanical momentum operator.
+20.4.1.2
+Coordinate Transformation and Curvature
+We have to be careful about interpreting the classical system in quantum mechanics, because of the diﬀerence
+between orderings of x and p that does not happen classically, as we noted above.15 Note in particular that
+the form of the Lagrangian and Hamiltonian that give rise to the ordering problem are analogous to a curved
+structure in the phase and state space.16 The Lagrangian in particular implies the line element
+ds2 = g(x) dx2,
+(20.200)
+15Our discussion here is a simpliﬁed version of the more general multidimensional case. This point of view of using point-
+coordinate transformations to understand quantum systems with ordering problems and quantum mechanics on curved manifolds
+was pioneered by Bryce Seligman DeWitt, “Point Transformations in Quantum Mechanics,” Physical Review 85, 653 (1952) (doi:
+10.1103/PhysRev.85.653); Bryce S. DeWitt, “Dynamical Theory in Curved Spaces. I. A Review of the Classical and Quantum
+Action Principles,” Reviews of Modern Physics 29, 377 (1957) (doi: 10.1103/RevModPhys.29.377). See also Hagen Kleinert,
+Path Integrals in Quantum Mechanics, Statistics, Polymer Physics, and Financial Markets, 5th ed. (World Scientiﬁc, 2009),
+Section 1.13; Christian Grosche, “An Introduction into the Feynman Path Integral,” arXiv.org preprint hep-th/9302097v1.
+16at least in 2 or more dimensions; in one dimension the manifold cannot be regarded as “intrinsically” curved. The other
+distinction is that in a truly curved manifold, the transformation that we will do can only be performed locally not globally; if
+there is a global transformation to ﬂat space, then the space is just a ﬂat space in complicated coordinates.
+
+
+--- [PDF PAGE 926] ---
+926
+Chapter 20. Path Integration
+so that in coordinate-free form, the kinetic-energy function g(x) ˙x2 = (ds/dt)2 = (ds/dx)2(dx/dt)2. This is
+equivalent to a ﬂat-space line element
+ds2 = dq2,
+(20.201)
+given the nonlinear coordinate transformation
+dq
+dx =
+p
+g(x).
+(20.202)
+In these coordinates, the Lagrangian (20.195) becomes
+Lq(q, ˙q) = m
+2 g(x) ˙q2
+dx
+dq
+2
+−V (q) = m
+2 ˙q2 −V (q),
+(20.203)
+where V (q) = V [q(x)], which leads to the ordinary Hamiltonian
+Hq(pq, q) = p2
+2m + V (q)
+(20.204)
+with canonical momentum
+pq = ∂L
+∂˙q = m ˙q.
+(20.205)
+In these coordinates, we know how to quantize the Hamiltonian: the canonical variables become operators
+with commutator [q, pq] = iℏ. The Schrödinger equation in ﬂat-space coordinates is then
+iℏ∂tψ =
+
+−ℏ2
+2m∂2
+q + V (q)
+
+ψ.
+(20.206)
+The one-dimensional Laplacian transforms as
+∂2
+q = ∂q∂q = dx
+dq ∂x
+dx
+dq ∂x
+
+=
+1
+√g ∂x
+ 1
+√g ∂x
+
+,
+(20.207)
+and so the Schrödinger equation in the original variables, corresponding to the Lagrangian (20.195), is
+iℏ∂tψ =
+
+−ℏ2
+2m△+ V (x)
+
+ψ,
+(20.208)
+(Schrödinger equation)
+where the curved, one-dimensional Laplacian
+△:=
+1
+√g ∂x
+ 1
+√g ∂x
+
+(20.209)
+(Laplace–Beltrami operator, 1D)
+is the one-dimensional form of the Laplace–Beltrami operator. Note that this implies a certain natural
+ordering of the kinetic-energy term in the Hamiltonian, to which we will return below.
+The coordinate transformation also induces some other changes in the structure of the Hilbert space.
+In the ﬂat coordinates, the inner product has the usual form
+⟨ψ1|ψ2⟩=
+Z
+dq ψ∗
+1(q) ψ2(q),
+(20.210)
+which in the context of the curved Hamiltonian transforms to
+⟨ψ1|ψ2⟩=
+Z
+dx
+p
+g(x) ψ∗
+1(x) ψ2(x),
+(20.211)
+(inner product)
+
+
+--- [PDF PAGE 927] ---
+20.4 Ordering Issues
+927
+where ψ(x) := ⟨x|ψ⟩. To be consistent with this, the identity in the position representation must be
+Z
+dx
+p
+g(x) |x⟩⟨x| = 1.
+(20.212)
+(identity in position representation)
+By inserting this identity in the inner product
+ψ(x) = ⟨x|ψ⟩=
+Z
+dx′ p
+g(x′) ⟨x|x′⟩⟨x′|ψ⟩=
+Z
+dx′ p
+g(x′) ⟨x|x′⟩ψ(x′),
+(20.213)
+and comparing to
+ψ(x) =
+Z
+dx′ δ(x −x′) ψ(x′),
+(20.214)
+we can conclude
+⟨x|x′⟩=
+1
+p
+g(x)
+δ(x −x′)
+(20.215)
+(inner product of position states)
+for the orthogonality relation of the position states. In terms of the propagator, which we can rederive by
+using Eq. (20.211) to insert the identity in
+ψ(x, t) = ⟨x, t|ψ⟩=
+Z
+dx0
+p
+g(x0) ⟨x, t|x0, t0⟩⟨x0, t0|ψ⟩=
+Z
+dx0
+p
+g(x0) ⟨x, t|x0, t0⟩ψ(x0, t0),
+(20.216)
+so that we have generalized Eq. (20.6) to
+ψ(x, t) =
+Z
+dx0
+p
+g(x0) K(x, t; x0, t0) ψ(x0, t0),
+(20.217)
+(evolution via propagator)
+where the propagator is
+K(x, t; x0, t0) := ⟨x, t|x0, t0⟩= ⟨x|e−iH(t−t0)/ℏ|x0⟩
+(20.218)
+(propagator)
+as it was before in the case where g is independent of x. By extension, in our application of the propagator
+to statistical mechanics, by transforming Eq. (20.125) we can write
+Z =
+Z
+dx
+p
+g(x) K(x, −iℏβ; x, 0) =
+Z
+dx0
+Z
+dx
+p
+g(x) δ(x −x0) K(x, −iℏβ; x0, 0),
+(partition function)
+(20.219)
+due to the change in integration measure.
+Turning now to momentum, the momentum operator is deﬁned in part by the commutator rule (20.199)
+which we note is satisﬁed for the usual momentum operator, modiﬁed by inserting factors of g,
+p = ℏ
+i g−α(x)∂xgα(x)
+(20.220)
+as we can quickly check:
+xp = ℏ
+i g−α(x)x∂xgα(x) = ℏ
+i g−α(x)(∂xx −1)gα(x) = px + iℏ.
+(20.221)
+However, the momentum operator must be Hermitian with respect to the inner product (20.211),
+⟨ψ1|p|ψ2⟩= ⟨ψ1|p†|ψ2⟩,
+(20.222)
+which as an inner product reads
+⟨ψ1, pψ2⟩=⟨pψ1, ψ2⟩,
+(20.223)
+
+
+--- [PDF PAGE 928] ---
+928
+Chapter 20. Path Integration
+and in explicit integral form, we have
+Z
+dx g1/2+α ψ∗
+1(x)
+ℏ
+i ∂xgαψ2(x)
+
+=
+Z
+dx
+ℏ
+i ∂xgαψ∗
+1(x)
+
+g1/2−αψ2(x).
+(20.224)
+This is satisﬁed only when 1/2 + α = α = 1/2 −α, or α = 1/4,
+p = ℏ
+i
+1
+g1/4(x)∂xg1/4(x)
+= ℏ
+i ∂x −ℏg′(x)
+4g(x)
+= ℏ
+i ∂x −ℏ
+4[∂x log g(x)],
+(20.225)
+(momentum operator)
+and so we have the usual momentum operator with a “curvature correction” given in terms of a derivative
+of g(x). From this form of the momentum operator, we can infer the momentum eigenstates in the position
+representation
+⟨x|p⟩=
+eipx/ℏ
+√
+2πℏg1/4 ,
+(20.226)
+(momentum eigenstate)
+with a factor of g−1/4 to “adapt” to the corresponding factors in the momentum operator. Then to infer the
+momentum-representation identity operator, we can consider
+⟨x|p⟩⟨p|x′⟩=
+eip(x−x′)/ℏ
+√
+2πℏg1/4(x)g1/4(x′)
+,
+(20.227)
+whence integration over p yields
+Z
+dp ⟨x|p⟩⟨p|x′⟩=
+δ(x −x′)
+g1/4(x)g1/4(x′) = δ(x −x′)
+p
+g(x)
+.
+(20.228)
+comparing to Eq. (20.215) then gives
+Z
+dp |p⟩⟨p| = 1
+(20.229)
+(momentum completeness)
+for completeness in momentum states, and similarly we have
+⟨p|p′⟩= δ(p −p′)
+(20.230)
+(momentum orthonormality)
+for the momentum orthnormality relation.
+20.4.1.3
+“Natural” Ordering
+Recall again that the classical Lagrangian (20.195) led to the Laplace–Beltrami operator (20.209) as the
+natural generalization of the Laplacian, in the sense of connecting to the usual Laplacian under a coordinate
+change into the standard form of the Lagrangian.
+Writing this operator in terms of the corresponding
+momentum operator (20.225), we ﬁnd
+−ℏ2△=
+1
+g1/4 p 1
+√g p 1
+g1/4 .
+(20.231)
+(Laplace–Beltrami operator, 1D)
+Thus, the Hamiltonian induced by the Laplace–Beltrami operator is
+H△(x, p) :=
+1
+2m
+ 1
+g1/4 p 1
+√g p 1
+g1/4
+
++ V (x),
+(Laplace–Beltrami Hamiltonian)
+(20.232)
+
+
+--- [PDF PAGE 929] ---
+20.4 Ordering Issues
+929
+which in turn yields the Schrödinger equation (20.208). The kinetic energy diﬀers from that of our original
+(product-ordered) Hamiltonian (20.193) by ordering terms, as we can see by employing the commutation
+relation [f(x), p] = iℏf ′(x) multiple times:
+1
+g1/4 p 1
+√g p 1
+g1/4 =
+1
+g1/4 p 1
+g3/4 p + iℏ1
+g1/4 p
+g′
+4g7/4
+= p1
+g p −iℏg′
+4g2 p + iℏ1
+g1/4 p
+g′
+4g7/4
+= p1
+g p −iℏg′
+4g2 p + iℏp g′
+4g2 −(iℏ)2
+g′
+4g5/4
+g′
+4g7/4
+= p1
+g p + iℏ
+4
+
+p, g′
+g2
+
++ ℏ2g′2
+16g3
+= p1
+g p + ℏ2
+4g3
+ gg′′ −2g′2
++ ℏ2g′2
+16g3 ,
+(20.233)
+so that
+H(x, p) = H△(x, p) + V△(x, p),
+(20.234)
+(ordering relation)
+where
+V△(x, p) := −ℏ2(gg′′ −2g′2)
+8mg3
+−ℏ2g′2
+32mg3
+(20.235)
+(eﬀective ordering potential)
+is an eﬀective potential due to reordering our original Hamiltonian into the Laplace–Beltrami ordering. Any
+ordering is valid as a problem, given that it is imposed by the physics. The Laplace–Beltrami Hamiltonian
+is “special” in that it is the correct choice for the Schrödinger equation corresponding to the classical
+Lagrangian, and thus generated the modiﬁed structure of the inner product, momentum operators, and
+so on. However, any other ordering can be regarded as valid in the sense of being the same as H△plus
+ℏ-dependent “quantum-correction” potentials.
+20.4.2
+Point Transformations of the Path Integral
+Now we would like to understand the path integral for a quantum system corresponding to the Lagrangian
+(20.195), and thus the Hamiltonian H△(x, p) in Eq. (20.194) or (20.232). At ﬁrst we will do this beginning
+from the “ﬂat-space” propagator for the Lagrangian
+Lq(q, ˙q) = m
+2 ˙q2 −V (q),
+(20.236)
+and thus the action functional
+S[q(t)] :=
+Z t
+t0
+dt Lq(q, ˙q).
+(20.237)
+We have already worked out this problem; to review, in terms of the action functional, the propagator in
+continuous-time notation is [Eq. (20.25)]
+K(q, t; q0, t0) =
+Z
+Dq exp
+ i
+ℏS[q(t)]
+
+,
+(20.238)
+or more precisely, in discrete form,
+K(q, t; q0, t0) =
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dqj
+! N−1
+Y
+j=0
+eiδS[qj]/ℏ
+!
+,
+(20.239)
+
+
+--- [PDF PAGE 930] ---
+930
+Chapter 20. Path Integration
+where the short-time action is
+δS[qj] :=
+Z tj+1
+tj
+dt Lq(q, ˙q)
+≈Lq(qj, ˙qj) δt
+= m
+2δtδq 2
+j −V (qj) δt
+= m
+2δt (qj+1 −qj)2 −V (qj) δt.
+(20.240)
+Now we wish to consider the coordinate transformation
+dq
+dx =
+p
+g(x)
+(20.241)
+that maps us to the quantum system deﬁned by H△(x, p), and use this transformation to work out the path
+integral. In terms of the new coordinate x, we can write the short-time action as
+δS[qj] = m
+2δt [q(xj+1) −q(xj)]2 −V [q(xj)] δt,
+(20.242)
+if we regard the old coordinate as the transformation function q = q(x). The idea is that to simplify the
+transformed kinetic energy in the action, we will have to write it in terms of the coordinate x at some time
+in the range [tj, tj+1], expanding the path integral about these points. Here we will carry out this expansion
+about both tj and tj+1/2, which we will refer to as the pre-point and midpoint choices.17 In terms of
+stochastic calculus, these choices correspond to It¯o and Stratonovich calculi, respectively, and we will also
+see how the diﬀerent choices and calculi here correspond to diﬀerent possible orderings in the Hamiltonian.
+20.4.2.1
+Midpoint (Stratonovich) Expansion of the Path Integral
+We will start by expanding the short-time action (20.242) around ¯xj to order δt, regarding δxj as O(
+√
+δt).
+Starting with the expansions
+q(xj) = q(¯xj) −q′(¯xj)
+2
+δxj + q′′(¯xj)
+8
+δx 2
+j −q′′′(¯xj)
+48
+δx 3
+j
+q(xj+1) = q(¯xj) + q′(¯xj)
+2
+δxj + q′′(¯xj)
+8
+δx 2
+j + q′′′(¯xj)
+48
+δx 3
+j ,
+(20.243)
+the expansion for the short-time action becomes
+δS[qj] = m
+2δt [q(xj+1) −q(xj)]2 −V [q(xj)] δt
+= m
+2δt
+
+q′(¯xj) δxj + q′′′(¯xj)
+24
+δx 3
+j
+2
+−V [q(xj)] δt
+= m
+2δtq′2(¯xj) δx 2
+j + mq′(¯xj) q′′′(¯xj)
+24δt
+δx 4
+j −V [q(xj)] δt
+= m
+2δtg(¯xj) δx 2
+j + m(2gg′′ −g′2)
+96g δt
+δx 4
+j −V [q(xj)] δt,
+(20.244)
+where we have used the derivatives
+q′ = √g,
+q′′ =
+g′
+2√g ,
+q′′′ =
+g′′
+2√g −
+g′2
+4g3/2 = 2gg′′ −g′2
+4g3/2
+.
+(20.245)
+17We are working out a simpliﬁed version of the calculation presented by H. O. Girotti and T. J. M. Simões, “A
+Generalized Treatment of Point Canonical Transformations in the Path Integral,” Il Nuovo Cimento 74, 59 (1983) (doi:
+10.1007/BF02721685), for the transformation in multiple dimensions about an arbitrary time point.
+
+
+--- [PDF PAGE 931] ---
+20.4 Ordering Issues
+931
+Then we can also transform and then expand the integration measure about the midpoints, using
+q′(xj) = q′(¯xj) −q′′(¯xj)
+2
+δxj + q′′′(¯xj)
+8
+δx 2
+j
+= q′(¯xj)
+
+1 −q′′(¯xj)
+2q′(¯xj) δxj + q′′′(¯xj)
+8q′(¯xj) δx 2
+j
+
+=
+q
+g(¯xj)
+
+1 −g′(¯xj)
+4g(¯xj) δxj + 2gg′′ −g′2
+32g2
+δx 2
+j
+
+,
+(20.246)
+so that the measure becomes
+N−1
+Y
+j=1
+dqj =
+N−1
+Y
+j=1
+dxj q′(xj)
+=
+1
+q′(x0)
+ N−1
+Y
+j=1
+dxj
+! N−1
+Y
+j=0
+q′(xj)
+=
+1
+p
+g(x0)
+ N−1
+Y
+j=1
+dxj
+! N−1
+Y
+j=0
+q
+g(¯xj)
+
+1 −g′(¯xj)
+4g(¯xj) δxj + 2gg′′ −g′2
+32g2
+δx 2
+j
+
+.
+(20.247)
+Then collecting the various terms from Eqs. (20.244) and (20.247), and inserting them into the propagator
+(20.239), we ﬁnd
+K(x, t; x0, t0) =
+1
+p
+g(x0)
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(¯xj) exp
+ i
+ℏ
+mg(¯xj)
+2δt
+δx 2
+j −V [q(¯xj)] δt
+
+×
+
+1 −g′(¯xj)
+4g(¯xj) δxj +
+2gg′′ −g′2
+32g2
+
+δx 2
+j + im(2gg′′ −g′2)
+96ℏg δt
+δx 4
+j
+ )
+,
+(20.248)
+after expanding out everything in the exponential except for the explicit kinetic and potential energies, so
+that the other expansion terms appear as moment-type components in quasi-Gaussian integrals. We can
+deal with the “mean” term of the form δxj by converting it into a prefactor as follows:
+N−1
+Y
+j=0
+
+1 −g′(¯xj)
+4g(¯xj)δxj + g′2
+32g2 δx 2
+j
+
+=
+N−1
+Y
+j=0
+
+1 −g′(xj)
+4g(xj)δxj + g′2
+32g2 δx 2
+j −gg′′ −g′2
+8g2
+δx 2
+j
+
+=
+N−1
+Y
+j=0
+exp
+
+−g′(xj)
+4g(xj)δxj −gg′′ −g′2
+8g2
+δx 2
+j
+
+=
+N−1
+Y
+j=0
+exp
+h
+−δ log g1/4(xj)
+i
+=
+N−1
+Y
+j=0
+ g(xj)
+g(xj+1)
+1/4
+=
+g(x0)
+g(x)
+1/4
+.
+(20.249)
+Here we used the conversion
+g′(¯xj)
+g(¯xj) δxj =
+g′(xj) + g′′(xj) δxj/2
+g(xj) + g′(xj) δxj/2
+
+δxj
+= g′(xj)
+g(xj) δxj + gg′′ −g′2
+2g2
+δx 2
+j ,
+(20.250)
+
+
+--- [PDF PAGE 932] ---
+932
+Chapter 20. Path Integration
+and note that we only track the xj vs. ¯xj dependence of the coeﬃcients of δxj, not δx 2
+j , since the distinction
+does not matter in the latter case to O(δt). Then the propagator (20.248) simpliﬁes to
+K(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(¯xj) exp
+ i
+ℏ
+mg(¯xj)
+2δt
+δx 2
+j −V [q(¯xj)] δt
+
+×
+
+1 +
+gg′′ −g′2
+16g2
+
+δx 2
+j + im(2gg′′ −g′2)
+96ℏg δt
+δx 4
+j
+ )
+(20.251)
+upon transforming the δx piece. Using the replacements
+δx2 −→
+iℏ
+mg(x) δt,
+δx4 −→−
+3ℏ2
+m2g2(x) δt2,
+(20.252)
+to be justiﬁed later [Eq. (20.272), Section 20.4.2.3], the propagator becomes
+K(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(¯xj) exp
+ i
+ℏ
+mg(¯xj)
+2δt
+δx 2
+j −V [q(¯xj)] δt
+
+×
+
+1 + iℏ(gg′′ −g′2)
+16mg3
+δt −iℏ(2gg′′ −g′2)
+32mg3
+δt
+ )
+= [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(¯xj) exp
+ i
+ℏ
+mg(¯xj)
+2δt
+δx 2
+j −V [q(¯xj)] δt
+ 
+1 −iℏg′2
+32mg3 δt
+ )
+,
+(20.253)
+where the replacements are valid at any point in the time interval, because the diﬀerence is beyond order δt.
+Then if we ﬁnish the coordinate transformation of the potential,
+V [q(¯xj)] ≡V (¯xj),
+(20.254)
+and deﬁne the usual velocity
+˙xj := δxj
+δt = xj+1 −xj
+δt
+,
+(20.255)
+(velocity)
+then the path integral ﬁnally becomes18
+K(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(¯xj) exp
+iδt
+ℏ
+m
+2 g(¯xj) ˙x 2
+j −V (¯xj) −¯Veﬀ(¯xj)
+ )
+,
+(midpoint path integral)
+(20.256)
+18Note that this expression agrees with the more general one given by Christian Grosche, “An Introduction into the Feynman
+Path Integral,” arXiv.org preprint hep-th/9302097v1, Eq. (2.24); and in M. Chaichian and A. Demichev, Path Integrals in
+Physics, Volume I: Stochastic Processes in Quantum Mechanics (Institute of Physics, 2001), p. 249, Eq. (2.5.19).
+
+
+--- [PDF PAGE 933] ---
+20.4 Ordering Issues
+933
+where we exponentiated the last term in the path integral, and we have deﬁned the eﬀective potential
+¯Veﬀ(x) := ℏ2g′2
+32mg3 .
+(20.257)
+(midpoint eﬀective potential)
+As in the q variables, we can write this path integral in short-hand continuous notation as
+K(x, t; x0, t0) = [g(x)g(x0)]−1/4
+Z
+D
+h
+x
+p
+g(¯x)
+i
+exp
+ i
+ℏ
+¯S[x(t)]
+
+¯S[¯x(t)] =
+Z t
+t0
+dt
+
+L(¯x, ˙x) −¯Veﬀ(¯x)
+
+L(¯x, ˙x) = m
+2 g(¯x) ˙x2 −V (¯x),
+(midpoint eﬀective potential, continuous shorthand)
+(20.258)
+but it is particularly important to keep the discrete-form (20.256) as the fundamental object, since certain
+things such as the factors of g must be counted carefully for the prefactor to make sense. Note also that
+the midpoint path-integral action ¯S(¯x, ˙x) does not agree with the classical action with only the Lagrangian
+(20.195), being diﬀerent by an eﬀective potential that depends on the time-slicing expansion (and ordering
+assumptions regarding the Hamiltonian).
+20.4.2.2
+Pre-point (It¯o) Expansion of the Path Integral
+We can again expand the path integral (20.239), but now around the pre-point xj to obtain a diﬀerent (but
+equivalent) expression for the path integral. The recipe is the same as in the midpoint case:
+1. Expand the kinetic energy in the action, keeping terms to O(δt), regarding δxj as O(
+√
+δt).
+2. Expand the integration measure, to the extent necessary and also keeping terms to O(δt).
+3. Write all extra terms as a product outside the exponential.
+4. Replace powers of δxj outside the Gaussian path measure with powers of δt.
+5. Exponentiate the converted terms.
+6. Change velocity-like terms into prefactors if possible/desired.
+Starting with the ﬁrst item, we can expand the post-point coordinate,
+q(xj+1) = q(xj) + q′(xj) δxj + q′′(xj)
+2
+δx 2
+j + q′′′(xj)
+6
+δx 3
+j ,
+(20.259)
+so that the short-time action (20.242) becomes (to order δt)
+δS[qj] = m
+2δt [q(xj+1) −q(xj)]2 −V [q(xj)] δt
+= m
+2δt
+
+q′(xj) δxj + q′′(xj)
+2
+δx 2
+j + q′′′(xj)
+6
+δx 3
+j
+2
+−V [q(xj)] δt
+= m
+2δtq′2(xj) δx 2
+j + m
+2δtq′(xj)q′′(xj) δx 3
+j + m
+δt
+q′′2(xj)
+8
++ q′(xj)q′′′(xj)
+6
+
+δx 4
+j −V [q(xj)] δt
+= m
+2δtg(xj) δx 2
+j + mg′(xj)
+4δt
+δx 3
+j + mg′2
+32g δtδx 4
+j + m(2gg′′ −g′2)
+24g δt
+δx 4
+j −V [q(xj)] δt
+= m
+2δtg(xj) δx 2
+j + mg′(xj)
+4δt
+δx 3
+j + m(8gg′′ −g′2)
+96g δt
+δx 4
+j −V [q(xj)] δt,
+(20.260)
+
+
+--- [PDF PAGE 934] ---
+934
+Chapter 20. Path Integration
+where we have again used the derivatives (20.245). Now we proceed on to the measure, which doesn’t need
+much except for a careful counting of factors:
+N−1
+Y
+j=1
+dqj =
+N−1
+Y
+j=1
+dxj q′(xj)
+=
+1
+q′(x0)
+ N−1
+Y
+j=1
+dxj
+! N−1
+Y
+j=0
+q′(xj)
+=
+1
+p
+g(x0)
+ N−1
+Y
+j=1
+dxj
+! N−1
+Y
+j=0
+q
+g(xj).
+(20.261)
+Collecting all terms from the action (20.260) and measure (20.261), and expanding out the exponential in
+the propagator (20.239), we have
+K(x, t; x0, t0) =
+1
+p
+g(x0)
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj) exp
+ i
+ℏ
+mg(xj)
+2δt
+δx 2
+j −V (xj) δt
+
+×
+
+1 + img′(xj)
+4ℏδt
+δx 3
+j + im(8gg′′ −g′2)
+96ℏg δt
+δx 4
+j −m2g′2
+32ℏ2δt2 δx 6
+j
+ )
+,
+(20.262)
+where we have carried out the expansion of the δx3/δt part to second order (generating a δx6/δt2 term) to
+keep the expansion consistent, and we have dropped the dependence on q in the potential. Then using the
+replacements (20.272) and (20.281), the propagator becomes
+K(x, t; x0, t0) =
+1
+p
+g(x0)
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj) exp
+ i
+ℏ
+mg(xj)
+2δt
+δx 2
+j −V (xj) δt
+
+×
+
+1 −3g′(xj)
+4g(xj) δxj −3iℏ(8gg′′ −g′2)
+96mg3
+δt + 15iℏg′2
+32mg3 δt
+ )
+.
+(20.263)
+In preparation to exponentiate the last factor, we can add and subtract a δx2 term,
+K(x, t; x0, t0) =
+1
+p
+g(x0)
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj) exp
+ i
+ℏ
+mg(xj)
+2δt
+δx 2
+j −V (xj) δt
+
+×
+
+1 −3g′(xj)
+4g(xj) δxj + 9g′2
+32g2 δx 2
+j −9iℏg′2
+32mg3 δt −3iℏ(8gg′′ −g′2)
+96mg3
+δt + 15iℏg′2
+32mg3 δt
+ )
+=
+1
+p
+g(x0)
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj) exp
+ i
+ℏ
+mg(xj)
+2δt
+δx 2
+j −V (xj) δt
+
+×
+
+1 −3g′(xj)
+4g(xj) δxj + 9g′2
+32g2 δx 2
+j −iℏ(gg′′ −g′2)
+4mg3
+δt −iℏg′2
+32mg3 δt
+ )
+,
+(20.264)
+
+
+--- [PDF PAGE 935] ---
+20.4 Ordering Issues
+935
+where we have used the remaining replacement in Eqs. (20.272):
+δx2 −→
+iℏ
+mg(x) δt.
+(20.265)
+Along the same lines as Eq. (20.249), we can change the δxj term into a prefactor via
+N−1
+Y
+j=0
+
+1 −3g′(xj)
+4g(xj) δxj + 9g′2
+32g2 δx 2
+j
+
+=
+N−1
+Y
+j=0
+exp
+
+−g′(xj)
+4g(xj)δxj
+
+=
+N−1
+Y
+j=0
+exp
+
+−δ log g3/4(xj) + 3(gg′′ −g′2)
+8g2
+δx 2
+j
+
+=
+N−1
+Y
+j=0
+ g(xj)
+g(xj+1)
+3/4
+exp
+3(gg′′ −g′2)
+8g2
+δx 2
+j
+
+=
+g(x0)
+g(x)
+3/4 N−1
+Y
+j=0
+exp
+iδt
+ℏ
+3ℏ2(gg′′ −g′2)
+8mg3
+
+.
+(20.266)
+Carrying this out in the propagator and exponentiating the remaining parts of the polynomial factor, we
+have the desired form19
+K(x, t; x0, t0) = g−3/4(x) g1/4(x0)
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj) exp
+iδt
+ℏ
+m
+2 g(xj) ˙x 2
+j −V (xj) −V<(xj)
+ )
+,
+(pre-point propagator)
+(20.267)
+where the pre-point-ordering eﬀective potential from the expansion is
+V<(x) := ℏ2g′2
+32mg3 −ℏ2(gg′′ −g′2)
+8mg3
+,
+(20.268)
+(pre-point eﬀective potential)
+and the velocity is as deﬁned in Eq. (20.255). In continuous-notation shorthand, we can write this as
+K(x, t; x0, t0) = g1/4(x0) g−3/4(x)
+Z
+D
+h
+x
+p
+g(x)
+i
+exp
+ i
+ℏS<[x(t)]
+
+S<[x(t)] =
+Z t
+t0
+dt [L(x, ˙x) −V<(x)]
+L(x, ˙x) = m
+2 g(x) ˙x2 −V (x),
+(pre-point eﬀective potential, continuous shorthand)
+(20.269)
+where x is to be read as the pre-point, and again the more precise discrete form (20.267) is important to keep
+in mind for proper counting of factors. Note also that the action must be modiﬁed with an extra eﬀective
+potential, which is diﬀerent from the potential that came out of the midpoint discretization above.
+20.4.2.3
+“Moment” Relations
+Now to justify the “moment” formulae of the quasi-Gaussian integrals that we have used. To handle even
+powers, we will quickly derive a form of the standard Gaussian moment theorem by integrating the product
+19Note that this form generalized to multiple dimensions is quoted by Christian Grosche, “An Introduction into the Feynman
+Path Integral,” arXiv.org preprint hep-th/9302097v1, Eq. (1.7). Note, however, that the form quoted there appears somewhat
+diﬀerent, as the quoted eﬀective potential there vanishes in one dimension (where the Ricci scalar R = 0), and there is no
+prefactor.
+That same form is quoted by M. Chaichian and A. Demichev, Path Integrals in Physics, Volume I: Stochastic
+Processes in Quantum Mechanics (Institute of Physics, 2001), p. 246, Eq. (2.5.7).
+
+
+--- [PDF PAGE 936] ---
+936
+Chapter 20. Path Integration
+of a Gaussian and an arbitrary power once by parts:
+⟨xn⟩=
+1
+√
+2πσ
+Z
+dx xn e−(x−µ)2/2σ2
+=
+1
+√
+2πσ
+Z
+dx (x + µ)n e−x2/2σ2
+=
+1
+√
+2πσ
+Z
+dx (x + µ)n−1x e−x2/2σ2 +
+µ
+√
+2πσ
+Z
+dx (x + µ)n−1 e−x2/2σ2
+= (n −1)σ2
+√
+2πσ
+Z
+dx (x + µ)n−2 e−x2/2σ2 + µ
+
+xn−1
+= (n −1)σ2
+xn−2
++ µ
+
+xn−1
+.
+(20.270)
+In the path integral, we can think of the coordinate as δx, with δx2 appearing in the Gaussian weight, so we
+can set µ = 0 in the above recursion, obtaining
+⟨xn⟩= (n −1) σ2
+xn−2
+.
+(20.271)
+This means that we can replace δxn by (n −1)[iℏδt/mg(x)] δxn−2, which implies the replacements
+δx2 −→
+iℏ
+mg(x) δt,
+δx4 −→−
+3ℏ2
+m2g2(x) δt2,
+δx6 −→−15iℏ3
+m3g3(x) δt3.
+(even-order rules)
+(20.272)
+Technically, the variance-weight g is a function of the position, but here the width of the Gaussian is small
+[O(δx)], and the rest of the integrand (beyond the normalized Gaussian weight) varies slowly over this
+range—any corrections to the moments due to this slow variation is ignorable at order δt. However, this is
+not true for the odd “moments,” which would otherwise vanish, because the leading contribution comes from
+this variation. We can handle this more carefully as follows. First, we will deﬁne the “eﬀective expectation”
+Eσ(x)[xn] :=
+Z
+dx xn
+1
+√
+2πσ(x) e−x2/2σ2(x),
+(20.273)
+which diﬀers from a Gaussian expectation because the integral is not a normalized Gaussian distribution
+if σ(x) is not constant. In view of our discussion above, we have set the mean µ = 0. Then using the
+expansions
+σ−1(x) = σ−1(0)
+
+1 −σ′(0)
+σ(0) x + O(x2)
+
+x2
+σ2(x) =
+x2
+σ2(0)
+
+1 −2σ′(0)
+σ(0) x + O(x2)
+
+,
+(20.274)
+we can write the nth eﬀective moment (for n > 2) as
+Eσ(x)[xn] ≈
+1
+√
+2πσ(0)
+Z
+dx xn
+
+1 −σ′(0)
+σ(0) x
+ 
+1 + σ′(0)
+σ3(0)x3
+
+e−x2/2σ2(0)
+≈
+1
+√
+2πσ(0)
+Z
+dx xn
+
+1 −σ′(0)
+σ(0) x + σ′(0)
+σ3(0)x3
+
+e−x2/2σ2(0),
+(20.275)
+where we are working to order x in the expansions, keeping in mind that the contribution of the integral
+comes from x of the order σ, so we are counting σ and its derivative as being of the same order as x. Then
+writing the eﬀective moment in terms of moments with respect to a Gaussian probability density of mean
+zero and variance σ2(0),
+Eσ(x)[xn] =⟨xn⟩−σ′(0)
+σ(0)
+
+xn+1
++ σ′(0)
+σ3(0)
+
+xn+3
+= σ2(0)
+
+(n −1)
+
+xn−2
+−nσ′(0)
+σ(0)
+
+xn−1
++ (n + 2) σ′(0)
+σ3(0)
+
+xn+1
+,
+(20.276)
+
+
+--- [PDF PAGE 937] ---
+20.4 Ordering Issues
+937
+where we have eﬀectively integrated by parts by using the moment formula (20.271). Then the strategy is
+to match the coeﬃcients of the three terms. Separating the n and the 2 in the last term and again using
+Eq. (20.271), we ﬁnd that we can merge this last piece with the middle term:
+Eσ(x)[xn] =
+
+σ2(0) xn−2
+
+(n −1) −nσ′(0)
+σ(0) x + (n + 2) σ′(0)
+σ3(0)x3
+
+=
+
+σ2(0) xn−2
+
+(n −1) −nσ′(0)
+σ(0) x + n σ′(0)
+σ3(0)x3
+
++ 2σ′(0)
+σ(0) xn+1
+
+=
+
+σ2(0) xn−2
+
+(n −1) −nσ′(0)
+σ(0) x + n σ′(0)
+σ3(0)x3
+
++ 2nσ2(0)σ′(0)
+σ(0) xn−1
+
+=
+
+σ2(0) xn−2
+
+(n −1) + nσ′(0)
+σ(0) x + n σ′(0)
+σ3(0)x3
+
+= n
+
+σ2(0) xn−2
+
+1 + σ′(0)
+σ(0) x + σ′(0)
+σ3(0)x3
+
+−σ2(0)
+
+xn−2
+.
+(20.277)
+Now using the expansion
+σ2(x) = σ2(0)
+
+1 + 2σ′(0)
+σ(0) x + O(x2)
+
+,
+(20.278)
+we can restore the x-dependence of the σ2 coeﬃcient:
+Eσ(x)[xn] ≈n
+
+σ2(0)
+
+1 + 2σ′(0)
+σ(0) x
+
+xn−2
+
+1 + σ′(0)
+σ(0) x −σ′(0)
+σ3(0)x3
+
+−σ2(0)
+
+xn−2
+≈n
+
+σ2(x) xn−2
+
+1 + σ′(0)
+σ(0) x −σ′(0)
+σ3(0)x3
+
+−σ2(0)
+
+xn−2
+≈n Eσ(x)
+
+σ2(x) xn−2
+−σ2(0)
+
+xn−2
+.
+(20.279)
+In the last step, we used Eq. (20.275) to restore the eﬀecive expectation, and we have consistently kept our
+expansions to order x. Thus, we have the rule for eﬀective moments (n > 2)
+Eσ(x)[xn] = n Eσ(x)
+
+σ2(x) xn−2
+−σ2(0)
+
+xn−2
+,
+(20.280)
+where the equality holds asymptotically for small σ(x).
+In the even-n case, this moment rule reduces to Eq. (20.271), since the diﬀerence between the eﬀective
+and normal expectations is negligible at order δt. In the odd-n case, the last term vanishes, and this justiﬁes
+the replacement rule
+δx3 −→
+3iℏ
+mg(x) δt δx
+(20.281)
+(odd-order rule)
+under the quasi-Gaussian integral, which is the only odd “moment” that we will need.
+20.4.2.4
+Midpoint–Pre-point Conversion
+Now that we have derived two equivalent forms—Eqs. (20.256)–(20.258) for the midpoint form and Eqs. (20.267)–
+(20.269) for the pre-point form—we should check their equivalence explicitly. Starting with the mid-point
+path integral (20.256),
+K(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(¯xj) exp
+iδt
+ℏ
+m
+2 g(¯xj) ˙x 2
+j −V (¯xj) −¯Veﬀ(¯xj)
+ )
+,
+(20.282)
+
+
+--- [PDF PAGE 938] ---
+938
+Chapter 20. Path Integration
+we will then need to expand out the g(¯xj) in the exponential as
+g(¯xj) = g(xj) + g′(xj)
+2
+δxj + g′′(xj)
+8
+δx 2
+j ,
+(20.283)
+and the measure factor as
+q
+g(¯xj) =
+q
+g(xj)
+
+1 + g′(xj)
+4g(xj)δxj + g′′(xj)
+16g(xj)δx 2
+j −g′2(xj)
+32g2(xj)δx 2
+j
+
+,
+(20.284)
+Writing out the expanded terms outside the exponential, we have
+K(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj) exp
+iδt
+ℏ
+m
+2 g(xj) ˙x 2
+j −V (xj) −¯Veﬀ(xj)
+
+×
+
+1 + img′(xj)
+4ℏδt
+δx 3
+j + img′′
+16ℏδtδx 4
+j −m2g′2
+32ℏ2δt2 δx 6
+j
++ g′(xj)
+4g(xj)δxj + g′′
+16g δx 2
+j −g′2
+32g2 δx 2
+j + img′2
+16ℏgδtδx 4
+j
+)
+,
+(20.285)
+where we have consistently multiplied out and expanded to order δt as usual, and all quantities are evaluated
+at the pre-point xj except as noted. Then using the replacements (20.272) and (20.281), we ﬁnd
+K(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj) exp
+iδt
+ℏ
+m
+2 g(xj) ˙x 2
+j −V (xj) −¯Veﬀ(xj)
+
+×
+
+1 −3g′(xj)
+4g(xj) δxj −3iℏg′′
+16mg2 δt + 15iℏg′2
+32mg3 δt
++ g′(xj)
+4g(xj)δxj +
+iℏg′′
+16mg2 δt −iℏg′2
+32mg3 δt −3iℏg′2
+16mg3 δt
+)
+= [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj) exp
+iδt
+ℏ
+m
+2 g(xj) ˙x 2
+j −V (xj) −¯Veﬀ(xj)
+
+×
+
+1 −g′(xj)
+2g(xj)δxj −iℏg′′
+8mg2 δt + iℏg′2
+4mg3 δt
+)
+,
+(20.286)
+
+
+--- [PDF PAGE 939] ---
+20.4 Ordering Issues
+939
+Then preparing to re-exponentiate, we add and subtract the δx2 term,
+K(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj) exp
+iδt
+ℏ
+m
+2 g(xj) ˙x 2
+j −V (xj) −¯Veﬀ(xj)
+
+×
+
+1 −g′(xj)
+2g(xj)δxj + g′2
+8g2 δx 2
+j −iℏg′2
+8mg3 δt −iℏg′′
+8mg2 δt + iℏg′2
+4mg3 δt
+)
+= [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj) exp
+iδt
+ℏ
+m
+2 g(xj) ˙x 2
+j −V (xj) −¯Veﬀ(xj)
+
+×
+
+1 −g′(xj)
+2g(xj)δxj + g′2
+8g2 δx 2
+j −iℏ(gg′′ −g′2)
+8mg3
+δt
+)
+.
+(20.287)
+As in Eq. (20.266), we can handle the δxj term as
+N−1
+Y
+j=0
+
+1 −g′(xj)
+2g(xj)δxj + g′2
+8g2 δx 2
+j
+
+=
+N−1
+Y
+j=0
+exp
+
+−g′(xj)
+2g(xj)δxj
+
+=
+N−1
+Y
+j=0
+exp
+
+−δ log
+q
+g(xj) + gg′′ −g′2
+4g2
+δx 2
+j
+
+=
+N−1
+Y
+j=0
+ g(xj)
+g(xj+1)
+1/2
+exp
+gg′′ −g′2
+4g2
+δx 2
+j
+
+=
+g(x0)
+g(x)
+1/2 N−1
+Y
+j=0
+exp
+iδt
+ℏ
+ℏ2(gg′′ −g′2)
+4mg3
+
+.
+(20.288)
+Implementing this and exponentiating the remaining polynomial terms, we have
+K(x, t; x0, t0) = g−3/4(x) g1/4(x0)
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj) exp
+iδt
+ℏ
+m
+2 g(xj) ˙x 2
+j −V (xj) −¯V<(xj)
+ )
+,
+(20.289)
+where the eﬀective pre-point potential we derived from the mid-point propagator is
+¯V<(x) := ¯Veﬀ(xj) + ℏ2(gg′′ −g′2)
+8mg3
+−ℏ2(gg′′ −g′2)
+4mg3
+= ¯Veﬀ(xj) −ℏ2(gg′′ −g′2)
+8mg3
+.
+(20.290)
+Putting in the midpoint eﬀective potential (20.257), we ﬁnd
+¯V<(x) := ℏ2g′2
+32mg3 −ℏ2(gg′′ −g′2)
+8mg3
+,
+(20.291)
+which is exactly the eﬀective potential V<(x) from Eq. (20.268) that we derived from the direct pre-point
+expansion.
+
+
+--- [PDF PAGE 940] ---
+940
+Chapter 20. Path Integration
+20.4.2.5
+Discussion: Integration Under Different Path Measures
+To summarize the results of this section so far: beginning with the ﬂat-space propagator (20.239), we have
+derived two diﬀerent propagators—Eqs. (20.256) and (20.267)—by expanding about diﬀerent points in the
+interval between the jth and (j + 1)th time slices. We have also explicitly shown that they are equivalent,
+in that one can be derived from the other by changing the expansion point.
+In the language of stochastic diﬀerential equations, these two path integrals correspond to Stratonovich
+(midpoint) and It¯o (prepoint) calculi, at least in the imaginary-time forms of the propagators. In a broad
+sense, a diﬀerent choice of calculus will correspond to a diﬀerent family of paths.
+More explicitly, the
+midpoint propagator (20.256) generates imaginary-time paths according to the Stratonovich SDE
+dx =
+s
+ℏ
+mg(¯x) dW ≡
+s
+ℏ
+mg(x) ◦dW,
+(20.292)
+while the prepoint propagator generates paths via the It¯o SDE
+dx =
+s
+ℏ
+mg(x) dt.
+(20.293)
+Note that we have not written a drift term, as in both propagators we have explicitly eliminated velocities
+and recast them in terms of prefactors and potentials. We know from the theory of SDEs in Section 17.4.2
+that these two SDEs do not produce equivalent solutions. For example, casting the SDE (20.292) into It¯o
+form would produce a drift term:
+dx = −ℏg′(x)
+4mg2(x) dt +
+s
+ℏ
+mg(x) dW.
+(20.294)
+Again, this should be compared to the no-drift SDE (20.293) to understand why the paths are diﬀerent.
+Then the reason that we obtain the quantum eﬀective potentials in the propagators—and in particular
+diﬀerent eﬀective potentials for the same system but diﬀerent choice of expansion point—is to compensate
+for these diﬀerences in paths. Since the paths sample space diﬀerently, the potential weights them diﬀerently,
+essentially reweighting the path integral for the new set of paths. That is, paths under one path measure
+that less likely under the other measure must be “penalized” with a reduced amplitude to compensate for
+the diﬀerence in measure.
+We can also interpret the correction potentials at a more “microscopic” level. In arriving at the path
+integrals, we made the coordinate transformation deﬁned by g(x) in Eq. (20.202). When this is a nonlinear
+transformation, it maps the ﬂat-space Gaussian probability densities for the steps into distorted Gaussian
+distributions. But the kinetic-energy factor (Gaussian in ˙x) is derived by expanding about the zero-slope
+point of the distorted Gaussian, which does not necessarily coincide with the mean of the distribution. This
+introduces an eﬀective drift in the paths, which must be compensated for by the extra potential terms.
+20.4.2.6
+Cameron–Martin–Girsanov Transformation and Drift Potentials
+Another common example of reweighting path integrals for diﬀerent measures in the mathematical theory of
+SDEs is based on a change in the drift term of the paths. This is called a Girsanov transformation, or a
+Cameron–Martin transformation, or a Cameron–Martin–Girsanov transformation of measure.20
+Roughly speaking, this transformation applies when comparing driftless paths
+x(t) = W(t)
+(20.295)
+to paths with a drift:
+˜x(t) = x(t) +
+Z t
+0
+dt′ a[˜x(t′)].
+(20.296)
+20Andrei N. Borodin and Paavo Salminen, Handbook of Brownian Motion—Facts and Formulae, 2nd ed. (Birkhäuser, 2002),
+pp. 49-50.
+
+
+--- [PDF PAGE 941] ---
+20.4 Ordering Issues
+941
+Note that this last expression can be written in diﬀerential form as
+d˜x(t) = dx(t) + a[˜x(t)] dt = a[˜x(t)] dt + dW(t).
+(20.297)
+A path integral corresponding to the drifting trajectories in Eqs. (20.296) and (20.297) is then
+I(x, t; x0, 0) =
+Z
+Dx exp
+
+−
+Z t
+0
+dt′ 1
+2
+
+˙x(t′) −a[x(t′)]
+2
+,
+(20.298)
+(model path integral)
+where we have dropped the twiddle on ˜x. We can interpret the part of the measure inside the exponential
+here in discrete form as
+1
+2
+
+˙x(t′) −a[x(t′)]
+2
+dt = 1
+2
+δx
+δt −a(x)
+2
+δt = (δx −a δt)2
+2δt
+,
+(20.299)
+so that each step in the walk still has variance δt, but now also a mean of a(x) δt.
+Then the Cameron–Martin–Girsanov transformation boils down to expanding the quadratic in the
+exponential as follows:
+I(x, t; x0, 0) =
+Z
+Dx exp
+
+−
+Z t
+0
+dt′ ˙x2(t′)
+2
+
+exp
+ Z t
+0
+dx(t′) a(x) −1
+2
+Z t
+0
+dt′ a2(x)
+
+(transformed path integral)
+(20.300)
+Now the ﬁrst exponential factor is the appropriate measure for trajectories without drift, as in Eq. (20.295).
+The second exponential factor acts as a “potential” that corrects for switching to the diﬀerent path measure,
+and is called a Radon–Nikodym derivative. [The “derivative” here refers to being a ratio of the two
+path measures, in analogy to transforming between probability distributions fy(y) and fx(x) by setting
+fx(x) = fy(y)(dy/dx) given a coordinate transformation y(x).] This potential factor penalizes the paths
+that don’t (randomly) move in the same way as the drifting paths, but rewards the ones that (randomly) do
+move in the right way.
+However, the correction factor in Eq. (20.300) does not correspond directly to a potential as we have
+discussed it, in view of the stochastic integral [the ﬁrst integral in this factor, with respect to dx(t′)]. However,
+we can conveniently change this to a conventional integral as follows.21 Let A(x) be an antiderivative of
+a(x); that is,
+A′(x) = a(x).
+(20.301)
+Then
+dA(x) = A′(x) dx + 1
+2A′′(x) (dx)2
+= a(x) dx + 1
+2a′(x) dt,
+(20.302)
+where we used the It¯o rule dx2 = dW 2 = dt. Solving for a dx and integrating gives
+Z t
+0
+a(x) dx(t′) = A[x(t)] −A[x(0)] −1
+2
+Z t
+0
+a′[x(t′)] dt′.
+(20.303)
+Thus, Eq. (20.300) becomes
+I(x, t; x0, 0) =
+Z
+Dx exp
+
+−
+Z t
+0
+dt′ ˙x2(t′)
+2
+
+exp
+
+−1
+2
+Z t
+0
+dt′ 
+a′(x) + a2(x)
+
+exp
+
+A[x(t)] −A[x(0)]
+
+.
+(transformed integral, potential form)
+(20.304)
+Now the second exponential factor has the form of an eﬀective potential
+Veﬀ(x) = 1
+2
+
+a′(x) + a2(x)
+
+,
+(20.305)
+(eﬀective drift potential)
+21Barry Simon, Functional Integration and Quantum Physics (Academic Press, 1979), pp. 172-3 (ISBN: 0126442509).
+
+
+--- [PDF PAGE 942] ---
+942
+Chapter 20. Path Integration
+and the last exponential factor represents an endpoint correction [which vanishes, for example, in the case
+of closed paths with x(t) = x(0)].
+To wrap up this discussion of drift potentials, we should reexamine subtleties in some of the steps in the
+above treatment that we glossed over, which will connect with the discussion on operator orderings to follow
+below. In particular, note that the ﬁrst integral in the last exponential factor of Eq. (20.300) is a stochastic
+integral, and thus we must specify a calculus to evaluate the integral. Given the expansion of Eq. (20.302),
+we are clearly interpreting this as an It¯o integral [i.e., a(x) in the path integral (20.298) is evaluated at the
+prepoint x(t′)]. More precisely, given the path integral (20.304), it is equivalent to the path integral (20.298)
+provided we interpret the latter integral in the prepoint sense. In the path-integral language, the diﬀerence
+between, for example, a prepoint and midpoint interpretation comes about by introducing a correction of
+order dx to a(x) in Eq. (20.300). The stochastic integral has a diﬀerential of dx, so the ﬁrst-order correction
+must be kept in this term (while these corrections are negligible in the last integral). In the language of
+operator orderings below, such a term arises in the path integral from a term of the form p a(x) in the
+corresponding quantum Hamiltonian, which can be ordered in diﬀerent ways.
+20.4.3
+Operator Orderings
+We have so far constructed the path integrals for the system corresponding to the Laplace–Beltrami Hamilto-
+nian (20.194) by starting with a simpler Hamiltonian with no ordering issues, and then eﬀecting a coordinate
+change that transforms both the Hamiltonian and the path integral into the desired form. However, we should
+also be able to follow a modiﬁed version of the basic path-integral construction of Section 20.1, using the
+modiﬁed rules from Section 20.4.1.1 corresponding to the Laplace–Beltrami Hamiltonian (20.194).
+This
+requires some care due to the operator-ordering issues, and we will see that diﬀerent operator orderings nat-
+urally give rise to diﬀerent choices of stochastic calculus, or time-expansion points (midpoint vs. prepoint)
+from the coordinate-transformation derivations of the path integrals in the previous section.
+20.4.3.1
+It¯o Calculus and p-x Ordering
+As our ﬁrst ordering example, consider the “p-x”-ordered version of (20.193),
+Hpx(x, p) = p2
+1
+2mg(x) + V (x),
+(variable-mass Hamiltonian, It¯o ordering)
+(20.306)
+will all momenta to the left and all positions to the right, which is called anti-standard ordering, or
+which we will call It¯o ordering or pre-point ordering, for reasons we will soon see. By commuting one
+momentum, we have
+Hpx(x, p) = p
+1
+2mg(x)p + iℏp
+g′
+2mg2 + V (x) = H(x, p) + iℏp
+g′
+2mg2 ,
+(20.307)
+so that the product-ordered Hamiltonian is related to the It¯o-ordered Hamiltonian via a commutator term
+linear in p. We can then relate this Hamiltonian to the Laplace–Beltrami Hamiltonian via Eq. (20.234), so
+that
+Hpx(x, p) = H△(x, p) + V△(x) + iℏp
+g′
+2mg2 ,
+(20.308)
+where the ordering potential V△is deﬁned in Eq. (20.235).
+Now let’s revisit the construction of the path integral beginning with Eqs. (20.9) and (20.10):
+Kpx(x, t; x0, t0) = ⟨x|e−iHpx(x,p)(t−t0)/ℏ|x0⟩
+=
+Z N−1
+Y
+j=1
+q
+g(xj) dxj
+!
+⟨x|e−iHpxδt/ℏ|xN−1⟩⟨xN−1|e−iHpxδt/ℏ|xN−2⟩· · · ⟨x1|e−iHpxδt/ℏ|x0⟩.
+(20.309)
+
+
+--- [PDF PAGE 943] ---
+20.4 Ordering Issues
+943
+The change here—compared to the original path-integral construction of Section 20.1—is due to the modiﬁed
+position identity (20.212), where we have extra factors of √g to keep track of.
+Then in analogy with
+Eq. (20.13), we can insert the momentum identity (20.229) into each mini-propagator.
+Because of the
+ordering choice, the natural place to insert the identity is to the left of the exponential, as the exponential
+itself is p-x-ordered, at least to order δt. So we have
+⟨x2|e−iHpxδt/ℏ|x1⟩=
+Z
+dp1 ⟨x2|p1⟩⟨p1|e−iHpxδt/ℏ|x1⟩
+=
+Z
+dp1 ⟨x2|p1⟩⟨p1|x1⟩e−iHpx(x1,p1)δt/ℏ
+=
+1
+2πℏ[g(x2)g(x1)]1/4
+Z
+dp1 eip1(x2−x1)/ℏe−iHpx(x1,p1)δt/ℏ
+=
+1
+2πℏ[g(x2)g(x1)]1/4
+Z
+dp1 ei[p1 ˙x1−Hpx(x1,p1)]δt/ℏ,
+(20.310)
+where as before
+δx1 := x2 −x1,
+˙x1 ≡δx1
+δt ,
+(20.311)
+and we have used the inner product (20.226). This is really the crucial step in the derivation: because of the
+ordering of the Hamiltonian, there was only one natural place to insert the momentum identity into the mini-
+propagator. That, as a result, led to the position operators in the Hamiltonian resolving to the eigenvalues
+x1, rather than x2, and so we expect the result here to be consistent with the pre-point expansion of
+Section 20.4.2.2. Thus, in constructing path integrals, p-x ordering in the Hamiltonian leads naturally
+to It¯o calculus, at least when we think about the equivalent path integral in the diﬀusion picture. Notice
+that this matches the intuition from casting SDEs directly into the Fokker–Planck (Kolmogorov forward)
+equation [see Eqs. (17.129) and (17.139)], which is a diﬀusion equation (Schrödinger equation in imaginary
+time). There the derivative operators in the diﬀusion term appear to the left of the state-dependent diﬀusion
+coeﬃcient, just as the momentum operators appear to the left of the “diﬀusion coeﬃcient” [which appears
+in the SDE (20.294)] in the Hamiltonian (20.307).
+Proceeding to collect all the matrix elements as we did before to derive the phase-space path integral
+(20.27), we then have
+Kpx(x, t; x0, t0) =
+1
+(2πℏ)N/2
+Z N−1
+Y
+j=1
+q
+g(xj) dxj
+!( N−1
+Y
+j=0
+dpj
+1
+[g(xj+1)g(xj)]1/4 ei[pj ˙xj−Hpx(xj,pj)]δt/ℏ
+)
+=
+1
+p
+g(x0) (2πℏ)N/2
+Z N−1
+Y
+j=1
+dxj
+!( N−1
+Y
+j=0
+dpj
+ g(xj)
+g(xj+1)
+1/4
+ei[pj ˙xj−Hpx(xj,pj)]δt/ℏ
+)
+=
+1
+[g(x)g(x0)]1/4 (2πℏ)N/2
+Z N−1
+Y
+j=1
+dxj
+!( N−1
+Y
+j=0
+dpj ei[pj ˙xj−Hpx(xj,pj)]δt/ℏ
+)
+.
+(20.312)
+Thus, the phase-space path integral becomes
+Kpx(x, t; x0, t0) =
+1
+[g(x)g(x0)]1/4 (2πℏ)N/2
+Z N−1
+Y
+j=1
+dxj
+!( N−1
+Y
+j=0
+dpj exp
+iδt
+ℏ
+h
+pj ˙xj −Hpx(xj, pj)
+i )
+=: [g(x)g(x0)]−1/4
+Z
+Dx Dp exp
+ i
+ℏ
+Z t
+t0
+dt
+h
+p ˙x −Hpx(x, p)
+i
+(phase-space propagator for Hpx)
+(20.313)
+in discrete and continuous notations.
+We can proceed by working out the momentum integrals in Eq. (20.313), recalling that we are working
+with eigenvalues and thus there is no longer any concern about ordering. The result of each momentum
+integral is the same as in Eq. (20.18), if we replace m with mg(xj),
+Z
+dpj exp
+iδt
+ℏ
+
+pj ˙xj −Hpx(xj, pj)
+
+=
+r
+mg(xj)
+iδt
+eiL(xj, ˙xj)δt/ℏ
+(20.314)
+
+
+--- [PDF PAGE 944] ---
+944
+Chapter 20. Path Integration
+in terms of the Lagrangian (20.195). Thus, we obtain the propagator
+Kpx(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!( N−1
+Y
+j=0
+q
+g(xj) exp
+iδt
+ℏL(xj, ˙xj)
+ )
+(propagator for Hpx)
+(20.315)
+for the p-x-ordered Hamiltonian.
+On the other hand, in view of Eq. (20.308), we can instead compute the propagator for the Hamiltonian
+H△(x, p) by replacing Hpx(x, p) −→H△(x, p) = Hpx(x, p)−V△(x)−iℏpg′/2mg2 in the propagator (20.313):
+K(x, t; x0, t0) =
+1
+[g(x0)g(x)]1/4 (2πℏ)N/2
+Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+dpj exp
+iδt
+ℏ
+
+pj ˙xj −Hpx(xj, pj) + V△(xj) + iℏpj
+g′
+2mg2
+ )
+.
+(20.316)
+The result is the same as for the Kpx propagator, then, but with a modiﬁed velocity and potential:
+K(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj) exp
+iδt
+ℏL
+
+xj, ˙xj + iℏ
+g′(xj)
+2mg2(xj)
+
++ iδt
+ℏV△(xj)
+ )
+.
+(20.317)
+Expanding out the Lagrangian, we have
+L
+
+xj, ˙xj + iℏ
+g′(xj)
+2mg2(xj)
+
+= m
+2 g(xj)
+
+˙xj + iℏ
+g′(xj)
+2mg2(xj)
+2
+−V (xj)
+= m
+2 g(xj) ˙x 2
+j −V (xj) + iℏg′(xj)
+2g2(xj) ˙xj −ℏ2g′2
+8mg3
+= L(xj, ˙xj) + iℏg′(xj)
+2g2(xj) ˙xj −ℏ2g′2
+8mg3 ,
+(20.318)
+and so the propagator becomes
+K(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj) exp
+iδt
+ℏ
+
+L(xj, ˙xj) + V△(xj) −ℏ2g′2
+8mg3
+
+−g′(xj)
+2g2(xj)δxj
+ )
+.
+(20.319)
+From Eq. (20.288) we have
+N−1
+Y
+j=0
+exp
+
+−g′(xj)
+2g(xj)δxj
+
+=
+g(x0)
+g(x)
+1/2 N−1
+Y
+j=0
+exp
+iδt
+ℏ
+ℏ2(gg′′ −g′2)
+4mg3
+
+,
+(20.320)
+and using this to replace the δxj term in the exponential, we ﬁnd
+K(x, t; x0, t0) = g−3/4(x) g1/4(x0)
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj) exp
+iδt
+ℏ
+
+L(xj, ˙xj) + V△(xj) + ℏ2(gg′′ −g′2)
+4mg3
+−ℏ2g′2
+8mg3
+ )
+.
+(20.321)
+
+
+--- [PDF PAGE 945] ---
+20.4 Ordering Issues
+945
+From Eq. (20.235) we had
+V△(x, p) := −ℏ2(gg′′ −2g′2)
+8mg3
+−ℏ2g′2
+32mg3 ,
+(20.322)
+so the propagator ﬁnally becomes
+K(x, t; x0, t0) = g−3/4(x) g1/4(x0)
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj) exp
+iδt
+ℏ
+
+L(xj, ˙xj) + ℏ2(gg′′ −g′2)
+8mg3
+−ℏ2g′2
+32mg3
+ )
+.
+(pre-point propagator for H△)
+(20.323)
+This exactly matches the pre-point (corresponding to integration in the It¯o sense) propagator (20.267) that
+we derived by the point transformation, with the same eﬀective potential (20.268). Again, this corresponds
+to the Hamiltonian H△(x, p), and follows in the operator formalism by ﬁrst reordering this Hamiltonian in
+anti-standard (p-x) form, and then introducing momentum identities to derive the path integral.
+20.4.3.2
+Anticipating Calculus and x-p Ordering
+By contrast, if we have a Hamiltonian Hxp(x, p) that is “x-p”-ordered or in standard ordering,
+Hxp(x, p) =
+1
+2mg(x)p2 + V (x),
+(variable-mass Hamiltonian, anticipating ordering)
+(20.324)
+with all x’s to the left, all p’s to the right, then we can modify Eqs. (20.310) to become
+⟨x2|e−iHxpδt/ℏ|x1⟩=
+Z
+dp1 ⟨x2|e−iHxpδt/ℏ|p1⟩⟨p1|x1⟩
+=
+Z
+dp1 ⟨x2|p1⟩⟨p1|x1⟩e−iHxp(x2,p1)δt/ℏ
+=
+1
+2πℏ[g(x2)g(x1)]1/4
+Z
+dp1 eip1(x2−x1)/ℏe−iHxp(x2,p1)δt/ℏ
+=
+1
+2πℏ[g(x2)g(x1)]1/4
+Z
+dp1 ei[p1 ˙x1−Hxp(x2,p1)]δt/ℏ,
+(20.325)
+with the diﬀerence being that H(x, p) is now evaluated at the ﬁnal point x2 in the interval [x1, x2].
+The path integral has the same form (20.27) as for p-x ordering, but now in the integration, the x in
+the Hamiltonian is evaluated at the ﬁnal time in each time interval [t, t+dt]. In the imaginary-time diﬀusion
+picture, this again corresponds to integrating with respect to diﬀusive (Wiener) paths, where the integrand
+is always evaluated at the ﬁnal point of each time interval, which is called anticipating calculus. Thus,
+for diﬀusive path integrals, x-p ordering leads naturally to anticipating calculus.
+The rest of the derivation carries through in the same way, and for example we obtain the post-point
+propagator
+K(x, t; x0, t0) = g1/4(x) g−3/4(x0)
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(xj+1) exp
+iδt
+ℏ
+
+L(xj+1, ˙xj) + ℏ2(gg′′ −g′2)
+8mg3
+−ℏ2g′2
+32mg3
+ )
+.
+(post-point propagator for H△)
+(20.326)
+in place of the pre-point form (20.323), essentially by interchanging xj ←→xj+1 in the integrand and
+prefactor.
+
+
+--- [PDF PAGE 946] ---
+946
+Chapter 20. Path Integration
+20.4.3.3
+Stratonovich Calculus and Weyl Ordering
+Perhaps the most useful ordering of the Hamiltonian to consider is Weyl (symmetrized) ordering (see Sec-
+tion 4.3.5). We can write the Weyl-ordered version of the Hamiltonian (20.193) or (20.194) as
+HW(x, p) =
+
+p
+1
+2mg(x)p
+
+W
++ V (x),
+(variable-mass Hamiltonian, Weyl ordering)
+(20.327)
+where the subscript denotes Weyl ordering. To relate this form to other orderings, we can take advantage of
+the product rule for Weyl correspondence (4.121)
+A(x, p) = B
+
+x −ℏ
+2i∂p, p + ℏ
+2i∂x
+
+C(x, p) = C
+
+x + ℏ
+2i∂p, p −ℏ
+2i∂x
+
+B(x, p)
+(20.328)
+for an operator product ˆA = ˆB ˆC. Applying this rule twice,
+ˆp
+1
+g(ˆx) ˆp ←→
+
+p + ℏ
+2i∂x
+ 
+p −ℏ
+2i∂x
+
+1
+g(x)
+=
+p
+1
+g(x)p + ℏ2
+4
+1
+g
+′′
+=
+p
+1
+g(x)p −ℏ2(gg′′ −2g′2)
+4g3
+←→
+
+ˆp
+1
+g(ˆx) ˆp
+
+W
+−ℏ2(gg′′ −2g′2)
+4g3
+(20.329)
+where arrows denote Weyl correpondence between classical functions and operators, and we are being careful
+for the moment to mark operators with hats. That is, we can write
+H(x, p) = HW(x, p) + VW(x),
+(20.330)
+where the eﬀective ordering potential to switch between product and Weyl orderings is
+VW(x) := −ℏ2(gg′′ −2g′2)
+8mg3
+.
+(20.331)
+Then using Eqs. (20.234) and (20.235), we can also relate the Weyl and Laplace–Beltrami Hamiltonians via
+HW(x, p) = H(x, p) −VW(x)
+= H△(x, p) + V△(x, p) −VW(x)
+= H△(x, p) −ℏ2g′2
+32mg3 ,
+(20.332)
+so that the ordering potential here is simpler than either V△or VW.
+Now suppose we construct the propagator for the Weyl-ordered Hamiltonian by HW(x, p). In adapting
+Eqs. (20.310) to this case, it is not obvious where to insert the momentum identity, but there is a trick we
+can use to make this simple.22 Recall that in terms of the characteristic operator (4.92),
+ˆ
+M(πx, πp) = ei(πxˆx+πp ˆp)/ℏ.
+(20.333)
+an arbitrary Weyl-ordered operator, for example the Hamiltonian, is obtained from the classical function
+from the Weyl correspondence (4.97)
+ˆHW(ˆx, ˆp) =
+1
+(2πℏ)2
+Z ∞
+−∞
+dπx
+Z ∞
+−∞
+dπp
+Z ∞
+−∞
+dx
+Z ∞
+−∞
+dp HW(x, p) ˆ
+M(πx, πp) e−i(πxx+πpp)/ℏ,
+(20.334)
+22see, e.g., Christian Grosche, “An Introduction into the Feynman Path Integral,” arXiv.org preprint hep-th/9302097v1.
+
+
+--- [PDF PAGE 947] ---
+20.4 Ordering Issues
+947
+(Note that we are again being careful for the moment about distinguishing classical variables from oper-
+ators.) In this representation, the only operator-dependence in the Hamiltonian comes in the form of the
+characteristic operator. Consider the analogous matrix element of the characteristic operator:
+⟨x2| ˆ
+M(πx, πp)|x1⟩= ⟨x2|ei(πxˆx+πp ˆp)/ℏ|x1⟩
+= ⟨x2|eiπxˆx/2ℏeiπp ˆp/ℏeiπxˆx/2ℏ|x1⟩
+=
+Z
+dp1 ⟨x2|eiπxˆx/2ℏ|p1⟩⟨p1|eiπp ˆp/ℏeiπxˆx/2ℏ|x1⟩
+=
+Z
+dp1 ⟨x2|p1⟩⟨p1|x1⟩eiπxx2/2ℏeiπpp1/ℏeiπxx1/2ℏ
+=
+1
+2πℏ[g(x2)g(x1)]1/4
+Z
+dp1 eip1(x2−x1)/ℏeiπxx2/2ℏeiπpp1/ℏeiπxx1/2ℏ
+=
+1
+2πℏ[g(x2)g(x1)]1/4
+Z
+dp1 eip1 ˙x1δt/ℏeiπx(x1+x2)/2ℏeiπpp1/ℏ,
+(20.335)
+where we have used a symmetric splitting, similar to Eq. (4.101), which is exact here, because the argument
+of the exponential is linear in x and p. Then the similar matrix element of the Hamiltonian becomes
+⟨x2| ˆHW(ˆx, ˆp)|x1⟩=
+1
+(2πℏ)2
+Z
+dπx
+Z
+dπp
+Z
+dx
+Z
+dp HW(x, p) ⟨x2| ˆ
+M(πx, πp)|x1⟩e−i(πxx+πpp)/ℏ
+=
+1
+(2πℏ)3[g(x2)g(x1)]1/4
+Z
+dp1 eip1 ˙x1δt/ℏ
+×
+Z
+dπx
+Z
+dπp
+Z
+dx
+Z
+dp HW(x, p) eiπx(x1+x2)/2ℏeiπpp1/ℏe−i(πxx+πpp)/ℏ
+=
+1
+2πℏ[g(x2)g(x1)]1/4
+Z
+dp2 eip1 ˙x1δt/ℏ
+Z
+dx
+Z
+dp HW(x, p) δ
+
+x −x1 + x2
+2
+
+δ(p −p1)
+=
+1
+2πℏ[g(x2)g(x1)]1/4
+Z
+dp2 eip1 ˙x1δt/ℏHW(¯x1, p1),
+(20.336)
+where as before we have deﬁned the midpoint
+¯xj := xj+1 + xj
+2
+.
+(20.337)
+Now since
+e−iHδt/ℏ= 1 −iH
+ℏδt + O(δt2),
+(20.338)
+with the second-order contributions negligible, the same argument applies to matrix elements of the mini-
+evolution operators, and thus Eqs. (20.336) become
+⟨x2|e−iHWδt/ℏ|x1⟩=
+1
+2πℏ[g(x2)g(x1)]1/4
+Z
+dp1 ei[p1 ˙x1−HW(¯x1,p1)]δt/ℏ.
+(20.339)
+Again proceeding to collect all the matrix elements as we did before to derive the phase-space path integral
+(20.312), we have
+KW(x, t; x0, t0) =
+1
+(2πℏ)N/2
+Z N−1
+Y
+j=1
+q
+g(xj) dxj
+!( N−1
+Y
+j=0
+dpj
+1
+[g(xj+1)g(xj)]1/4 ei[pj ˙xj−HW(¯xj,pj)]δt/ℏ
+)
+=
+1
+p
+g(x0) (2πℏ)N/2
+Z N−1
+Y
+j=1
+dxj
+!( N−1
+Y
+j=0
+dpj
+ g(xj)
+g(xj+1)
+1/4
+ei[pj ˙xj−HW(¯xj,pj)]δt/ℏ
+)
+=
+1
+[g(x)g(x0)]1/4 (2πℏ)N/2
+Z N−1
+Y
+j=1
+dxj
+!( N−1
+Y
+j=0
+dpj ei[pj ˙xj−HW(¯xj,pj)]δt/ℏ
+)
+.
+(20.340)
+
+
+--- [PDF PAGE 948] ---
+948
+Chapter 20. Path Integration
+Thus, the phase-space path integral becomes
+KW(x, t; x0, t0) =
+1
+[g(x)g(x0)]1/4 (2πℏ)N/2
+Z N−1
+Y
+j=1
+dxj
+!( N−1
+Y
+j=0
+dpj exp
+iδt
+ℏ
+h
+pj ˙xj −HW(¯xj, pj)
+i )
+=: [g(x)g(x0)]−1/4
+Z
+Dx Dp exp
+ i
+ℏ
+Z t
+t0
+dt
+h
+p ˙x −HW(¯x, p)
+i
+(phase-space propagator for Weyl-ordered Hamiltonian)
+(20.341)
+in discrete and continuous notations. Now the path integral appears with the position in H(x, p) evaluated
+at the middle time t + dt/2 in the integration interval [t, t + dt]. Thus, Weyl ordering leads naturally to
+Stratonovich calculus in the sense of a diﬀusive path integral. We have indicated the spatial dependence
+in the Hamiltonian by ¯x to emphasize this, and again, HW(x, p) here is the classical Hamiltonian obtained
+from the Weyl-ordered Hamiltonian by replacing position and momentum operators by eigenvalues. This
+ordering is convenient, as Stratonovich integration proceeds according to the rules of “normal” calculus, and
+the integral is explicitly symmetric under time-reversal.
+Proceeding to the Lagrangian form of the path integral by carrying out the momentum integrals, we
+can again note that the result of each momentum integral is the same as in Eq. (20.18), if we replace m with
+mg(¯xj),
+Z
+dpj exp
+iδt
+ℏ
+
+pj ˙xj −HW(¯xj, pj)
+
+=
+r
+mg(¯xj)
+iδt
+eiL(¯xj, ˙xj)δt/ℏ
+(20.342)
+in terms of the Lagrangian (20.195). Thus, we obtain the propagator
+KW(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!( N−1
+Y
+j=0
+q
+g(¯xj) exp
+iδt
+ℏL(¯xj, ˙xj)
+ )
+(propagator for Weyl-ordered Hamiltonian)
+(20.343)
+for the Weyl-ordered Hamiltonian HW(x, p).
+If we instead want the propagator corresponding to H△(x, p), we can use relation (20.332) to make
+the substitution HW −→H△= HW + ℏ2g′2/32mg3 in the path integral (20.341). As such, the modiﬁcation
+is much easier here than in the It¯o-ordered case, and we directly obtain the propagator
+K(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(¯xj) exp
+iδt
+ℏ
+
+L(¯xj, ˙xj) −ℏ2g′2
+32mg3
+ )
+.
+(propagator for H△(x, p))
+(20.344)
+This propagator is the same as the propagator (20.256) that we obtained by expanding the short-time action
+about the midpoint in the coordinate-transformation derivation.
+20.4.3.4
+Symmetrized Ordering
+Note that the Weyl ordering is diﬀerent from the other obvious symmetric choice, that of symmetric order-
+ing:
+H{xp} := Hpx + Hxp
+2
+=
+1
+4m
+
+p2,
+1
+g(x)
+
++
++ V (x).
+(Hamiltonian for symmetrized ordering)
+(20.345)
+Here we used the It¯o and anticipating orderings from Eqs. (20.324) and (20.306), respectively.
+In this
+case, the Hamiltonian corresponding to the matrix element (20.310) is evaluated at each endpoint and then
+averaged, as we will see shortly. This is closer to Stratonovich calculus than either It¯o or anticipating, in
+that it focuses on the middle of the interval (by averaging the endpoints).
+
+
+--- [PDF PAGE 949] ---
+20.4 Ordering Issues
+949
+To derive the path integral for this ordering, we will follow the procedure in Section 20.4.3.1. The
+propagator still has the form of Eq. (20.309), but upon inserting momentum identities, we have matrix
+elements
+⟨x2|e−iH{xp}δt/ℏ|x1⟩= ⟨x2|e−iHxpδt/2ℏe−iHpxδt/2ℏ|x1⟩
+=
+Z
+dp1 ⟨x2|e−iHxpδt/2ℏ|p1⟩⟨p1|e−iHpxδt/2ℏ|x1⟩
+=
+Z
+dp1 ⟨x2|p1⟩e−iH(x2,p1)δt/2ℏe−iH(x1,p1)δt/2ℏ⟨p1|x1⟩
+=
+1
+2πℏ[g(x2)g(x1)]1/4
+Z
+dp1 ei{p1 ˙x1−[H(x1,p1)+H(x2,p1)]/2}δt/ℏ,
+(20.346)
+where the equalities here are only up to O(δt). The derivation then carries through as in the It¯o case through
+the Hamiltonian path integral (20.313). Then carrying out the momentum integrals, the idea is the same as
+in Eq. (20.314), but g(xj) is replaced by
+
+1
+2g(xj) +
+1
+2g(xj+1)
+−1
+= 2g(xj)g(xj+1)
+g(xj) + g(xj+1),
+(20.347)
+so that (20.314) becomes in this case
+Z
+dpj exp
+iδt
+ℏ
+
+pj ˙xj −Hpx(xj, pj)
+
+=
+r
+m[Mg−1(xj)]−1
+iδt
+ei{m[Mg−1(xj)]−1 ˙x 2
+j −MV (xj)}δt/ℏ,
+(20.348)
+where we have introduced the averaging operator on the time lattice:
+Mf(xj) := f(xj) + f(xj+1)
+2
+.
+(20.349)
+Thus, we obtain the propagator
+K{xp}(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+[Mg−1(xj)]−1 exp
+iδt
+ℏ
+m
+2 [Mg−1(xj)]−1 ˙x 2
+j −MV (xj)
+ )
+(propagator for symmetrized Hamiltonian)
+(20.350)
+for the symmetrized Hamiltonian (20.345).
+Note that we can also rewrite this path integral in terms of the midpoint
+¯xj := xj+1 + xj
+2
+,
+(20.351)
+using the expansions
+g(xj) = g(¯xj) −g′(¯xj)
+2
+δxj + g′′(¯xj)
+8
+δx 2
+j
+g(xj+1) = g(¯xj) + g′(¯xj)
+2
+δxj + g′′(¯xj)
+8
+δx 2
+j .
+(20.352)
+Thus, we will need
+[Mg−1(xj)]−1 = g(¯xj) +
+gg′′ −2g′2
+8g
+
+δx 2
+j + g′2g′′
+32g2 δx 4
+j ,
+(20.353)
+
+
+--- [PDF PAGE 950] ---
+950
+Chapter 20. Path Integration
+up to fourth order, where all instances of g on the right-hand side are evaluated at the midpoint. Expanding
+the parts of the path integral that need it,
+q
+[Mg−1(xj)]−1 exp
+iδt
+ℏ
+m
+2 [Mg−1(xj)]−1 ˙x 2
+j
+
+=
+q
+g(¯xj) exp
+iδt
+ℏ
+m
+2 g(¯xj) ˙x 2
+j
+
+×
+
+1 + gg′′ −2g′2
+16g2
+δx2 + imgg′′ −2g′2
+16ℏg
+δx4
+δt
+
+=
+q
+g(¯xj) exp
+iδt
+ℏ
+m
+2 g(¯xj) ˙x 2
+j
+
+×
+
+1 + iℏgg′′ −2g′2
+16mg3
+δt −3iℏgg′′ −2g′2
+16mg3
+δt
+
+=
+q
+g(¯xj) exp
+iδt
+ℏ
+m
+2 g(¯xj) ˙x 2
+j
+ 
+1 −iℏgg′′ −2g′2
+8mg3
+δt
+
+,
+(20.354)
+where we used the replacements (20.272) and consistently expanded to order δt. Thus, in midpoint form,
+the propagator (20.350) becomes
+K{xp}(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(¯xj) exp
+iδt
+ℏ
+m
+2 g(¯xj) ˙x 2
+j −V (¯xj) −ℏ2(gg′′ −2g′2)
+8mg3
+ )
+,
+(propagator for symmetrized Hamiltonian, midpoint form)
+(20.355)
+where we have also noted that MV (xj) can be replaced by V (¯xj) at order δt.
+To compare with other Hamiltonians, we can consider reordering the original Hamiltonian (20.361) in
+symmetrized form, using
+p
+1
+g(x)p = 1
+2
+
+p2 1
+g + 1
+g p2
+
++ iℏ
+2
+
+p, −g′
+g2
+
+= 1
+2
+
+p2 1
+g + 1
+g p2
+
+−ℏ2
+2
+gg′′ −2g′2
+g3
+,
+(20.356)
+so that
+H(x, p) = H{xp} −ℏ2(gg′′ −2g′2)
+4mg3
+.
+(20.357)
+Then with Eqs. (20.234) and (20.235), we can compare the Laplace–Beltrami ordering to the symmetrized
+form as
+H△(x, p) = H(x, p) + ℏ2(gg′′ −2g′2)
+8mg3
++ ℏ2g′2
+32mg3 = H{xp} −ℏ2(gg′′ −2g′2)
+8mg3
++ ℏ2g′2
+32mg3 .
+(20.358)
+Then putting in the extra terms as correction potentials in the propagator (20.315), we can obtain the
+propagator for H△(x, p) as
+K(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(¯xj) exp
+iδt
+ℏ
+
+L(¯xj, ˙xj) −ℏ2g′2
+32mg3
+ )
+.
+(symmetrized propagator for H△(x, p))
+(20.359)
+Note that this is identical to the propagator (20.344) that we derived in Weyl ordering. Thus, in terms
+of stochastic diﬀerential equations, both orderings generate trajectories that correspond to Stratonovich
+calculus.
+
+
+--- [PDF PAGE 951] ---
+20.4 Ordering Issues
+951
+20.4.3.5
+Product Ordering
+Yet another symmetric-type ordering for the Hamiltonian (20.193) is called product ordering, and the
+product-ordered analogue of the model Hamiltonian is
+Hgpg :=
+1
+p
+g(x)
+p2
+2m
+1
+p
+g(x)
++ V (x).
+(Hamiltonian for symmetrized ordering)
+(20.360)
+We will leave it as an exercise to derive the propagator for this Hamiltonian and for the Laplace–Beltrami
+Hamiltonian H△(x, p) (see Problem 20.1). However, the upshot is that, once written in midpoint form, the
+latter propagator is identical to the version derived in Weyl and symmetrized orderings. This conclusion
+also holds for more general path integrals in curved spacetime.23
+20.4.3.6
+Equivalence Classes of Orderings
+An important conclusion from the above path integrals is that although we can deﬁne several path integrals
+that treat the beginning and end time slices (xj and xj+1) symmetrically, they end up generating identical
+path integrals when written in terms of the midpoint ¯xj, and thus all correspond to Stratonovich calculus
+with the same eﬀective potential. Because of the need to Taylor-expand the path integral to fourth order
+in δx, it seems as if there are many more possible path integrals than choices for stochastic calculus (where
+we only expand to second order). However, we see that diﬀerent path integrals that correspond to the same
+calculus turn out to be equivalent. That is, there is really only one path integral for each calculus, but many
+possible ways to write it down.
+20.4.4
+Normalizing the Weyl-Ordered Path Integral
+Now we want to return to our original model Hamiltonian (20.193) for a variable mass,
+H(x, p) = p
+1
+2mg(x)p + V (x),
+(20.361)
+(variable-mass Hamiltonian)
+and consider how to develop a normalized path integral for Monte–Carlo calculations in the sense of Sec-
+tion 20.3.1. In previous sections, we considered propagators for the Hamiltonian in Laplace–Beltrami form
+H△(x, p), but we need the propagators for H(x, p). From Eq. (20.234), we only need to add the ordering
+correction V△(x, p) from Eq. (20.235) to the potential V (x) in the propagator. Hence, from Eqs. (20.256),
+(20.257), and (20.258), or from Eq. (20.344), we have the propagator
+Kpgp(x, t; x0, t0) = [g(x)g(x0)]−1/4 
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(¯xj) exp
+iδt
+ℏ
+m
+2 g(¯xj) ˙x 2
+j −V (¯xj) + ℏ2(gg′′ −2g′2)
+8mg3
+ )
+= [g(x)g(x0)]−1/4
+Z
+D
+h
+x
+p
+g(¯x)
+i
+exp
+ i
+ℏ
+Z t
+t0
+dt
+m
+2 g(¯x) ˙x2 −V (¯x) + ℏ2(gg′′ −2g′2)
+8mg3
+
+(midpoint path integral)
+(20.362)
+for the Hamiltonian (20.361) in midpoint form, in both discrete and continuous notations. To have a better-
+deﬁned problem to normalize in Monte-Carlo form, we will calculated the partition function for the same
+23C. Grosche and F. Steiner, Handbook of Feynman Path Integrals (Springer, 1998), p. 170.
+
+
+--- [PDF PAGE 952] ---
+952
+Chapter 20. Path Integration
+Hamiltonian. Using Eq. (20.219), we can write the partition function as
+Zpgp =
+Z
+dx0
+Z
+dx
+p
+g(x) δ(x −x0) Kpgp(x, −iℏβ; x0, 0)
+=
+Z
+dx0
+Z
+dx δ(x −x0)
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(¯xj) exp
+iδt
+ℏ
+m
+2 g(¯xj) ˙x 2
+j −V (¯xj) + ℏ2(gg′′ −2g′2)
+8mg3
+ )
+,
+(20.363)
+where we are still writing imaginary time in terms of t, rather than β, for the moment. Unfortunately,
+due to the presence of g(¯xj), the normalization procedures of Sections 20.3.1–20.3.1.2 do not directly apply
+here (i.e., the integrals are not Gaussian). However, we can make things simpler by rescaling time on a
+path-dependent basis. That is, we change to time t′, where
+dt = dt′ g[¯x(t)].
+(20.364)
+(temporal rescaling for path integral)
+The path integral transformed thusly is
+Zpgp =
+Z
+dx0
+Z
+dx δ(x −x0)
+ m
+i2πℏ
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+1
+q
+δt′
+j
+exp
+iδt′
+j
+ℏ
+m
+2 ˙x 2
+j −g(¯xj) V (¯xj) + ℏ2(gg′′ −2g′2)
+8mg2
+ )
+,
+(20.365)
+where the increments δt′
+j in the new variable are no longer uniform. This is still a source of inconvenience, so
+rather than choose the time slices to be uniformly spaced in t, we will choose them (again, in a path-dependent
+way) to be uniformly spaced in t′, so that
+Zpgp =
+Z
+dx0
+Z
+dx δ(x −x0)
+
+m
+i2πℏδt′
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+exp
+iδt′
+ℏ
+m
+2 ˙x 2
+j −g(xj) V (xj) + ℏ2(gg′′ −2g′2)
+8mg2
+ )
+.
+(20.366)
+This has the form of a path integral in ﬂat space, with a potential and eﬀective potential modiﬁed by a
+factor of g(xj). Note that in the potentials, we have switched from the midpoint to the prepoint, since for
+a ﬂat-space path integral (additive noise), we need not make such distinctions. Now switching from t′ to
+−iℏβ, we have
+Zpgp =
+Z
+dx0
+Z
+dx δ(x −x0)
+
+m
+2πℏδ ˜β
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+exp
+
+−δ ˜β
+ℏ
+m
+2 (∂˜βxj)2 + g(xj) V (xj) −ℏ2(gg′′ −2g′2)
+8mg2
+ )
+,
+(20.367)
+in analogy to Eq. (20.132), and we are still using ˜β := ℏβ. Then proceeding with the normalization as in
+Eq. (20.145), we can write down the normalized form
+Zpgp =
+r
+m
+2πℏ2β
+Z
+dx0
+**
+exp
+"
+−1
+ℏ
+Z ℏβ
+0
+d˜β
+
+g(x) V (x) −ℏ2(gg′′ −2g′2)
+8mg2
+#++
+x( ˜β)=x0+√
+ℏ/m Bℏβ( ˜β)
+.
+(normalized partition function)
+(20.368)
+
+
+--- [PDF PAGE 953] ---
+20.4 Ordering Issues
+953
+Note that due to the time rescaling, the paths here are (scaled and translated) Brownian bridges, just as in
+a ﬂat-space path integral.
+In reviewing this derivation, an obvious question arises: why choose Weyl ordering? We could, of
+course, have picked any other ordering. Choosing symmetrized or product orderings would lead to the same
+result, as we have seen. However, It¯o or anticipating orderings would have led to prepoint or postpoint path
+integrals, with diﬀerent eﬀective potentials. The time rescaling would proceed [but with, e.g., g(xj) instead
+of g(¯xj)], and once in ﬂat space, the distinction between prepoint, midpoint, and postpoint is lost, and yet
+we are stuck with a diﬀerent potential.
+The resolution to this apparent problem is to note that it is only in a Stratonovich-type path integral
+that the normalization turns out to be simple.
+The reason is that, in the language of SDEs, it is only
+in the Stratonovich case with no drift that a temporal rescaling preserves the closure of loops (Brownian
+bridges). It¯o SDEs, for example, do not in general preserve loop closure, even when equivalent to a driftless
+Stratonovich SDE (see Section 17.7.4.3). In terms of the path integral, this would mean that in any other
+ordering or expansion point, the temporal rescaling would upset the path closure, and thus there would
+be an extra normalization contribution due to the delta function that enforces the path closure. In any
+Stratonovich path integral, we don’t have to worry about computing any such contribution.
+20.4.4.1
+A Similar Path Integral
+As an additional example of a normalized path integral, consider the alternate “Hamiltonian”
+H∂g∂(x, p) := −ℏ2∂x
+1
+2mg(x)∂x + V (x).
+(20.369)
+(variable-mass “Hamiltonian”)
+Superﬁcially, this appears to be the same as the Hamiltonian (20.361) for which we just developed the
+normalized path integral. However, it is not, due to the space-dependent mass. Applying the momentum
+operator from Eq. (20.225), we readily see that
+H∂g∂(x, p) := g1/4(x) p
+1
+2mg(x)p
+1
+g1/4(x) + V (x),
+(variable-mass “Hamiltonian”)
+(20.370)
+which is somewhat odd, as this Hamiltonian is not even Hermitian. Then rearranging the kinetic term,
+g1/4(x) p
+1
+g(x)p
+1
+g1/4(x) = p 1
+g3/4 p
+1
+g1/4 + iℏg′
+g7/4 p
+1
+4g1/4
+= p1
+g p + iℏp g′
+4g2 + iℏ
+g′
+4g7/4 p
+1
+g1/4
+= p1
+g p + iℏp g′
+4g2 + iℏg′
+4g2 p −ℏg′2
+16g3
+= p1
+g p + iℏp g′
+2g2 −ℏ2(gg′′ −2g′2)
+4g3
+−ℏ2g′2
+16g3 .
+(20.371)
+where again we used the commutator [f(x), p] = iℏf ′, which still holds with the variable mass. Then relating
+this Hamiltonian to the original model Hamiltonian (20.361), we have
+H∂g∂(x, p) = H(x, p) + iℏp
+g′
+4mg2 −ℏ2(gg′′ −2g′2)
+8mg3
+−ℏ2g′2
+32mg3 .
+(20.372)
+Relative to the propagator (20.362) for H(x, p), the last two terms here become extra potential terms. The
+second term here leads to an extra velocity term. To handle this, we can revisit the development of the path
+integral in Section 20.4.3.1, where a similar potential term −iℏpg′/2mg2 arose. From Eq. (20.319), we can
+see that this potential will contribute an extra potential ℏ2g′2/32mg3. From Eq. (20.320), we see that there
+is an additional potential −ℏ2(gg′′ −g′2)/16mg3, as well as an overall factor [g(x)/g(x0)]1/4. Collecting these
+
+
+--- [PDF PAGE 954] ---
+954
+Chapter 20. Path Integration
+parts and adapting Eq. (20.362), we ﬁnd the propagator
+K∂g∂(x, t; x0, t0) =
+1
+p
+g(x0)
+
+m
+i2πℏδt
+N/2 Z N−1
+Y
+j=1
+dxj
+!
+×
+( N−1
+Y
+j=0
+q
+g(¯xj) exp
+iδt
+ℏ
+m
+2 g(¯xj) ˙x 2
+j −V (¯xj) + ℏ2(2gg′′ −3g′2)
+8mg3
+ )
+.
+(midpoint path integral)
+(20.373)
+We can then adapt the derivation of the partition function (20.368), with the result
+Z∂g∂=
+r
+m
+2πℏ2β
+Z
+dx0
+**
+exp
+"
+−1
+ℏ
+Z ℏβ
+0
+d˜β
+
+g(x) V (x) −ℏ2(2gg′′ −3g′2)
+8mg2
+#++
+x( ˜β)=x0+√
+ℏ/m Bℏβ( ˜β)
+.
+(normalized partition function)
+(20.374)
+Note that the eﬀective potential is diﬀerent than in the partition function (20.368). Note also that the path
+integral and eﬀective potential are perfectly well-deﬁned, despite the odd nature of the Hamiltonian (20.370).
+20.5
+Exercises
+Problem 20.1
+(a) Derive the propagator for the Hamiltonian (20.360)
+Hgpg :=
+1
+p
+g(x)
+p2
+2m
+1
+p
+g(x)
++ V (x).
+(20.375)
+(b) Convert the path integral from (a) to midpoint form.
+(c) Use the path integral from (b) to derive a product-form path integral for the Laplace–Beltrami
+Hamiltonian H△(x, p), and show that it is equivalent to the analogous path integral derived from Weyl
+and symmetrized orderings.

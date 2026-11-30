@@ -1,0 +1,1315 @@
+\chapter{路径积分}
+
+\section{费曼路径积分}
+
+本节建立量子力学的路径积分（path-integral）表述\footnote{R.~P.~Feynman, ``Space-Time Approach to Non-Relativistic Quantum Mechanics,'' \textit{Reviews of Modern Physics} \textbf{20}, 367 (1948); Richard~P.~Feynman and A.~R.~Hibbs, \textit{Quantum Mechanics and Path Integrals} (McGraw--Hill, 1965).}，先从势场中的单粒子演化入手。回顾我们在式~(15.17) 中引入的传播子（propagator），它是演化算符的矩阵表示：
+\begin{equation}
+K(\beta, t; \alpha, t_0) := \bra{\beta} U(t, t_0) \ket{\alpha},
+\qquad \text{（传播子）}
+\end{equation}
+其中演化算符对应于不含时的哈密顿量 $H(x, p)$：
+\begin{equation}
+U(t, t_0) = \ee^{-\ii H(x, p)(t - t_0)/\hbar}.
+\end{equation}
+在这里我们将更具体地使用位置表象下的传播子：
+\begin{equation}
+K(x, t; x_0, t_0) := \bra{x} U(t, t_0) \ket{x_0} = \langle x, t | x_0, t_0 \rangle,
+\qquad \text{（传播子）}
+\end{equation}
+在最后一个等式中，演化算符被“隐藏”在了海森堡绘景态 $\ket{x, t} = \exp(-\ii H t/\hbar)\ket{x}$ 中。因此，传播子可以直观理解为粒子在时刻 $t_0$ 从 $x_0$ 跃迁到时刻 $t$ 处 $x$ 的“跃迁振幅”。更精确地说，回顾
+\begin{equation}
+\ket{\psi(t)} = U(t, t_0)\ket{\psi(t_0)},
+\end{equation}
+左乘 $\bra{x}$ 投影到位置基并插入一个单位算符，可得
+\begin{equation}
+\langle x | \psi(t) \rangle = \bra{x} U(t, t_0) \ket{\psi(t_0)} = \int \dd x_0 \bra{x} U(t, t_0) \ket{x_0} \langle x_0 | \psi(t_0) \rangle,
+\end{equation}
+即
+\begin{equation}
+\psi(x, t) = \int \dd x_0\, K(x, t; x_0, t_0)\psi(x_0, t_0),
+\qquad \text{（通过传播子的演化）}
+\end{equation}
+可见 $K(x, t; x_0, t_0)$ 是对应于时间演化的卷积核（亦即 $K(x, t; x_0, t_0)$ 是薛定谔方程格林函数的一种表示）。
+
+构造路径积分的一项关键技巧是在中间时刻拆分传播子。这很容易实现：只需在传播子内积中插入在某中间时刻 $t'$ 按位置基展开的单位算符，
+\begin{equation}
+K(x, t; x_0, t_0) = \langle x, t | x_0, t_0 \rangle = \int \dd x' \langle x, t | x', t' \rangle \langle x', t' | x_0, t_0 \rangle,
+\end{equation}
+从而得到
+\begin{equation}
+K(x, t; x_0, t_0) = \int \dd x'\, K(x, t; x', t') K(x', t'; x_0, t_0).
+\qquad \text{（传播子的复合性质）}
+\end{equation}
+这正是扩散问题中条件概率密度所满足的 Chapman–Kolmogorov 方程~(17.133) 的量子对应。这表明，粒子从 $x_0$ 到 $x$ 的跃迁可以拆成“经过”中间点 $x'$ 的两步——只要把所有中间点 $x'$ 的振幅加起来就行。
+
+\subsection{演化的细分}
+
+接下来把这一做法重复下去：将时间间隔 $(t - t_0)$ 均分为 $N$ 段，每段长 $\delta t = (t - t_0)/N$，并在相邻演化算符因子之间插入单位算符。假设 $N$ 足够大，可视 $\delta t$ 为无穷小。沿用演化算符的具体形式，我们得到\footnote{此处我们遵循相空间路径积分的构造方法，参见 Mark Srednicki, \textit{Quantum Field Theory} (Cambridge, 2007), Chapter 6.}
+\begin{align}
+K(x, t; x_0, t_0) &= \bra{x} \ee^{-\ii H(x, p)(t - t_0)/\hbar} \ket{x_0}
+= \bra{x_N} \ee^{-\ii H(N\delta t)/\hbar} \ket{x_0} \notag \\
+&= \bra{x_N} \ee^{-\ii H \delta t/\hbar} \left(\int \dd x_{N-1} \ket{x_{N-1}}\bra{x_{N-1}}\right) \ee^{-\ii H \delta t/\hbar} \cdots \ee^{-\ii H \delta t/\hbar} \left(\int \dd x_1 \ket{x_1}\bra{x_1}\right) \ee^{-\ii H \delta t/\hbar} \ket{x_0}.
+\end{align}
+由此得到一个关于 $N$ 个矩阵元乘积的 $(N - 1)$ 维积分：
+\begin{equation}
+K(x, t; x_0, t_0) = \int \left(\prod_{j=1}^{N-1} \dd x_j\right) \bra{x} \ee^{-\ii H \delta t/\hbar} \ket{x_{N-1}} \bra{x_{N-1}} \ee^{-\ii H \delta t/\hbar} \ket{x_{N-2}} \cdots \bra{x_1} \ee^{-\ii H \delta t/\hbar} \ket{x_0}.
+\end{equation}
+由于我们考虑的是 $N \to \infty$ 的极限，这实际上是一个无穷维积分。
+
+\subsection{演化算符的分裂}
+
+为了继续推进，我们假设标准形式的粒子哈密顿量
+\begin{equation}
+H = \frac{p^2}{2m} + V(x) = T(p) + V(x),
+\end{equation}
+其中仍取 $p = (\hbar/\ii)\partial_x$；这里只写一维情形，推广到多维非常直接。Baker–Campbell–Hausdorff 展开\footnote{R.~M.~Wilcox, ``Exponential Operators and Parameter Differentiation in Quantum Physics,'' \textit{Journal of Mathematical Physics} \textbf{8}, 962 (1967).}允许我们将该哈密顿量对应的演化算符分裂为
+\begin{equation}
+\ee^{-\ii H \delta t/\hbar} = \ee^{-\ii T(p)\delta t/\hbar} \ee^{-\ii V(x)\delta t/\hbar} + O(\delta t^2).
+\end{equation}
+（关于这种算符分裂的更多内容，参见第~26.1 节。）这里的修正项在如下意义下可以忽略：$N$ 个这样的修正项累加起来的总误差为 $N\delta t^2 \sim \delta t$，在 $\delta t \to 0$ 时趋于零。于是，考虑被积函数中的任意一个矩阵元，有
+\begin{align}
+\bra{x_2} \ee^{-\ii H \delta t/\hbar} \ket{x_1}
+&= \bra{x_2} \ee^{-\ii T(p)\delta t/\hbar} \ee^{-\ii V(x)\delta t/\hbar} \ket{x_1} \notag \\
+&= \int \dd p_1\, \bra{x_2} \ee^{-\ii T(p)\delta t/\hbar} \ket{p_1} \bra{p_1} \ee^{-\ii V(x)\delta t/\hbar} \ket{x_1},
+\end{align}
+其中我们在两个算符之间插入了动量空间的单位算符。特别注意，指数上的位置和动量都是算符。由于此处是这些算符本征态之间的内积，我们可以直接将其替换为相应的本征值：
+\begin{align}
+\bra{x_2} \ee^{-\ii H \delta t/\hbar} \ket{x_1}
+&= \int \dd p_1\, \langle x_2 | p_1 \rangle \langle p_1 | x_1 \rangle \ee^{-\ii T(p_1)\delta t/\hbar} \ee^{-\ii V(x_1)\delta t/\hbar} \notag \\
+&= \frac{1}{2\pi\hbar} \int \dd p_1\, \ee^{\ii p_1(x_2 - x_1)/\hbar} \ee^{-\ii T(p_1)\delta t/\hbar} \ee^{-\ii V(x_1)\delta t/\hbar},
+\end{align}
+其中用到了位置表象下动量本征态的内积
+\begin{equation}
+\langle x | p \rangle = \frac{\ee^{\ii p x/\hbar}}{\sqrt{2\pi\hbar}}.
+\end{equation}
+注意，在引入动量积分的同时，我们也引入了傅里叶变换。在矩阵元左侧乘上 $\ket{x_2}$ 并对 $x_2$ 积分，便得到将初态 $\ket{x_1}$ 演化 $\delta t$ 的完整步骤：先用对角的势能算符演化，再傅里叶变换到动量空间施加动能算符，最后逆变换回位置空间并在 $x_2$ 基下表示。这正是数值求解薛定谔方程的分裂算符法（split-operator method，见第~26 章）的基础。
+
+由于 $T(p)$ 是二次型，短时传播子中的动量积分是一个高斯积分，我们可以通过配方法直接积出。令 $\delta x_1 := x_2 - x_1$，则
+\begin{align}
+\bra{x_2} \ee^{-\ii H \delta t/\hbar} \ket{x_1}
+&= \frac{1}{2\pi\hbar} \int \dd p_1\, \ee^{\ii p_1 \delta x_1/\hbar} \ee^{-\ii p_1^2 \delta t/(2m\hbar)} \ee^{-\ii V(x_1)\delta t/\hbar} \notag \\
+&= \frac{1}{2\pi\hbar} \ee^{-\ii V(x_1)\delta t/\hbar} \int \dd p_1\, \ee^{-\ii (p_1 - m\delta x_1/\delta t)^2 \delta t/(2m\hbar)} \ee^{\ii m (\delta x_1)^2/(2\hbar \delta t)} \notag \\
+&= \frac{1}{2\pi\hbar} \ee^{\ii m (\delta x_1)^2/(2\hbar \delta t)} \ee^{-\ii V(x_1)\delta t/\hbar} \int \dd p_1\, \ee^{-\ii p_1^2 \delta t/(2m\hbar)},
+\end{align}
+其中我们通过平移积分变量消去了高斯被积函数中的常数偏移。这里的积分并非严格收敛，但我们可以将其轻微推入收敛高斯积分的区域来计算：
+\begin{equation}
+\int_{-\infty}^{\infty} \dd x\, \ee^{-\ii \alpha x^2} = \lim_{\beta \to 0} \int_{-\infty}^{\infty} \dd x\, \ee^{-(\beta + \ii \alpha)x^2} = \lim_{\beta \to 0} \sqrt{\frac{\pi}{\beta + \ii \alpha}} = \sqrt{\frac{\pi}{\ii \alpha}}.
+\end{equation}
+因此，
+\begin{align}
+\bra{x_2} \ee^{-\ii H \delta t/\hbar} \ket{x_1}
+&= \frac{1}{2\pi\hbar} \ee^{\ii m (\delta x_1)^2/(2\hbar \delta t)} \ee^{-\ii V(x_1)\delta t/\hbar} \sqrt{\frac{2\pi m \hbar}{\ii \delta t}} \notag \\
+&= \sqrt{\frac{m}{\ii 2\pi\hbar \delta t}} \ee^{\ii m (\delta x_1)^2/(2\hbar \delta t)} \ee^{-\ii V(x_1)\delta t/\hbar} \notag \\
+&= \sqrt{\frac{m}{\ii 2\pi\hbar \delta t}} \ee^{\ii m \dot{x}_1^2 \delta t/(2\hbar)} \ee^{-\ii V(x_1)\delta t/\hbar} \notag \\
+&= \sqrt{\frac{m}{\ii 2\pi\hbar \delta t}} \ee^{\ii L(x_1, \dot{x}_1)\delta t/\hbar},
+\end{align}
+其中鉴于 $\delta t \to 0$ 的极限，我们取
+\begin{equation}
+\dot{x} = \frac{\delta x}{\delta t},
+\end{equation}
+并识别出经典拉格朗日量
+\begin{equation}
+L(x, \dot{x}) = \frac{1}{2}m\dot{x}^2 - V(x).
+\end{equation}
+
+\subsection{泛函积分}
+
+现在将所有 $N$ 个矩阵元收集起来并代回传播子表达式中，得到
+\begin{align}
+K(x, t; x_0, t_0) &= \left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \int \left(\prod_{j=1}^{N-1} \dd x_j\right) \ee^{\ii L(x_{N-1}, \dot{x}_{N-1})\delta t/\hbar} \ee^{\ii L(x_{N-2}, \dot{x}_{N-2})\delta t/\hbar} \cdots \ee^{\ii L(x_0, \dot{x}_0)\delta t/\hbar} \notag \\
+&= \left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \int \left(\prod_{j=1}^{N-1} \dd x_j\right) \left(\prod_{j=0}^{N-1} \ee^{\ii L(x_j, \dot{x}_j)\delta t/\hbar}\right).
+\end{align}
+定义路径积分微元（泛函积分微元）
+\begin{equation}
+\mathcal{D}x := \left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \prod_{j=1}^{N-1} \dd x_j,
+\qquad \text{（泛函积分微元）}
+\end{equation}
+我们便可简化记号并合并指数，写作
+\begin{equation}
+K(x, t; x_0, t_0) = \int \mathcal{D}x\, \exp\left[\frac{\ii}{\hbar} \int_{t_0}^{t} \dd t'\, L(x, \dot{x})\right],
+\qquad \text{（费曼传播子）}
+\end{equation}
+其中指数中的时间积分是离散乘积的简写。这就是所谓的泛函积分（functional integral）或路径积分，积分对象是作用量泛函（action functional）
+\begin{equation}
+S[x(t)] = \int_{t_0}^{t} \dd t'\, L\big[x(t'), \dot{x}(t')\big].
+\qquad \text{（作用量泛函）}
+\end{equation}
+借助作用量泛函，传播子可以简写为
+\begin{equation}
+K(x, t; x_0, t_0) = \int \mathcal{D}x\, \exp\left(\frac{\ii}{\hbar} S[x]\right),
+\qquad \text{（费曼传播子）}
+\end{equation}
+其中积分是对轨迹（或函数）$x(t)$ 进行的。回顾我们在第~8.2.1 节讨论过相关的泛函微分，并在第~8.2.2 节讨论过拉格朗日量与经典变分原理。注意，微元中的归一化因子是高度发散的，但它通常被隐藏在微元符号中，因为在导出物理结果的过程中它往往会自动消去。
+
+\subsection{相空间路径积分}
+
+在执行动量积分之前，我们可以得到路径积分的另一种形式：用 $\dot{x}_1 = \delta x_1/\delta t$ 和哈密顿量 $H(x, p)$ 改写短时传播子，得
+\begin{equation}
+\bra{x_2} \ee^{-\ii H \delta t/\hbar} \ket{x_1} = \frac{1}{2\pi\hbar} \int \dd p_1\, \ee^{\ii p_1 \dot{x}_1 \delta t/\hbar} \ee^{-\ii H(x_1, p_1)\delta t/\hbar}.
+\end{equation}
+收集所有矩阵元后，我们便可以写出相空间路径积分\footnote{相空间中路径积分的这一普遍形式由 H.~Davies 给出：``Hamiltonian approach to the method of summation over Feynman histories,'' \textit{Mathematical Proceedings of the Cambridge Philosophical Society} \textbf{59}, 147 (1963).}：
+\begin{equation}
+K(x, t; x_0, t_0) = \int \mathcal{D}x\,\mathcal{D}p\, \exp\left\{\frac{\ii}{\hbar} \int_{t_0}^{t} \dd t'\, \big[p\dot{x} - H(x, p)\big]\right\},
+\qquad \text{（相空间传播子）}
+\end{equation}
+其中相空间中的积分测度为
+\begin{equation}
+\mathcal{D}x\,\mathcal{D}p := \frac{1}{(2\pi\hbar)^{N}} \left(\prod_{j=1}^{N-1} \dd x_j\right) \left(\prod_{j=0}^{N-1} \dd p_j\right).
+\qquad \text{（泛函积分测度）}
+\end{equation}
+（注：按前文 $N$ 个动量积分因子计，归一化因子为 $(2\pi\hbar)^{-N}$；原书此处印作 $(2\pi\hbar)^{-(N-1)/2}$。）这一形式与前面类似，只是换成了相空间作用量——即 $p\dot{x} - H$ 的积分——且同时对位置和动量积分。正如第~8.2.2 节的经典情形一样，$x(t)$ 的两端固定在 $x_0$ 和 $x$，而动量端点不受限制。此时，若哈密顿量对 $p$ 是二次的，则动量积分为高斯积分，可如前所述解析求值。对 $p$ 积分施加驻相条件会给出经典哈密顿方程
+\begin{equation}
+\partial_p \big[p\dot{x} - H(x, p)\big] = \dot{x} - \partial_p H(x, p) = 0,
+\end{equation}
+利用该式在 $p\dot{x} - H(x, p)$ 中消去 $p$ 而代之以 $\dot{x}$，即可重新得到拉格朗日量，从而恢复传播子的拉格朗日形式。
+
+不过，尽管位置和动量以看似对称的方式引入，二者之间其实存在根本的不对称性\footnote{H.~Davies, op. cit.; Claude Garrod, ``Hamiltonian Path-Integral Methods,'' \textit{Reviews of Modern Physics} \textbf{38}, 483 (1966); M.~S.~Marinov, ``Path integrals in quantum theory: An outlook of basic concepts,'' \textit{Physics Reports} \textbf{60}, 1 (1980).}。在从 $x_j$ 到 $x_{j+1}$ 的无穷小传播子中，我们认为位置在时间 $\delta t$ 内在这两个坐标之间平滑移动；然而动量在同一时间间隔内是常数 $p_j$。因此，在这种时间切片构造（有限 $N$ 构造）中，路径的位置遵循一条连续的折线路径，而动量则是不连续的分段常数。
+
+\subsection{例：自由粒子传播子}
+
+为了计算自由粒子（$L(x, \dot{x}) = m\dot{x}^2/2$）的传播子，最简便的方法是回到离散形式，将其显式写作
+\begin{align}
+K(x, t; x_0, t_0) &= \left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \int \left(\prod_{j=1}^{N-1} \dd x_j\right) \left(\prod_{j=0}^{N-1} \ee^{\ii m \dot{x}_j^2 \delta t/(2\hbar)}\right) \notag \\
+&= \left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \int \left(\prod_{j=1}^{N-1} \dd x_j\right) \left(\prod_{j=0}^{N-1} \ee^{\ii m (x_{j+1} - x_j)^2/(2\hbar \delta t)}\right).
+\end{align}
+现在令
+\begin{equation}
+x_j = \bar{x}_j + \delta_j,
+\end{equation}
+其中 $\bar{x}_j$ 是从 $x_0$ 到 $x = x_N$ 的直线路径，
+\begin{equation}
+\bar{x}_j = x_0 + \left(\frac{x - x_0}{t - t_0}\right)(t_j - t_0) =: x_0 + \bar{v}(t_j - t_0),
+\end{equation}
+$\bar{v} = (x - x_0)/(t - t_0)$ 是路径的平均速度，$\delta_j$ 则是围绕这一平均路径的“涨落”。特别注意，端点满足
+\begin{equation}
+\delta_0 = \delta_N = 0.
+\end{equation}
+对于路径积分中的增量，我们可以写出
+\begin{equation}
+x_{j+1} - x_j = (\bar{x}_{j+1} + \delta_{j+1}) - (\bar{x}_j + \delta_j) = (\delta_{j+1} - \delta_j) + \bar{v}\delta t,
+\end{equation}
+从而高斯因子中出现的平方差为
+\begin{equation}
+(x_{j+1} - x_j)^2 = (\delta_{j+1} - \delta_j + \bar{v}\delta t)^2 = (\delta_{j+1} - \delta_j)^2 + 2(\delta_{j+1} - \delta_j)\bar{v}\delta t + \bar{v}^2 \delta t^2.
+\end{equation}
+这意味着路径积分分解为三个部分的乘积，每一部分对应上述各项的高斯因子。例如，最后一项给出乘积
+\begin{equation}
+\prod_{j=0}^{N-1} \ee^{\ii m \bar{v}^2 \delta t/(2\hbar)} = \ee^{\ii m \bar{v}^2 N\delta t/(2\hbar)} = \ee^{\ii m \bar{v}^2 (t - t_0)/(2\hbar)} = \ee^{\ii m (x - x_0)^2/[2\hbar(t - t_0)]},
+\end{equation}
+而中间项由于端点条件 $\delta_0 = \delta_N = 0$ 给出
+\begin{equation}
+\prod_{j=0}^{N-1} \ee^{\ii m (\delta_{j+1} - \delta_j)\bar{v}/\hbar} = \ee^{\ii m (\delta_N - \delta_0)\bar{v}/\hbar} = 1.
+\end{equation}
+将这两项与剩余乘积合并，路径积分化为
+\begin{equation}
+K(x, t; x_0, t_0) = \left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \ee^{\ii m (x - x_0)^2/[2\hbar(t - t_0)]} \int \left(\prod_{j=1}^{N-1} \dd \delta_j\right) \left(\prod_{j=0}^{N-1} \ee^{\ii m (\delta_{j+1} - \delta_j)^2/(2\hbar \delta t)}\right),
+\end{equation}
+其中在 $j = 0$ 和 $j = N - 1$ 的因子中应牢记 $\delta_0 = \delta_N = 0$。此外，由于从 $x_j$ 到 $\delta_j$ 的坐标变换只是一个平移，不存在雅可比因子。同时注意，通过这一坐标变换，我们已经将计算 $K(x, t; x_0, t_0)$ 的问题归约为计算周期路径积分 $K(0, t; 0, t_0)$ 的问题。
+
+为了完成该路径积分，先考察 $\delta_j$ 积分指数中的各项：
+\begin{align}
+(\delta_2 - \delta_1)^2 + (\delta_1 - \delta_0)^2 &= \delta_2^2 - 2\delta_2\delta_1 + 2\delta_1^2, \notag \\
+(\delta_{j+1} - \delta_j)^2 + (\delta_j - \delta_{j-1})^2 &= \delta_{j+1}^2 - 2\delta_{j+1}\delta_j + 2\delta_j^2 - 2\delta_j\delta_{j-1} + \delta_{j-1}^2, \notag \\
+(\delta_N - \delta_{N-1})^2 + (\delta_{N-1} - \delta_{N-2})^2 &= 2\delta_{N-1}^2 - 2\delta_{N-1}\delta_{N-2} + \delta_{N-2}^2.
+\end{align}
+将这些贡献相加，得到如下形式的积分：
+\begin{equation}
+K(x, t; x_0, t_0) = \left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \ee^{\ii m (x - x_0)^2/[2\hbar(t - t_0)]} \int \left(\prod_{j=1}^{N-1} \dd \delta_j\right) \exp\left[\frac{\ii m}{2\hbar \delta t} (\delta_\alpha M_{\alpha\beta} \delta_\beta)\right],
+\end{equation}
+其中 $M_{\alpha\beta}$ 是一个 $(N-1) \times (N-1)$ 维矩阵，其主对角元为 $2$，相邻次对角元为 $-1$：
+\begin{equation}
+(M_{\alpha\beta}) = \begin{bmatrix}
+2 & -1 & 0 & \cdots & 0 & 0 \\
+-1 & 2 & -1 & \cdots & 0 & 0 \\
+0 & -1 & 2 & \cdots & 0 & 0 \\
+\vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
+0 & 0 & 0 & \cdots & 2 & -1 \\
+0 & 0 & 0 & \cdots & -1 & 2
+\end{bmatrix}.
+\end{equation}
+该矩阵的行列式为
+\begin{equation}
+\det(M_{\alpha\beta}) = N,
+\end{equation}
+证明如下。记同结构的 $n \times n$ 矩阵的行列式为 $\det_n$。按第一行做余子式展开，可得递推关系
+\begin{equation}
+\det_n = 2\det_{n-1} - \det_{n-2}.
+\end{equation}
+结合初值 $\det_1 = 2$ 与 $\det_2 = 3$，容易看出递推关系与初值条件均由
+\begin{equation}
+\det_n = n + 1
+\end{equation}
+满足，从而证明了 $\det(M_{\alpha\beta}) = N$。
+
+最后，利用 $N \times N$ 矩阵 $S_{\alpha\beta}$ 的多维高斯积分公式（例如参见式~(4.165) 中的归一化高斯函数）
+\begin{equation}
+\int \dd^N z\, \exp[-z_\alpha S_{\alpha\beta} z_\beta] = \frac{\pi^{N/2}}{\sqrt{\det(S_{\alpha\beta})}},
+\end{equation}
+并按复高斯积分的方式加以推广，便得到
+\begin{align}
+K(x, t; x_0, t_0) &= \left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \ee^{\ii m (x - x_0)^2/[2\hbar(t - t_0)]} \left(\frac{\ii 2\pi\hbar \delta t}{m}\right)^{(N-1)/2} \frac{1}{\sqrt{N}} \notag \\
+&= \sqrt{\frac{m}{\ii 2\pi\hbar N\delta t}} \ee^{\ii m (x - x_0)^2/[2\hbar(t - t_0)]},
+\end{align}
+即最终结果为
+\begin{equation}
+K(x, t; x_0, t_0) = \sqrt{\frac{m}{\ii 2\pi\hbar(t - t_0)}} \exp\left[\frac{\ii m (x - x_0)^2}{2\hbar(t - t_0)}\right].
+\qquad \text{（自由粒子传播子）}
+\end{equation}
+注意，这里从路径 $x(t)$ 中减去平均路径 $\bar{x}(t)$ 而聚焦于涨落 $\delta(t)$ 的做法，与布朗桥（Brownian bridge）构造 $B(t) = W(t) - t W(1)$ [式~(17.287)] 的思想完全相同：都是通过减去（线性）平均漂移来得到一条周期路径。
+
+\section{经典极限}
+
+路径积分的一个显著优点是它为通往经典极限提供了一条清晰的途径——至少在启发式论证的层面上如此\footnote{Richard~P.~Feynman and A.~R.~Hibbs, \textit{Quantum Mechanics and Path Integrals} (McGraw--Hill, 1965), Section 2-3, p.~29.}。回到传播子表达式
+\begin{equation}
+K(x, t; x_0, t_0) = \int \mathcal{D}x\, \exp\left(\frac{\ii}{\hbar} S[x]\right),
+\end{equation}
+当 $\hbar \to 0$ 时，只要 $S[x]$ 的变分不为零，指数因子就会剧烈振荡。可以预期，这些剧烈振荡的路径会大致相互抵消，积分主要由“驻定”路径主导——在它们附近做微小变分不会改变作用量。只保留这些驻定路径的做法称为\textbf{驻相近似}（stationary-phase approximation），这等价于将路径积分限制在满足
+\begin{equation}
+\delta S[x] = 0
+\qquad \text{（驻相条件）}
+\end{equation}
+的经典路径上，而这正是导出欧拉–拉格朗日方程的变分原理。也就是说，当 $\hbar$ 与系统的作用量相比很小时，路径积分由经典路径的贡献主导。在经典尺度上哪怕稍微偏离经典路径，相位也会剧烈振荡并与邻近轨迹相消。只有当 $\hbar$ 相对作用量较大时，路径才有更大余地去“探索”经典路径周围的区域。
+
+\subsection{半经典传播子}
+
+基于这一物理图像，我们可以进一步推导半经典区域中传播子的近似形式\footnote{L.~S.~Schulman, \textit{Techniques and Applications of Path Integration} (Wiley, 1981), Chapter 13; Hagen Kleinert, \textit{Path Integrals in Quantum Mechanics, Statistics, Polymer Physics, and Financial Markets}, 5th ed. (World Scientific, 2009), Chapter 4.}。既然预期经典路径 $x_\mathrm{c}$ 起主导作用，我们考虑围绕它的小偏离 $\delta x$：
+\begin{equation}
+x(t) = x_\mathrm{c}(t) + \delta x(t).
+\end{equation}
+将作用量在经典路径附近作泛函泰勒展开至二阶，得
+\begin{equation}
+S[x] = S[x_\mathrm{c}] + \delta S[x_\mathrm{c}] + \frac{1}{2}\delta^2 S[x_\mathrm{c}] + \cdots.
+\qquad \text{（作用量的级数展开）}
+\end{equation}
+按定义 $\delta S[x_\mathrm{c}] = 0$，但这里保留一阶项以展示一般规律。
+
+让我们稍作停顿，明确此处的记号。给定作用量泛函
+\begin{equation}
+S[x(t)] = \int_{t_0}^{t} \dd t'\, L\big[x(t'), \dot{x}(t')\big],
+\end{equation}
+回顾泛函的一阶变分 $\delta S[x]$ 定义为
+\begin{equation}
+\delta S[x; \delta x] := \lim_{\epsilon \to 0} \frac{S[x + \epsilon\,\delta x] - S[x]}{\epsilon} = \left.\partial_\epsilon S[x + \epsilon\,\delta x]\right|_{\epsilon=0},
+\qquad \text{（一阶变分）}
+\end{equation}
+它类比于普通导数，只是自变量的微扰是一个函数 $\delta x(t)$。粗略地说，该变分正比于 $\delta x$，因此可用于级数展开。二阶变分则是一阶变分的变分：
+\begin{equation}
+\delta^2 S[x; \delta x] := \lim_{\epsilon \to 0} \frac{\delta S[x + \epsilon\,\delta x] - \delta S[x]}{\epsilon} = \left.\partial_\epsilon \delta S[x + \epsilon\,\delta x]\right|_{\epsilon=0} = \left.\partial_\epsilon^2 S[x + \epsilon\,\delta x]\right|_{\epsilon=0}.
+\qquad \text{（二阶变分）}
+\end{equation}
+这一定义模式显然可以无限推广到更高阶变分。
+
+随后，变分可用于定义泛函导数。就一阶变分而言，一阶泛函导数 $\delta S/\delta x$ 定义为使其与微扰 $\delta x$ 的内积等于一阶变分：
+\begin{equation}
+\left\langle \frac{\delta S}{\delta x}, \delta x \right\rangle := \int_{t_0}^{t} \dd t'\, \frac{\delta S}{\delta x(t')}\,\delta x(t') := \delta S[x; \delta x].
+\qquad \text{（一阶泛函导数）}
+\end{equation}
+类似地，二阶泛函导数通过二阶变分定义为
+\begin{equation}
+\left\langle \delta x, \frac{\delta^2 S}{\delta x^2}, \delta x \right\rangle := \int_{t_0}^{t} \dd t' \int_{t_0}^{t} \dd t''\, \delta x(t') \frac{\delta^2 S}{\delta x(t')\,\delta x(t'')}\,\delta x(t'') := \delta^2 S[x; \delta x].
+\qquad \text{（二阶泛函导数）}
+\end{equation}
+这正是多元标量函数 $S(x_j)$ 导数的自然推广：一阶导数对应梯度向量 $\partial S/\partial x_j$，二阶导数对应 Hessian 矩阵 $\partial^2 S/\partial x_j \partial x_k$。
+
+用泛函导数表示，作用量的级数展开可改写为
+\begin{equation}
+S[x] = S[x_\mathrm{c}] + \int_{t_0}^{t} \dd t' \left.\frac{\delta S}{\delta x(t')}\right|_{x=x_\mathrm{c}} \delta x(t') + \frac{1}{2} \int_{t_0}^{t} \dd t' \int_{t_0}^{t} \dd t'' \left.\frac{\delta^2 S}{\delta x(t')\,\delta x(t'')}\right|_{x=x_\mathrm{c}} \delta x(t')\,\delta x(t'') + \cdots.
+\qquad \text{（作用量的级数展开）}
+\end{equation}
+同样，$\delta S/\delta x$ 在 $x_\mathrm{c}$ 处为零，这只是离散泰勒级数的直接推广。
+
+将此展开代入路径积分，一阶项为零，而二阶项给出了关于涨落 $\delta x(t)$ 的高斯因子：
+\begin{equation}
+K_{\mathrm{sc}}(x, t; x_0, t_0) = \ee^{\ii S[x_\mathrm{c}]/\hbar} \int \mathcal{D}x\, \exp\left(\frac{\ii}{2\hbar} \int \dd t \int \dd t'\, \delta x(t) \left.\frac{\delta^2 S}{\delta x(t)\,\delta x(t')}\right|_{x=x_\mathrm{c}} \delta x(t')\right).
+\end{equation}
+为了谨慎起见，我们回到离散（时间切片）形式来计算该路径积分：
+\begin{equation}
+K_{\mathrm{sc}}(x, t; x_0, t_0) = \left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \ee^{\ii S[x_\mathrm{c}]/\hbar} \int \left(\prod_{j=1}^{N-1} \dd \delta x_j\right) \exp\left(\frac{\ii}{2\hbar} \sum_{j=1}^{N-1} \sum_{j'=1}^{N-1} \delta x_j \left.\frac{\partial^2 S}{\partial x_j \partial x_{j'}}\right|_{x=x_\mathrm{c}} \delta x_{j'}\right).
+\end{equation}
+注意指数中的求和仅从 $1$ 到 $N - 1$，因为端点 $x_0$ 和 $x_N$ 是固定的。应用多维高斯积分公式，得
+\begin{equation}
+K_{\mathrm{sc}}(x, t; x_0, t_0) = \sqrt{\frac{m}{\ii 2\pi\hbar \delta t}} \left(\frac{m}{\delta t}\right)^{(N-1)/2} \det^{-1/2}\left(\frac{\partial^2 S}{\partial x_j \partial x_{j'}}\right) \exp\left(\frac{\ii}{\hbar} S[x_\mathrm{c}]\right),
+\end{equation}
+其中行列式是对 $(N-1) \times (N-1)$ 矩阵取的。在连续语言中，我们可以用泛函行列式（functional determinant）将此结果写作
+\begin{equation}
+K_{\mathrm{sc}}(x, t; x_0, t_0) = \sqrt{\frac{m}{\ii 2\pi\hbar \delta t}}\, \det^{-1/2}\left(\frac{\delta t}{m}\frac{\delta^2 S}{\delta x^2}\right) \exp\left(\frac{\ii}{\hbar} S[x_\mathrm{c}]\right),
+\qquad \text{（半经典传播子）}
+\end{equation}
+这里的行列式可理解为由离散表达式定义。注意在推导该传播子时，我们考虑了围绕经典轨迹的最低阶量子涨落，这相当于对涨落作了高斯近似。指数因子给出了沿经典路径的量子相位，而行列式则给出了当高斯涨落的尺度在相空间中拉伸或压缩时对振幅的修正。
+
+对于作用量泛函，我们可以写出其一阶变分
+\begin{equation}
+\delta S[x; \delta x] = \int_{t_0}^{t} \dd t' \left(\frac{\partial L}{\partial x}\delta x + \frac{\partial L}{\partial \dot{x}}\delta \dot{x}\right) = \int_{t_0}^{t} \dd t' \left[\frac{\partial L}{\partial x} - \frac{\dd}{\dd t}\left(\frac{\partial L}{\partial \dot{x}}\right)\right]\delta x
+\end{equation}
+和二阶变分
+\begin{align}
+\delta^2 S[x; \delta x] &= \int_{t_0}^{t} \dd t' \left(\frac{\partial^2 L}{\partial x^2}\delta x\,\delta x + 2\frac{\partial^2 L}{\partial x \partial \dot{x}}\delta x\,\delta \dot{x} + \frac{\partial^2 L}{\partial \dot{x}^2}\delta \dot{x}\,\delta \dot{x}\right) \notag \\
+&= \int_{t_0}^{t} \dd t' \int_{t_0}^{t} \dd t''\, \delta(t' - t'') \left[\frac{\partial^2 L}{\partial x(t')\partial x(t'')}\delta x(t')\delta x(t'') + 2\frac{\partial^2 L}{\partial x(t')\partial \dot{x}(t'')}\delta x(t')\delta \dot{x}(t'') + \frac{\partial^2 L}{\partial \dot{x}(t')\partial \dot{x}(t'')}\delta \dot{x}(t')\delta \dot{x}(t'')\right],
+\end{align}
+从而得到泛函导数
+\begin{equation}
+\frac{\delta S[x]}{\delta x(t)} = \frac{\partial L}{\partial x} - \frac{\dd}{\dd t}\left(\frac{\partial L}{\partial \dot{x}}\right)
+\end{equation}
+以及
+\begin{equation}
+\frac{\delta^2 S[x]}{\delta x(t)\,\delta x(t')} = \delta(t - t')\left(\frac{\partial^2 L}{\partial x^2(t)} + 2\frac{\partial^2 L}{\partial x(t)\partial \dot{x}(t)}\frac{\dd}{\dd t'}\right) - \frac{\dd}{\dd t}\delta(t - t')\frac{\partial^2 L}{\partial \dot{x}^2(t)}\frac{\dd}{\dd t'}.
+\end{equation}
+在最后一个表达式中，所有微分算符 $\dd/\dd t$ 均作用于其右侧的所有量。
+
+对于标准粒子拉格朗日量
+\begin{equation}
+L(x, \dot{x}) = \frac{1}{2}m\dot{x}^2 - V(x),
+\end{equation}
+一阶泛函导数为
+\begin{equation}
+\frac{\delta S[x]}{\delta x(t)} = -V'(x) - m\ddot{x},
+\end{equation}
+二阶泛函导数为
+\begin{equation}
+\frac{\delta^2 S[x]}{\delta x(t)\,\delta x(t')} = -\delta(t - t') V''(x) - m\frac{\dd}{\dd t}\delta(t - t')\frac{\dd}{\dd t'}.
+\end{equation}
+此时传播子中的泛函行列式变为
+\begin{align}
+\det^{-1/2}\left(\frac{\delta t}{m}\frac{\delta^2 S}{\delta x^2}\right)
+&= \delta t^{-(N-1)/2} \det^{-1/2}\left[-\frac{\dd}{\dd t}\delta(t - t')\frac{\dd}{\dd t'} - \delta(t - t')\frac{V''(x_\mathrm{c})}{m}\right] \notag \\
+&= \delta t^{-(N-1)} \det^{-1/2}\left[-\partial_t^2 - \frac{V''(x_\mathrm{c})}{m}\right],
+\end{align}
+其中用到了 $\delta$ 函数的离散形式，即单位矩阵乘以 $\delta t^{-1}$。事实上，对于 $V(x) = 0$ 的自由粒子情形，我们已经计算过最后一个行列式。注意到二阶中心差分算符
+\begin{equation}
+\Delta_t^{(2)} \psi(t) := \frac{\psi(t + \delta t) - 2\psi(t) + \psi(t - \delta t)}{\delta t^2}
+\end{equation}
+满足 $\partial_t^2 \psi(t) = \Delta_t^{(2)} \psi(t) + O(\delta t^2)$，因此自由粒子中的矩阵 $M$ 正是算符 $-\delta t^2 \partial_t^2$ 的离散表示。回顾 $\det M = N$，可得
+\begin{equation}
+\det(-\partial_t^2) = \delta t^{-2(N-1)} N,
+\end{equation}
+这意味着我们可以用“重整化”后的行列式比值将半经典传播子写成连续记号：
+\begin{equation}
+K_{\mathrm{sc}}(x, t; x_0, t_0) = \sqrt{\frac{m}{\ii 2\pi\hbar(t - t_0)}} \sqrt{\frac{\det(-\partial_t^2)}{\det[-\partial_t^2 - V''(x_\mathrm{c})/m]}} \exp\left(\frac{\ii}{\hbar} S[x_\mathrm{c}]\right),
+\qquad \text{（半经典传播子）}
+\end{equation}
+其中用到了 $t - t_0 = N\delta t$。
+
+\subsubsection*{Gel'fand–Yaglom 方法}
+
+为了进一步计算上述泛函行列式，我们可以推广在第~20.1.5 节中计算自由粒子行列式时所用的递推方法。代替算符 $-\delta t^2 \partial_t^2$ 对应的矩阵，我们用类似的 $(N-1) \times (N-1)$ 矩阵来计算所需行列式：
+\begin{equation}
+\frac{\det[-\partial_t^2 - V''(x_\mathrm{c})/m]}{\det(-\partial_t^2)} = \frac{1}{N}\det\begin{bmatrix}
+2 - \delta t^2 \omega_{N-1}^2 & -1 & 0 & \cdots & 0 & 0 \\
+-1 & 2 - \delta t^2 \omega_{N-2}^2 & -1 & \cdots & 0 & 0 \\
+0 & -1 & 2 - \delta t^2 \omega_{N-3}^2 & \cdots & 0 & 0 \\
+\vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
+0 & 0 & 0 & \cdots & 2 - \delta t^2 \omega_2^2 & -1 \\
+0 & 0 & 0 & \cdots & -1 & 2 - \delta t^2 \omega_1^2
+\end{bmatrix},
+\end{equation}
+其中
+\begin{equation}
+\omega_j^2 := \frac{V''(x_{\mathrm{c},j})}{m} = \frac{V''[x_\mathrm{c}(t_j)]}{m}
+\end{equation}
+根据沿经典路径的势能曲率定义了一个有效的含时谐振子频率。与自由粒子情形一样，该矩阵的 $n \times n$ 阶行列式满足递推关系
+\begin{equation}
+\det_n = (2 - \delta t^2 \omega_n^2)\det_{n-1} - \det_{n-2},
+\end{equation}
+初值为
+\begin{equation}
+\det_1 = 2 - \delta t^2 \omega_1^2, \qquad \det_2 = (2 - \delta t^2 \omega_2^2)(2 - \delta t^2 \omega_1^2) - 1.
+\end{equation}
+为了将此递推化为连续形式，可将递推关系改写为
+\begin{equation}
+\frac{\det_n - 2\det_{n-1} + \det_{n-2}}{\delta t^2} + \omega_n^2 \det_{n-1} = 0.
+\end{equation}
+定义
+\begin{equation}
+D_n := \delta t\,\det_n,
+\end{equation}
+递推关系形式不变，
+\begin{equation}
+\frac{D_n - 2D_{n-1} + D_{n-2}}{\delta t^2} + \omega_n^2 D_{n-1} = 0,
+\end{equation}
+而初值条件改写为
+\begin{equation}
+D_1 = \delta t(2 - \delta t^2 \omega_1^2), \qquad \frac{D_2 - D_1}{\delta t} = (2 - \delta t^2 \omega_2^2)(2 - \delta t^2 \omega_1^2) - 3 + \delta t^2 \omega_1^2.
+\end{equation}
+在连续极限 $\delta t \to 0$ 下，$D(t)$ 满足常微分方程
+\begin{equation}
+\big[\partial_t^2 + \omega^2(t)\big] D(t) = 0, \qquad D(0) = 0, \qquad \dot{D}(0) = 1.
+\qquad \text{（行列式的连续表示）}
+\end{equation}
+此时行列式就是 $D(t)/\delta t$，其中 $t$ 为传播子的终态时刻。这种将泛函行列式转化为常微分方程求解的技巧专门适用于一维薛定谔型算符 $-\partial_x^2 + V(x)$ 的行列式，称为计算泛函行列式的 \textbf{Gel'fand–Yaglom 方法}\footnote{I.~M.~Gel'fand and A.~M.~Yaglom, ``Integration in Functional Spaces and its Applications in Quantum Physics,'' \textit{Journal of Mathematical Physics} \textbf{1}, 48 (1960); Hagen Kleinert, op. cit., Section 2.4; M.~Chaichian and A.~Demichev, \textit{Path Integrals in Physics, Volume I: Stochastic Processes in Quantum Mechanics} (Institute of Physics, 2001), p.~168.}。
+
+\subsubsection*{Van Vleck–Morette 行列式}
+
+现在我们利用 Gel'fand–Yaglom 方法建立半经典泛函行列式的简洁形式\footnote{此处主要遵循 M.~Chaichian and A.~Demichev, op. cit., Section 2.2.3；亦参见 Hagen Kleinert, op. cit., Sections 2.4.5 and 4.3.}。利用经典运动方程 $m\ddot{x}_\mathrm{c} = -V'(x_\mathrm{c})$ 并对时间求导，可得
+\begin{equation}
+\left[\partial_t^2 + \frac{V''(x_\mathrm{c})}{m}\right] \dot{x}_\mathrm{c} = 0.
+\end{equation}
+这表明 $\dot{x}_\mathrm{c}(t)$ 是上述微分方程的一个解。为强调这一点，记该解为
+\begin{equation}
+D_1(t) = \dot{x}_\mathrm{c}(t).
+\end{equation}
+由于这是一个二阶微分方程，存在两个线性无关解 $D_1$ 和 $D_2$，其 Wronskian 行列式（Wronskian determinant）
+\begin{equation}
+W := \det\begin{pmatrix} D_1 & D_2 \\ \dot{D}_1 & \dot{D}_2 \end{pmatrix} = D_1 \dot{D}_2 - D_2 \dot{D}_1
+\end{equation}
+为常数（因为 $\partial_t^2$ 的系数为常数且 $\partial_t$ 的系数为零）。两边同除以 $D_1^2$，
+\begin{equation}
+\frac{\dot{D}_2}{D_1} - \frac{D_2}{D_1^2}\dot{D}_1 = \frac{W}{D_1^2},
+\end{equation}
+注意到左边正是 $D_2/D_1$ 的导数，两边积分得
+\begin{equation}
+\frac{D_2(t)}{D_1(t)} - \frac{D_2(t_0)}{D_1(t_0)} = \int_{t_0}^{t} \dd t'\, \frac{W}{D_1^2(t')},
+\end{equation}
+整理即得
+\begin{equation}
+D_2(t) = \frac{D_2(t_0)}{D_1(t_0)}D_1(t) + W D_1(t) \int_{t_0}^{t} \dd t'\, \frac{1}{D_1^2(t')}.
+\end{equation}
+通解 $D(t)$ 可写成线性叠加 $c_1 D_1 + c_2 D_2$，即
+\begin{equation}
+D(t) = c_1 \dot{x}_\mathrm{c}(t) + c_2 \dot{x}_\mathrm{c}(t) \int_{t_0}^{t} \dd t'\, \frac{1}{\dot{x}_\mathrm{c}^2(t')},
+\end{equation}
+其中已将部分依赖于 $t_0$ 的常数吸收到系数中。由初始条件 $D(t_0) = 0$ 得 $c_1 = 0$，由 $\dot{D}(t_0) = 1$ 得 $c_2 = \dot{x}_\mathrm{c}(t_0)$。因此，代表泛函行列式的解为
+\begin{equation}
+D(t) = \dot{x}_\mathrm{c}(t)\dot{x}_\mathrm{c}(t_0) \int_{t_0}^{t} \dd t'\, \frac{1}{\dot{x}_\mathrm{c}^2(t')}.
+\end{equation}
+
+接下来我们将上式化为更简单的形式。首先，一维经典粒子由于能量守恒
+\begin{equation}
+E = \frac{1}{2}m\dot{x}_\mathrm{c}^2 + V(x_\mathrm{c}) = \frac{p_\mathrm{c}^2}{2m} + V(x_\mathrm{c}),
+\end{equation}
+总可以通过积分求出 $t(x)$：
+\begin{equation}
+t - t_0 = \int_{x_0}^{x} \dd x'\, \frac{m}{\sqrt{2m[E - V(x')]}} = \int_{x_0}^{x} \dd x'\, \frac{m}{p(x')}.
+\end{equation}
+对 $E$ 求偏导得
+\begin{equation}
+\frac{\partial t}{\partial E} = -\int_{x_0}^{x} \dd x'\, \frac{m^2}{\{2m[E - V(x')]\}^{3/2}} = -\int_{x_0}^{x} \dd x'\, \frac{m^2}{p^3(x')}.
+\end{equation}
+利用此结果化简积分：
+\begin{equation}
+\int_{t_0}^{t} \dd t'\, \frac{1}{\dot{x}_\mathrm{c}^2(t')} = m^2 \int_{t_0}^{t} \dd t'\, \frac{1}{p_\mathrm{c}^2(t')} = m^3 \int_{t_0}^{t} \frac{\dot{x}_\mathrm{c}\,\dd t'}{p_\mathrm{c}^3(t')} = m^3 \int_{x_0}^{x} \frac{\dd x_\mathrm{c}}{p_\mathrm{c}^3(x_\mathrm{c})} = -m\frac{\partial t}{\partial E}.
+\end{equation}
+下面计算 $\partial E/\partial t$。从相空间作用量出发，
+\begin{equation}
+S[x_\mathrm{c}] = \int_{t_0}^{t} \dd t' \big[p_\mathrm{c}(t')\dot{x}_\mathrm{c}(t') - H(x_\mathrm{c}, p_\mathrm{c})\big] = \int_{x_0}^{x} \dd x_\mathrm{c}\, p_\mathrm{c}(x_\mathrm{c}) - (t - t_0)E.
+\end{equation}
+对终点 $x$ 求偏导，
+\begin{equation}
+\frac{\partial S[x_\mathrm{c}]}{\partial x} = p_\mathrm{c}(x) + \int_{x_0}^{x} \dd x_\mathrm{c}\, \frac{\partial p_\mathrm{c}}{\partial x} - (t - t_0)\frac{\partial E}{\partial x} = p_\mathrm{c}(x) + \left[\int_{x_0}^{x} \dd x_\mathrm{c}\, \frac{\partial p_\mathrm{c}}{\partial E} - (t - t_0)\right]\frac{\partial E}{\partial x},
+\end{equation}
+其中将 $\partial E/\partial x$ 提到了积分号外，因为 $E$ 仅依赖于边界条件（如 $x_0, \dot{x}_0$ 或 $x_0, x$）。由于
+\begin{equation}
+\frac{\partial p_\mathrm{c}}{\partial E} = \left(\frac{\partial E}{\partial p_\mathrm{c}}\right)^{-1} = \left(\frac{p_\mathrm{c}}{m}\right)^{-1} = \frac{1}{\dot{x}_\mathrm{c}},
+\end{equation}
+上式第二项恰好为零，故
+\begin{equation}
+\frac{\partial S[x_\mathrm{c}]}{\partial x} = p_\mathrm{c}(x).
+\end{equation}
+再对初值坐标 $x_0$ 求偏导，
+\begin{equation}
+\frac{\partial^2 S[x_\mathrm{c}]}{\partial x_0 \partial x} = \frac{\partial p_\mathrm{c}(x)}{\partial x_0} = \frac{\partial}{\partial x_0}\sqrt{2m[E - V(x)]} = \frac{m}{p_\mathrm{c}(x)}\frac{\partial E}{\partial x_0}.
+\end{equation}
+类似地，对 $S[x_\mathrm{c}]$ 关于 $x_0$ 求偏导得 $\partial S[x_\mathrm{c}]/\partial x_0 = -p_\mathrm{c}(x_0)$，而对 $t$ 求偏导有 $\partial S[x_\mathrm{c}]/\partial t = -E$，因此
+\begin{equation}
+\frac{\partial E}{\partial x_0} = -\frac{\partial^2 S[x_\mathrm{c}]}{\partial t \partial x_0} = \frac{\partial p_\mathrm{c}(x_0)}{\partial t} = \frac{\partial p_\mathrm{c}(x_0)}{\partial E}\frac{\partial E}{\partial t} = \frac{m}{p_\mathrm{c}(x_0)}\frac{\partial E}{\partial t}.
+\end{equation}
+代入上式得
+\begin{equation}
+\frac{\partial^2 S[x_\mathrm{c}]}{\partial x_0 \partial x} = \frac{m^2}{p_\mathrm{c}(x_0)p_\mathrm{c}(x)}\frac{\partial E}{\partial t},
+\end{equation}
+解出 $\partial E/\partial t$：
+\begin{equation}
+\frac{\partial E}{\partial t} = \dot{x}_\mathrm{c}(x_0)\dot{x}_\mathrm{c}(x)\frac{\partial^2 S[x_\mathrm{c}]}{\partial x_0 \partial x}.
+\end{equation}
+由此得到
+\begin{equation}
+\int_{t_0}^{t} \dd t'\, \frac{1}{\dot{x}_\mathrm{c}^2(t')} = -m\left[\dot{x}_\mathrm{c}(x_0)\dot{x}_\mathrm{c}(x)\frac{\partial^2 S[x_\mathrm{c}]}{\partial x_0 \partial x}\right]^{-1},
+\end{equation}
+于是行列式解 $D(t)$ 最终化为
+\begin{equation}
+D(t) = -m\left(\frac{\partial^2 S[x_\mathrm{c}]}{\partial x_0 \partial x}\right)^{-1}.
+\end{equation}
+原所需的行列式比值随之变为
+\begin{equation}
+\frac{\det[-\partial_t^2 - V''(x_\mathrm{c})/m]}{\det(-\partial_t^2)} = \frac{1}{N\delta t} D(t) = \frac{m}{t - t_0}\left(-\frac{\partial^2 S[x_\mathrm{c}]}{\partial x_0 \partial x}\right)^{-1}.
+\end{equation}
+至此，半经典传播子终于化简为
+\begin{equation}
+K_{\mathrm{sc}}(x, t; x_0, t_0) = \frac{1}{\sqrt{2\pi\ii\hbar}} \sqrt{-\frac{\partial^2 S[x_\mathrm{c}]}{\partial x_0 \partial x}} \exp\left(\frac{\ii}{\hbar} S[x_\mathrm{c}]\right),
+\qquad \text{（半经典传播子）}
+\end{equation}
+可见泛函行列式归约为了经典作用量关于传播子端点的二阶偏导数。
+
+更一般地，在多维情形中，该结果推广为
+\begin{equation}
+K_{\mathrm{sc}}(x, t; x_0, t_0) = \frac{1}{(2\pi\ii\hbar)^{d/2}} \det^{1/2}\left(-\frac{\partial^2 S[x_\mathrm{c}]}{\partial x_0 \partial x}\right) \exp\left(\frac{\ii}{\hbar} S[x_\mathrm{c}]\right).
+\qquad \text{（半经典传播子）}
+\end{equation}
+其中的行列式
+\begin{equation}
+\det\left(-\frac{\partial^2 S[x_\mathrm{c}]}{\partial x_0 \partial x}\right) = \det\left(-\frac{\partial p_0}{\partial x}\right) = \det\left(-\frac{\partial p}{\partial x_0}\right)
+\qquad \text{（Van Vleck–Morette 行列式）}
+\end{equation}
+称为 \textbf{Van Vleck–Morette 行列式}\footnote{该行列式最早由 J.~H.~Van Vleck 在半经典背景下引入：\textit{Proceedings of the National Academy of Sciences} \textbf{14}, 178 (1928)；后由 C.~DeWitt-Morette 引入路径积分中：\textit{Physical Review} \textbf{81}, 848 (1951)。亦参见 Bryce DeWitt, \textit{The Global Approach to Quantum Field Theory}, vol.~1 (Oxford, 2003), Chapter 14.}。该行列式具有如下物理解释：在路径积分的变分精神下，经典轨迹 $x_\mathrm{c}$ 由其端点 $x_0$ 和 $x$ 确定；而另一种等价的刻画方式是给出初值条件 $(x_0, p_0)$ 或终值条件 $(x, p)$。Van Vleck–Morette 行列式正是端点刻画与初/终值刻画之间坐标变换的雅可比行列式。由于经典轨道附近一小束轨迹的相空间面积沿路径守恒，该行列式大致将这一相空间面积映射到位置空间，刻画经典轨迹局部汇聚或发散对振幅的影响。打个光学比方，这就像用高斯光束代替几何光线来追踪光学系统：光束的汇聚或发散会直接改变束心强度。
+
+此处我们略过了泛函行列式为零、从而导致 Van Vleck–Morette 行列式发散的情形。这对应于经典轨迹中焦散（caustics）的形成，需要更细致的处理\footnote{M.~V.~Berry and K.~E.~Mount, ``Semiclassical approximations in wave mechanics,'' \textit{Reports on Progress in Physics} \textbf{35}, 315 (1972).}。
+
+\subsection{例：谐振子的半经典传播子}
+
+作为半经典传播子的一个例子，我们来显式计算频率为 $\omega$ 的谐振子的传播子。注意，对于谐振子，半经典传播子实际上是\textbf{精确}的，因为它基于作用量展开至二阶导数的截断，而谐振子的拉格朗日量是二次的，更高阶导数恒为零。
+
+\subsubsection*{经典作用量}
+
+从经典作用量出发，
+\begin{equation}
+S[x_\mathrm{c}] = \int_{t_0}^{t} \dd t' \left(\frac{m\dot{x}^2}{2} - \frac{m\omega^2 x^2}{2}\right),
+\end{equation}
+对第一项分部积分得
+\begin{equation}
+S[x_\mathrm{c}] = \left.\frac{m x \dot{x}}{2}\right|_{t_0}^{t} - \frac{m}{2}\int_{t_0}^{t} \dd t'\, x(\ddot{x} + \omega^2 x).
+\end{equation}
+被积函数中的第二因子在经典运动方程下为零，因此只剩下边界项：
+\begin{equation}
+S[x_\mathrm{c}] = \left.\frac{m}{2} x \dot{x}\right|_{t_0}^{t}.
+\end{equation}
+代入经典轨迹
+\begin{equation}
+x_\mathrm{c}(t) = x_0 \cos\omega(t - t_0) + \frac{\dot{x}_0}{\omega}\sin\omega(t - t_0),
+\end{equation}
+计算作用量得
+\begin{align}
+S[x_\mathrm{c}] &= \frac{m}{2}\left\{x_0\dot{x}_0\big[\cos^2\omega(t - t_0) - \sin^2\omega(t - t_0)\big] + \left(\frac{\dot{x}_0^2}{\omega} - \omega x_0^2\right)\cos\omega(t - t_0)\sin\omega(t - t_0)\right\} - \frac{m}{2}x_0\dot{x}_0 \notag \\
+&= \frac{m}{2}\left[\left(\frac{\dot{x}_0^2}{\omega} - \omega x_0^2\right)\cos\omega(t - t_0)\sin\omega(t - t_0) - 2x_0\dot{x}_0\sin^2\omega(t - t_0)\right].
+\end{align}
+由经典轨迹在终点 $(x, t)$ 处解出初速度
+\begin{equation}
+\dot{x}_0 = \frac{\omega[x - x_0\cos\omega(t - t_0)]}{\sin\omega(t - t_0)},
+\end{equation}
+消去 $\dot{x}_0$ 并经简单代数化简后，得到仅用时间间隔与端点坐标 $x_0 = x_\mathrm{c}(t_0)$、$x = x_\mathrm{c}(t)$ 表示的经典作用量：
+\begin{equation}
+S[x_\mathrm{c}] = \frac{m\omega}{2\sin\omega(t - t_0)}\Big[(x_0^2 + x^2)\cos\omega(t - t_0) - 2x_0 x\Big].
+\qquad \text{（谐振子作用量）}
+\end{equation}
+
+\subsubsection*{行列式}
+
+对上述作用量求偏导，直接得到谐振子的 Van Vleck–Morette 行列式：
+\begin{equation}
+\frac{\partial^2 S[x_\mathrm{c}]}{\partial x_0 \partial x} = -\frac{m\omega}{\sin\omega(t - t_0)}.
+\qquad \text{（谐振子的 Van Vleck–Morette 行列式）}
+\end{equation}
+将各部分组装进半经典传播子公式，得
+\begin{equation}
+K(x, t; x_0, t_0) = \sqrt{\frac{m\omega}{2\pi\ii\hbar\sin\omega(t - t_0)}} \exp\left\{\frac{\ii m\omega}{2\hbar\sin\omega(t - t_0)}\Big[(x_0^2 + x^2)\cos\omega(t - t_0) - 2x_0 x\Big]\right\}.
+\qquad \text{（谐振子传播子）}
+\end{equation}
+再次强调，虽然我们是从半经典近似出发的，但该式与精确量子传播子完全一致。高阶量子修正正比于作用量的三阶及以上泛函导数，而谐振子拉格朗日量最高只到二次。此外，令 $\omega \to 0$ 即可验证它正确退化为自由粒子传播子——当时我们也正是借用经典（直线）路径来简化计算的。
+
+\section{量子统计力学中的蒙特卡罗方法}
+
+量子力学路径积分表述与统计力学之间存在美妙的联系\footnote{Richard~P.~Feynman and A.~R.~Hibbs, \textit{Quantum Mechanics and Path Integrals} (McGraw--Hill, 1965), Chapter 10.}，本节我们将对此加以回顾。这一联系源于配分函数（partition function）的定义：
+\begin{equation}
+Z := \Tr\left(\ee^{-\beta H}\right),
+\qquad \text{（配分函数）}
+\end{equation}
+其中 $\beta := 1/(k_\mathrm{B} T)$，$T$ 为温度，$k_\mathrm{B}$ 为玻尔兹曼常数。将其与传播子表达式
+\begin{equation}
+K(\beta, t; \alpha, t_0) = \bra{\beta} \ee^{-\ii H(x, p)(t - t_0)/\hbar} \ket{\alpha}
+\end{equation}
+相比较。特别地，取初态与终态相同，并选取虚时间 $t_0 = 0$ 与 $t = -\ii\hbar\beta$，可得
+\begin{equation}
+K(\alpha, -\ii\hbar\beta; \alpha, 0) = \bra{\alpha} \ee^{-\beta H} \ket{\alpha}.
+\end{equation}
+这种虚时间替换称为传播子的 \textbf{Wick 转动}（Wick rotation）。对所有态 $\ket{\alpha}$ 求和即给出配分函数所需的迹，因此我们识别出
+\begin{equation}
+Z = \sum_\alpha K(\alpha, -\ii\hbar\beta; \alpha, 0),
+\qquad \text{（作为配分函数的虚时间传播子）}
+\end{equation}
+在位置表象中则写作
+\begin{equation}
+Z = \int \dd x\, K(x, -\ii\hbar\beta; x, 0) = \int \dd x\, \langle x, -\ii\hbar\beta | x, 0 \rangle.
+\qquad \text{（作为配分函数的虚时间传播子）}
+\end{equation}
+特别地，对路径积分传播子作同样替换，可得
+\begin{equation}
+Z = \int \dd x \int \mathcal{D}x\, \left.\exp\left[\frac{\ii}{\hbar} \int_0^t \dd t'\, L(x, \dot{x})\right]\right|_{t \to -\ii\hbar\beta}.
+\qquad \text{（作为路径积分的配分函数）}
+\end{equation}
+我们可以按如下方式将 $\dd x$ 积分吸收到路径积分中。回顾在路径积分测度中，积分变量为中间坐标 $x_1, \dots, x_{N-1}$，而初末坐标为 $x_0$ 与 $x \equiv x_N$。对于配分函数的扩散积分，我们需要令两端点重合：
+\begin{equation}
+x = x_0 = x_N,
+\end{equation}
+这正是最后一个积分 $\dd x$ 所作用的变量。另一种等价的做法（其原因稍后即明）是保留对 $x$ 的积分并称之为对 $x_0$ 的积分，同时引入对 $x_N$ 的积分，并在被积函数中插入 $\delta(x_N - x_0)$ 以强制 $x_N = x_0$。于是可以写作
+\begin{equation}
+Z = \int \tilde{\mathcal{D}}x\, \delta[x(\hbar\beta) - x_0] \left.\exp\left[\frac{\ii}{\hbar} \int_0^t \dd t'\, L(x, \dot{x})\right]\right|_{t \to -\ii\hbar\beta},
+\qquad \text{（作为路径积分的配分函数）}
+\end{equation}
+其中修正后的周期路径积分测度定义为
+\begin{equation}
+\tilde{\mathcal{D}}x := \left(\frac{m}{2\pi\hbar^2 \delta\beta}\right)^{N/2} \prod_{j=0}^{N} \dd x_j,
+\qquad \text{（周期路径的泛函积分微元）}
+\end{equation}
+且在连续极限下终点 $x_N \equiv x(t) \to x(\hbar\beta)$。
+
+为理解这一切的物理含义，注意到标准哈密顿量对应的薛定谔方程
+\begin{equation}
+\ii\hbar \partial_t \psi = -\frac{\hbar^2}{2m}\partial_x^2 \psi + V(x)\psi
+\end{equation}
+在同样的虚时间替换下变为
+\begin{equation}
+\partial_\beta \psi = \frac{\hbar^2}{2m}\partial_x^2 \psi - V(x)\psi,
+\qquad \text{（虚时间中的扩散方程）}
+\end{equation}
+这是一个关于虚时间 $\beta$ 的扩散方程，其中 $V(x)$ 充当阻尼项（类似于热传导方程中随空间变化的冷却项）。因此，我们预期配分函数路径积分中的轨迹对应于整体上满足上述扩散方程的扩散路径。我们将在下一小节进一步展开这一观念，而这也正是我们在随机微积分中已推导过的 Feynman–Kac 公式 [式~(17.447) 和~(17.448)] 的核心内容。
+
+\subsection{作为系综平均的路径积分}
+
+现在我们更详细地探讨扩散路径积分中的轨迹。将拉格朗日量显式代入配分函数路径积分中，有
+\begin{align}
+Z &= \int \tilde{\mathcal{D}}x\, \delta[x(\hbar\beta) - x_0] \left.\exp\left[\frac{\ii}{\hbar} \int_0^t \dd t' \left(\frac{1}{2}m\dot{x}^2 - V(x)\right)\right]\right|_{t \to -\ii\hbar\beta} \notag \\
+&= \int \tilde{\mathcal{D}}x\, \delta[x(\hbar\beta) - x_0] \exp\left[-\frac{1}{\hbar} \int_0^{\hbar\beta} \dd \tilde{\beta} \left(\frac{m}{2}(\partial_{\tilde{\beta}} x)^2 + V(x)\right)\right],
+\end{align}
+其中 $\tilde{\beta} := \hbar\beta$。接下来的思路是将指数中的两项分开，分别赋予不同的物理解释。
+
+假设 $f(x)$ 是一个归一化的非负分布：
+\begin{equation}
+\int \dd x\, f(x) = 1.
+\end{equation}
+那么任何包含 $f(x)$ 与另一函数乘积的积分都可以写成平均值：
+\begin{equation}
+\int \dd x\, f(x) g(x) = \langle\langle g(x) \rangle\rangle_{f(x)},
+\end{equation}
+其中期望值表示按“概率”分布 $f(x)$ 抽样的系综平均。将此应用于配分函数路径积分，
+\begin{equation}
+Z = \int \tilde{\mathcal{D}}x\, \delta[x(\hbar\beta) - x_0] \exp\left[-\frac{m}{2\hbar}\int_0^{\hbar\beta} \dd \tilde{\beta}\, (\partial_{\tilde{\beta}} x)^2\right] \exp\left[-\frac{1}{\hbar}\int_0^{\hbar\beta} \dd \tilde{\beta}\, V(x)\right],
+\end{equation}
+经适当归一化后，第一个指数因子（动能因子）将扮演概率测度 $f[x]$ 的角色。
+
+通过引入归一化常数 $\eta$ 使概率测度归一化：
+\begin{equation}
+\int \tilde{\mathcal{D}}'x\, f[x(t)] = \frac{1}{\eta} \int \tilde{\mathcal{D}}'x\, \exp\left[-\frac{m}{2\hbar}\int_0^{\hbar\beta} \dd \tilde{\beta}\, (\partial_{\tilde{\beta}} x)^2\right] = 1,
+\end{equation}
+其中 $\tilde{\mathcal{D}}'x$ 与 $\tilde{\mathcal{D}}x$ 相同，但省去了对终点 $x(\hbar\beta)$（即 $x_N$）的积分，因为该积分已由 $\delta$ 函数处理。写成离散形式，
+\begin{equation}
+\eta = \int \tilde{\mathcal{D}}'x\, \exp\left[-\frac{m}{2\hbar}\int_0^{\hbar\beta} \dd \tilde{\beta}\, (\partial_{\tilde{\beta}} x)^2\right] = \left(\frac{m}{2\pi\hbar^2 \delta\beta}\right)^{N/2} \int \prod_{j=0}^{N-1} \dd x_j\, \exp\left[-\frac{m}{2\hbar^2 \delta\beta}(x_{j+1} - x_j)^2\right],
+\end{equation}
+其中 $\delta\beta = \beta/N$。先计算 $x_0$ 积分，这是一个标准高斯积分：
+\begin{equation}
+\int \dd x_0\, \exp\left[-\frac{m}{2\hbar^2 \delta\beta}(x_1 - x_0)^2\right] = \sqrt{\frac{2\pi\hbar^2 \delta\beta}{m}}.
+\end{equation}
+迭代执行同样的步骤共 $N$ 次，得到
+\begin{equation}
+\eta = \left(\frac{m}{2\pi\hbar^2 \delta\beta}\right)^{N/2} \left(\frac{2\pi\hbar^2 \delta\beta}{m}\right)^{N/2} = 1,
+\end{equation}
+可见由于保留了动量积分因子，该积分本身已经是归一化的。于是配分函数化为系综平均形式：
+\begin{equation}
+Z = \int \dd x_0\, \left\langle\left\langle \delta[x(\hbar\beta) - x_0] \exp\left[-\frac{1}{\hbar}\int_0^{\hbar\beta} \dd \tilde{\beta}\, V(x)\right] \right\rangle\right\rangle,
+\end{equation}
+其中通过 $\delta$ 函数将剩余的 $x_N$ 积分转为了对 $x_0$ 的积分，双尖括号表示对按概率泛函 $f[x]$ 抽样的路径 $x(\tilde{\beta})$ 取系综平均。
+
+我们来解释这一结果的物理意义。定义系综平均的概率泛函 $f[x]$ 在有限维表示中是如下高斯因子的乘积：
+\begin{equation}
+\exp\left[-\frac{m}{2\hbar^2 \delta\beta}(x_{j+1} - x_j)^2\right].
+\end{equation}
+这是相邻两点 $x_{j+1}$ 与 $x_j$ 间距的高斯概率密度，表明只有当 $|x_{j+1} - x_j|$ 小于或约为标准差 $\sqrt{\hbar^2 \delta\beta/m}$ 时才具有显著概率。因此在 $N \to \infty$ 极限下，点列 $x_j$ 定义了一条由方差为 $\hbar^2 \delta\beta/m$ 的随机高斯步长构成的连续路径——这正是 Wiener 过程（或布朗运动）。标准 Wiener 路径 $W(t)$ 在时间间隔 $\dd t$ 内步长的方差为 $\dd t$，因此我们可以将 $x(\tilde{\beta})$ 识别为经过缩放和平移的 Wiener 过程：
+\begin{equation}
+x(\tilde{\beta}) = x_0 + \sqrt{\frac{\hbar}{m}}\, W(\tilde{\beta}),
+\end{equation}
+因为 $\dd W(\tilde{\beta})$ 的均方根为 $\sqrt{\hbar\delta\beta}$。此外，期望值中的 $\delta$ 函数将路径终点 $x(\hbar\beta)$ 钉扎在起点 $x_0$ 处，这正是在“时间”$\hbar\beta$ 处被钉回初始位置的布朗桥。我们在式~(17.561) 中已推导出将 $\delta$ 函数转化为布朗桥的公式：
+\begin{equation}
+\big\langle\big\langle \delta[W(T)] F[W(t)] \big\rangle\big\rangle = \frac{1}{\sqrt{2\pi T}} \big\langle\big\langle F[B_T(t)] \big\rangle\big\rangle,
+\end{equation}
+其中 $F$ 为任意泛函，$B_T(t)$ 为在 $t = T$ 处钉扎（$B_T(T) = 0$）的布朗桥。将其应用于 $x(\tilde{\beta})$（考虑到缩放因子 $\sqrt{\hbar/m}$），配分函数化为
+\begin{equation}
+Z = \sqrt{\frac{m}{2\pi\hbar^2 \beta}} \int \dd x_0\, \left\langle\left\langle \exp\left[-\frac{1}{\hbar}\int_0^{\hbar\beta} \dd \tilde{\beta}\, V(x)\right] \right\rangle\right\rangle_{x(\tilde{\beta}) = x_0 + \sqrt{\hbar/m}\, B_{\hbar\beta}(\tilde{\beta})},
+\qquad \text{（作为布朗桥系综平均的配分函数）}
+\end{equation}
+其中系综平均是对从 $x_0$ 出发并回到 $x_0$ 的 Wiener 闭合回路（布朗桥）进行的，并对所有可能的 $x_0$ 积分。由于布朗桥在 $\tilde{\beta}$ 上以 $\hbar\beta$ 为周期，我们也可将“虚时间”$\tilde{\beta}$ 本身视作周期为 $\hbar\beta$ 的紧致时间维度。
+
+\subsubsection*{周期路径的另一种归一化方法}
+
+考察配分函数路径积分归一化的其他方法颇具启发性。除了第~20.1.5 节的矩阵高斯积分行列式方法外，另一种方法是直接相对于自由粒子配分函数 $Z_0$（即令 $V = 0$）进行归一化：
+\begin{equation}
+Z_0 = \int \tilde{\mathcal{D}}x\, \delta[x(\hbar\beta) - x_0] \exp\left[-\frac{m}{2\hbar}\int_0^{\hbar\beta} \dd \tilde{\beta}\, (\partial_{\tilde{\beta}} x)^2\right] = \int \tilde{\mathcal{D}}'x\, \exp\left[-\frac{m}{2\hbar}\int_0^{\hbar\beta} \dd \tilde{\beta}\, (\partial_{\tilde{\beta}} x)^2\right].
+\end{equation}
+回到原配分函数定义并在动量空间求迹，
+\begin{equation}
+Z_0 = \int \dd x\, \bra{x} \exp\left(-\frac{\beta p^2}{2m}\right) \ket{x} = \frac{1}{2\pi\hbar} \int \dd x \int \dd p\, \exp\left(-\frac{\beta p^2}{2m}\right) = \sqrt{\frac{m}{2\pi\hbar^2 \beta}} \int \dd x.
+\end{equation}
+剩余的位置积分是一个发散的体积因子，这说明我们应当相对于自由配分函数密度
+\begin{equation}
+Z_0(x) = \sqrt{\frac{m}{2\pi\hbar^2 \beta}}
+\end{equation}
+进行归一化。将 $1/Z_0(x)$ 归入概率泛函 $f[x]$，在系综平均外留下因子 $Z_0(x)$，同样得到
+\begin{equation}
+Z = \sqrt{\frac{m}{2\pi\hbar^2 \beta}} \int \dd x_0\, \left\langle\left\langle \exp\left[-\frac{1}{\hbar}\int_0^{\hbar\beta} \dd \tilde{\beta}\, V(x)\right] \right\rangle\right\rangle_{x(\hbar\beta)=x_0},
+\qquad \text{（通过另一种归一化得到的系综平均）}
+\end{equation}
+这与前面的结果完全一致，一次性完成了系综平均归一化与闭合回路 $\delta$ 函数的处理。
+
+\subsubsection*{周期路径的第三种归一化方法}
+
+最后，我们展示如何直接通过迭代高斯卷积显式计算含闭合 $\delta$ 函数的自由配分函数密度 $Z_0(x)$。在离散形式下，
+\begin{equation}
+Z_0(x) = \left(\frac{m}{2\pi\hbar^2 \delta\beta}\right)^{N/2} \int \prod_{j=0}^{N-1} \dd x_j\, \delta(x_N - x_0) \exp\left[-\frac{m}{2\hbar^2 \delta\beta}(x_{j+1} - x_j)^2\right].
+\end{equation}
+先积去 $x_0$ 以消去 $\delta$ 函数，得到
+\begin{equation}
+Z_0(x) = \left(\frac{m}{2\pi\hbar^2 \delta\beta}\right)^{N/2} \int \left\{\prod_{j=1}^{N-1} \dd x_j\, \exp\left[-\frac{m}{2\hbar^2 \delta\beta}(x_{j+1} - x_j)^2\right]\right\} \exp\left[-\frac{m}{2\hbar^2 \delta\beta}(x_1 - x_N)^2\right].
+\end{equation}
+对 $x_1$ 积分时利用配方恒等式 $(x_2 - x_1)^2 + (x_1 - x_N)^2 = 2[x_1 - (x_2 + x_N)/2]^2 + (x_2 - x_N)^2/2$，一般地对第 $j$ 步有
+\begin{equation}
+(x_{j+1} - x_j)^2 + \frac{(x_j - x_N)^2}{j} = \frac{j+1}{j}\left[x_j - \frac{j}{j+1}\left(x_{j+1} + \frac{x_N}{j}\right)\right]^2 + \frac{(x_{j+1} - x_N)^2}{j+1}.
+\end{equation}
+因此第 $j$ 个积分贡献因子 $\sqrt{j\,2\pi\hbar^2 \delta\beta/[(j+1)m]}$，并将外部指数的宗量从 $(x_j - x_N)^2/j$ 变为 $(x_{j+1} - x_N)^2/(j+1)$。完成全部 $N - 1$ 次积分后，指数因子全部消去，剩下
+\begin{equation}
+Z_0(x) = \left(\frac{m}{2\pi\hbar^2 \delta\beta}\right)^{N/2} \left(\frac{2\pi\hbar^2 \delta\beta}{m}\right)^{(N-1)/2} \prod_{j=1}^{N-1} \sqrt{\frac{j}{j+1}} = \sqrt{\frac{m}{2\pi\hbar^2 N\delta\beta}} = \sqrt{\frac{m}{2\pi\hbar^2 \beta}}.
+\end{equation}
+这再次给出完全相同的结果，实质上是用配方法重现了第~17.7.1 节的布朗桥构造。
+
+\subsection{Feynman–Kac 公式}
+
+我们在第~17.11 节中用 Itô 微积分推导过的 Feynman–Kac 公式，是扩散路径积分的等价表述。具体而言，扩散方程 [式~(17.447)]
+\begin{equation}
+\partial_t f = \frac{1}{2}\partial_x^2 f - V(x, t) f
+\end{equation}
+的解为 [式~(17.448)]
+\begin{equation}
+f(x, t) = \left\langle\left\langle f_0[x + W(t)] \exp\left(-\int_0^t \dd t'\, V[x + W(t'), t - t']\right) \right\rangle\right\rangle.
+\end{equation}
+为证明其与本节表述的等价性，将虚时间扩散方程改写为无量纲化的变量 $\tilde{\beta} = \hbar\beta$ 和 $\tilde{x} = \sqrt{m/\hbar}\,x$：
+\begin{equation}
+\partial_{\tilde{\beta}} \psi = \frac{1}{2}\partial_{\tilde{x}}^2 \psi - \frac{V\big(\tilde{x}\sqrt{\hbar/m}\big)}{\hbar}\psi.
+\end{equation}
+取初值 $f_0(\tilde{x}) = \delta(\tilde{x} - \tilde{x}_0)$，由 Feynman–Kac 公式得扩散传播子：
+\begin{equation}
+f(\tilde{x}, \hbar\beta) = \left\langle\left\langle \delta[\tilde{x} - \tilde{x}_0 + W(\hbar\beta)] \exp\left(-\frac{1}{\hbar}\int_0^{\hbar\beta} \dd \tilde{\beta}\, V\Big[\sqrt{\hbar/m}\,\tilde{x}_0 + \sqrt{\hbar/m}\,W(\tilde{\beta})\Big]\right) \right\rangle\right\rangle.
+\end{equation}
+令终点与起点重合 $\tilde{x} = \tilde{x}_0$ 并对 $\tilde{x}_0$ 积分，即得配分函数：
+\begin{align}
+Z &= \int \dd \tilde{x}_0\, f(\tilde{x}_0, \hbar\beta) = \frac{1}{\sqrt{2\pi\hbar\beta}} \int \dd \tilde{x}_0\, \left\langle\left\langle \exp\left(-\frac{1}{\hbar}\int_0^{\hbar\beta} \dd \tilde{\beta}\, V\Big[\sqrt{\hbar/m}\,\tilde{x}_0 + \sqrt{\hbar/m}\,B_{\hbar\beta}(\tilde{\beta})\Big]\right) \right\rangle\right\rangle \notag \\
+&= \sqrt{\frac{m}{2\pi\hbar^2 \beta}} \int \dd x_0\, \left\langle\left\langle \exp\left(-\frac{1}{\hbar}\int_0^{\hbar\beta} \dd \tilde{\beta}\, V\Big[x_0 + \sqrt{\hbar/m}\,B_{\hbar\beta}(\tilde{\beta})\Big]\right) \right\rangle\right\rangle,
+\end{align}
+这与前文虚时间传播子给出的配分函数完全一致，且 Feynman–Kac 公式还自然适用于含时势能。
+
+\subsection{热密度矩阵}
+
+回顾正则配分函数按系统能级 $E_n$ 的定义为
+\begin{equation}
+Z := \sum_n \ee^{-\beta E_n},
+\end{equation}
+它给出了正则系综中占据态 $n$ 的玻尔兹曼概率的归一化因子：
+\begin{equation}
+P(n) = \frac{\ee^{-\beta E_n}}{Z},
+\end{equation}
+热平均能量等物理量可通过对 $Z$ 求导得到：
+\begin{equation}
+-\partial_\beta \log Z = -\frac{\partial_\beta Z}{Z} = \sum_n E_n \frac{\ee^{-\beta E_n}}{Z} = \sum_n E_n P(n) = \langle E \rangle.
+\end{equation}
+在热平衡状态下，系统的量子态由\textbf{热密度算符}（thermal density operator）描述：
+\begin{equation}
+\rho = \sum_n P(n)\ket{n}\bra{n} = \frac{1}{Z}\sum_n \ee^{-\beta H}\ket{n}\bra{n} = \frac{\ee^{-\beta H}}{Z}.
+\qquad \text{（热密度算符）}
+\end{equation}
+在位置表象中，热密度矩阵为
+\begin{equation}
+\bra{x}\rho\ket{x'} = \frac{\bra{x}\ee^{-\beta H}\ket{x'}}{Z}.
+\qquad \text{（热密度算符）}
+\end{equation}
+对照 Wick 转动后的传播子，立即可见
+\begin{equation}
+\rho(x, x') Z = K(x, -\ii\hbar\beta; x', 0),
+\qquad \text{（作为热密度矩阵的虚时间传播子）}
+\end{equation}
+即虚时间传播子在相差因子 $Z$ 的意义下就是未归一化的热密度矩阵，而配分函数就是其空间迹 $Z = \int \dd x\, \bra{x}\ee^{-\beta H}\ket{x}$。
+
+因此，上述所有路径积分结果同样适用于 $Z\rho(x, x_0)$，只需去掉对起点的空间积分，并将路径理解为在虚时间从 $0$ 到 $\hbar\beta$ 内从 $x_0$ 运动到 $x$：
+\begin{equation}
+\rho(x, x_0) = \frac{1}{Z} \int \mathcal{D}x\, \left.\exp\left[\frac{\ii}{\hbar}\int_0^t \dd t'\, L(x, \dot{x})\right]\right|_{t \to -\ii\hbar\beta}.
+\end{equation}
+相应地，系综平均表达式变为
+\begin{equation}
+\rho(x, x_0) = \frac{1}{Z} \sqrt{\frac{m}{2\pi\hbar^2 \beta}}\, \ee^{-m(x - x_0)^2/(2\hbar^2 \beta)} \left\langle\left\langle \exp\left[-\frac{1}{\hbar}\int_0^{\hbar\beta} \dd \tilde{\beta}\, V(x)\right] \right\rangle\right\rangle_{x(\tilde{\beta})},
+\end{equation}
+其中 $x(\tilde{\beta})$ 是从 $x_0$ 到 $x$ 的非周期布朗桥。此处多出的高斯因子 $\ee^{-m(x - x_0)^2/(2\hbar^2 \beta)}$ 源于对非零偏移 $\delta$ 函数的处理 [参见式~(17.592)]：
+\begin{equation}
+\big\langle\big\langle \delta[W(t) - W_t] F[W(t)] \big\rangle\big\rangle = \frac{\ee^{-W_t^2/(2t)}}{\sqrt{2\pi t}} \big\langle\big\langle F[B_t(t)] \big\rangle\big\rangle.
+\end{equation}
+将时间缩放为 $t \to \hbar^2 \beta/m$，并将 $W_t$ 取为终点 $x$ 与起点 $x_0$ 的（缩放）间距，即得上式。
+
+\subsubsection*{例：自由粒子的热态}
+
+作为最简单的应用，令 $V = 0$，系综平均变得平凡，从而得到自由粒子的热密度矩阵：
+\begin{equation}
+\rho(x, x') = \frac{1}{Z} \sqrt{\frac{m}{2\pi\hbar^2 \beta}}\, \ee^{-m(x - x')^2/(2\hbar^2 \beta)}.
+\qquad \text{（自由粒子热态）}
+\end{equation}
+注意若去掉因子 $1/Z$，该式与自由粒子传播子在替换 $(t - t_0) \to -\ii\hbar\beta$ 下完全一致。
+
+\subsubsection*{例：一维无限深方势阱的配分函数}
+
+考虑区间 $(0, L)$ 内的无限深方势阱：
+\begin{equation}
+V(x) = \lim_{V_0 \to \infty} V_0 \big[\Theta(x - L) + \Theta(-x)\big].
+\end{equation}
+在配分函数的布朗桥系综平均中，若某条路径触及任一势壁，则 $\exp(-\infty) = 0$；若路径未触及势壁，则 $\exp(-0) = 1$。因此系综平均恰好等于布朗桥不逃逸出区间 $(0, L)$ 的概率。利用布朗桥从区间 $(-a, L - a)$ 逃逸的概率公式 [式~(17.415)]：
+\begin{equation}
+P_{\mathrm{escape}} = 1 + \sum_{j=-\infty}^{\infty} \left[\ee^{-2(a + jL)^2} - \ee^{-2(jL)^2}\right],
+\end{equation}
+配分函数可写作
+\begin{equation}
+Z = \sqrt{\frac{m}{2\pi\hbar^2 \beta}} \int_0^L \dd x_0\, \big(1 - P_{\mathrm{escape}}[x(\tilde{\beta})]\big).
+\end{equation}
+按布朗桥的有效钉扎时间 $\hbar^2 \beta/m$ 进行缩放，令 $a \to x_0/(\hbar\sqrt{\beta/m})$、$L \to L/(\hbar\sqrt{\beta/m})$，得
+\begin{equation}
+Z = \sqrt{\frac{m}{2\pi\hbar^2 \beta}} \int_0^L \dd x_0 \sum_{j=-\infty}^{\infty} \left[\ee^{-2m(jL)^2/(\hbar^2 \beta)} - \ee^{-2m(x_0 + jL)^2/(\hbar^2 \beta)}\right].
+\end{equation}
+第二项的积分在关于 $j$ 的无穷求和下相消，从而剩下
+\begin{equation}
+Z = \sqrt{\frac{m}{2\pi\hbar^2 \beta}} L \sum_{j=-\infty}^{\infty} \ee^{-2m(jL)^2/(\hbar^2 \beta)}.
+\end{equation}
+应用高斯函数的 Poisson 求和规则（Poisson sum rule）
+\begin{equation}
+\sum_{n=-\infty}^{\infty} \ee^{-a n^2} = \sqrt{\frac{\pi}{a}} \sum_{n=-\infty}^{\infty} \ee^{-n^2 \pi^2/a},
+\end{equation}
+上式化为
+\begin{equation}
+Z = \frac{1}{2} \sum_{j=-\infty}^{\infty} \ee^{-\pi^2 \hbar^2 \beta j^2/(2mL^2)} = \sum_{n=1}^{\infty} \ee^{-\beta n^2 \pi^2 \hbar^2/(2mL^2)} = \sum_{n=1}^{\infty} \ee^{-\beta E_n},
+\qquad \text{（无限深方势阱的配分函数）}
+\end{equation}
+（注：按严格推导，第二项 $x_0$ 积分的常数贡献抵消了 $j = 0$ 项，使求和从 $n = 1$ 开始。）这正是能级为 $E_n = n^2 \pi^2 \hbar^2/(2mL^2)$ 的无限深方势阱的配分函数！这提供了另一种导出无限深方势阱本征能量的方法。
+
+\subsection{传播子路径}
+
+在统计力学的路径积分中，由于虚时间替换 $t = -\ii\hbar\beta$，路径积分的每一步都带有实高斯因子 $\exp[-m(\delta x)^2/(2\hbar|\delta t|)]$，这使得我们可以将路径积分表示为对 Wiener 路径的蒙特卡罗平均，其中相邻步长满足 $\delta x \sim \sqrt{\delta t}$。
+
+相比之下，实时间量子传播子的步长因子是纯振荡的 $\exp[\ii m(\delta x)^2/(2\hbar\delta t)]$，并不衰减，因此它是否也对应扩散路径就不那么显而易见。好在尾部位移越大、振荡越快，它仍在广义意义下可积（类似 Fresnel 积分的收敛）。即便如此，这种无阻尼振荡还是给复路径积分的严格数学定义带来了不少麻烦。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch20_fig1.png}
+  \caption{虚时间传播子（实高斯函数，绿色）与实时间传播子（虚高斯函数的实部，红色）的单步振幅分布对比。}
+  \label{fig:ch20-fig1}
+\end{figure}
+
+从启发式角度看，对于高斯分布 $f(x) = (\sqrt{\pi}\alpha)^{-1}\ee^{-x^2/\alpha^2}$，其自身卷积 $(f * f)(x) = (\sqrt{2\pi}\alpha)^{-1}\ee^{-x^2/(2\alpha^2)}$ 无论 $\alpha$ 的相位是 $0$ 还是 $-\pi/4$ 都成立，因此复高斯分布仍然构成稳定的“步长”分布。在虚时间（实高斯）情形中，大步长的“非典型”路径因高斯尾部衰减而被抑制；而在实时间（虚高斯）情形中，这些非典型路径虽然振幅仍大，但处于快速振荡的尾部，彼此相位剧烈变化而相互抵消。在更严谨的层面，我们可以先在虚时间中构造数学上严格定义的 Wiener 路径传播子 $K(x_2, -\ii\tau_2; x_1, -\ii\tau_1)$，再通过解析延拓来定义实时间量子传播子 $K(x_2, t_2; x_1, t_1)$。在这个意义下，即使是量子传播子，其重要路径本质上也具有扩散特征。
+
+\section{排序问题}
+
+回顾第~20.1 节中路径积分传播子的推导，我们假设了标准粒子哈密顿量，其中高斯动量积分将动量动能项转化为指数中带相反符号的速度动能项。那么，如果遇到更一般的哈密顿量 $H(x, p)$，无法如此简单地分离为纯位置项与纯动量项，会发生什么呢？也就是说，如果存在类似 $pxp$ 的\textbf{算符排序歧义}（ordering ambiguity），不同排序之间相差由对易子给出的修正项，路径积分又该如何处理？
+
+\subsection{模型问题}
+
+作为范例，我们考察如下单自由度“空间依赖质量”或“度规”哈密顿量的路径积分：
+\begin{equation}
+H(x, p) = p \frac{1}{2m g(x)} p + V(x),
+\qquad \text{（变质量哈密顿量）}
+\end{equation}
+并考虑动能项的多种排序方式。各种排序之间相差对易子项。实际上，更自然的排序是我们称之为“Laplace–Beltrami”或“协变（covariant）”的排序：
+\begin{equation}
+H_\Delta(x, p) := \frac{1}{2m}\left(\frac{1}{g^{1/4}}\, p\, \frac{1}{\sqrt{g}}\, p\, \frac{1}{g^{1/4}}\right) + V(x).
+\qquad \text{（Laplace–Beltrami 哈密顿量）}
+\end{equation}
+尽管其形式更复杂，但在此排序下的路径积分表示更加自然简洁，因此它将成为我们最重要的参考基准。
+
+\subsubsection*{基本结构}
+
+从经典拉格朗日量出发：
+\begin{equation}
+L(x, \dot{x}) = \frac{m}{2} g(x)\dot{x}^2 - V(x),
+\qquad \text{（经典拉格朗日量）}
+\end{equation}
+正则动量为
+\begin{equation}
+p := \frac{\partial L}{\partial \dot{x}} = m g(x)\dot{x},
+\end{equation}
+经典哈密顿量为
+\begin{equation}
+H(x, p) = p\dot{x} - L = \frac{p^2}{2m g(x)} + V(x).
+\end{equation}
+在对该哈密顿量进行量子化时，动能项存在算符排序歧义。由于 $(x, p)$ 仍是正则坐标，经典 Poisson 括号满足 $[x, p]_{\mathrm{P}} = 1$，从而量子力学中仍有对易关系
+\begin{equation}
+[x, p] = \ii\hbar.
+\end{equation}
+
+\subsubsection*{坐标变换与曲率}
+
+拉格朗日量中导致排序问题的形式类比于相空间与态空间中的弯曲结构\footnote{此处的讨论是高维情形的简化版本。利用点坐标变换理解带排序问题的量子系统及弯曲流形上的量子力学，最早由 Bryce~S.~DeWitt 提出：\textit{Physical Review} \textbf{85}, 653 (1952); \textit{Reviews of Modern Physics} \textbf{29}, 377 (1957)。亦参见 Hagen Kleinert, op. cit., Section 1.13; Christian Grosche, arXiv:hep-th/9302097v1。}。特别地，该拉格朗日量隐含线元
+\begin{equation}
+\dd s^2 = g(x)\,\dd x^2,
+\end{equation}
+通过非线性坐标变换
+\begin{equation}
+\frac{\dd q}{\dd x} = \sqrt{g(x)},
+\end{equation}
+它等价于平直空间线元 $\dd s^2 = \dd q^2$。在平直坐标 $q$ 中，拉格朗日量变为标准形式 $L_q(q, \dot{q}) = \frac{m}{2}\dot{q}^2 - V(q)$，哈密顿量为 $H_q(p_q, q) = \frac{p_q^2}{2m} + V(q)$，薛定谔方程为
+\begin{equation}
+\ii\hbar\partial_t \psi = \left(-\frac{\hbar^2}{2m}\partial_q^2 + V(q)\right)\psi.
+\end{equation}
+一维 Laplace–Beltrami 算符变换为
+\begin{equation}
+\partial_q^2 = \frac{1}{\sqrt{g}}\partial_x\left(\frac{1}{\sqrt{g}}\partial_x\right) =: \Delta,
+\qquad \text{（一维 Laplace–Beltrami 算符）}
+\end{equation}
+从而原坐标 $x$ 下的薛定谔方程为
+\begin{equation}
+\ii\hbar\partial_t \psi = \left(-\frac{\hbar^2}{2m}\Delta + V(x)\right)\psi.
+\qquad \text{（薛定谔方程）}
+\end{equation}
+
+坐标变换同样改变了希尔伯特空间的结构。平直坐标中的内积 $\langle \psi_1|\psi_2 \rangle = \int \dd q\, \psi_1^*(q)\psi_2(q)$ 变换为
+\begin{equation}
+\langle \psi_1|\psi_2 \rangle = \int \dd x\, \sqrt{g(x)}\, \psi_1^*(x)\psi_2(x).
+\qquad \text{（内积）}
+\end{equation}
+与此一致，位置表象中的单位算符和正交关系分别为
+\begin{equation}
+\int \dd x\, \sqrt{g(x)}\, \ket{x}\bra{x} = 1, \qquad \langle x|x' \rangle = \frac{1}{\sqrt{g(x)}}\delta(x - x').
+\end{equation}
+通过传播子的演化公式推广为
+\begin{equation}
+\psi(x, t) = \int \dd x_0\, \sqrt{g(x_0)}\, K(x, t; x_0, t_0)\psi(x_0, t_0),
+\end{equation}
+配分函数则变为
+\begin{equation}
+Z = \int \dd x\, \sqrt{g(x)}\, K(x, -\ii\hbar\beta; x, 0).
+\end{equation}
+
+对于动量算符，要求它既满足对易关系 $[x, p] = \ii\hbar$，又关于上述内积厄米，唯一确定其形式为
+\begin{equation}
+p = \frac{\hbar}{\ii}\frac{1}{g^{1/4}(x)}\partial_x g^{1/4}(x) = \frac{\hbar}{\ii}\partial_x - \frac{\ii\hbar g'(x)}{4g(x)} = \frac{\hbar}{\ii}\partial_x - \frac{\ii\hbar}{4}[\partial_x \log g(x)].
+\qquad \text{（动量算符）}
+\end{equation}
+由此可推出位置表象中的动量本征态为
+\begin{equation}
+\langle x|p \rangle = \frac{\ee^{\ii p x/\hbar}}{\sqrt{2\pi\hbar}\, g^{1/4}(x)},
+\qquad \text{（动量本征态）}
+\end{equation}
+且动量基仍满足标准的完备性 $\int \dd p\,\ket{p}\bra{p} = 1$ 与正交归一性 $\langle p|p' \rangle = \delta(p - p')$。
+
+\subsubsection*{“自然”排序}
+
+用上述动量算符表示一维 Laplace–Beltrami 算符，可得
+\begin{equation}
+-\hbar^2 \Delta = \frac{1}{g^{1/4}}\, p\, \frac{1}{\sqrt{g}}\, p\, \frac{1}{g^{1/4}},
+\end{equation}
+从而 Laplace–Beltrami 哈密顿量 $H_\Delta(x, p)$ 正好给出弯曲坐标下的薛定谔方程。反复利用对易关系 $[f(x), p] = \ii\hbar f'(x)$，可将 $H_\Delta$ 与乘积排序的哈密顿量 $H(x, p)$ 联系起来：
+\begin{equation}
+\frac{1}{g^{1/4}}\, p\, \frac{1}{\sqrt{g}}\, p\, \frac{1}{g^{1/4}} = p\frac{1}{g}p + \frac{\hbar^2}{4g^3}\big(g g'' - 2g'^2\big) + \frac{\hbar^2 g'^2}{16g^3},
+\end{equation}
+即
+\begin{equation}
+H(x, p) = H_\Delta(x, p) + V_\Delta(x),
+\qquad \text{（排序关系）}
+\end{equation}
+其中有效排序势为
+\begin{equation}
+V_\Delta(x) := -\frac{\hbar^2(g g'' - 2g'^2)}{8m g^3} - \frac{\hbar^2 g'^2}{32m g^3}.
+\qquad \text{（有效排序势）}
+\end{equation}
+任何由物理决定的排序都是合法的；其他任意排序都可以视作在 $H_\Delta$ 的基础上附加了与 $\hbar^2$ 成正比的“量子修正”势。
+
+\subsection{路径积分的点变换}
+
+现在我们从平直空间拉格朗日量 $L_q(q, \dot{q}) = \frac{m}{2}\dot{q}^2 - V(q)$ 的离散路径积分出发，通过坐标变换 $\dd q/\dd x = \sqrt{g(x)}$ 来构造对应于 $H_\Delta(x, p)$ 的路径积分：
+\begin{equation}
+K(q, t; q_0, t_0) = \left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \int \left(\prod_{j=1}^{N-1} \dd q_j\right) \left(\prod_{j=0}^{N-1} \ee^{\ii \delta S[q_j]/\hbar}\right),
+\end{equation}
+其中短时作用量为
+\begin{equation}
+\delta S[q_j] = \frac{m}{2\delta t}\big[q(x_{j+1}) - q(x_j)\big]^2 - V[q(x_j)]\delta t.
+\end{equation}
+为了将变换后的动能化简，我们需要在区间 $[t_j, t_{j+1}]$ 内的某一点处展开路径积分。下面我们分别围绕中点 $\bar{x}_j = (x_j + x_{j+1})/2$（中点选取，对应 Stratonovich 微积分）和前点 $x_j$（前点选取，对应 Itô 微积分）进行展开\footnote{此处计算是 H.~O.~Girotti and T.~J.~M.~Sim\~{o}es, ``A Generalized Treatment of Point Canonical Transformations in the Path Integral,'' \textit{Il Nuovo Cimento} \textbf{74}, 59 (1983) 中多维一般计算的简化版。}。
+
+\subsubsection*{路径积分的中点（Stratonovich）展开}
+
+将 $\delta x_j := x_{j+1} - x_j$ 视作 $O(\sqrt{\delta t})$，围绕中点 $\bar{x}_j$ 展开至 $O(\delta t)$：
+\begin{equation}
+q(x_{j+1}) - q(x_j) = q'(\bar{x}_j)\delta x_j + \frac{q'''(\bar{x}_j)}{24}\delta x_j^3 + O(\delta x_j^5).
+\end{equation}
+利用导数关系 $q' = \sqrt{g}$、$q'' = g'/(2\sqrt{g})$ 及 $q''' = (2gg'' - g'^2)/(4g^{3/2})$，短时作用量展开为
+\begin{equation}
+\delta S[q_j] = \frac{m}{2\delta t}g(\bar{x}_j)\delta x_j^2 + \frac{m(2gg'' - g'^2)}{96 g\,\delta t}\delta x_j^4 - V[q(\bar{x}_j)]\delta t.
+\end{equation}
+同时将积分测度也围绕中点展开：
+\begin{equation}
+\prod_{j=1}^{N-1} \dd q_j = \frac{1}{\sqrt{g(x_0)}}\left(\prod_{j=1}^{N-1}\dd x_j\right)\prod_{j=0}^{N-1} \sqrt{g(\bar{x}_j)}\left(1 - \frac{g'(\bar{x}_j)}{4g(\bar{x}_j)}\delta x_j + \frac{2gg'' - g'^2}{32g^2}\delta x_j^2\right).
+\end{equation}
+将上述各项代入传播子，把显式动能和势能之外的所有项从指数中展开出来。其中的线性项 $-\frac{g'(\bar{x}_j)}{4g(\bar{x}_j)}\delta x_j$ 可连同相应的二次项合并为边界前因子：
+\begin{equation}
+\prod_{j=0}^{N-1}\left(1 - \frac{g'(\bar{x}_j)}{4g(\bar{x}_j)}\delta x_j + \frac{g'^2}{32g^2}\delta x_j^2\right) = \prod_{j=0}^{N-1} \exp\big[-\delta \log g^{1/4}(x_j)\big] = \left(\frac{g(x_0)}{g(x)}\right)^{1/4}.
+\end{equation}
+再应用稍后证明的高斯等价替换规则：
+\begin{equation}
+\delta x^2 \longrightarrow \frac{\ii\hbar}{m g(x)}\delta t, \qquad \delta x^4 \longrightarrow -\frac{3\hbar^2}{m^2 g^2(x)}\delta t^2,
+\end{equation}
+并将剩余的 $O(\delta t)$ 项重新指数化，最终得到\textbf{中点路径积分}：
+\begin{equation}
+K(x, t; x_0, t_0) = [g(x)g(x_0)]^{-1/4}\left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \int \left(\prod_{j=1}^{N-1} \dd x_j\right) \left\{\prod_{j=0}^{N-1}\sqrt{g(\bar{x}_j)}\exp\left[\frac{\ii\delta t}{\hbar}\left(\frac{m}{2}g(\bar{x}_j)\dot{x}_j^2 - V(\bar{x}_j) - \bar{V}_{\mathrm{eff}}(\bar{x}_j)\right)\right]\right\},
+\qquad \text{（中点路径积分）}
+\end{equation}
+其中中点有效势为
+\begin{equation}
+\bar{V}_{\mathrm{eff}}(x) := \frac{\hbar^2 g'^2}{32m g^3}.
+\qquad \text{（中点有效势）}
+\end{equation}
+写成连续简写记号为
+\begin{equation}
+K(x, t; x_0, t_0) = [g(x)g(x_0)]^{-1/4} \int \mathcal{D}\big[x\sqrt{g(\bar{x})}\big] \exp\left(\frac{\ii}{\hbar}\bar{S}[x(t)]\right),
+\end{equation}
+其中 $\bar{S}[\bar{x}(t)] = \int_{t_0}^{t}\dd t'\,[L(\bar{x}, \dot{x}) - \bar{V}_{\mathrm{eff}}(\bar{x})]$。可见中点路径积分的作用量与纯经典作用量相差一个依赖于时间切片方式的有效量子势。
+
+\subsubsection*{路径积分的前点（Itô）展开}
+
+现在围绕前点 $x_j$ 重新展开。步骤与中点展开相同：展开动能至 $O(\delta t)$（视 $\delta x_j \sim O(\sqrt{\delta t})$），写出测度因子，将额外项移出指数，用 $\delta t$ 的幂次替换 $\delta x_j$ 的幂次，最后重新指数化并将速度类项化为边界前因子。围绕前点展开短时作用量得
+\begin{equation}
+\delta S[q_j] = \frac{m}{2\delta t}g(x_j)\delta x_j^2 + \frac{m g'(x_j)}{4\delta t}\delta x_j^3 + \frac{m(8gg'' - g'^2)}{96 g\,\delta t}\delta x_j^4 - V[q(x_j)]\delta t.
+\end{equation}
+测度无需额外展开，直接为
+\begin{equation}
+\prod_{j=1}^{N-1} \dd q_j = \frac{1}{\sqrt{g(x_0)}}\left(\prod_{j=1}^{N-1} \dd x_j\right)\prod_{j=0}^{N-1}\sqrt{g(x_j)}.
+\end{equation}
+将指数中 $\delta x_j^3/\delta t$ 项展开至二阶（产生 $\delta x_j^6/\delta t^2$ 项）以保持阶次一致，随后利用高斯等价替换规则（含 $\delta x^3$ 和 $\delta x^6$ 的替换），并模仿中点情形将线性项 $-\frac{3g'(x_j)}{4g(x_j)}\delta x_j$ 转化为边界因子 $[g(x_0)/g(x)]^{3/4}$ 及附加势项，整理后即可得到前点路径积分的最终形式。
+
+前点路径积分的最终形式为
+\begin{equation}
+K(x, t; x_0, t_0) = g^{-3/4}(x) g^{1/4}(x_0)\left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \int \left(\prod_{j=1}^{N-1} \dd x_j\right) \left\{\prod_{j=0}^{N-1}\sqrt{g(x_j)}\exp\left[\frac{\ii\delta t}{\hbar}\left(\frac{m}{2}g(x_j)\dot{x}_j^2 - V(x_j) - V_<(x_j)\right)\right]\right\},
+\qquad \text{（前点传播子）}
+\end{equation}
+其中前点有效势为
+\begin{equation}
+V_<(x) := \frac{\hbar^2 g'^2}{32m g^3} - \frac{\hbar^2(gg'' - g'^2)}{8m g^3}.
+\qquad \text{（前点有效势）}
+\end{equation}
+用连续简写记号写作
+\begin{equation}
+K(x, t; x_0, t_0) = g^{1/4}(x_0) g^{-3/4}(x) \int \mathcal{D}\big[x\sqrt{g(x)}\big] \exp\left(\frac{\ii}{\hbar}S_<[x(t)]\right),
+\end{equation}
+其中 $S_<[x(t)] = \int_{t_0}^{t}\dd t'\,[L(x, \dot{x}) - V_<(x)]$，且 $x$ 应理解为前点。可见该有效势与中点离散化得到的有效势 $\bar{V}_{\mathrm{eff}}(x)$ 不同。
+
+\subsubsection*{“矩”关系}
+
+下面证明前面所使用的准高斯积分“矩”替换规则。对于偶数次幂，对高斯分布分部积分一次可得递推关系 $\langle x^n \rangle = (n-1)\sigma^2 \langle x^{n-2} \rangle$（均值 $\mu = 0$）。在路径积分中，$\delta x$ 的方差为 $\sigma^2 = \ii\hbar\delta t/[m g(x)]$，因此得到偶数阶替换规则：
+\begin{equation}
+\delta x^2 \longrightarrow \frac{\ii\hbar}{m g(x)}\delta t, \qquad
+\delta x^4 \longrightarrow -\frac{3\hbar^2}{m^2 g^2(x)}\delta t^2, \qquad
+\delta x^6 \longrightarrow -\frac{15\ii\hbar^3}{m^3 g^3(x)}\delta t^3.
+\qquad \text{（偶数阶规则）}
+\end{equation}
+对于奇数次幂，若方差 $\sigma$ 为常数则期望为零，但此处 $\sigma(x)$ 随位置缓慢变化，主导贡献正来自这种变化。定义“有效期望”
+\begin{equation}
+E_{\sigma(x)}[x^n] := \int \dd x\, x^n \frac{1}{\sqrt{2\pi}\,\sigma(x)} \ee^{-x^2/[2\sigma^2(x)]},
+\end{equation}
+将 $\sigma(x)$ 在原点附近展开至一阶，利用标准高斯矩递推关系整理，可得小 $\sigma(x)$ 渐近意义下的有效矩规则（$n > 2$）：
+\begin{equation}
+E_{\sigma(x)}[x^n] = n E_{\sigma(x)}\big[\sigma^2(x) x^{n-2}\big] - \sigma^2(0)\langle x^{n-2} \rangle.
+\end{equation}
+对奇数 $n$，最后一项为零，从而证明了准高斯积分下的奇数阶替换规则：
+\begin{equation}
+\delta x^3 \longrightarrow \frac{3\ii\hbar}{m g(x)}\delta t\,\delta x.
+\qquad \text{（奇数阶规则）}
+\end{equation}
+
+\subsubsection*{中点与前点表示的转换}
+
+我们可以直接验证中点传播子与前点传播子的等价性。从中点传播子出发，将指数中的 $g(\bar{x}_j)$ 和测度中的 $\sqrt{g(\bar{x}_j)}$ 围绕前点 $x_j$ 展开至 $O(\delta t)$，应用上述偶数阶与奇数阶替换规则，并将线性项 $-\frac{g'(x_j)}{2g(x_j)}\delta x_j$ 转化为边界因子 $[g(x_0)/g(x)]^{1/2}$ 及势能项：
+\begin{equation}
+\prod_{j=0}^{N-1}\exp\left(-\frac{g'(x_j)}{2g(x_j)}\delta x_j\right) = \left(\frac{g(x_0)}{g(x)}\right)^{1/2} \prod_{j=0}^{N-1}\exp\left[\frac{\ii\delta t}{\hbar}\frac{\hbar^2(gg'' - g'^2)}{4m g^3}\right],
+\end{equation}
+合并后所得的前点有效势为
+\begin{equation}
+\bar{V}_<(x) = \bar{V}_{\mathrm{eff}}(x) - \frac{\hbar^2(gg'' - g'^2)}{8m g^3} = \frac{\hbar^2 g'^2}{32m g^3} - \frac{\hbar^2(gg'' - g'^2)}{8m g^3},
+\end{equation}
+与直接前点展开得到的 $V_<(x)$ 完全一致。
+
+\subsubsection*{讨论：不同路径测度下的积分}
+
+在随机微分方程（SDE）的语言中，上述两种路径积分（在虚时间形式下）分别对应于 Stratonovich（中点）微积分和 Itô（前点）微积分。具体而言，中点传播子按 Stratonovich SDE 生成虚时间路径：
+\begin{equation}
+\dd x = \sqrt{\frac{\hbar}{m g(\bar{x})}}\,\dd W \equiv \sqrt{\frac{\hbar}{m g(x)}} \circ \dd W,
+\end{equation}
+而前点传播子按 Itô SDE 生成路径：
+\begin{equation}
+\dd x = \sqrt{\frac{\hbar}{m g(x)}}\,\dd W.
+\end{equation}
+由第~17.4.2 节的 SDE 理论可知，这两个方程并不等价：将 Stratonovich SDE 化为 Itô 形式会产生额外的漂移项
+\begin{equation}
+\dd x = -\frac{\hbar g'(x)}{4m g^2(x)}\dd t + \sqrt{\frac{\hbar}{m g(x)}}\,\dd W.
+\end{equation}
+正是由于不同离散化方案生成的路径系综对空间的抽样方式不同，传播子中才必须出现不同的量子有效势，对不同测度下的路径进行重新加权（reweighting），以补偿路径测度的差异。
+
+\subsubsection*{Cameron–Martin–Girsanov 变换与漂移势}
+
+在 SDE 理论中，另一个典型的路径测度重加权例子是 \textbf{Cameron–Martin–Girsanov 变换}\footnote{Andrei~N.~Borodin and Paavo Salminen, \textit{Handbook of Brownian Motion---Facts and Formulae}, 2nd ed. (Birkh\"auser, 2002), pp.~49--50.}，用于将带漂移的路径 $\dd\tilde{x} = a(\tilde{x})\dd t + \dd W$ 转化为无漂移路径 $x(t) = W(t)$。考虑模型路径积分
+\begin{equation}
+I(x, t; x_0, 0) = \int \mathcal{D}x\, \exp\left\{-\int_0^t \dd t'\, \frac{1}{2}\big[\dot{x}(t') - a(x(t'))\big]^2\right\}.
+\qquad \text{（模型路径积分）}
+\end{equation}
+展开指数中的平方项即得变换后的路径积分：
+\begin{equation}
+I(x, t; x_0, 0) = \int \mathcal{D}x\, \exp\left(-\int_0^t \dd t'\, \frac{\dot{x}^2(t')}{2}\right) \exp\left(\int_0^t \dd x(t')\, a(x) - \frac{1}{2}\int_0^t \dd t'\, a^2(x)\right).
+\qquad \text{（变换后的路径积分）}
+\end{equation}
+其中第二个指数因子称为 \textbf{Radon–Nikodym 导数}，它充当“势能”因子，对不同测度下的路径进行惩罚或奖励。令 $A'(x) = a(x)$，利用 Itô 引理 $\dd A(x) = a(x)\dd x + \frac{1}{2}a'(x)\dd t$，可以将随机积分化为边界项与常规时间积分之和，从而将漂移项完全转化为等效势能与边界前因子。
+
+\subsection{算符排序}
+
+上面我们通过平直空间的点变换构造了 $H_\Delta(x, p)$ 的路径积分。现在我们直接从算符形式出发，考察不同的哈密顿量算符排序如何自然地对应于不同的随机微积分与时间离散化方式。
+
+\subsubsection*{Itô 微积分与 $p$-$x$ 排序}
+
+首先考虑所有动量在左、所有位置在右的 $p$-$x$ 排序（反标准排序，或称 Itô 排序、前点排序）：
+\begin{equation}
+H_{px}(x, p) = p^2 \frac{1}{2m g(x)} + V(x).
+\qquad \text{（变质量哈密顿量，Itô 排序）}
+\end{equation}
+通过一次对易可得它与 $H_\Delta$ 的关系：
+\begin{equation}
+H_{px}(x, p) = H_\Delta(x, p) + V_\Delta(x) + \ii\hbar p \frac{g'}{2m g^2}.
+\end{equation}
+在短时传播子 $\bra{x_2}\ee^{-\ii H_{px}\delta t/\hbar}\ket{x_1}$ 中，由于 $H_{px}$ 的动量全在左侧，最自然的位置是在指数算符左侧插入动量完备性：
+\begin{align}
+\bra{x_2}\ee^{-\ii H_{px}\delta t/\hbar}\ket{x_1}
+&= \int \dd p_1\, \langle x_2|p_1 \rangle\bra{p_1}\ee^{-\ii H_{px}\delta t/\hbar}\ket{x_1} \notag \\
+&= \frac{1}{2\pi\hbar [g(x_2)g(x_1)]^{1/4}} \int \dd p_1\, \ee^{\ii[p_1 \dot{x}_1 - H_{px}(x_1, p_1)]\delta t/\hbar}.
+\end{align}
+这里位置算符自然地取前点本征值 $x_1$，因此 $p$-$x$ 排序自然导向 Itô 微积分。收集所有矩阵元并完成动量高斯积分，得 $H_{px}$ 的传播子：
+\begin{equation}
+K_{px}(x, t; x_0, t_0) = [g(x)g(x_0)]^{-1/4} \left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \int \left(\prod_{j=1}^{N-1} \dd x_j\right) \left\{\prod_{j=0}^{N-1}\sqrt{g(x_j)}\exp\left[\frac{\ii\delta t}{\hbar} L(x_j, \dot{x}_j)\right]\right\}.
+\qquad \text{（$H_{px}$ 的传播子）}
+\end{equation}
+若要计算 $H_\Delta(x, p)$ 的传播子，只需将 $H_{px}$ 替换为 $H_\Delta = H_{px} - V_\Delta - \ii\hbar p g'/(2mg^2)$，完成动量积分并将由此产生的速度线性项转化为边界因子，最终精确重现了前点传播子：
+\begin{equation}
+K(x, t; x_0, t_0) = g^{-3/4}(x) g^{1/4}(x_0)\left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \int \left(\prod_{j=1}^{N-1} \dd x_j\right) \left\{\prod_{j=0}^{N-1}\sqrt{g(x_j)}\exp\left[\frac{\ii\delta t}{\hbar}\left(L(x_j, \dot{x}_j) + \frac{\hbar^2(gg'' - g'^2)}{8m g^3} - \frac{\hbar^2 g'^2}{32m g^3}\right)\right]\right\}.
+\qquad \text{（$H_\Delta$ 的前点传播子）}
+\end{equation}
+
+\subsubsection*{预见微积分与 $x$-$p$ 排序}
+
+相反，若采用所有位置在左、所有动量在右的 $x$-$p$ 排序（标准排序）：
+\begin{equation}
+H_{xp}(x, p) = \frac{1}{2m g(x)} p^2 + V(x),
+\qquad \text{（变质量哈密顿量，预见排序）}
+\end{equation}
+则在指数算符右侧插入动量完备性，使哈密顿量中的位置取后点本征值 $x_2$：
+\begin{equation}
+\bra{x_2}\ee^{-\ii H_{xp}\delta t/\hbar}\ket{x_1} = \frac{1}{2\pi\hbar [g(x_2)g(x_1)]^{1/4}} \int \dd p_1\, \ee^{\ii[p_1 \dot{x}_1 - H_{xp}(x_2, p_1)]\delta t/\hbar}.
+\end{equation}
+这在扩散图像中对应于在每个时间区间的终点求值的\textbf{预见微积分}（anticipating calculus）。由此得到 $H_\Delta$ 的后点传播子：
+\begin{equation}
+K(x, t; x_0, t_0) = g^{1/4}(x) g^{-3/4}(x_0)\left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \int \left(\prod_{j=1}^{N-1} \dd x_j\right) \left\{\prod_{j=0}^{N-1}\sqrt{g(x_{j+1})}\exp\left[\frac{\ii\delta t}{\hbar}\left(L(x_{j+1}, \dot{x}_j) + \frac{\hbar^2(gg'' - g'^2)}{8m g^3} - \frac{\hbar^2 g'^2}{32m g^3}\right)\right]\right\},
+\qquad \text{（$H_\Delta$ 的后点传播子）}
+\end{equation}
+本质上就是将前点传播子中的 $x_j$ 与 $x_{j+1}$ 互换。
+
+\subsubsection*{Stratonovich 微积分与 Weyl 排序}
+
+或许最值得考察的排序是 \textbf{Weyl 排序}（即对称化排序，见第~4.3.5 节）。模型哈密顿量的 Weyl 排序版本写作
+\begin{equation}
+H_{\mathrm{W}}(x, p) = \left(p\frac{1}{2m g(x)}p\right)_{\mathrm{W}} + V(x).
+\qquad \text{（变质量哈密顿量，Weyl 排序）}
+\end{equation}
+利用 Weyl 对应的乘积法则 [式~(4.121)]，可得 $H$、$H_{\mathrm{W}}$ 与 $H_\Delta$ 之间的关系：
+\begin{equation}
+H(x, p) = H_{\mathrm{W}}(x, p) + V_{\mathrm{W}}(x), \qquad V_{\mathrm{W}}(x) := -\frac{\hbar^2(gg'' - 2g'^2)}{8m g^3},
+\end{equation}
+从而
+\begin{equation}
+H_{\mathrm{W}}(x, p) = H_\Delta(x, p) - \frac{\hbar^2 g'^2}{32m g^3}.
+\end{equation}
+借助特征算符 $\hat{M}(\pi_x, \pi_p) = \ee^{\ii(\pi_x \hat{x} + \pi_p \hat{p})/\hbar}$ 及其对称分裂 $\hat{M}(\pi_x, \pi_p) = \ee^{\ii\pi_x \hat{x}/(2\hbar)} \ee^{\ii\pi_p \hat{p}/\hbar} \ee^{\ii\pi_x \hat{x}/(2\hbar)}$，可以计算 Weyl 排序哈密顿量的矩阵元，结果表明位置算符自然地在中点 $\bar{x}_1 = (x_1 + x_2)/2$ 处求值：
+\begin{equation}
+\bra{x_2}\ee^{-\ii H_{\mathrm{W}}\delta t/\hbar}\ket{x_1} = \frac{1}{2\pi\hbar [g(x_2)g(x_1)]^{1/4}} \int \dd p_1\, \ee^{\ii[p_1 \dot{x}_1 - H_{\mathrm{W}}(\bar{x}_1, p_1)]\delta t/\hbar}.
+\end{equation}
+由此得到 Weyl 排序的相空间路径积分与拉格朗日路径积分：
+\begin{align}
+K_{\mathrm{W}}(x, t; x_0, t_0) &= [g(x)g(x_0)]^{-1/4} \int \mathcal{D}x\,\mathcal{D}p\, \exp\left\{\frac{\ii}{\hbar}\int_{t_0}^{t}\dd t'\,\big[p\dot{x} - H_{\mathrm{W}}(\bar{x}, p)\big]\right\} \notag \\
+&= [g(x)g(x_0)]^{-1/4}\left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \int \left(\prod_{j=1}^{N-1} \dd x_j\right) \left\{\prod_{j=0}^{N-1}\sqrt{g(\bar{x}_j)}\exp\left[\frac{\ii\delta t}{\hbar} L(\bar{x}_j, \dot{x}_j)\right]\right\}.
+\qquad \text{（Weyl 排序哈密顿量的传播子）}
+\end{align}
+因此，Weyl 排序在扩散路径积分的意义下自然导向\textbf{Stratonovich 微积分}。将 $H_{\mathrm{W}}$ 替换为 $H_\Delta = H_{\mathrm{W}} + \hbar^2 g'^2/(32m g^3)$，立即重现了由中点点变换导出的 $H_\Delta$ 传播子：
+\begin{equation}
+K(x, t; x_0, t_0) = [g(x)g(x_0)]^{-1/4}\left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \int \left(\prod_{j=1}^{N-1} \dd x_j\right) \left\{\prod_{j=0}^{N-1}\sqrt{g(\bar{x}_j)}\exp\left[\frac{\ii\delta t}{\hbar}\left(L(\bar{x}_j, \dot{x}_j) - \frac{\hbar^2 g'^2}{32m g^3}\right)\right]\right\}.
+\qquad \text{（$H_\Delta$ 的传播子）}
+\end{equation}
+
+\subsubsection*{对称排序与乘积排序}
+
+另一种显见的对称选取是\textbf{对称排序}（symmetrized ordering）：
+\begin{equation}
+H_{\{xp\}} := \frac{H_{px} + H_{xp}}{2} = \frac{1}{4m}\left\{p^2, \frac{1}{g(x)}\right\}_+ + V(x).
+\qquad \text{（对称排序哈密顿量）}
+\end{equation}
+在短时传播子中将演化算符分裂为 $\ee^{-\ii H_{xp}\delta t/(2\hbar)}\ee^{-\ii H_{px}\delta t/(2\hbar)}$ 并完成动量积分，得到以格点平均算符 $M f(x_j) := [f(x_j) + f(x_{j+1})]/2$ 表示的传播子；将其围绕中点 $\bar{x}_j$ 展开至 $O(\delta t)$ 并换算回 $H_\Delta$ 后，所得传播子与 Weyl 排序的结果完全相同。
+
+类似地，还有\textbf{乘积排序}（product ordering）：
+\begin{equation}
+H_{gpg} := \frac{1}{\sqrt{g(x)}}\frac{p^2}{2m}\frac{1}{\sqrt{g(x)}} + V(x).
+\end{equation}
+如习题~20.1 所示，将其化为中点形式并转换到 $H_\Delta$ 后，同样得到完全一致的结果。
+
+\subsubsection*{排序的等价类}
+
+上述结果揭示了一个重要结论：尽管我们可以构造多种对称对待时间切片起止点 $x_j$ 与 $x_{j+1}$ 的路径积分，但一旦用中点 $\bar{x}_j$ 表示，它们全部归结为同一个路径积分，对应于 Stratonovich 微积分及完全相同的有效势。也就是说，每一种随机微积分实质上只对应唯一一个路径积分，只是存在多种不同的等价写法。
+
+\subsection{Weyl 排序路径积分的归一化}
+
+现在回到原始变质量模型哈密顿量 $H(x, p) = p\frac{1}{2m g(x)}p + V(x)$，讨论如何将其路径积分归一化为第~20.3.1 节意义下的蒙特卡罗系综平均。在 $H_\Delta$ 的中点传播子中加入排序修正势 $V_\Delta$，得 $H(x, p)$ 的中点传播子：
+\begin{equation}
+K_{pgp}(x, t; x_0, t_0) = [g(x)g(x_0)]^{-1/4}\left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \int \left(\prod_{j=1}^{N-1} \dd x_j\right) \left\{\prod_{j=0}^{N-1}\sqrt{g(\bar{x}_j)}\exp\left[\frac{\ii\delta t}{\hbar}\left(\frac{m}{2}g(\bar{x}_j)\dot{x}_j^2 - V(\bar{x}_j) + \frac{\hbar^2(gg'' - 2g'^2)}{8m g^3}\right)\right]\right\}.
+\end{equation}
+相应的配分函数为
+\begin{equation}
+Z_{pgp} = \int \dd x_0 \int \dd x\, \sqrt{g(x)}\,\delta(x - x_0)\, K_{pgp}(x, -\ii\hbar\beta; x_0, 0).
+\end{equation}
+由于存在 $g(\bar{x}_j)$，此积分不再是标准高斯积分。但我们可以引入依赖于路径的时间重标度（temporal rescaling）：
+\begin{equation}
+\dd t = \dd t'\, g[\bar{x}(t)].
+\qquad \text{（路径积分的时间重标度）}
+\end{equation}
+若选择在重标度时间 $t'$ 上均匀切片，则配分函数化为平直空间路径积分的形式，其势能与有效势均乘以因子 $g(x_j)$。再作虚时间替换 $t' \to -\ii\hbar\beta$ 并按第~20.3.1 节归一化，最终得到
+\begin{equation}
+Z_{pgp} = \sqrt{\frac{m}{2\pi\hbar^2 \beta}} \int \dd x_0\, \left\langle\left\langle \exp\left[-\frac{1}{\hbar}\int_0^{\hbar\beta} \dd \tilde{\beta}\left(g(x) V(x) - \frac{\hbar^2(gg'' - 2g'^2)}{8m g^2}\right)\right] \right\rangle\right\rangle_{x(\tilde{\beta}) = x_0 + \sqrt{\hbar/m}\, B_{\hbar\beta}(\tilde{\beta})}.
+\qquad \text{（归一化配分函数）}
+\end{equation}
+这里选择 Weyl（Stratonovich）排序而非 Itô 排序，是有原因的：在 SDE 语言中，只有无漂移的 Stratonovich 过程在时间重标度下才保持闭合回路（布朗桥）的闭合性（见第~17.7.4.3 节）。换用其他排序，时间重标度会破坏闭合性，并在闭合 $\delta$ 函数处引入额外的归一化贡献。
+
+\subsubsection*{一个类似的路径积分}
+
+作为归一化路径积分的另一个例子，考虑如下“哈密顿量”：
+\begin{equation}
+H_{\partial g \partial}(x, p) := -\hbar^2 \partial_x \frac{1}{2m g(x)}\partial_x + V(x).
+\qquad \text{（变质量“哈密顿量”）}
+\end{equation}
+表面上看它与 $H(x, p)$ 相同，但由于质量依赖空间坐标，代入动量算符后它实际上等于
+\begin{equation}
+H_{\partial g \partial}(x, p) = g^{1/4}(x)\, p \frac{1}{2m g(x)} p\, \frac{1}{g^{1/4}(x)} + V(x),
+\end{equation}
+它甚至不是厄米算符。利用对易关系将其与 $H(x, p)$ 联系起来：
+\begin{equation}
+H_{\partial g \partial}(x, p) = H(x, p) + \ii\hbar p \frac{g'}{4m g^2} - \frac{\hbar^2(gg'' - 2g'^2)}{8m g^3} - \frac{\hbar^2 g'^2}{32m g^3}.
+\end{equation}
+按前文同样的方法处理附加的速度项与势能项，可得其中点传播子为
+\begin{equation}
+K_{\partial g \partial}(x, t; x_0, t_0) = \frac{1}{\sqrt{g(x_0)}}\left(\frac{m}{\ii 2\pi\hbar \delta t}\right)^{N/2} \int \left(\prod_{j=1}^{N-1} \dd x_j\right) \left\{\prod_{j=0}^{N-1}\sqrt{g(\bar{x}_j)}\exp\left[\frac{\ii\delta t}{\hbar}\left(\frac{m}{2}g(\bar{x}_j)\dot{x}_j^2 - V(\bar{x}_j) + \frac{\hbar^2(2gg'' - 3g'^2)}{8m g^3}\right)\right]\right\},
+\end{equation}
+以及归一化配分函数
+\begin{equation}
+Z_{\partial g \partial} = \sqrt{\frac{m}{2\pi\hbar^2 \beta}} \int \dd x_0\, \left\langle\left\langle \exp\left[-\frac{1}{\hbar}\int_0^{\hbar\beta} \dd \tilde{\beta}\left(g(x) V(x) - \frac{\hbar^2(2gg'' - 3g'^2)}{8m g^2}\right)\right] \right\rangle\right\rangle_{x(\tilde{\beta}) = x_0 + \sqrt{\hbar/m}\, B_{\hbar\beta}(\tilde{\beta})}.
+\qquad \text{（归一化配分函数）}
+\end{equation}
+尽管 $H_{\partial g \partial}$ 本身并非厄米算符，其路径积分与有效势依然是良定义的。
+
+\section{习题}
+
+\begin{enumerate}[label=\textbf{习题 20.\arabic*}]
+\item
+\begin{enumerate}[label=(\alph*)]
+\item 推导乘积排序哈密顿量
+\begin{equation*}
+H_{gpg} := \frac{1}{\sqrt{g(x)}}\frac{p^2}{2m}\frac{1}{\sqrt{g(x)}} + V(x)
+\end{equation*}
+的传播子。
+\item 将 (a) 中得到的路径积分化为中点形式。
+\item 利用 (b) 中的路径积分推导 Laplace–Beltrami 哈密顿量 $H_\Delta(x, p)$ 的乘积形式路径积分，并证明它与由 Weyl 排序及对称排序导出的相应路径积分等价。
+\end{enumerate}
+\end{enumerate}

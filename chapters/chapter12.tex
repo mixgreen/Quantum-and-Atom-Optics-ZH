@@ -1,0 +1,840 @@
+\chapter{耦合模理论}
+
+\section{cavity QED}
+
+\subsection{单腔中的经典场}
+
+我们从最简单的情形出发：线性谐振腔中的经典电磁场。两面反射镜的场反射系数分别为 $1$ 和 $r$，中间是一段长为 $L$ 的真空区域。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.48\textwidth]{figures/ch12_fig1.png}
+  \caption{单腔线性谐振腔示意图：左右反射镜的场反射系数分别为 $1$ 和 $r$，腔内经典场振幅为 $E^{(+)}$。}
+  \label{fig:ch12-fig1}
+\end{figure}
+
+假设腔内存在一个频率为 $\omega$ 的近似单色场。追踪该场在谐振腔内往返一周的演化，可以写出
+\begin{equation}
+E^{(+)}(t + \tau_{\mathrm{rt}}) e^{-i\omega(t+\tau_{\mathrm{rt}})} = r E^{(+)}(t) e^{-i\omega t},
+\end{equation}
+其中 $E^{(+)}(t)$ 是场的缓变振幅（因为快速的光频时间依赖项已经显式写出），而
+\begin{equation}
+\tau_{\mathrm{rt}} := \frac{2L}{c} \qquad \text{（腔往返时间）}
+\end{equation}
+是腔的往返时间（cavity round-trip time）。由于模型中偏振不变，这里省去偏振记号。假设光学腔是损耗很小的“好腔”，即 $|r| \approx 1$。此时 $E^{(+)}(t + \tau_{\mathrm{rt}})$ 与 $E^{(+)}(t)$ 相差无几，可以按 $\tau_{\mathrm{rt}}$ 展开至一阶：
+\begin{equation}
+E^{(+)}(t + \tau_{\mathrm{rt}}) \approx E^{(+)}(t) + \tau_{\mathrm{rt}} \dot{E}^{(+)}(t).
+\end{equation}
+将其代入往返方程，即得缓变场振幅的速率方程：
+\begin{equation}
+\dot{E}^{(+)}(t) = \frac{r e^{i\omega\tau_{\mathrm{rt}}} - 1}{\tau_{\mathrm{rt}}} E^{(+)}(t).
+\end{equation}
+若存在稳态解（即存在稳定的腔模），则必须满足 $\dot{E}^{(+)} = 0$，即
+\begin{equation}
+r e^{i\omega\tau_{\mathrm{rt}}} = 1.
+\end{equation}
+这一条件仅在 $|r| = 1$ 且满足
+\begin{equation}
+\omega\tau_{\mathrm{rt}} + \varphi = 2\pi q \qquad \text{（共振条件）}
+\end{equation}
+时才成立，其中 $\varphi$ 是反射相位（$r = |r|e^{i\varphi}$），$q$ 为整数。只有完全封闭的光学腔（$|r| = 1$）才有稳定模式，这也正是电磁场量子化时的默认假设。否则，上述速率方程给出的是指数衰减模式（至少在缓变振幅近似下如此）。
+
+\subsection{双腔的经典耦合模}
+
+现在我们将上述处理推广到两个光学腔的情形：两腔通过一个反射系数模 $|r|$ 接近于 $1$ 的分束器实现弱耦合。\footnote{关于复合谐振腔中模式耦合经典理论的更多细节，参见 Robert J. Lang and Amnon Yariv, ``Local-field rate equations for coupled optical resonators,'' \textit{Physical Review A} \textbf{34}, 2038 (1986) (doi: 10.1103/PhysRevA.34.2038)。}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{figures/ch12_fig2.png}
+  \caption{双腔耦合模示意图：两个光学腔通过中间分束器弱耦合，外侧反射镜均为理想全反镜（$r=1$）。}
+  \label{fig:ch12-fig2}
+\end{figure}
+
+与二能级原子的情形类似，我们假设两个独立光学腔中各自只有一个模式近似“共振”，因此只需处理这两个模式。当然，这意味着两腔的长度 $L_1$ 和 $L_2$ 需适当失配。双腔系统的两面外侧反射镜为理想全反镜，从而整个系统是封闭的，这使得我们可以对耦合场进行量子化。
+
+通过分束器的耦合由场反射系数和透射系数描述：对于腔 1 中的场 $E_1^{(+)}$，反射和透射系数分别为 $r_{12}$ 和 $t_{12}$；对于腔 2 中的场 $E_2^{(+)}$，反射和透射系数分别为 $r_{21}$ 和 $t_{21}$。无损耗分束器对两个输入场施加幺正变换以产生输出场。若将分束器的变换矩阵写作
+\begin{equation}
+U = \begin{pmatrix} t_{21} & r_{12} \\ r_{21} & t_{12} \end{pmatrix},
+\end{equation}
+使得输出场与输入场之间的关系为
+\begin{equation}
+\begin{bmatrix} E_{1\leftarrow}^{(+)} \\ E_{2\rightarrow}^{(+)} \end{bmatrix}
+= U \begin{bmatrix} E_{2\leftarrow}^{(+)} \\ E_{1\rightarrow}^{(+)} \end{bmatrix}
+\end{equation}
+（其中箭头表示输入与输出行波的传播方向），则 $U$ 必须具有一般的幺正形式：
+\begin{equation}
+U = \begin{pmatrix} t & r \\ -r^* & t^* \end{pmatrix},
+\end{equation}
+且满足 $|r|^2 + |t|^2 = 1$，从而有 $r = r_{12} = -r_{21}^*$ 以及 $t = t_{12} = t_{21}^*$。在经典光学中，这组关系可以通过考察入射光束及其时间反演来推导，称为斯托克斯关系（Stokes relations）。我们假设 $|r| \approx 1$，从而可以将两腔之间的耦合视为对孤立腔模的微扰。
+
+于是，我们可以用与单腔基本相同的方法写出两场的耦合方程：
+\begin{equation}
+\begin{aligned}
+E_1^{(+)}(t + \tau_{\mathrm{rt}1}) e^{-i\omega_1(t+\tau_{\mathrm{rt}1})} &= r_{12} E_1^{(+)}(t) e^{-i\omega_1 t} + t_{21} E_2^{(+)}(t) e^{-i\omega_2 t}, \\
+E_2^{(+)}(t + \tau_{\mathrm{rt}2}) e^{-i\omega_2(t+\tau_{\mathrm{rt}2})} &= r_{21} E_2^{(+)}(t) e^{-i\omega_2 t} + t_{12} E_1^{(+)}(t) e^{-i\omega_1 t}.
+\end{aligned}
+\end{equation}
+其中 $\tau_{\mathrm{rt}1} = 2L_1/c$ 和 $\tau_{\mathrm{rt}2} = 2L_2/c$ 分别是两腔的往返时间，并且我们从 $t=0$ 时刻场在分束器处出发开始计算累积相位。在弱耦合假设下进行同样的展开，上述耦合方程化简为速率方程：
+\begin{equation}
+\frac{\dd}{\dd t} \begin{bmatrix} E_1^{(+)} \\ E_2^{(+)} \end{bmatrix}
+= \begin{bmatrix}
+\dfrac{r_{12} e^{i\omega_1 \tau_{\mathrm{rt}1}} - 1}{\tau_{\mathrm{rt}1}} & \dfrac{t_{21} e^{-i\Delta t}}{\tau_{\mathrm{rt}1}} \\[10pt]
+\dfrac{t_{12} e^{i\Delta t}}{\tau_{\mathrm{rt}2}} & \dfrac{r_{21} e^{i\omega_2 \tau_{\mathrm{rt}2}} - 1}{\tau_{\mathrm{rt}2}}
+\end{bmatrix}
+\begin{bmatrix} E_1^{(+)} \\ E_2^{(+)} \end{bmatrix},
+\end{equation}
+其中 $\Delta := \omega_2 - \omega_1$ 为两个腔模之间的失谐。为了简化记号，我们将其改写为
+\begin{equation}
+\frac{\dd}{\dd t} \begin{bmatrix} E_1^{(+)} \\ E_2^{(+)} \end{bmatrix}
+= -i \begin{pmatrix}
+\delta\omega_1 & \chi_{12} e^{-i\Delta t} \\
+\chi_{21} e^{i\Delta t} & \delta\omega_2
+\end{pmatrix}
+\begin{bmatrix} E_1^{(+)} \\ E_2^{(+)} \end{bmatrix},
+\end{equation}
+其中定义了频率偏移
+\begin{equation}
+\delta\omega_1 := i \left(\frac{r_{12} e^{i\omega_1 \tau_{\mathrm{rt}1}} - 1}{\tau_{\mathrm{rt}1}}\right), \qquad
+\delta\omega_2 := i \left(\frac{r_{21} e^{i\omega_2 \tau_{\mathrm{rt}2}} - 1}{\tau_{\mathrm{rt}2}}\right),
+\end{equation}
+以及经典场耦合系数
+\begin{equation}
+\chi_{12} := i \frac{t_{21}}{\tau_{\mathrm{rt}1}}, \qquad
+\chi_{21} := i \frac{t_{12}}{\tau_{\mathrm{rt}2}}. \qquad \text{（经典场耦合系数）}
+\end{equation}
+
+若要自洽地处理双腔系统，需要令 $\omega_1, \omega_2 \to \omega$ 来寻找本征模式，其中 $\omega$ 是待求的本征频率。此时系统本征模的时间导数为零，这意味着演化矩阵的行列式必须为零，从而给出决定允许频率 $\omega$ 的条件：
+\begin{equation}
+\left(r_{12} e^{i\omega_1 \tau_{\mathrm{rt}1}} - 1\right)\left(r_{21} e^{i\omega_2 \tau_{\mathrm{rt}2}} - 1\right) = t_{21} t_{12}
+\end{equation}
+（同样令 $\omega_{1,2} \to \omega$）。然而，在我们这里希望采用的微扰极限下，我们保留原来的孤立腔频率 $\omega_1$ 和 $\omega_2$。注意，在微扰区透射系数 $t_{12}, t_{21} \sim O(\epsilon)$（$\epsilon$ 为小微扰参量）。只要各独立腔满足共振条件，由于 $|r| = \sqrt{1 - |t|^2} \approx 1 - |t|^2/2$，频移 $\delta\omega_1, \delta\omega_2$ 就只有 $O(\epsilon^2)$ 量级。因此可以直接忽略演化矩阵的对角元，得到
+\begin{equation}
+\frac{\dd}{\dd t} \begin{bmatrix} E_1^{(+)} \\ E_2^{(+)} \end{bmatrix}
+= \begin{pmatrix}
+0 & -i\chi_{12} e^{-i\Delta t} \\
+-i\chi_{21} e^{i\Delta t} & 0
+\end{pmatrix}
+\begin{bmatrix} E_1^{(+)} \\ E_2^{(+)} \end{bmatrix}.
+\end{equation}
+实际上，只要两腔之间存在微小耦合，$\delta\omega_{1,2}$ 就会具有微小的虚部；忽略它们在物理上意味着：孤立腔的模式依然定义良好，只是彼此发生了耦合。作为最后一步化简，我们通过定义
+\begin{equation}
+\tilde{E}_1^{(+)} := E_1^{(+)} e^{i\Delta t}, \qquad \tilde{E}_2^{(+)} := E_2^{(+)}
+\end{equation}
+变换到旋转坐标系中，从而得到
+\begin{equation}
+\frac{\dd}{\dd t} \begin{bmatrix} \tilde{E}_1^{(+)} \\ \tilde{E}_2^{(+)} \end{bmatrix}
+= \begin{pmatrix}
+i\Delta & -i\chi_{12} \\
+-i\chi_{21} & 0
+\end{pmatrix}
+\begin{bmatrix} \tilde{E}_1^{(+)} \\ \tilde{E}_2^{(+)} \end{bmatrix}, \qquad \text{（经典耦合模方程）}
+\end{equation}
+这就消去了问题中显含的时间依赖。形式上，这两个模式的动力学与经典场驱动下无自发辐射二能级原子的概率幅方程完全等价，只需把 $2|\chi_{12}|$ 对应为 Rabi 频率 $\Omega$（对照第 5 章）。由此预期，电磁场会在两腔之间发生 Rabi 振荡——这正是耦合谐振子的典型特征。
+
+\subsection{耦合模的量子化}
+
+现在，我们可以像第 8 章所讨论的那样，通过将场变量直接替换为算符，写出耦合光学腔的量子描述：
+\begin{equation}
+E_\alpha^{(+)}(\vb{r}, t) \longrightarrow -\sqrt{\frac{\hbar\omega_\alpha}{2\epsilon_0}} f_\alpha(\vb{r}) a_\alpha(t).
+\end{equation}
+在此情形下，将模式写为如下形式更为方便：
+\begin{equation}
+E_\alpha^{(+)}(\vb{r}, t) \longrightarrow -\sqrt{\frac{\hbar\omega_\alpha}{2\epsilon_0 V_\alpha}} f'_\alpha(\vb{r}) a_\alpha(t),
+\end{equation}
+其中 $f'_\alpha(\vb{r})$ 是量级为 $1$ 的无量纲模函数（且在两腔中具有等价形式），如第 10 章所讨论。于是，我们可以将经典耦合模速率方程解释为场算符 $a_1(t), a_2(t)$ 的海森堡方程，其中算符同样理解为缓变算符（已提取出快速的光频时间依赖）。求解算符的演化方程，得到
+\begin{equation}
+\frac{\dd}{\dd t} \begin{pmatrix} \tilde{a}_1 \\ \tilde{a}_2 \end{pmatrix}
+= \begin{pmatrix}
+i\Delta & -i g_{12} \\
+-i g_{21} & 0
+\end{pmatrix}
+\begin{pmatrix} \tilde{a}_1 \\ \tilde{a}_2 \end{pmatrix}, \qquad \text{（量子耦合模方程）}
+\end{equation}
+其中算符上的波浪号提醒我们它们处于旋转坐标系中（$e^{-i\Delta t}$ 的时间依赖已被消去），并定义了量子模式耦合系数
+\begin{equation}
+g_{12} := \chi_{12} \sqrt{\frac{\omega_2 V_1}{\omega_1 V_2}}, \qquad
+g_{21} := \chi_{21} \sqrt{\frac{\omega_1 V_2}{\omega_2 V_1}}.
+\end{equation}
+注意，与经典处理一致，这里省去了模式的空间依赖。
+
+我们还假设两个光学腔是模式匹配的（这与双模处理一致），即取 $V_1 = A L_1$ 和 $V_2 = A L_2$，其中两腔的截面积 $A$ 相同，因而 $V_1 / V_2 = L_1 / L_2$。另外，这里的频率比值是微扰论带来的——若用前面的自洽方法，会直接得到一对本征值，对应遍布两腔的两个不同（缀饰）模式频率。因此，在耦合系数中应当令 $\omega_1 = \omega_2$，从而得到
+\begin{equation}
+g_{12} = \chi_{12} \sqrt{\frac{L_1}{L_2}}, \qquad
+g_{21} = \chi_{21} \sqrt{\frac{L_2}{L_1}}. \qquad \text{（量子模式耦合系数）}
+\end{equation}
+结合 $\chi_{12}$ 与 $\chi_{21}$ 的定义，可进一步写作
+\begin{equation}
+g_{12} = \frac{i c t_{21}}{2\sqrt{L_1 L_2}}, \qquad
+g_{21} = \frac{i c t_{12}}{2\sqrt{L_1 L_2}}. \qquad \text{（量子模式耦合系数）}
+\end{equation}
+
+上述海森堡方程恰好由一般的海森堡方程
+\begin{equation}
+\dot{\tilde{a}} = -\frac{i}{\hbar}[\tilde{a}, \tilde{H}]
+\end{equation}
+导出，只需将哈密顿量 $\tilde{H}$ 取为旋转坐标系下的自由哈密顿量
+\begin{equation}
+\tilde{H}_0 = -\hbar\Delta \tilde{a}_1^\dagger \tilde{a}_1 \qquad \text{（旋转坐标系下的自由场哈密顿量）}
+\end{equation}
+与相互作用哈密顿量
+\begin{equation}
+\tilde{H}_{12} = \hbar \left( g_{21} \tilde{a}_1 \tilde{a}_2^\dagger + g_{12} \tilde{a}_2 \tilde{a}_1^\dagger \right)
+\end{equation}
+之和。从 $g_{12}, g_{21}$ 的表达式可以看出，按照我们先前对系数的定义，这个哈密顿量实际上并不是厄米的。这源于反射和透射系数的常用约定；为了得到厄米的相互作用哈密顿量，我们实际上应当采用 $t_{21} = -t_{12}^*$ 的约定。这个相互作用哈密顿量是我们的核心结果。特别地，在上述相位约定下，通过重新定义两个模式的相对相位，我们总可以取耦合系数为实数，即 $g_{21} = g_{12} \equiv g \in \mathbb{R}$：
+\begin{equation}
+\tilde{H}_{12} = \hbar g \left( \tilde{a}_1 \tilde{a}_2^\dagger + \tilde{a}_2 \tilde{a}_1^\dagger \right). \qquad \text{（旋转坐标系下的模式耦合哈密顿量）}
+\end{equation}
+注意，如果我们之前没有令 $\omega_1 = \omega_2$，就无法得到厄米的相互作用哈密顿量。此外，这里的相互作用与 Jaynes–Cummings 模型中的原子–场相互作用具有完全相同的形式，只需将 $a_1$ 对应为原子偶极算符 $\sigma$，将 $a_2$ 对应为量子化场模 $a$。其实经典推导中已经暗含了旋波近似（RWA）：我们略去了一腔的 $E^{(-)}$ 与另一腔的 $E^{(+)}$ 之间的远失谐耦合（这与单模近似一致）。当然，这里的耦合系数 $g$ 与 Jaynes–Cummings 模型中的单光子 Rabi 频率并无物理上的直接关联，只是在相互作用哈密顿量中以相同的形式出现。
+
+如果我们变换出旋转坐标系，自由哈密顿量变为平庸的
+\begin{equation}
+H_0 = 0, \qquad \text{（非旋转坐标系下的自由场哈密顿量）}
+\end{equation}
+而显含的时间依赖重新出现在相互作用哈密顿量中：
+\begin{equation}
+H_{12} = \hbar g \left( a_1 a_2^\dagger e^{i\Delta t} + a_2 a_1^\dagger e^{-i\Delta t} \right). \qquad \text{（非旋转坐标系下的模式耦合哈密顿量）}
+\end{equation}
+这意味着我们现在处于相对于场自由演化的相互作用绘景中（这等价于提取出光场的自由时间演化因子）。若变换到薛定谔绘景，则自由哈密顿量为
+\begin{equation}
+H_0 = \hbar\omega_1 \left( a_1^\dagger a_1 + \frac{1}{2} \right) + \hbar\omega_2 \left( a_2^\dagger a_2 + \frac{1}{2} \right),
+\end{equation}
+而相互作用哈密顿量与旋转坐标系下的形式等价：
+\begin{equation}
+H_{12} = \hbar g \left( a_1 a_2^\dagger + a_2 a_1^\dagger \right).
+\end{equation}
+事实上，除了裸能级的零点偏移之外，这里的旋转坐标系与薛定谔绘景是等价的。至此，我们得到了与经典情形本质相同的物理图像，只不过场现在由算符表示，并且两场之间具有对称耦合，对应于一个厄米的相互作用哈密顿量。
+
+\subsection{经典场驱动的光学腔}
+
+作为上述形式体系的第一个应用，我们将推导外部经典场驱动（微弱）损耗光学腔的模型。此时，腔 1 是我们所研究的光学腔，故将记号改写为 $a_1 \to a$，并视其受到腔 2 的驱动。腔 2 中存在经典场，由于光子数极大，相对于平均光子数可以忽略光子数涨落，因此假设腔 2 处于相干态 $\ket{\alpha}$ 并作替换 $a_2 \to \alpha$。形式上这个经典场在右侧腔里来回往返，但其实不必如此——后面我们会消去经典腔除循环功率外的所有参数，直接把它看作一束入射行波即可。
+
+接着，我们进入相对于腔 2 自由动力学的相互作用绘景，得到腔 1 的自由哈密顿量
+\begin{equation}
+H_0 = \hbar\omega \left( a^\dagger a + \frac{1}{2} \right),
+\end{equation}
+其中已将记号改为 $\omega_1 \to \omega$，而相互作用哈密顿量变为
+\begin{equation}
+H_{12} = \hbar \mathcal{E} \left( a e^{i\omega_L t} + a^\dagger e^{-i\omega_L t} \right). \qquad \text{（腔场的经典驱动哈密顿量）}
+\end{equation}
+这里定义了驱动振幅
+\begin{equation}
+\mathcal{E} := \alpha g, \qquad \text{（经典场驱动振幅）}
+\end{equation}
+并将记号改为 $\omega_2 \to \omega_L$，其中 $\omega_L$ 是腔 1 的“外部驱动频率”；同样，通过适当定义相对相位，可以假设 $\alpha$ 为实数（从而 $\mathcal{E}$ 也为实数）。
+
+正如前面所料，这个模型在形式上等价于经典场驱动的二能级原子：只需把 $a$ 换成原子算符 $\sigma$，$\omega$ 换成原子共振频率，$\omega_L$ 换成激光频率，$2\mathcal{E}$ 换成 Rabi 频率即可。此外，该相互作用哈密顿量具有 $x \cos(\omega_L t)$ 的形式，这正是受迫谐振子（此处由入射场驱动）所应有的形式。
+
+\subsubsection{腔衰变率}
+
+现在我们可以将驱动速率 $\mathcal{E}$ 写成更有用的形式。利用 $g = |g_{12}|$ 以及量子模式耦合系数的表达式，可得
+\begin{equation}
+\mathcal{E} = \alpha g = \alpha \frac{c |t_{21}|}{2\sqrt{L_1 L_2}}.
+\end{equation}
+定义腔 2 中“外部”场的功率 $P$ 为单位时间内的能量，即光子数与单光子能量之积除以往返时间：
+\begin{equation}
+P = \frac{|\alpha|^2 \hbar\omega_2}{\tau_{\mathrm{rt}2}}.
+\end{equation}
+由此消去 $\alpha$（略去相位，仅关注其大小），得到
+\begin{equation}
+\mathcal{E} = \sqrt{\frac{P \tau_{\mathrm{rt}2}}{\hbar\omega_2}} \frac{c |t_{21}|}{2\sqrt{L_1 L_2}}
+= \sqrt{\frac{P}{\hbar\omega_2}} \frac{\sqrt{c} |t_{21}|}{\sqrt{2L_1}}
+= \sqrt{\frac{P}{\hbar\omega_2}} \frac{|t_{21}|}{\sqrt{\tau_{\mathrm{rt}1}}},
+\end{equation}
+其中用到了 $\tau_{\mathrm{rt}1} = 2L_1/c$ 和 $\tau_{\mathrm{rt}2} = 2L_2/c$。于是可以定义腔衰变率（cavity decay rate）：\footnote{这里我们将 $\kappa$ 定义为腔的能量衰变率，与二能级原子的布居衰变率相类比。文献中也常使用同一符号定义场振幅的衰变率，其数值与这里的定义相差一个因子 $2$。}
+\begin{equation}
+\kappa := \frac{|t_{21}|^2}{\tau_{\mathrm{rt}1}}, \qquad \text{（腔衰变率）}
+\end{equation}
+它描述了（在没有腔 2 时）能量逃逸出腔 1 的速率，即光强透射系数除以往返时间（给出能量通过输出镜传输的速率）。为保持一致性，同样取 $\omega_1 = \omega_2 = \omega$。于是驱动速率简化为
+\begin{equation}
+\mathcal{E} = \sqrt{\frac{\kappa P}{\hbar\omega}}, \qquad \text{（经典场驱动振幅）}
+\end{equation}
+其中频率 $\omega$ 现在指代被驱动的光学腔（腔 1）。当然，该耦合速率也可以是复数，携带输入场 $\alpha$ 的相位。写成这样后，驱动振幅不再依赖辅助腔（腔 2）的任何细节，是个普适结果（前提是输入功率与腔输出端口模式匹配）。实际 Fabry–Pérot 腔往往有多个损耗通道共同贡献 $\kappa$；此时上式中的 $\kappa$ 应换成 $\kappa'$，即仅由驱动输入端口贡献的那部分衰变率。
+
+通常用精细度（finesse）来表征光学腔的品质：
+\begin{equation}
+\mathcal{F} = \frac{\pi P_{\mathrm{s}}^{1/4}}{1 - \sqrt{P_{\mathrm{s}}}}, \qquad \text{（腔精细度）}
+\end{equation}
+其中 $P_{\mathrm{s}}$ 是光子在腔内往返一周后的存活概率（在我们这里的模型中 $P_{\mathrm{s}} = |r_{12}|^2$）。精细度衡量光学腔有多“好”：大精细度意味着低损耗（以及分辨清晰的共振谱线）。在好腔极限下，有
+\begin{equation}
+\mathcal{F} \approx \frac{2\pi}{|t_{21}|^2},
+\end{equation}
+从而衰变率可表示为
+\begin{equation}
+\kappa = \frac{2\pi}{\tau_{\mathrm{rt}} \mathcal{F}} = 2\pi \frac{\mathrm{FSR}}{\mathcal{F}}. \qquad \text{（用精细度表示的衰变率）}
+\end{equation}
+在最后一个表达式中，我们定义了自由光谱范围（free spectral range）$\mathrm{FSR} := 1/\tau_{\mathrm{rt}}$，即 Fabry–Pérot 谐振腔中相邻纵模之间的频率间隔。注意这一结果适用于最初设定的非对称腔，即输出耦合镜是唯一损耗来源（若是对称腔，因子 $2$ 会消失）。
+
+\subsection{腔衰变}
+
+耦合模形式体系的另一个重要应用是腔衰变的量子理论。由于相互作用哈密顿量在 RWA 下与原子–场相互作用具有相同的形式，我们将大量借鉴第 11 章中对原子自发辐射的 Weisskopf–Wigner 处理，这里的计算本质上就是将腔问题映射到原子问题上。
+
+首先，我们仍将腔 1 视为待建模的光学腔，而腔 2 包含“输出场”。但现在我们取腔 2 趋于无限大的极限，以获得输出场的自由空间极限。此时腔 2 的单模近似失效，必须考虑腔 1 与腔 2 中众多模式的耦合。腔 2 初始处于基态（真空态），并且始终“近似”处于基态，从而辐射出去的能量永远不会重新进入腔 1。相互作用哈密顿量为
+\begin{equation}
+H_{\mathrm{int}} = \hbar \sum_q g_q \left( a a_q^\dagger + a^\dagger a_q \right),
+\end{equation}
+其中 $a$ 是腔 1 的湮灭算符，$a_q$ 是输出场各模式的湮灭算符。因此，与原子自发辐射一样，光学腔将通过与谐振子“热库”（bath）的耦合而受到阻尼。结合 $\kappa$ 与 $g_{12}$ 的表达式，耦合系数可写为
+\begin{equation}
+g_q = \frac{c |t_{21}|}{2\sqrt{L_1 L_2}} = \frac{|t_{21}|}{\sqrt{\tau_{\mathrm{rt}1} \tau_{\mathrm{rt}2}}} = \sqrt{\frac{\kappa}{\tau_{\mathrm{rt}2}}},
+\end{equation}
+其中 $\omega$ 是腔 1 衰变模式的频率，$\omega_q$ 是第 $q$ 个输出模式的频率，$\kappa$ 如前定义（注意 $\kappa$ 可能通过反射镜反射率的频率依赖性而依赖于 $q$）。
+
+只需考虑腔 1 初始处于福克态（Fock state）$\ket{\psi(0)} = \ket{n}$ 的情形，在短时间内它只与腔内少一个光子的态相耦合。因此，只需将量子态限制在如下叠加态流形内：
+\begin{equation}
+\ket{\psi} = c_n \ket{n} + \sum_q c_q \ket{n - 1, 1_q},
+\end{equation}
+其中 $1_q$ 表示第 $q$ 个输出模式中存在单个光子。这一分析对任意其他初态同样有效，因为叠加态中的每个福克态都分别耦合到彼此独立的一组态。写出系数的运动方程，变换到旋转坐标系，并像原子情形那样解耦方程，得到
+\begin{equation}
+\begin{aligned}
+\dot{\tilde{c}}_n(t) &= -\sum_q n |g_q|^2 \int_0^t \dd t' \, \tilde{c}_n(t') e^{-i(\omega_q - \omega)(t - t')} \\
+&= -\frac{n\kappa}{\tau_{\mathrm{rt}2}} \sum_q \int_0^t \dd t' \, \tilde{c}_n(t') e^{-i(\omega_q - \omega)(t - t')}.
+\end{aligned}
+\end{equation}
+输出模式的频率间隔是输出腔的自由光谱范围 $\Delta\omega_q = 2\pi / \tau_{\mathrm{rt}2}$，因此在腔 2 趋于无限大的极限下，按如下规则将求和转化为积分：
+\begin{equation}
+\sum_q f(\omega_q) \Delta\omega_q \longrightarrow \int_0^\infty \dd\omega_{\mathrm{out}} \, f(\omega_{\mathrm{out}}),
+\end{equation}
+其中 $\omega_{\mathrm{out}}$ 表示输出频率，从而得到
+\begin{equation}
+\dot{\tilde{c}}_n(t) = -\frac{n\kappa}{2\pi} \int_0^\infty \dd\omega_{\mathrm{out}} \int_0^t \dd t' \, \tilde{c}_n(t') e^{-i(\omega_{\mathrm{out}} - \omega)(t - t')}.
+\end{equation}
+仿照原子情形完成积分，即将 $\tilde{c}_n(t')$ 替换为 $\tilde{c}_n(t)$ 并引入额外的因子 $\pi$，得到
+\begin{equation}
+\dot{\tilde{c}}_n = -\frac{n\kappa}{2} \tilde{c}_n. \qquad \text{（腔衰变动力学）}
+\end{equation}
+这表明 $|c_n|^2$ 以速率 $n\kappa$ 衰减，与 $\kappa$ 的经典定义完全一致。这样，把右侧反射镜推向无穷远以消去右侧腔后，我们就得到了腔以速率 $\kappa$ 向连续谱不可逆衰变的结果。
+
+\subsubsection{主方程}
+
+继续沿用原子情形的推导思路，由上述衰变方程可得第 $n$ 个态布居的运动方程：
+\begin{equation}
+\dot{\rho}_{nn} = -n\kappa \rho_{nn}.
+\end{equation}
+对输出场态求偏迹时，唯一与 $\ket{n}$ 耦合的态是 $\ket{n-1}$，因此第 $n-1$ 能级必须接收衰减下来的布居：
+\begin{equation}
+\dot{\rho}_{(n-1)(n-1)} = n\kappa \rho_{nn}.
+\end{equation}
+最后，变换出旋转坐标系，利用系数的适当组合并对场求偏迹，给出相干项的运动方程：
+\begin{equation}
+\dot{\rho}_{(n)(n-1)} = \left(i\omega - \frac{n\kappa}{2}\right) \rho_{(n)(n-1)}.
+\end{equation}
+虽然推导针对短时间，但在马尔可夫近似（Markovian approximation，即辐射出去的场不再反作用于腔）下，只需演化一小步后重复上述论证，就可知这些方程在任意时刻都成立。当然，随后必须考虑密度矩阵元之间所有上述形式的耦合。这些运动方程恰好由如下 Lindblad 形式的主方程生成：
+\begin{equation}
+\dot{\rho} = -\frac{i}{\hbar}[H_0, \rho] + \kappa \mathcal{D}[a]\rho, \qquad \text{（腔衰变主方程）}
+\end{equation}
+其中（忽略零点能偏移）
+\begin{equation}
+H_0 = \hbar\omega a^\dagger a,
+\end{equation}
+而 Lindblad 超算符定义为
+\begin{equation}
+\mathcal{D}[a]\rho := a\rho a^\dagger - \frac{1}{2}\left(a^\dagger a\rho + \rho a^\dagger a\right).
+\end{equation}
+不难看出，只要作替换 $\sigma \to a$、$\omega_0 \to \omega$ 和 $\Gamma \to \kappa$，腔衰变主方程就与原子自发辐射主方程（即光学 Bloch 方程）形式完全一致。
+
+\section{输入–输出理论}
+
+输入–输出理论（input–output formalism）\footnote{M. J. Collett and C. W. Gardiner, ``Squeezing of intracavity and traveling-wave light fields produced in parametric amplification,'' \textit{Physical Review A} \textbf{30}, 1386 (1984) (doi: 10.1103/PhysRevA.30.1386); C. W. Gardiner and M. J. Collett, ``Input and output in damped quantum systems: Quantum stochastic differential equations and the master equation,'' \textit{Physical Review A} \textbf{31}, 3761 (1985) (doi: 10.1103/PhysRevA.31.3761); C. W. Gardiner and P. Zoller, \textit{Quantum Noise}, second enlarged edition (Springer, 2000); M. Ley and R. Loudon, ``Quantum theory of high-resolution length measurement with a Fabry--Perot interferometer,'' \textit{Journal of Modern Optics} \textbf{34}, 227 (1987); R. Graham, ``Quantum Langevin equation and input-output fields for arbitrary linear response,'' \textit{Zeitschrift f\"{u}r Physik B} \textbf{76}, 265 (1989) (doi: 10.1007/BF01312694); D. F. Walls and G. J. Milburn, \textit{Quantum Optics} (Springer, 1994), Chapter 7.}是上述形式体系的推广，用于在海森堡绘景中处理系统的演化，尤其是系统与连续谱耦合的情形。不同之处在于，我们现在将通过海森堡绘景算符显式地追踪系统的输入与输出（对光学腔而言，即输入场和输出场）。
+
+为建立共振频率为 $\omega$ 的光学腔的输入–输出理论，我们从相互作用哈密顿量出发：
+\begin{equation}
+H_{\mathrm{int}} = \hbar \sum_q g_q \left( a a_q^\dagger + a^\dagger a_q \right),
+\end{equation}
+其中与腔外第 $q$ 个模式的耦合系数为
+\begin{equation}
+g_q = \sqrt{\frac{\kappa}{\tau_{\mathrm{rt}2}}},
+\end{equation}
+$\kappa$ 仍为腔衰变率（可能通过输出耦合镜的频率响应而依赖于 $q$），$\tau_{\mathrm{rt}2}$ 是用于量子化外部场的“外部腔”的往返时间。之前我们是在建立计算之后再取连续极限，而现在一开始就过渡到连续极限会更为方便。核心思想是作如下替换：
+\begin{equation}
+\sum_q |g_q|^2 \longrightarrow \frac{\tau_{\mathrm{rt}2}}{2\pi} \int_0^\infty \dd\omega' \, \frac{\kappa}{\tau_{\mathrm{rt}2}} = \int_0^\infty \dd\omega' \, \frac{\kappa}{2\pi}.
+\end{equation}
+这等价于在将求和转化为对外部模式频率 $\omega'$ 的积分（$\sum_q \to \int_0^\infty \dd\omega'$）的同时，作替换 $g_q \to \sqrt{\kappa/2\pi}$。将这些替换代入相互作用哈密顿量，得到
+\begin{equation}
+H_{\mathrm{int}} = \frac{\hbar}{\sqrt{2\pi}} \int_0^\infty \dd\omega' \sqrt{\kappa(\omega')} \left[ a b^\dagger(\omega') + a^\dagger b(\omega') \right], \qquad \text{（腔与外部模式的耦合）}
+\end{equation}
+其中在连续极限下我们将记号改为 $a_q \to b(\omega')$（$b$ 代表外部“热库”模式），并显式标出了衰变率的频率依赖性（源于透射系数的频率依赖性，且当 $\omega' \to \infty$ 时透射系数最终必趋于 $1$）。同样，这一相互作用在略去 $a b(\omega')$ 和 $a^\dagger b^\dagger(\omega')$ 等项时采用了 RWA。在后续推导中，将积分下限延拓至 $-\infty$ 十分方便：
+\begin{equation}
+H_{\mathrm{int}} \approx \frac{\hbar}{\sqrt{2\pi}} \int_{-\infty}^\infty \dd\omega' \sqrt{\kappa(\omega')} \left[ a b^\dagger(\omega') + a^\dagger b(\omega') \right]. \qquad \text{（腔与外部模式的耦合）}
+\end{equation}
+这是合理的，因为只有接近腔共振频率 $\omega$ 的热库频率 $\omega'$ 才起重要作用，且 $\omega$ 远大于衰变相互作用所对应的速率。热库模式本身满足对易关系
+\begin{equation}
+\left[ b(\omega'), b^\dagger(\omega'') \right] = \delta(\omega' - \omega''), \qquad \text{（热库模式对易关系）}
+\end{equation}
+这是 $[a_q, a_{q'}^\dagger] = \delta_{qq'}$ 的连续版本。此外，我们还有光学腔（即“系统”）的自由演化哈密顿量
+\begin{equation}
+H_{\mathrm{sys}} = \hbar\omega \left( a^\dagger a + \frac{1}{2} \right) \qquad \text{（自由腔哈密顿量）}
+\end{equation}
+以及外部热库模式的哈密顿量
+\begin{equation}
+H_{\mathrm{ext}} = \hbar \int_0^\infty \dd\omega' \, \omega' b^\dagger(\omega') b(\omega') \approx \hbar \int_{-\infty}^\infty \dd\omega' \, \omega' b^\dagger(\omega') b(\omega'), \qquad \text{（自由外部热库哈密顿量）}
+\end{equation}
+这里略去了零点能贡献，并再次将积分延拓至负频率区域。
+
+\subsection{量子 Langevin 方程}
+
+对于任意系统算符 $c$，海森堡运动方程为
+\begin{equation}
+\partial_t c = -\frac{i}{\hbar}[c, H].
+\end{equation}
+特别地，对于腔湮灭算符 $a$，有
+\begin{equation}
+\begin{aligned}
+\partial_t a &= -\frac{i}{\hbar}[a, H_{\mathrm{sys}}] - \frac{i}{\hbar}[a, H_{\mathrm{int}}] \\
+&= -i\omega a(t) - \frac{i}{\sqrt{2\pi}} \int_{-\infty}^\infty \dd\omega' \sqrt{\kappa(\omega')} \, b(\omega'),
+\end{aligned}
+\end{equation}
+其中用到了 $[a, a^\dagger] = 1$ 和 $[a, a^\dagger a] = a$。类似地，对于 $b(\omega')$ 有
+\begin{equation}
+\begin{aligned}
+\partial_t b(\omega') &= -\frac{i}{\hbar}[b, H_{\mathrm{ext}}] - \frac{i}{\hbar}[b, H_{\mathrm{int}}] \\
+&= -i\omega' b(\omega') - i \sqrt{\frac{\kappa(\omega')}{2\pi}} \, a(t).
+\end{aligned}
+\end{equation}
+为求解后一方程，我们可以变换到旋转坐标系：
+\begin{equation}
+\begin{aligned}
+\partial_t \left[ b(\omega') e^{i\omega' t} \right] &= \left[ \partial_t b(\omega') \right] e^{i\omega' t} + i\omega' b(\omega') e^{i\omega' t} \\
+&= -i \sqrt{\frac{\kappa(\omega')}{2\pi}} \, a(t) e^{i\omega' t}.
+\end{aligned}
+\end{equation}
+从过去某一时刻 $t_0$ 积分至 $t$，得到
+\begin{equation}
+b(\omega') e^{i\omega' t} - b_0(\omega') e^{i\omega' t_0} = -i \sqrt{\frac{\kappa(\omega')}{2\pi}} \int_{t_0}^t \dd t' \, a(t') e^{i\omega' t'},
+\end{equation}
+其中 $b_0(\omega') := \left. b(\omega') \right|_{t=t_0}$。该方程可改写为
+\begin{equation}
+b(\omega') = b_0(\omega') e^{-i\omega'(t - t_0)} - i \sqrt{\frac{\kappa(\omega')}{2\pi}} \int_{t_0}^t \dd t' \, a(t') e^{-i\omega'(t - t')}.
+\end{equation}
+将其代入 $\partial_t a$ 的方程，得
+\begin{equation}
+\begin{aligned}
+\partial_t a = -i\omega a(t) &- \frac{i}{\sqrt{2\pi}} \int_{-\infty}^\infty \dd\omega' \sqrt{\kappa(\omega')} \, b_0(\omega') e^{-i\omega'(t - t_0)} \\
+&- \frac{1}{2\pi} \int_{-\infty}^\infty \dd\omega' \, \kappa(\omega') \int_{t_0}^t \dd t' \, a(t') e^{-i\omega'(t - t')}.
+\end{aligned}
+\end{equation}
+为继续推进，我们现在作马尔可夫近似，忽略衰变率的频率依赖性：
+\begin{equation}
+\kappa(\omega') \approx \kappa = \text{常数}.
+\end{equation}
+严格来说这不可能在全频段成立，但在所关注的频率范围内（对光学腔而言即共振线宽范围内）是一个很好的近似。于是可以将上式第二项中的积分记为 $\sqrt{\kappa} a_{\mathrm{in}}(t)$，其中
+\begin{equation}
+a_{\mathrm{in}}(t) := \frac{i}{\sqrt{2\pi}} \int_{-\infty}^\infty \dd\omega' \, b_0(\omega') e^{-i\omega'(t - t_0)} \qquad \text{（输入场算符）}
+\end{equation}
+称为输入场算符（input field operator），我们稍后将阐明其物理意义。上式最后一项则化为
+\begin{equation}
+-\frac{\kappa}{2\pi} \int_{t_0}^t \dd t' \, a(t') \int_{-\infty}^\infty \dd\omega' \, e^{-i\omega'(t - t')} = -\frac{\kappa}{2} a(t),
+\end{equation}
+其中用到了
+\begin{equation}
+\int_{-\infty}^\infty \dd\omega' \, e^{-i\omega'(t - t')} = 2\pi \delta(t - t')
+\end{equation}
+以及
+\begin{equation}
+\int_{t_0}^t \dd t' \, a(t') \delta(t - t') = \frac{a(t)}{2},
+\end{equation}
+这是因为狄拉克 $\delta$ 函数位于积分端点而被“平分”，只拾取了指数因子贡献的一半。将各项合并，即得海森堡方程：
+\begin{equation}
+\partial_t a = -i\omega a(t) - \frac{\kappa}{2} a(t) - \sqrt{\kappa} a_{\mathrm{in}}(t), \qquad \text{（量子 Langevin 方程）}
+\end{equation}
+称为量子 Langevin 方程（quantum Langevin equation）。马上就会看到，第二项代表阻尼，最后一项代表量子噪声——它同时也是系统的输入项，体现了过去时刻 $t_0$ 的外部模式 $b(\omega')$ 对当前系统算符 $a(t)$ 的影响。
+
+\subsubsection{平均值的演化}
+
+为了更深入地理解量子 Langevin 方程，回顾由腔衰变主方程描述的薛定谔绘景阻尼过程。该主方程给出任意系统算符 $A$ 的期望值运动方程：
+\begin{equation}
+\partial_t \langle A \rangle = \Tr[A \partial_t \rho] = -\frac{i}{\hbar} \langle [A, H_{\mathrm{sys}}] \rangle + \kappa \left\langle a^\dagger A a - \frac{1}{2}\left(a^\dagger a A + A a^\dagger a\right) \right\rangle.
+\end{equation}
+取 $A = a$，有
+\begin{equation}
+\partial_t \langle a \rangle = -i\omega \langle a \rangle + \frac{\kappa}{2} \left\langle a^\dagger a a - a a^\dagger a \right\rangle = -i\omega \langle a \rangle - \frac{\kappa}{2} \langle a \rangle.
+\end{equation}
+这与对量子 Langevin 方程取期望值的结果等价，但显然在此情形下 $\langle a_{\mathrm{in}}(t) \rangle = 0$。这与我们的预期一致，因为导出该主方程的热库处于真空态，每个热库模式的期望值均为零：$\bra{0} b_0(\omega') \ket{0} = 0$。这意味着期望值按指数规律衰减：
+\begin{equation}
+\langle a(t) \rangle = \langle a(0) \rangle e^{-i\omega t} e^{-\kappa t / 2}.
+\end{equation}
+
+然而显然，算符 $a$ 不仅仅只有期望值——特别地，它还存在围绕平均值的涨落。否则，例如对易子 $[a(t), a^\dagger(t)]$ 就会衰减为零，但它在任意时刻都必须恒等于 $1$。因此，输入算符 $a_{\mathrm{in}}$ 充当了表征 $a$ 之涨落的量子噪声——在存在阻尼时，正是这些涨落保证了算符对易关系的守恒。这是涨落–耗散关系（fluctuation–dissipation relation，见第 14.3.8.1 节）的一种体现。
+
+计算 $a_{\mathrm{in}}(t)$ 的对易子可以进一步印证将输入算符解释为噪声项的合理性：
+\begin{equation}
+\begin{aligned}
+\left[ a_{\mathrm{in}}(t), a_{\mathrm{in}}^\dagger(t') \right] &= \frac{1}{2\pi} \int_{-\infty}^\infty \dd\omega' \int_{-\infty}^\infty \dd\omega'' \left[ b_0(\omega'), b_0^\dagger(\omega'') \right] e^{-i\omega'(t - t_0)} e^{i\omega''(t' - t_0)} \\
+&= \frac{1}{2\pi} \int_{-\infty}^\infty \dd\omega' \int_{-\infty}^\infty \dd\omega'' \, \delta(\omega' - \omega'') e^{-i\omega'(t - t_0)} e^{i\omega''(t' - t_0)} \\
+&= \frac{1}{2\pi} \int_{-\infty}^\infty \dd\omega' \, e^{-i\omega'(t - t')},
+\end{aligned}
+\end{equation}
+从而有
+\begin{equation}
+\left[ a_{\mathrm{in}}(t), a_{\mathrm{in}}^\dagger(t') \right] = \delta(t - t'). \qquad \text{（输入算符对易关系）}
+\end{equation}
+可见输入算符具有白噪声特征：它的关联函数是 $\delta$ 函数，功率谱是平坦的。在定义了随机微积分的一些基本概念之后，我们将更严格地形式化这一概念。
+
+\subsection{输出场}
+
+我们可以重复前面的步骤，但不再将旋转坐标系下 $b(\omega')$ 的方程从过去时刻 $t_0$ 积分到 $t$，而是从 $t$ 积分到未来某一时刻 $t_1$，得到
+\begin{equation}
+b(\omega') = b_1(\omega') e^{-i\omega'(t - t_1)} + i \sqrt{\frac{\kappa(\omega')}{2\pi}} \int_t^{t_1} \dd t' \, a(t') e^{-i\omega'(t - t')},
+\end{equation}
+其中 $b_1(\omega') := \left. b(\omega') \right|_{t=t_1}$。再次代入 $\partial_t a$ 的方程，得
+\begin{equation}
+\begin{aligned}
+\partial_t a = -i\omega a(t) &- \frac{i}{\sqrt{2\pi}} \int_{-\infty}^\infty \dd\omega' \sqrt{\kappa(\omega')} \, b_1(\omega') e^{-i\omega'(t - t_1)} \\
+&+ \frac{1}{2\pi} \int_{-\infty}^\infty \dd\omega' \, \kappa(\omega') \int_t^{t_1} \dd t' \, a(t') e^{-i\omega'(t - t')}.
+\end{aligned}
+\end{equation}
+作马尔可夫近似，定义输出场算符（output field operator）
+\begin{equation}
+a_{\mathrm{out}}(t) := \frac{i}{\sqrt{2\pi}} \int_{-\infty}^\infty \dd\omega' \, b_1(\omega') e^{-i\omega'(t - t_1)}, \qquad \text{（输出场算符）}
+\end{equation}
+并如前完成积分，即可得到另一形式的时间反演 Langevin 方程：
+\begin{equation}
+\partial_t a = -i\omega a(t) + \frac{\kappa}{2} a(t) - \sqrt{\kappa} a_{\mathrm{out}}(t). \qquad \text{（时间反演 Langevin 方程）}
+\end{equation}
+在这里，输出算符 $a_{\mathrm{out}}(t)$ 代表系统与未来热库模式的耦合，因此我们将其解释为系统的输出。然而，由于 $a_{\mathrm{out}}(t)$ 的影响位于未来，该方程描述的是系统的逆时演化——因此出现了负阻尼项。
+
+采用与推导输入算符对易关系本质相同的计算，可得输出场对易子同样是时间上的 $\delta$ 函数：
+\begin{equation}
+\left[ a_{\mathrm{out}}(t), a_{\mathrm{out}}^\dagger(t') \right] = \delta(t - t'). \qquad \text{（输出算符对易关系）}
+\end{equation}
+不出所料，输出算符 $a_{\mathrm{out}}(t)$ 与输入算符 $a_{\mathrm{in}}(t)$ 具有相同的频谱性质。
+
+\subsection{输入–输出关系}
+
+为了将输入场与输出场联系起来，我们首先在马尔可夫近似下对 $b(\omega')$ 的前向积分表达式在整个频率轴上积分：
+\begin{equation}
+\begin{aligned}
+\int_{-\infty}^\infty \dd\omega' \, b(\omega') &= \int_{-\infty}^\infty \dd\omega' \, b_0(\omega') e^{-i\omega'(t - t_0)} - i \sqrt{\frac{\kappa}{2\pi}} \int_{t_0}^t \dd t' \, a(t') \int_{-\infty}^\infty \dd\omega' \, e^{-i\omega'(t - t')} \\
+&= -\sqrt{2\pi} i a_{\mathrm{in}}(t) - i \sqrt{\frac{\pi\kappa}{2}} a(t),
+\end{aligned}
+\end{equation}
+改写为
+\begin{equation}
+\frac{i}{\sqrt{2\pi}} \int_{-\infty}^\infty \dd\omega' \, b(\omega') = a_{\mathrm{in}}(t) + \frac{\sqrt{\kappa}}{2} a(t).
+\end{equation}
+特别地，这意味着等式右边的算符组合与任意同时刻的系统算符 $c(t)$ 对易，因为它独立于同一时刻的热库状态。类似地，对 $b(\omega')$ 的后向积分表达式在整个频率轴上积分：
+\begin{equation}
+\begin{aligned}
+\int_{-\infty}^\infty \dd\omega' \, b(\omega') &= \int_{-\infty}^\infty \dd\omega' \, b_1(\omega') e^{-i\omega'(t - t_1)} + i \sqrt{\frac{\kappa}{2\pi}} \int_t^{t_1} \dd t' \, a(t') \int_{-\infty}^\infty \dd\omega' \, e^{-i\omega'(t - t')} \\
+&= -\sqrt{2\pi} i a_{\mathrm{out}}(t) + i \sqrt{\frac{\pi\kappa}{2}} a(t),
+\end{aligned}
+\end{equation}
+改写为
+\begin{equation}
+\frac{i}{\sqrt{2\pi}} \int_{-\infty}^\infty \dd\omega' \, b(\omega') = a_{\mathrm{out}}(t) - \frac{\sqrt{\kappa}}{2} a(t).
+\end{equation}
+同样，等式右边的算符组合与任意系统算符 $c(t)$ 对易。比较上述两式，我们得到联系输入场、输出场与系统内场的重要关系式：
+\begin{equation}
+a_{\mathrm{out}}(t) - a_{\mathrm{in}}(t) = \sqrt{\kappa} a(t). \qquad \text{（输入–输出关系）}
+\end{equation}
+
+\subsection{一般海森堡方程}
+
+上面我们推导了腔湮灭算符 $a(t)$ 的海森堡–Langevin 方程。然而，推导任意系统算符 $c(t)$ 的 Langevin 方程也十分有用。我们将具体推导留作习题，此处直接给出结果：
+\begin{equation}
+\partial_t c = -\frac{i}{\hbar}[c, H_{\mathrm{sys}}] - \left\{ \left[c, a^\dagger\right]\left(\frac{\kappa}{2} a + \sqrt{\kappa} a_{\mathrm{in}}(t)\right) - \left(\frac{\kappa}{2} a^\dagger + \sqrt{\kappa} a_{\mathrm{in}}^\dagger(t)\right)[c, a] \right\} \qquad \text{（量子 Langevin 方程）}
+\end{equation}
+以及
+\begin{equation}
+\partial_t c = -\frac{i}{\hbar}[c, H_{\mathrm{sys}}] - \left\{ \left[c, a^\dagger\right]\left(-\frac{\kappa}{2} a + \sqrt{\kappa} a_{\mathrm{out}}(t)\right) - \left(-\frac{\kappa}{2} a^\dagger + \sqrt{\kappa} a_{\mathrm{out}}^\dagger(t)\right)[c, a] \right\}. \qquad \text{（时间反演 Langevin 方程）}
+\end{equation}
+显然，当 $c \to a$ 时，它们分别退化为前面得到的 Langevin 方程。
+
+\subsection{因果性}
+
+再次设 $c(t)$ 为某一海森堡绘景的系统算符。由于我们是通过向前积分一般量子 Langevin 方程来求解 $c(t)$ 对 $a_{\mathrm{in}}(t)$ 的响应，因此 $c(t)$ 仅依赖于过去时刻（$t' < t$）的 $a_{\mathrm{in}}(t')$。用对易子表述，即
+\begin{equation}
+\left[ c(t), a_{\mathrm{in}}(t') \right] = 0 \qquad (t' > t).
+\end{equation}
+类似地，积分时间反演 Langevin 方程给出未来 $a_{\mathrm{out}}(t)$ 对过去 $c(t)$ 的影响，因此
+\begin{equation}
+\left[ c(t), a_{\mathrm{out}}(t') \right] = 0 \qquad (t' < t).
+\end{equation}
+回到输入–输出关系 $a_{\mathrm{out}}(t) - a_{\mathrm{in}}(t) = \sqrt{\kappa} a(t)$，可以看出 $a_{\mathrm{in}}(t)$ 和 $a_{\mathrm{out}}(t)$ 给出相同的对易子（至多相差一个负号），只是作用在时间轴的不同区段上。因此，结合上述三式可得一般对易关系：
+\begin{equation}
+\begin{aligned}
+\left[ c(t), a_{\mathrm{in}}(t') \right] &= -\theta(t - t') \sqrt{\kappa} [c(t), a(t')], \\
+\left[ c(t), a_{\mathrm{out}}(t') \right] &= \theta(t' - t) \sqrt{\kappa} [c(t), a(t')].
+\end{aligned}
+\qquad \text{（输入–输出对易关系）}
+\end{equation}
+这些对易关系是系统与输入/输出算符之间因果性的一般表述。因此，输入–输出理论的标准求解流程是：先给定输入场 $a_{\mathrm{in}}(t)$，用量子 Langevin 方程求出它对系统算符 $c(t)$（特别是 $a(t)$）的影响，再通过输入–输出关系得到输出场 $a_{\mathrm{out}}(t)$。
+
+\subsection{实例：腔的反射}
+
+现在我们在输入–输出理论框架下考察前面讨论过的单侧光学腔。\footnote{此处我们遵循 M. J. Collett and C. W. Gardiner，同前引文。}利用通常的傅里叶变换，将腔场算符 $a(t)$ 分解为频率分量 $a(\omega')$：
+\begin{equation}
+a(\omega') = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty \dd t \, a(t) e^{i\omega'(t - t_0)}.
+\end{equation}
+以同样的方式分解输入场和输出场；例如，对照 $a_{\mathrm{in}}(t)$ 和 $a_{\mathrm{out}}(t)$ 的定义可知 $a_{\mathrm{in}}(\omega') = i b_0(\omega')$ 以及 $a_{\mathrm{out}}(\omega') = i b_1(\omega')$。于是量子 Langevin 方程
+\begin{equation}
+\partial_t a = -i\omega a(t) - \frac{\kappa}{2} a(t) - \sqrt{\kappa} a_{\mathrm{in}}(t)
+\end{equation}
+变为
+\begin{equation}
+-i\omega' a(\omega') = -i\omega a(\omega') - \frac{\kappa}{2} a(\omega') - \sqrt{\kappa} a_{\mathrm{in}}(\omega'),
+\end{equation}
+即
+\begin{equation}
+\sqrt{\kappa} a_{\mathrm{in}}(\omega') = \left[ i(\omega' - \omega) - \frac{\kappa}{2} \right] a(\omega').
+\end{equation}
+接着利用输入–输出关系消去腔场 $a(\omega') = [a_{\mathrm{out}}(\omega') - a_{\mathrm{in}}(\omega')] / \sqrt{\kappa}$，得到
+\begin{equation}
+\kappa a_{\mathrm{in}}(\omega') = \left[ i(\omega' - \omega) - \frac{\kappa}{2} \right] \left[ a_{\mathrm{out}}(\omega') - a_{\mathrm{in}}(\omega') \right],
+\end{equation}
+整理得
+\begin{equation}
+\left[ i(\omega' - \omega) + \frac{\kappa}{2} \right] a_{\mathrm{in}}(\omega') = \left[ i(\omega' - \omega) - \frac{\kappa}{2} \right] a_{\mathrm{out}}(\omega'),
+\end{equation}
+从而有
+\begin{equation}
+a_{\mathrm{out}}(\omega') = \left( \frac{i(\omega' - \omega) + \kappa/2}{i(\omega' - \omega) - \kappa/2} \right) a_{\mathrm{in}}(\omega'). \qquad \text{（单侧腔的输入–输出关系）}
+\end{equation}
+该式表明，在稳态下，每个频率上的反射光强都与入射光强相同（不可能有净能流）。但是存在一个相移：当远离腔共振（大失谐）时该相移趋于零（此时反射主要直接来自输出镜），而在严格共振时变为 $\pi$ 相移，此时输出场完全由腔内辐射产生。注意，这里也显式体现了输出镜反射的相位约定：场从外部反射获得因子 $-1$（而从腔内在同一镜面反射则获得因子 $+1$）。
+
+\subsection{实例：腔的透射}
+
+现在考虑双侧光学腔，\footnote{此处同样遵循 M. J. Collett and C. W. Gardiner，同前引文。}推广非常直接：每个耗散通道各有一对输入和输出算符。我们用 $a_{\mathrm{in}}^{\leftarrow}(t)$ 和 $a_{\mathrm{out}}^{\leftarrow}(t)$ 表示左侧反射镜的输入和输出，用 $a_{\mathrm{in}}^{\rightarrow}(t)$ 和 $a_{\mathrm{out}}^{\rightarrow}(t)$ 表示右侧反射镜的输入和输出。
+
+只需将两个输入项同时加入，即可推广量子 Langevin 方程：
+\begin{equation}
+\partial_t a = -i\omega a(t) - \frac{\kappa}{2} a(t) - \sqrt{\frac{\kappa}{2}} \left[ a_{\mathrm{in}}^{\leftarrow}(t) + a_{\mathrm{in}}^{\rightarrow}(t) \right],
+\end{equation}
+注意需要为每个输入通道加上相应的阻尼项。这里我们假设对称光学腔，每面反射镜的衰变率均为 $\kappa/2$，从而总衰变率为 $\kappa$。如前转换到频域：
+\begin{equation}
+\left[ -i(\omega' - \omega) + \frac{\kappa}{2} \right] a(\omega') = -\sqrt{\frac{\kappa}{2}} \left[ a_{\mathrm{in}}^{\leftarrow}(\omega') + a_{\mathrm{in}}^{\rightarrow}(\omega') \right],
+\end{equation}
+并设右侧无输入（$a_{\mathrm{in}}^{\rightarrow} = 0$），得
+\begin{equation}
+\left[ i(\omega' - \omega) - \frac{\kappa}{2} \right] a(\omega') = \sqrt{\frac{\kappa}{2}} a_{\mathrm{in}}^{\leftarrow}(\omega').
+\end{equation}
+注意到输入–输出关系对每一对输入和输出算符分别成立（因为它们对应各自独立的热库）：
+\begin{equation}
+a_{\mathrm{out}}^{\leftarrow}(\omega') - a_{\mathrm{in}}^{\leftarrow}(\omega') = \sqrt{\frac{\kappa}{2}} a(\omega') = a_{\mathrm{out}}^{\rightarrow}(\omega') - a_{\mathrm{in}}^{\rightarrow}(\omega').
+\end{equation}
+同样令 $a_{\mathrm{in}}^{\rightarrow} = 0$，消去 $a(\omega')$ 保留 $a_{\mathrm{out}}^{\rightarrow}(\omega')$，得
+\begin{equation}
+\left[ i(\omega' - \omega) - \frac{\kappa}{2} \right] a_{\mathrm{out}}^{\rightarrow}(\omega') = \frac{\kappa}{2} a_{\mathrm{in}}^{\leftarrow}(\omega'),
+\end{equation}
+于是透射场为
+\begin{equation}
+a_{\mathrm{out}}^{\rightarrow}(\omega') = \left( \frac{\kappa/2}{i(\omega' - \omega) - \kappa/2} \right) a_{\mathrm{in}}^{\leftarrow}(\omega'). \qquad \text{（透射场）}
+\end{equation}
+这是一个半高全宽为 $\kappa$ 的 Lorentz 响应，且在共振时实现完全透射：$a_{\mathrm{out}}^{\rightarrow}(\omega) = -a_{\mathrm{in}}^{\leftarrow}(\omega)$（光强透射率为 $1$）。再由两侧的输入–输出关系可得
+\begin{equation}
+a_{\mathrm{out}}^{\leftarrow}(\omega') = a_{\mathrm{in}}^{\leftarrow}(\omega') + a_{\mathrm{out}}^{\rightarrow}(\omega') = a_{\mathrm{in}}^{\leftarrow}(\omega') + \left( \frac{\kappa/2}{i(\omega' - \omega) - \kappa/2} \right) a_{\mathrm{in}}^{\leftarrow}(\omega'),
+\end{equation}
+从而左侧反射输出场为
+\begin{equation}
+a_{\mathrm{out}}^{\leftarrow}(\omega') = \left( \frac{i(\omega' - \omega)}{i(\omega' - \omega) - \kappa/2} \right) a_{\mathrm{in}}^{\leftarrow}(\omega'), \qquad \text{（反射场）}
+\end{equation}
+这自然就是未能透过光学腔的那部分场。回到腔内场的表达式，可得
+\begin{equation}
+a(\omega') = \left[ \frac{\sqrt{\kappa/2}}{i(\omega' - \omega) - \kappa/2} \right] a_{\mathrm{in}}^{\leftarrow}(\omega'). \qquad \text{（腔内场）}
+\end{equation}
+这同样是一个 Lorentz 响应，共振时的最大振幅为 $-\sqrt{2/\kappa}\, a_{\mathrm{in}}^{\leftarrow}(\omega' = \omega)$。用光强表示为
+\begin{equation}
+\left| a(\omega' = \omega) \right|^2 = \frac{2}{\kappa} \left| a_{\mathrm{in}}^{\leftarrow}(\omega' = \omega) \right|^2.
+\end{equation}
+利用衰变率与精细度、往返时间（自由光谱范围）的关系 $\kappa = 2\pi / (\tau_{\mathrm{rt}}\mathcal{F}) = 2\pi (\mathrm{FSR}) / \mathcal{F}$，可得
+\begin{equation}
+\left| a(\omega' = \omega) \right|^2 = \frac{\mathcal{F}}{2\pi} \left( \frac{2 \left| a_{\mathrm{in}}^{\leftarrow}(\omega' = \omega) \right|^2}{\mathrm{FSR}} \right). \qquad \text{（腔内光强增强）}
+\end{equation}
+通常的经典结果是（在大 $\mathcal{F}$ 极限下）腔内光强相对于输入光强增强 $\mathcal{F}/2\pi$ 倍；此处出现的因子 $\mathrm{FSR}/2$ 凸显了输入/输出算符与腔算符归一化的不同，因为腔算符定义在有界空间区域内，而输入–输出算符定义在无界空间区域上。
+
+\subsection{实例：受驱动光学腔}
+
+假设我们有一个由经典场驱动的单侧光学腔。腔哈密顿量为
+\begin{equation}
+H_{\mathrm{cav}} = \hbar\omega \left( a^\dagger a + \frac{1}{2} \right),
+\end{equation}
+频率为 $\omega_L$ 的外部驱动激光哈密顿量为
+\begin{equation}
+H_L = \hbar \mathcal{E} \left( a e^{i\omega_L t} + a^\dagger e^{-i\omega_L t} \right).
+\end{equation}
+因此，量子 Langevin 方程需要同时包含这两个哈密顿量引起的自由演化，结果为
+\begin{equation}
+\partial_t a = -i\omega a(t) - i\mathcal{E} e^{-i\omega_L t} - \frac{\kappa}{2} a(t) - \sqrt{\kappa} a_{\mathrm{in}}(t).
+\end{equation}
+定义旋转坐标系算符
+\begin{equation}
+\tilde{a}(t) := a(t) e^{i\omega_L t}
+\end{equation}
+（对 $\tilde{a}_{\mathrm{in}}$ 作类似定义），则 Langevin 方程变为
+\begin{equation}
+\partial_t \tilde{a} = (\partial_t a) e^{i\omega_L t} + i\omega_L \tilde{a} = i(\omega_L - \omega) \tilde{a}(t) - i\mathcal{E} - \frac{\kappa}{2} \tilde{a}(t) - \sqrt{\kappa} \tilde{a}_{\mathrm{in}}(t).
+\end{equation}
+当外部热库处于真空态时，对该方程取期望值：
+\begin{equation}
+\partial_t \langle \tilde{a} \rangle = i(\omega_L - \omega) \langle \tilde{a}(t) \rangle - i\mathcal{E} - \frac{\kappa}{2} \langle \tilde{a}(t) \rangle.
+\end{equation}
+在稳态下，$\partial_t \langle \tilde{a} \rangle = 0$，于是
+\begin{equation}
+\alpha := \langle \tilde{a}(t \to \infty) \rangle = \frac{i\mathcal{E}}{i(\omega_L - \omega) - \kappa/2}. \qquad \text{（腔稳态）}
+\end{equation}
+然而，由于 Langevin 方程中存在真空输入场，场算符 $a(t)$ 会围绕该稳态值涨落。事实上，我们在第 5.6.1.3 节已经看到，受阻尼驱动谐振子的稳态是一个相干态。这与此处的结果一致：若稳态为 $\ket{\alpha}$，则按定义相干态满足 $a\ket{\alpha} = \alpha\ket{\alpha}$，因而 $\langle a \rangle = \bra{\alpha} a \ket{\alpha} = \alpha$。输入场的作用就是在腔稳态的经典运动 $\alpha e^{-i\omega_L t}$ 之上叠加真空涨落。
+
+在共振时，稳态振幅的模平方用输入功率 $P$ 表示为
+\begin{equation}
+|\alpha|^2 = \frac{4\mathcal{E}^2}{\kappa^2} = \frac{4P}{\kappa\hbar\omega} = \frac{2\mathcal{F} P}{\pi (\mathrm{FSR}) \hbar\omega}, \qquad \text{（共振腔稳态）}
+\end{equation}
+其中用到了 $\mathcal{E} = \sqrt{\kappa P / \hbar\omega}$。回顾可知，对于相干态，$|\alpha|^2$ 即为平均光子数，因为 $\bra{\alpha} a^\dagger a \ket{\alpha} = |\alpha|^2$。
+
+最后注意到，除了引入驱动哈密顿量之外，我们也可以将经典驱动场直接作为输入场的一部分来指定。也就是说，若不含 $H_L$ 贡献的量子 Langevin 方程为
+\begin{equation}
+\partial_t a = -i\omega a(t) - \frac{\kappa}{2} a(t) - \sqrt{\kappa} a_{\mathrm{in}}(t),
+\end{equation}
+则作替换
+\begin{equation}
+a_{\mathrm{in}}(t) \longrightarrow \frac{i\mathcal{E}}{\sqrt{\kappa}} e^{-i\omega_L t} + a_{\mathrm{in}}(t)
+\end{equation}
+同样会导出相同的受驱动 Langevin 方程。这表明输入场处于振幅为 $\alpha/2$ 的相干态（这里再次出现了腔内光强增强公式中的因子 $2$），而替换后的 $a_{\mathrm{in}}(t)$ 仍代表输入场的真空涨落。
+
+\subsection{实例：光学腔中的原子运动}
+
+现在考虑一个位于共振驱动光学腔中的单个原子。腔哈密顿量仍为
+\begin{equation}
+H_{\mathrm{cav}} = \hbar\omega \left( a^\dagger a + \frac{1}{2} \right),
+\end{equation}
+严格共振（$\omega_L = \omega$）的外部驱动激光哈密顿量仍为
+\begin{equation}
+H_L = \hbar \mathcal{E} \left( a e^{i\omega t} + a^\dagger e^{-i\omega t} \right),
+\end{equation}
+原子的自由演化哈密顿量为
+\begin{equation}
+H_A = \frac{p^2}{2m} + \hbar\omega_0 \sigma^\dagger \sigma,
+\end{equation}
+而原子–场相互作用的 Jaynes–Cummings 哈密顿量为
+\begin{equation}
+H_{AF} = \hbar g(x) \left( \sigma a^\dagger + \sigma^\dagger a \right),
+\end{equation}
+其中
+\begin{equation}
+g(x) = g \cos(kx)
+\end{equation}
+给出了由于腔内沿纵向存在驻波场而导致的 cavity QED 耦合速率的空间依赖性。
+
+在这一组哈密顿量下，腔场的量子 Langevin 方程变为
+\begin{equation}
+\partial_t a = -i\omega a(t) - i\mathcal{E} e^{-i\omega t} - i g \cos(kx) \sigma(t) - \frac{\kappa}{2} a(t) - \sqrt{\kappa} a_{\mathrm{in}}(t).
+\end{equation}
+进入激光场的旋转坐标系，令 $\tilde{a}(t) = a(t) e^{i\omega t}$ 和 $\tilde{\sigma}(t) = \sigma(t) e^{i\omega t}$，上式变为
+\begin{equation}
+\partial_t \tilde{a} = -i\mathcal{E} - i g \cos(kx) \tilde{\sigma}(t) - \frac{\kappa}{2} \tilde{a}(t) - \sqrt{\kappa} \tilde{a}_{\mathrm{in}}(t).
+\end{equation}
+类似地，一般量子 Langevin 方程给出原子算符的运动方程：
+\begin{equation}
+\partial_t \sigma = -i\omega_0 \sigma(t) - i g \cos(kx) [\sigma(t), \sigma^\dagger(t)] a - \frac{\Gamma}{2} \sigma(t) - \sqrt{\Gamma} \sigma_{\mathrm{in}}(t),
+\end{equation}
+其中用到了 $\sigma^2 = 0$ 和 $[\sigma, \sigma^\dagger \sigma] = \sigma$。此外，这里计入了原子通过自发辐射引起的耗散，其中 $\Gamma$ 是原子向腔模以外的其他模式衰变的速率（只要腔对原子所张立体角不大，$\Gamma$ 就近似等于自由空间自发辐射率）。这种耗散具有与腔耗散相同的形式，只需作替换 $\kappa \to \Gamma$ 和 $a \to \sigma$。在旋转坐标系中，该方程化为
+\begin{equation}
+\partial_t \tilde{\sigma} = i\Delta \tilde{\sigma}(t) - i g \cos(kx) [\tilde{\sigma}(t), \tilde{\sigma}^\dagger(t)] \tilde{a}(t) - \frac{\Gamma}{2} \tilde{\sigma} - \sqrt{\Gamma} \tilde{\sigma}_{\mathrm{in}}(t),
+\end{equation}
+其中 $\Delta$ 现在是激光场相对于原子共振的常规失谐：
+\begin{equation}
+\Delta := \omega - \omega_0.
+\end{equation}
+工作在大失谐极限 $|\Delta| \gg \Gamma, \kappa, g$ 下时，原子仅被微弱激发，因此可以取 $\sigma\sigma^\dagger \approx 1$ 和 $\sigma^\dagger\sigma \approx 0$（因为这两个算符的期望值分别代表基态和激发态的布居）。于是原子的演化方程简化为
+\begin{equation}
+\partial_t \tilde{\sigma} = \left( i\Delta - \frac{\Gamma}{2} \right) \tilde{\sigma}(t) - i g \cos(kx) \tilde{a}(t) - \sqrt{\Gamma} \tilde{\sigma}_{\mathrm{in}}(t).
+\end{equation}
+
+\subsubsection{绝热近似}
+
+现在我们作绝热近似（adiabatic approximation）。其核心思想是：原子质心运动的时间尺度远慢于腔或原子内部动力学的任何特征时间尺度（$|\Delta|, \Gamma, \kappa, g$）。由于内部自由度分别以较快的速率 $\kappa/2$ 和 $\Gamma/2$ 受到显式阻尼，相对原子运动而言它们始终处于准平衡态，因此可令 $\partial_t \tilde{\sigma} = 0$ 和 $\partial_t \tilde{a} = 0$。物理上这很合理：在一级近似下，原子运动不会响应 $\tilde{\sigma}(t)$ 和 $\tilde{a}(t)$ 的快速涨落。进一步地，我们可以把 $\partial_t \tilde{a}$ 和 $\partial_t \tilde{\sigma}$ 方程中的输入噪声项置为零——这等价于将 $\tilde{\sigma}(t)$ 和 $\tilde{a}(t)$ 替换为其期望值 $\langle \tilde{\sigma}(t) \rangle$ 和 $\langle \tilde{a}(t) \rangle$。
+
+由此，原子算符方程变为
+\begin{equation}
+\tilde{\sigma}(t) \approx \frac{i g \cos(kx)}{i\Delta - \Gamma/2} \tilde{a}(t) \approx \frac{g}{\Delta} \cos(kx) \tilde{a}(t),
+\end{equation}
+而腔场算符方程变为
+\begin{equation}
+0 \approx -i\mathcal{E} - i g \cos(kx) \tilde{\sigma}(t) - \frac{\kappa}{2} \tilde{a}(t) \approx -i\mathcal{E} - i \frac{g^2}{\Delta} \cos^2(kx) \tilde{a}(t) - \frac{\kappa}{2} \tilde{a}(t),
+\end{equation}
+解得
+\begin{equation}
+\tilde{a}(t) \approx \frac{-i\mathcal{E}}{i \dfrac{g^2}{\Delta} \cos^2(kx) + \dfrac{\kappa}{2}}.
+\end{equation}
+与第 12.2.8 节相同，定义自由腔的相干态振幅
+\begin{equation}
+\alpha := \frac{2\mathcal{E}}{\kappa}.
+\end{equation}
+将 $\tilde{a}(t)$ 按 $\Delta^{-1}$ 展开至最低阶：
+\begin{equation}
+\tilde{a}(t) \approx \frac{-i\alpha}{1 + i \dfrac{2g^2}{\kappa\Delta} \cos^2(kx)} \approx -i\alpha \left[ 1 - i \frac{2g^2}{\kappa\Delta} \cos^2(kx) \right],
+\end{equation}
+这样我们就得到了原子和腔场下降算符的绝热表达式。
+
+由于原子哈密顿量中包含组合 $\sigma^\dagger \sigma$，推导出该算符的绝热关系也很有用。注意，在弱激发条件下（正如我们在第 5.7.2 节讨论二能级原子的相干散射与非相干散射时隐含看到的那样），有
+\begin{equation}
+\langle \sigma^\dagger \sigma \rangle \approx \langle \sigma^\dagger \rangle \langle \sigma \rangle.
+\end{equation}
+这是因为在（远失谐）弱激发极限下，Rabi 频率为 $\Omega$ 的经典场激发所导致的自发辐射率为 $\Gamma\Omega^2 / (4\Delta^2)$，上述期望值因式分解的修正为 $O(\Delta^{-2})$ 量级，因此在该区域可以忽略。由 $\tilde{\sigma}(t)$ 的绝热表达式可得
+\begin{equation}
+\tilde{\sigma}^\dagger \tilde{\sigma} \approx \frac{g^2}{\Delta^2} \cos^2(kx) a^\dagger a,
+\end{equation}
+因为变换出旋转坐标系时该式不变。将原子哈密顿量变换到旋转坐标系后成为
+\begin{equation}
+H_{\mathrm{eff}} = \frac{p^2}{2m} - \hbar\Delta \tilde{\sigma}^\dagger \tilde{\sigma},
+\end{equation}
+因为该哈密顿量恰好生成了旋转坐标系下原子海森堡方程中的第一项。代入 $\tilde{\sigma}^\dagger \tilde{\sigma}$ 的表达式，我们得到绝热近似下原子响应腔场 $a^\dagger a$ 运动的有效哈密顿量：
+\begin{equation}
+H_{\mathrm{eff}} = \frac{p^2}{2m} - \frac{\hbar g^2}{\Delta} \cos^2(kx) a^\dagger a. \qquad \text{（原子运动的有效哈密顿量）}
+\end{equation}
+
+现在考察在 $H_{\mathrm{eff}}$（它取代了原来的 $H_A$ 和 $H_{AF}$）作用下 $a^\dagger a$ 的演化。利用一般量子 Langevin 方程可得
+\begin{equation}
+\begin{aligned}
+\partial_t (a^\dagger a) &= i\mathcal{E}\left(\tilde{a} - \tilde{a}^\dagger\right) - \left\{ a^\dagger \left(\frac{\kappa}{2} a + \sqrt{\kappa} a_{\mathrm{in}}(t)\right) + \left(\frac{\kappa}{2} a^\dagger + \sqrt{\kappa} a_{\mathrm{in}}^\dagger(t)\right) a \right\} \\
+&= i\mathcal{E}\left(\tilde{a} - \tilde{a}^\dagger\right) - \kappa a^\dagger a - \sqrt{\kappa} \left[ \tilde{a}^\dagger \tilde{a}_{\mathrm{in}}(t) + \tilde{a}_{\mathrm{in}}^\dagger(t) \tilde{a} \right],
+\end{aligned}
+\end{equation}
+其中用到了 $[a^\dagger a, a] = [a^\dagger, a] a = -a$ 和 $[a^\dagger a, a^\dagger] = a^\dagger [a, a^\dagger] = a^\dagger$，且这些关系在旋转坐标系中同样成立（$a^\dagger a = \tilde{a}^\dagger \tilde{a}$）。在绝热近似下，再次将噪声项的平均贡献置为零（注意到例如 $a(t)$ 与 $a_{\mathrm{in}}(t)$ 统计独立），并令时间导数为零，得到
+\begin{equation}
+a^\dagger a \approx \frac{i\mathcal{E}}{\kappa} \left(\tilde{a} - \tilde{a}^\dagger\right) = -\alpha \frac{\tilde{a} - \tilde{a}^\dagger}{2i}.
+\end{equation}
+利用 $\tilde{a}(t)$ 的绝热展开式，有
+\begin{equation}
+a^\dagger a \approx \alpha^2.
+\end{equation}
+于是有效哈密顿量变为
+\begin{equation}
+H_{\mathrm{eff}} \approx \frac{p^2}{2m} - \frac{\hbar \alpha^2 g^2}{\Delta} \cos^2(kx), \qquad \text{（原子运动的有效哈密顿量）}
+\end{equation}
+它代表原子所感受到的平均有效势。当然，算符形式的 $H_{\mathrm{eff}}$ 表明有效势其实会涨落，因为腔衰变会引起腔场涨落。物理上很好理解：每当一个光子在随机时刻逃出腔外，$\alpha^2$ 就突然往下跳 $1$，随后在驱动场作用下平滑回升，直到下一次随机跃迁到来。
+
+\section{习题}
+
+\begin{description}
+\item[习题 12.1] 利用费米黄金定则推导高精细度极限下光学腔的衰变率。假设衰变发生在连续的跃迁族 $\ket{n} \to \ket{n - 1, 1_q}$ 上。
+
+\item[习题 12.2] 针对正文中建立的系统与热库相互作用模型，推导任意系统算符 $c$ 的输入–输出海森堡运动方程：
+\begin{align*}
+\partial_t c &= -\frac{i}{\hbar}[c, H_{\mathrm{sys}}] - \left\{ \left[c, a^\dagger\right]\left(\frac{\kappa}{2} a + \sqrt{\kappa} a_{\mathrm{in}}(t)\right) - \left(\frac{\kappa}{2} a^\dagger + \sqrt{\kappa} a_{\mathrm{in}}^\dagger(t)\right)[c, a] \right\}, \\
+\partial_t c &= -\frac{i}{\hbar}[c, H_{\mathrm{sys}}] - \left\{ \left[c, a^\dagger\right]\left(-\frac{\kappa}{2} a + \sqrt{\kappa} a_{\mathrm{out}}(t)\right) - \left(-\frac{\kappa}{2} a^\dagger + \sqrt{\kappa} a_{\mathrm{out}}^\dagger(t)\right)[c, a] \right\}.
+\end{align*}
+
+\item[习题 12.3] 利用一般的玻恩–马尔可夫主方程形式体系（第 4.5 节），推导腔衰变的主方程（即与处于真空态的热库耦合的阻尼谐振子）。你应当最终得到通常的 Lindblad 主方程形式：
+\[
+\partial_t \rho = -\frac{i}{\hbar}[H, \rho] + \kappa \mathcal{D}[a]\rho.
+\]
+为简化推导，可忽略 Lamb 频移，并假设光学腔与所有热库模式的耦合强度相等（即与频率无关的衰变率）。
+
+\item[习题 12.4]
+\begin{enumerate}[label=(\alph*)]
+\item 对于阻尼光学腔，其腔湮灭算符 $a$ 满足量子 Langevin 方程
+\[
+\partial_t a = -i\omega a(t) - \frac{\kappa}{2} a(t) - \sqrt{\kappa} a_{\mathrm{in}}(t),
+\]
+证明当热库处于真空态时，有
+\[
+\partial_t \langle a \rangle = -i\omega \langle a(t) \rangle - \frac{\kappa}{2} \langle a(t) \rangle.
+\]
+\item 上述结果看似令人担忧，因为算符似乎正在衰减至零。然而，输入算符在真空态中的噪声特性补偿了这种阻尼。为了说明这一点，显式证明尽管存在阻尼，对易子 $[a, a^\dagger]$ 仍是时间不变量。
+\end{enumerate}
+
+\item[习题 12.5] 考虑一个单模光学腔，其模式湮灭算符为 $a(t)$，对应的输入和输出算符分别为 $a_{\mathrm{in}}(t)$ 和 $a_{\mathrm{out}}(t)$，衰变率为 $\kappa$。
+\begin{enumerate}[label=(\alph*)]
+\item 证明 $\left[ a_{\mathrm{out}}^\dagger(t), a_{\mathrm{out}}(t') \right] = \left[ a_{\mathrm{in}}^\dagger(t), a_{\mathrm{in}}(t') \right]$。这一结果的物理意义是什么？
+\item 假设真空输入，证明 $\left\langle a_{\mathrm{out}}^\dagger(t) a_{\mathrm{out}}(t') \right\rangle = \kappa \left\langle a^\dagger(t) a(t') \right\rangle$。这一结果的物理意义是什么？
+\item 假设真空输入，证明 $\left\langle a_{\mathrm{out}}(t) a_{\mathrm{out}}(t') \right\rangle = \kappa \left\langle a[\max(t, t')] a[\min(t, t')] \right\rangle$。这一结果的物理意义是什么？
+\end{enumerate}
+\end{description}

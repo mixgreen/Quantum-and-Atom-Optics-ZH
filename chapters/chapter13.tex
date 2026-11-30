@@ -1,0 +1,799 @@
+\chapter{量子真空的力学效应}
+
+本章将探讨量子真空对原子产生的力学效应。显然，原子无法从真空中吸收光子，但虚光子的散射仍然可以产生力学作用。与这些力相伴随的是原子能级的移动，我们也将一并计算。本章考察的主要效应是 Casimir–Polder 效应\footnote{原始且非常易读的文献是 H. B. G. Casimir and D. Polder, ``The Influence of Retardation on the London-van der Waals Forces,'' \textit{Physical Review} \textbf{73}, 360 (1948)。然而，他们仅得到了渐近结果。本章包含中间区域的结果与 G. Barton, \textit{J. Phys. B} \textbf{7}, 2134 (1974)，A. O. Barut and J. P. Dowling, \textit{Phys. Rev. A} \textbf{36}, 2550 (1987)，以及 D. Meschede, W. Jhe, and E. A. Hinds, \textit{Phys. Rev. A} \textbf{41}, 1587 (1990) 的计算一致。另见 S. Haroche, ``Cavity Quantum Electrodynamics,'' Les Houches Summer School, Session LIII (Elsevier, 1992), Course 13, p. 767。}：当处于基态的原子靠近导体表面且电磁场处于真空态时，原子会受到指向表面的吸引力。我们还将研究原子跃迁的 Lamb 频移，它可以被解释为真空场引起的 AC Stark 频移。由于导体边界的引入改变了电磁场模式，因此我们可以将 Casimir–Polder 效应解释为真空场模式局域修正所导致的空间依赖的 Lamb 频移。不过两者观测方式不同：Lamb 频移必须测量能级间的跃迁才能看到，而 Casimir–Polder 频移可以直接通过力学效应在单个原子能级上测出。
+
+\section{物理模型设定}
+
+我们希望计算平面导体附近的真空场对原子的影响。自由原子与电磁场的哈密顿量可以写为
+\begin{equation}
+H_0 = \sum_j \hbar\omega_{j0} \ketbra{e_j}{e_j} + \sum_{\vb{k},\zeta} \hbar\omega_k \left( a_{\vb{k},\zeta}^\dagger a_{\vb{k},\zeta} + \frac{1}{2} \right),
+\end{equation}
+其中照例取基态能量为零，$\omega_{j0} = (E_j - E_0)/\hbar$ 为原子跃迁 $\ket{g} \to \ket{e_j}$ 的跃迁频率，波矢 $\vb{k}$ 标记不同频率与方向的场模式，指标 $\zeta$ 标记两个独立的偏振，$a_{\vb{k},\zeta}$ 为 $(\vb{k},\zeta)$ 模式的湮灭算符。我们将自由哈密顿量所需的本征态写作 $\ket{\alpha, n_{\vb{k},\zeta}}$，表示原子处于态 $\ket{\alpha}$，场模式 $(\vb{k},\zeta)$ 中有 $n$ 个光子（未显式标出的其他模式均处于真空态）。
+
+量子电场算符为
+\begin{equation}
+\vb{E}(\vb{r}, t) = -\sum_{\vb{k},\zeta} \sqrt{\frac{\hbar\omega_k}{2\varepsilon_0}} \vb{f}_{\vb{k},\zeta}(\vb{r}) a_{\vb{k},\zeta}(t) + \text{H.c.},
+\end{equation}
+其中 $a_{\vb{k},\zeta}$ 为场湮灭算符，半空间中频率为 $\omega_k$ 的单位归一化模式函数为
+\begin{equation}
+\vb{f}_{\vb{k},\zeta}(\vb{r}) = \sqrt{\frac{2}{V}} \left( \hat{\bm{\varepsilon}}_{\vb{k},\zeta,\parallel} \sin k_z z - \ii \hat{\bm{\varepsilon}}_{\vb{k},\zeta,z} \cos k_z z \right) \ee^{\ii \vb{k}_\parallel \cdot \vb{r}},
+\end{equation}
+这里 $V = L^3$ 为量子化体积。我们在 $z = 0$ 与 $z = L$ 处施加理想导体边界条件，并在 $x = 0, L$ 与 $y = 0, L$ 处施加周期性边界条件。在上述模式函数中，$\hat{\bm{\varepsilon}}_{\vb{k},\zeta}$ 为模式的单位偏振矢量。波矢各分量满足
+\begin{equation}
+k_x = \frac{2\pi n_x}{L}, \qquad k_y = \frac{2\pi n_y}{L}, \qquad k_z = \frac{\pi n_z}{L},
+\end{equation}
+其中 $n_x, n_y$ 为任意整数，$n_z$ 为非负整数。在上述量子化体积中，我们设原子位于 $(L/2, L/2, z)$，不过随后将会看到横向位置并不影响结果。
+
+\section{原子–真空相互作用}
+
+现在我们考虑原子与场的耦合。采用通常的电偶极形式相互作用哈密顿量
+\begin{equation}
+H_{\mathrm{AF}} = -\vb{d} \cdot \vb{E},
+\end{equation}
+其中在此规范下我们忽略了极化自能项的贡献。将上述电场表达式与偶极算符的通常形式代入，在不作旋波近似（RWA）的情况下，相互作用可显式写为
+\begin{equation}
+H_{\mathrm{AF}} = -\sum_j \sum_{\vb{k},\zeta} \sqrt{\frac{\hbar\omega_k}{2\varepsilon_0}} (\sigma_j + \sigma_j^\dagger) \bra{g}\vb{d}\ket{e_j} \cdot \left[ \vb{f}_{\vb{k},\zeta}(\vb{r}) a_{\vb{k},\zeta} + \vb{f}_{\vb{k},\zeta}^*(\vb{r}) a_{\vb{k},\zeta}^\dagger \right],
+\end{equation}
+其中 $\sigma_j := \ketbra{g}{e_j}$，并假设偶极矩阵元 $\bra{g}\vb{d}\ket{e_j}$ 为实数。
+
+我们的思路是在微扰论下计算基态 $\ket{g}$ 的能量移动，由此即可得到标准的 Casimir–Polder 势。准确到二阶微扰，
+\begin{equation}
+V_{\mathrm{CP}} = \bra{g} H_0 \ket{g} + \bra{g} H_{\mathrm{AF}} \ket{g} + \sum_j \sum_{\vb{k},\zeta} \frac{|\bra{g} H_{\mathrm{AF}} \ket{e_j, 1_{\vb{k},\zeta}}|^2}{E_{g,0} - E_{e_j, 1_{\vb{k},\zeta}}}.
+\end{equation}
+前两项均为零，而二阶项中 $H_{\mathrm{AF}}$ 唯一非零的贡献来自 $\sigma_j a_{\vb{k},\zeta}$ 与 $\sigma_j^\dagger a_{\vb{k},\zeta}^\dagger$ 项——这些项不守恒能量，因而在 RWA 中通常会被丢弃。代入原子与场的能量，得
+\begin{equation}
+V_{\mathrm{CP}} = -\sum_j \sum_{\vb{k},\zeta} \frac{|\bra{g} H_{\mathrm{AF}} \ket{e_j, 1_{\vb{k},\zeta}}|^2}{\hbar(\omega_{j0} + \omega_k)}.
+\end{equation}
+利用 $H_{\mathrm{AF}}$ 的表达式，若原子位于 $\vb{r}$，则有
+\begin{equation}
+V_{\mathrm{CP}}(\vb{r}) = -\sum_j \sum_{\vb{k},\zeta} \frac{\omega_k}{2\varepsilon_0} \frac{|\bra{g}\vb{d}\ket{e_j} \cdot \vb{f}_{\vb{k},\zeta}(\vb{r})|^2}{\omega_{j0} + \omega_k}.
+\end{equation}
+代入半空间模式函数 $\vb{f}_{\vb{k},\zeta}(\vb{r})$，得到
+\begin{equation}
+V_{\mathrm{CP}}(z) = -\sum_j \sum_{\vb{k},\zeta} \frac{\omega_k}{\varepsilon_0 V} \frac{|\bra{g}\hat{\bm{\varepsilon}}_{\vb{k},\zeta,\parallel}\cdot\vb{d}\ket{e_j}|^2 \sin^2 k_z z + |\bra{g}\hat{\bm{\varepsilon}}_{\vb{k},\zeta,z}\cdot\vb{d}\ket{e_j}|^2 \cos^2 k_z z}{\omega_{j0} + \omega_k},
+\end{equation}
+这里我们舍去了偶极算符平行分量与垂直分量的交叉项（它们在随后的角度积分中为零）。为简洁起见，下文记
+\begin{equation}
+d_{j,\parallel}^2 \equiv d_{j,x}^2 + d_{j,y}^2 = |\bra{g}\vu{x}\cdot\vb{d}\ket{e_j}|^2 + |\bra{g}\vu{y}\cdot\vb{d}\ket{e_j}|^2, \qquad d_{j,z}^2 \equiv |\bra{g}\vu{z}\cdot\vb{d}\ket{e_j}|^2,
+\end{equation}
+于是上式可写为
+\begin{equation}
+V_{\mathrm{CP}} = -\frac{1}{\varepsilon_0 V} \sum_j \sum_{\vb{k},\zeta} \frac{\omega_k}{\omega_{j0} + \omega_k} \left\{ \left[ (\hat{\bm{\varepsilon}}_{\vb{k},\zeta}\cdot\vu{x})^2 + (\hat{\bm{\varepsilon}}_{\vb{k},\zeta}\cdot\vu{y})^2 \right] \frac{1}{2} d_{j,\parallel}^2 \sin^2 k_z z + (\hat{\bm{\varepsilon}}_{\vb{k},\zeta}\cdot\vu{z})^2 d_{j,z}^2 \cos^2 k_z z \right\},
+\end{equation}
+其中对球对称原子有 $d_{j,x}^2 = d_{j,y}^2$（严格而言我们无需假设原子球对称，但由装置的对称性可知，解的 $x$ 与 $y$ 依赖关系必然等价于球对称情形），且我们再次舍去了为零的交叉项。剩下的工作就是计算对原子态与场模式的求和。
+
+偏振求和很容易完成。利用偏振完备关系
+\begin{equation}
+\sum_\zeta (\hat{\bm{\varepsilon}}_{\vb{k},\zeta}\cdot\vu{r}_\alpha)(\hat{\bm{\varepsilon}}_{\vb{k},\zeta}\cdot\vu{r}_\beta) = \delta_{\alpha\beta} - \frac{k_\alpha k_\beta}{k^2},
+\end{equation}
+当 $\alpha = \beta$ 时有
+\begin{equation}
+\sum_\zeta |\hat{\bm{\varepsilon}}_{\vb{k},\zeta}\cdot\vu{r}_\alpha|^2 = 1 - \frac{k_\alpha^2}{k^2},
+\end{equation}
+这里引入绝对值以兼容复偏振矢量（在半空间中可取实偏振矢量，且偏振求和与复基变换无关）。特别地，所需的两个偏振求和为
+\begin{align}
+\sum_\zeta |\hat{\bm{\varepsilon}}_{\vb{k},\zeta,z}|^2 &= \sum_\zeta |\hat{\bm{\varepsilon}}_{\vb{k},\zeta}\cdot\vu{z}|^2 = 1 - \frac{k_z^2}{k^2}, \\
+\sum_\zeta |\hat{\bm{\varepsilon}}_{\vb{k},\zeta,\parallel}|^2 &= \sum_\zeta |\hat{\bm{\varepsilon}}_{\vb{k},\zeta}\cdot\vu{x}|^2 + \sum_\zeta |\hat{\bm{\varepsilon}}_{\vb{k},\zeta}\cdot\vu{y}|^2 = 2 - \frac{k_x^2}{k^2} - \frac{k_y^2}{k^2} = 1 + \frac{k_z^2}{k^2}.
+\end{align}
+将偏振求和代入能级移动表达式，得到
+\begin{equation}
+V_{\mathrm{CP}} = -\frac{1}{\varepsilon_0 V} \sum_j \sum_{\vb{k}} \frac{\omega_k}{\omega_{j0} + \omega_k} \left[ \frac{1}{2}\left(1 + \frac{k_z^2}{k^2}\right) d_{j,\parallel}^2 \sin^2 k_z z + \left(1 - \frac{k_z^2}{k^2}\right) d_{j,z}^2 \cos^2 k_z z \right].
+\end{equation}
+利用倍角公式展开 $\sin^2 k_z z$ 与 $\cos^2 k_z z$，有
+\begin{equation}
+V_{\mathrm{CP}} = -\frac{1}{2\varepsilon_0 V} \sum_j \sum_{\vb{k}} \frac{\omega_k}{\omega_{j0} + \omega_k} \left\{ \left[\left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right) + \frac{k_z^2}{k^2}\left(\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2\right)\right] - \left[\left(\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2\right) + \frac{k_z^2}{k^2}\left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right)\right] \cos(2k_z z) \right\}.
+\end{equation}
+在计算该求和之前，我们必须小心地去除发散项，这同时也会化简表达式。
+
+\section{重整化}
+
+要算导体壁对原子的作用力，实际上只需算“当前位置”与“离表面无穷远（同时盒尺寸趋于无穷大）”之间的能量差。也就是说，重整化后的势能为
+\begin{equation}
+\lim_{L, z_0 \to \infty} \left[ V_{\mathrm{CP}}\left(\frac{L}{2}, \frac{L}{2}, z\right) - V_{\mathrm{CP}}\left(\frac{L}{2}, \frac{L}{2}, z_0\right) \right].
+\end{equation}
+因此，上式中与 $z$ 无关的项（在模式求和下是发散的）对最终结果没有贡献，可以直接舍去。于是我们得到
+\begin{equation}
+V_{\mathrm{CP}} = \frac{1}{2\varepsilon_0 V} \sum_j \sum_{\vb{k}} \frac{\omega_k}{\omega_{j0} + \omega_k} \left[ \left(\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2\right) + \frac{k_z^2}{k^2}\left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right) \right] \cos(2k_z z),
+\end{equation}
+剩下的工作就是计算波矢求和。被舍去的自由空间项正是导致 Lamb 频移的根源，我们将在后文回到这一问题。事实上，从包含相互作用哈密顿量中 $\sigma^\dagger a^\dagger$ 与 $\sigma a$ 项的微扰结果可以看出，我们所考虑的效应对应于一个“单圈”过程：基态原子发射一个虚光子并跃迁到激发态，随后重新吸收该虚光子并回到基态。粗略地说，如果该虚光子“在镜面上发生反射”，我们就将其计入 Casimir–Polder 势的贡献；否则就将其计入自由空间 Lamb 频移。
+
+\section{大盒极限}
+
+当量子化盒很大（$L \to \infty$）时，模式间距趋于零。在此极限下，函数积分等价于以模式间距加权的求和。照例，对任意函数 $f(\vb{k})$，有
+\begin{equation}
+\sum_{\vb{k}} f(\vb{k}) \Delta k_x \Delta k_y \Delta k_z \longrightarrow \int_{-\infty}^\infty \dd k_x \int_{-\infty}^\infty \dd k_y \int_{-\infty}^\infty \dd k_z\, f(\vb{k}).
+\end{equation}
+由于
+\begin{equation}
+\Delta k_x = \frac{2\pi}{L_x}, \qquad \Delta k_y = \frac{2\pi}{L_y}, \qquad \Delta k_z = \frac{\pi}{L_z},
+\end{equation}
+我们可以作形式替换
+\begin{equation}
+\sum_{\vb{k}} \longrightarrow \frac{V}{\pi(2\pi)^2} \int_{-\infty}^\infty \dd k_x \int_{-\infty}^\infty \dd k_y \int_0^\infty \dd k_z,
+\end{equation}
+其中 $V = L^3$。由此得到
+\begin{align}
+V_{\mathrm{CP}} &= \frac{1}{8\pi^3 \varepsilon_0} \sum_j \int_{-\infty}^\infty \dd k_x \int_{-\infty}^\infty \dd k_y \int_0^\infty \dd k_z\, \frac{k}{k_{j0} + k} \left[ \left(\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2\right) + \frac{k_z^2}{k^2}\left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right) \right] \cos(2k_z z) \nonumber \\
+&= \frac{1}{16\pi^3 \varepsilon_0} \sum_j \int_{-\infty}^\infty \dd k_x \int_{-\infty}^\infty \dd k_y \int_{-\infty}^\infty \dd k_z\, \frac{k}{k_{j0} + k} \left[ \left(\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2\right) + \frac{k_z^2}{k^2}\left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right) \right] \cos(2k_z z),
+\end{align}
+其中 $\omega_k = c k$，$\omega_{j0} = c k_{j0}$。接下来只需计算其中的积分即可。
+
+\section{球坐标下的积分计算}
+
+在上式中，我们实质上只需要计算以下两个积分：
+\begin{align}
+I_1 &= \int_{-\infty}^\infty \dd k_x \int_{-\infty}^\infty \dd k_y \int_{-\infty}^\infty \dd k_z\, \frac{k}{k + k_0} \cos(2k_z z), \\
+I_2 &= \int_{-\infty}^\infty \dd k_x \int_{-\infty}^\infty \dd k_y \int_{-\infty}^\infty \dd k_z\, \frac{k_z^2}{k(k + k_0)} \cos(2k_z z).
+\end{align}
+将 $I_1$ 改写到球坐标系下，并完成方位角 $\varphi$ 的积分，得
+\begin{align}
+I_1 &= 2\pi \int_0^\infty \dd k \int_0^\pi \dd\theta\, \frac{k^3 \sin\theta \cos(2kz\cos\theta)}{k + k_0} \nonumber \\
+&= 2\pi \int_0^\infty \dd k\, \frac{k^3}{k + k_0} \frac{\sin(2kz)}{kz} \nonumber \\
+&= -\frac{\pi}{2z} \partial_z^2 \int_0^\infty \dd k\, \frac{\sin(2kz)}{k + k_0}.
+\end{align}
+把 $\partial_z^2$ 提到积分号外看似有点取巧，毕竟严格来说原被积函数在 $k \to \infty$ 时按 $k$ 增长，积分是发散的。不过，写出相互作用哈密顿量时我们忽略了一点：原子并非严格局域的点粒子，哈密顿量实际上应对原子的空间分布 $h(\vb{r})$ 取平均。这样，前面表达式中的每个 $\sin k_z z$ 与 $\cos k_z z$ 因子都会乘上傅里叶变换 $\tilde{h}(\vb{k})$，从而 $\cos(2k_z z)$ 会乘上 $\tilde{h}^2(\vb{k})$，截断了积分的高频端。例如，若 $h(\vb{r})$ 为高斯函数，则 $\tilde{h}^2(\vb{k})$ 也是高斯函数，积分收敛性便毫无问题。下文不再显式写出这些截断函数，只需记住它们保证了所有模式积分均收敛，而略去它们等价于严格完成积分后再令原子尺寸趋于零。
+
+为计算上述积分，需引入正弦积分与余弦积分的辅助函数：
+\begin{align}
+f(z) &= \sin z\, \mathrm{Ci}(z) + \cos z \left[ \frac{\pi}{2} - \mathrm{Si}(z) \right], \\
+g(z) &= -\cos z\, \mathrm{Ci}(z) + \sin z \left[ \frac{\pi}{2} - \mathrm{Si}(z) \right],
+\end{align}
+其中正弦积分 $\mathrm{Si}(z)$ 与余弦积分 $\mathrm{Ci}(z)$ 定义为
+\begin{equation}
+\mathrm{Si}(z) = \int_0^z \frac{\sin t}{t} \dd t, \qquad \mathrm{Ci}(z) = -\int_z^\infty \frac{\cos t}{t} \dd t = \gamma + \ln z + \int_0^z \frac{\cos t - 1}{t} \dd t,
+\end{equation}
+$\gamma$ 为欧拉常数。尽管辅助函数 $f(z)$ 与 $g(z)$ 由振荡函数构成，但它们本身并不振荡，而是单调衰减的光滑函数。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch13_fig1.png}
+  \caption{正弦积分与余弦积分的辅助函数 $f(x)$ 和 $g(x)$ 随 $x$ 变化的单调衰减曲线。}
+  \label{fig:ch13-fig1}
+\end{figure}
+
+利用辅助函数 $f(z)$ 的积分表示（见习题 13.1）
+\begin{equation}
+\int_0^\infty \frac{\sin(ax)}{x + \beta} \dd x = f(a\beta) \qquad (|\arg\beta| < \pi,\; a > 0),
+\end{equation}
+我们可以立即算出
+\begin{equation}
+I_1 = -\frac{\pi}{2z} \partial_z^2 f(2k_0 z).
+\end{equation}
+类似地，将 $I_2$ 写到球坐标系中并完成 $\varphi$ 积分：
+\begin{align}
+I_2 &= 2\pi \int_0^\infty \dd k \int_0^\pi \dd\theta\, \frac{k^3 \sin\theta \cos^2\theta \cos(2kz\cos\theta)}{k + k_0} \nonumber \\
+&= -\frac{\pi}{2} \partial_z^2 \int_0^\infty \dd k\, \frac{k}{k + k_0} \int_0^\pi \dd\theta\, \sin\theta \cos(2kz\cos\theta) \nonumber \\
+&= -\frac{\pi}{2} \left( \partial_z^2 \frac{1}{z} \right) \int_0^\infty \dd k\, \frac{\sin(2kz)}{k + k_0} \nonumber \\
+&= -\frac{\pi}{2} \left( \partial_z^2 \frac{1}{z} \right) f(2k_0 z).
+\end{align}
+在计算导数时，以下算符恒等式非常有用：
+\begin{equation}
+\left( \frac{1}{2z}\partial_z^2 - \frac{1}{z^2}\partial_z + \frac{1}{z^3} \right) \equiv \frac{1}{2} \left( \partial_z^2 \frac{1}{z} \right),
+\end{equation}
+其中两边均作用在某个关于 $z$ 的函数上。注意 $I_1$ 与 $I_2$ 仅在 $\partial_z^2$ 与 $1/z$ 的作用顺序上有所不同。
+
+由此，Casimir–Polder 势可以写作
+\begin{equation}
+V_{\mathrm{CP}} = \frac{1}{16\pi^3 \varepsilon_0} \sum_j \left[ \left(\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2\right) I_{1j} + \left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right) I_{2j} \right],
+\end{equation}
+其中 $I_{1j}$ 与 $I_{2j}$ 分别由 $I_1$ 与 $I_2$ 中作替换 $k_0 \to k_{j0}$ 得到。代入 $I_1$ 与 $I_2$ 的表达式，得
+\begin{equation}
+V_{\mathrm{CP}} = -\frac{1}{(4\pi\varepsilon_0) 8\pi} \sum_j \left[ \left(\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2\right) \left(\frac{1}{z}\partial_z^2\right) + \left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right) \left(\partial_z^2 \frac{1}{z}\right) \right] f(2k_{j0} z).
+\end{equation}
+这还不是最终形式。为了化简反对称部分（涉及 $d_{j,\parallel}^2$ 与 $d_{j,z}^2$ 之差），我们需要重新引入托马斯–赖歇–库恩求和规则。
+
+\subsection{托马斯–赖歇–库恩求和规则}
+
+在 Lorentz 模型的经典分析中，我们曾写出托马斯–赖歇–库恩（Thomas–Reiche–Kuhn, TRK）求和规则
+\begin{equation}
+\sum_j f_{0j} = 1.
+\end{equation}
+对于精细结构跃迁 $J \to J'$，振子强度与衰变率的关系为
+\begin{equation}
+\Gamma_{J'J} = \frac{e^2 \omega_{J'J}^2}{2\pi\varepsilon_0 m_e c^3} \frac{2J+1}{2J'+1} f_{JJ'},
+\end{equation}
+而衰变率与偶极矩阵元的关系为
+\begin{equation}
+\Gamma_{J'J} = \frac{\omega_{J'J}^3}{3\pi\varepsilon_0 \hbar c^3} \frac{2J+1}{2J'+1} |\bra{J} e r \ket{J'}|^2,
+\end{equation}
+于是 TRK 求和规则变为
+\begin{equation}
+\sum_{J'} \omega_{JJ'} |d_{JJ'}|^2 = \frac{3\hbar e^2}{2m}.
+\end{equation}
+这已经很接近 TRK 求和规则的通常量子力学形式，下面我们直接推导之。
+
+回顾位置与动量矩阵元之间的关系：
+\begin{equation}
+\bra{0} p_\alpha \ket{j} = -\frac{\ii m}{\hbar} \bra{0} [r_\alpha, H] \ket{j} = \ii m \omega_{0j} \bra{0} r_\alpha \ket{j},
+\end{equation}
+其中 $\omega_{0j} := (E_0 - E_j)/\hbar$ 为能量本征态之间带符号的跃迁频率。由此可得
+\begin{align}
+\sum_j \omega_{0j} |\bra{0} r_\alpha \ket{j}|^2 &= \frac{1}{2} \sum_j (\omega_{0j} - \omega_{j0}) |\bra{0} r_\alpha \ket{j}|^2 \nonumber \\
+&= -\frac{\ii}{2m} \sum_j \left( \bra{0} p_\alpha \ket{j}\bra{j} r_\alpha \ket{0} - \bra{0} r_\alpha \ket{j}\bra{j} p_\alpha \ket{0} \right) \nonumber \\
+&= -\frac{\ii}{2m} \bra{0} [p_\alpha, r_\alpha] \ket{0} = -\frac{\hbar}{2m}.
+\end{align}
+因此我们得到了 TRK 求和规则（注意 $\omega_{j0}$ 的下标顺序）：
+\begin{equation}
+\sum_j \omega_{j0} |\bra{0} r_\alpha \ket{j}|^2 = \frac{\hbar}{2m}. \qquad \text{（托马斯–赖歇–库恩求和规则）}
+\end{equation}
+利用位置与动量矩阵元的关系，还可得到 TRK 求和规则的另一种形式：
+\begin{equation}
+\sum_j \frac{|\bra{0} p_\alpha \ket{j}|^2}{\omega_{j0}} = \frac{m\hbar}{2}.
+\end{equation}
+在 Casimir–Polder 势的计算中，作为 TRK 求和规则的推论，以下两组偶极求和尤为有用：
+\begin{equation}
+\sum_j \omega_{j0} \left( d_{j,\parallel}^2 + 2 d_{j,z}^2 \right) = \frac{2\hbar e^2}{m}, \qquad \sum_j \omega_{j0} \left( d_{j,\parallel}^2 - 2 d_{j,z}^2 \right) = 0,
+\end{equation}
+这里用到了 $\vu{r}_\alpha \cdot \vb{d}_{0j} = e\bra{0} r_\alpha \ket{j}$。当然，指标 $0$ 可以指代任意能量本征态，而不限于基态。
+
+正如我们在第 1 章中所指出的，TRK 求和规则的收敛往往相当缓慢，需要包含大量束缚态与连续态才能使原子的矩阵元求和收敛。从上式可以看出部分原因：在“$\vb{E}$ 规范”中，计算通常涉及位置矩阵元平方的求和（而在“$\vb{A}$ 规范”中则涉及动量矩阵元平方的求和）。$\vb{E}$ 规范下的求和通常收敛得更快，因为高能态的偶极矩阵元衰减很快（高能态波函数通常远离原子核，与低能态重叠很小）；然而 TRK 求和还乘上了跃迁频率 $\omega_{j0}$ 作为权重，这再次提高了高能态的权重，从而减缓了求和的收敛。
+
+\subsection{化简}
+
+在 $V_{\mathrm{CP}}$ 的表达式中出现了 $f(z)$ 的导数。辅助函数的导数满足
+\begin{equation}
+\partial_z f(z) = -g(z), \qquad \partial_z^2 f(z) = -\partial_z g(z) = \frac{1}{z} - f(z),
+\end{equation}
+因此二阶导数会产生形如
+\begin{equation}
+\sum_j \left(\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2\right) \frac{2k_{j0}}{z^2}
+\end{equation}
+的项，由 TRK 求和规则可知该项为零。
+由此，我们可以将 Casimir–Polder 势写为
+\begin{equation}
+V_{\mathrm{CP}} = \frac{1}{(4\pi\varepsilon_0) 8\pi} \sum_j \left[ \left(\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2\right) \frac{4k_{j0}^2}{z} - \left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right) \left(\partial_z^2 \frac{1}{z}\right) \right] f(2k_{j0} z).
+\end{equation}
+（理想镜面附近基态原子的 Casimir–Polder 势）
+
+现在定义无量纲缩放坐标
+\begin{equation}
+z'_j := 2k_{j0} z,
+\end{equation}
+则基态的势能移动可写为
+\begin{equation}
+V_{\mathrm{CP}} = \frac{1}{(4\pi\varepsilon_0) \pi c^3} \sum_j \omega_{j0}^3 \left[ \left(\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2\right) \frac{1}{z'_j} - \left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right) \left(\partial_{z'_j}^2 \frac{1}{z'_j}\right) \right] f(z'_j).
+\end{equation}
+
+\subsection{球对称情形}
+
+对于具有球对称基态（$S$ 轨道）的原子，有
+\begin{align}
+\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2 &= \frac{1}{2} \left( |\bra{g} e x \ket{e_j}|^2 + |\bra{g} e y \ket{e_j}|^2 \right) - |\bra{g} e z \ket{e_j}|^2 = 0, \\
+\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2 &= \frac{1}{2} \left( |\bra{g} e x \ket{e_j}|^2 + |\bra{g} e y \ket{e_j}|^2 \right) + |\bra{g} e z \ket{e_j}|^2 = 2 d_{j,z}^2.
+\end{align}
+于是势能进一步化简为
+\begin{equation}
+V_{\mathrm{CP}} = -\frac{1}{(4\pi\varepsilon_0) 4\pi} \sum_j d_{j,z}^2 \partial_z^2 \left[ \frac{1}{z} f(2k_{j0} z) \right].
+\end{equation}
+（球对称原子的 Casimir–Polder 势）
+
+不过，$f(z)$ 函数并不常见，下面我们通过考察其渐近行为并展开导数来获得更直观的物理图像。
+
+\section{渐近行为}
+
+在短距离极限下，利用 $f(0) = \pi/2$，由上式可得
+\begin{equation}
+V_{\mathrm{CP}} = -\frac{1}{4\pi\varepsilon_0} \frac{1}{4z^3} \sum_j d_{j,z}^2. \qquad \text{（球对称原子的近场范德华势）}
+\end{equation}
+可以看到，该表达式与经典静偶极子与其镜像相互作用的结果完全一致。两个偶极子 $\vb{d}_1$ 与 $\vb{d}_2$ 的相互作用能为
+\begin{equation}
+V_{\mathrm{dip}} = \frac{\vb{d}_1 \cdot \vb{d}_2 - 3(\vu{r}_{12}\cdot\vb{d}_1)(\vu{r}_{12}\cdot\vb{d}_2)}{(4\pi\varepsilon_0) r_{12}^3},
+\end{equation}
+其中 $\vb{r}_{12}$ 为两偶极子之间的位移矢量。对于距导体表面距离为 $z$ 的偶极子与其镜像的相互作用，有 $r_{12} = 2z$，于是偶极相互作用能化为
+\begin{equation}
+V_{\mathrm{dip}} = -\frac{1}{4\pi\varepsilon_0} \frac{1}{16z^3} \left( d_\parallel^2 + 2 d_\perp^2 \right),
+\end{equation}
+其中 $d_\parallel$ 与 $d_\perp$ 分别为偶极子平行与垂直于表面的分量。注意这里额外乘了一个因子 $1/2$，因为我们需要的不是直接相互作用能，而是将偶极子从 $+\infty$ 移动到距表面 $z$ 处所需做的功（等价地，偶极场能量积分只应遍及半空间而非全空间）。若将偶极矩理解为基态期望值 $d_{\parallel,\perp}^2 \equiv \bra{g} d_{\parallel,\perp}^2 \ket{g}$，便得到量子瞬时偶极能
+\begin{equation}
+V_{\mathrm{dip}} = -\frac{1}{4\pi\varepsilon_0} \frac{1}{16z^3} \bra{g} \left( d_\parallel^2 + 2 d_\perp^2 \right) \ket{g}.
+\end{equation}
+若进一步令 $d_\parallel^2 = e^2(x^2 + y^2)$，$d_\perp^2 = e^2 z^2$，并对各向同性原子有 $\bra{g} x^2 \ket{g} = \bra{g} y^2 \ket{g} = \bra{g} z^2 \ket{g}$，则静偶极相互作用写为
+\begin{equation}
+V_{\mathrm{dip}} = -\frac{1}{4\pi\varepsilon_0} \frac{1}{4z^3} \bra{g} e^2 z^2 \ket{g}.
+\end{equation}
+在矩阵元中插入原子态的完备性求和后，这与上述近场范德华势完全等价。这就是通常的范德华（van der Waals）原子–表面相互作用。可见在短程区域，这一效应几乎就是经典的偶极–镜像相互作用，区别只在于偶极矩换成了量子期望值：原子偶极的零点涨落诱导出非零的均方偶极矩，再与镜像相互作用，从而产生吸引力。
+
+在渐近大距离极限下，当 $|\arg z| < \pi$ 时有 $f(z) \sim 1/z$，$g(z) \sim 1/z^2$，因此对球对称原子在 $z$ 很大时有
+\begin{equation}
+V_{\mathrm{CP}} \sim -\frac{3c}{(4\pi\varepsilon_0) 4\pi z^4} \sum_j \frac{d_{j,z}^2}{\omega_{j0}} = -\frac{3\hbar c \alpha_0}{(4\pi\varepsilon_0) 8\pi z^4}, \qquad \text{（球对称原子的长程 Casimir–Polder 势）}
+\end{equation}
+其中
+\begin{equation}
+\alpha_0 = \alpha(0) = \sum_j \frac{2 d_{j,z}^2}{\hbar\omega_{j0}}
+\end{equation}
+为（经典或小信号）静态极化率。不同跃迁对应的余弦项在大 $z$ 时具有准随机相位，平均后为零，因而可以略去。由此我们恢复了大 $z$ 极限下的标准 Casimir–Polder 结果。该效应同样源于原子偶极的涨落，但由于光子往返镜面的距离很长，此时偶极子是与其\textbf{推迟镜像}（retarded image）发生相互作用的。
+
+\section{激发态能级移动}
+
+现在考虑某个激发态原子能级 $\ket{\alpha}$ 的相应能级移动。此时需将二阶微扰表达式修改为
+\begin{equation}
+V_\alpha = -\sum_{j \neq \alpha} \sum_{\vb{k},\zeta} \frac{\omega_k}{2\varepsilon_0} \frac{|\bra{\alpha}\vb{d}\ket{j} \cdot \vb{f}_{\vb{k},\zeta}(\vb{r})|^2}{\omega_{j\alpha} + \omega_k}.
+\end{equation}
+当求和遍及能量高于 $\ket{\alpha}$ 的态 $\ket{j}$ 时，该项形式与前面相同，因为 $\ket{\alpha}$ 此时等效于基态。然而，若 $\ket{j}$ 的能量低于 $\ket{\alpha}$，则 $\ket{\alpha}$ 在该跃迁中扮演激发态角色，且 $\omega_{j\alpha} < 0$。在相互作用哈密顿量中，这些修正项来自通常的能量守恒项 $\sigma_j a_{\vb{k},\zeta}^\dagger$ 与 $\sigma_j^\dagger a_{\vb{k},\zeta}$，而非导致基态频移的能量不守恒项 $\sigma_j a_{\vb{k},\zeta}$ 与 $\sigma_j^\dagger a_{\vb{k},\zeta}^\dagger$。
+
+为避免 $k$ 积分中的极点问题，注意到在微扰论中该积分总是取柯西主值（Cauchy principal value），因此奇点原则上不会造成困难。推导过程与基态情形相同，只是波数可能取负值：
+\begin{equation}
+V_\alpha = -\frac{1}{(4\pi\varepsilon_0) 8\pi} \sum_j \left[ \left(\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2\right) \left(\frac{1}{z}\partial_z^2\right) + \left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right) \left(\partial_z^2 \frac{1}{z}\right) \right] f(2k_{j\alpha} z),
+\end{equation}
+其中 $f(2k_{j\alpha} z) = f[\operatorname{sgn}(k_{j\alpha}) 2|k_{j\alpha}| z]$，且需显式取右式的实部。注意到 $\mathrm{Si}(-z) = -\mathrm{Si}(z)$，而 $\mathrm{Ci}(z)$ 沿负实轴有支割线，宗量变号时会多出一个附加项：
+\begin{equation}
+\mathrm{Ci}(-z) = \mathrm{Ci}(z) - \ii\pi \quad (0 < \arg z < \pi), \qquad \mathrm{Ci}(-z) = \mathrm{Ci}(z) + \ii\pi \quad (-\pi < \arg z < 0).
+\end{equation}
+严格而言 $f(z)$ 不应取负实宗量，但由于我们取的是柯西主值——即对 $k$ 加上 $\pm \ii 0$ 使积分路径变形再取平均——两个附加虚部恰好抵消。因此对实数 $z$ 可等效地取 $\mathrm{Ci}(-z) = \mathrm{Ci}(z)$，从而
+\begin{equation}
+f(-z) = -f(z) + \pi\cos z.
+\end{equation}
+于是
+\begin{equation}
+f(2k_{j\alpha} z) = \operatorname{sgn}(\omega_{j\alpha}) f(2|k_{j\alpha}| z) + \Theta(\omega_{\alpha j}) \pi \cos(2|k_{j\alpha}| z),
+\end{equation}
+其中 $\Theta(z)$ 为亥维赛阶跃函数（Heaviside step function）。也就是说，当跃迁频率为负（对应求和中的低能级）时，$f(z)$ 变号且出现一个额外的振荡项。
+
+重新定义缩放坐标 $z'_j := 2|k_{j\alpha}| z$，并再次应用 TRK 求和规则化简导数，我们得到任意能级 $\ket{\alpha}$ 在理想导体平面附近的能级移动最终结果：
+\begin{equation}
+V_\alpha = \sum_j \frac{\operatorname{sgn}_j |\omega_{j\alpha}|^3}{(4\pi\varepsilon_0) \pi c^3} \left[ \left(\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2\right) \frac{1}{z'_j} - \left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right) \left(\partial_{z'_j}^2 \frac{1}{z'_j}\right) \right] \left[ f(z'_j) - \Theta_j \pi \cos z'_j \right],
+\end{equation}
+其中仅当能级 $\alpha$ 的能量高于能级 $j$ 时，$\operatorname{sgn}_j = \operatorname{sgn}(\omega_{j\alpha}) = -1$ 且 $\Theta_j = \Theta(\omega_{\alpha j}) = 1$；否则 $\operatorname{sgn}_j = 1$ 且 $\Theta_j = 0$。
+
+\subsection{经典天线行为}
+
+现在仅关注其中的振荡项：
+\begin{equation}
+V_\alpha^{(\mathrm{osc})} = \sum_{j < \alpha} \frac{|\omega_{j\alpha}|^3}{4\pi\varepsilon_0 c^3} \left[ \left(\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2\right) \frac{1}{z'_j} - \left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right) \left(\partial_{z'_j}^2 \frac{1}{z'_j}\right) \right] \cos z'_j.
+\end{equation}
+利用自发辐射衰变率公式 $\Gamma_{jj'} = |\omega_{j'j}|^3 |\bra{j}\vb{d}\ket{j'}|^2 / (3\pi\varepsilon_0 \hbar c^3)$，上式可写为
+\begin{equation}
+V_\alpha^{(\mathrm{osc})} = \sum_{j < \alpha} \frac{3}{4} \hbar \Gamma_{\alpha j} \left[ \left(\frac{\hat{\varepsilon}_{j,\parallel}^2}{2} - \hat{\varepsilon}_{j,\perp}^2\right) - \left(\frac{\hat{\varepsilon}_{j,\parallel}^2}{2} + \hat{\varepsilon}_{j,\perp}^2\right) \partial_{z'_j}^2 \right] \frac{\cos z'_j}{z'_j},
+\end{equation}
+其中 $\hat{\varepsilon}_\parallel$ 与 $\hat{\varepsilon}_\perp$ 分别为偶极单位矢量平行与垂直于表面的投影。与镜面附近经典偶极子的频移表达式
+\begin{equation}
+\delta\omega_0 = \frac{3}{4}\gamma \left[ \left(\frac{\hat{\varepsilon}_\parallel^2}{2} - \hat{\varepsilon}_\perp^2\right) - \left(\frac{\hat{\varepsilon}_\parallel^2}{2} + \hat{\varepsilon}_\perp^2\right) \partial_{z'}^2 \right] \frac{\cos z'}{z'}
+\end{equation}
+对比可见，能级移动的振荡部分完全由经典模型解释（至少对单一跃迁而言如此；在量子情形下需对所有低能级求和）。因此，激发态特有的这部分势能，本质上就是自发辐射场引起的经典偶极势。不过经典模型漏掉了 $f(z)$ 这一项，而它正是量子真空的贡献：基态 Casimir–Polder 势来自虚光子的反射，激发态势则在此基础上叠加上了实光子在镜面上的反射。
+
+为了更定量地考察这一点，考虑一个二能级原子，其激发态频移为
+\begin{equation}
+\frac{\delta E_e}{\hbar} = \frac{3\Gamma}{4\pi} \left[ \left(\frac{\hat{\varepsilon}_\parallel^2}{2} - \hat{\varepsilon}_\perp^2\right) - \left(\frac{\hat{\varepsilon}_\parallel^2}{2} + \hat{\varepsilon}_\perp^2\right) \partial_{z'}^2 \right] \frac{\pi \cos z' - f(z')}{z'}.
+\end{equation}
+当 $z'$ 很大时，$f(z') \ll \pi\cos z'$，我们恢复了经典结果；而当 $z'$ 很小时，$\pi\cos z' - f(z') = \pi/2 + O(z')$，从而量子近场（范德华）频移仅为经典值的一半。如果我们通过改变经典与量子均方偶极矩的对应关系使两者在近场一致，则量子频移在远场将是经典频移的两倍。因此，由于真空贡献的存在，无法简单地将二能级原子激发态的频移与经典偶极辐射体的频移完全等同。
+
+\section{半空间中的 Power–Zienau 变换}
+
+此前我们忽略了一个细节：完整的电偶极相互作用哈密顿量应具有如下形式
+\begin{align}
+H_{\mathrm{AF}} &= \frac{1}{2} \int \dd^3 r\, \rho(\vb{r})\phi(\vb{r}) + e\vb{r}_e \cdot \vb{E}_\perp(0) + \frac{1}{2\varepsilon_0} \int \dd^3 r\, [\vb{P}^\perp(\vb{r})]^2 \nonumber \\
+&= \frac{1}{2} \int \dd^3 r\, \rho(\vb{r})\phi(\vb{r}) - \vb{d} \cdot \vb{E}_\perp(0) + \frac{1}{2\varepsilon_0} \int \dd^3 r\, [\vb{P}^\perp(\vb{r})]^2 \nonumber \\
+&= \tilde{H}_{\mathrm{Coulomb}} + \tilde{H}_{\vb{d}\cdot\vb{E}} + \tilde{H}_{\mathrm{self}},
+\end{align}
+其中最后一项是偶极极化自能项，$P_\alpha^\perp(\vb{r}) := -e r_{e,\beta} \delta_{\alpha\beta}^\perp(\vb{r})$。注意这里也包含了电子电荷密度 $\rho(\vb{r})$ 与标势 $\phi(\vb{r})$ 的相互作用，因为存在与纵向电场的耦合：原子的瞬时偶极矩会在导体平面上感应出瞬时镜像偶极子以满足边界条件。而 $\vb{r}\cdot\vb{E}$ 项由矢势耦合导出，仅包含与横向场的耦合。前面我们略去了首尾两项，却依然算对了结果——短程为瞬时偶极–偶极耦合，长程为推迟标度。由前面的结果已知，库仑项 $\tilde{H}_{\mathrm{Coulomb}}$ 引起的瞬时偶极–镜像相互作用能为
+\begin{equation}
+\Delta E_{\mathrm{Coulomb}} = -\frac{1}{4\pi\varepsilon_0} \frac{1}{16z^3} \bra{\alpha} \left( d_\parallel^2 + 2 d_\perp^2 \right) \ket{\alpha}.
+\end{equation}
+至于偶极自能项 $\tilde{H}_{\mathrm{self}}$，由于其对全空间积分而与 $z$ 无关，在 Casimir–Polder 势的重整化中会被消去（不过它在 Lamb 频移计算中非常重要，后文将讨论）。
+
+当然，上述相互作用哈密顿量是利用自由空间场对易子导出的；而在半空间中，我们应当检验其是否仍然适用。由 Power–Zienau 变换，变换后的电场算符为
+\begin{equation}
+\tilde{E}_\beta^\perp(\vb{r}) = U(\vb{r}_e) E_\beta^\perp(\vb{r}) U^\dagger(\vb{r}_e) = E_\beta^\perp(\vb{r}) + \frac{\ii e}{\hbar} r_{e,\alpha} \left[ A_\alpha(z\vu{z}), E_\beta^\perp(\vb{r}) \right],
+\end{equation}
+其中原子位于 $z\vu{z}$，导体位于 $z = 0$。利用半空间对易关系
+\begin{equation}
+\left[ A_\alpha(\vb{r}, t), E_\beta(\vb{r}', t) \right] = -\frac{\ii\hbar}{\varepsilon_0} \left[ \delta_{\alpha\beta}^\perp(\vb{r} - \vb{r}') - \delta_{\alpha\beta}^\top(\vb{r}_- - \vb{r}') \right],
+\end{equation}
+其中横向与“反射横向”$\delta$ 函数定义为
+\begin{align}
+\delta_{\alpha\beta}^\perp(\vb{r}) &= \frac{1}{(2\pi)^3} \int \dd^3 k \left( \delta_{\alpha\beta} - \frac{k_\alpha k_\beta}{k^2} \right) \ee^{\ii\vb{k}\cdot\vb{r}}, \\
+\delta_{\alpha\beta}^\top(\vb{r}) &= \frac{1}{(2\pi)^3} \int \dd^3 k \left( \delta_{\alpha\beta}^- - \frac{k_\alpha^- k_\beta}{k^2} \right) \ee^{\ii\vb{k}\cdot\vb{r}},
+\end{align}
+（$k_\alpha^- = k_\alpha$ 但 $k_z^- = -k_z$；$\delta_{\alpha\beta}^- = \delta_{\alpha\beta}$ 但 $\delta_{zz}^- = -1$），于是半空间中变换后的电场为
+\begin{equation}
+\tilde{E}_\beta^\perp(\vb{r}) = E_\beta^\perp(\vb{r}) + \frac{e}{\varepsilon_0} r_{e,\alpha} \left[ \delta_{\alpha\beta}^\perp(\vb{r} - z\vu{z}) - \delta_{\alpha\beta}^\top(\vb{r} + z\vu{z}) \right].
+\end{equation}
+可见变换后的电场在镜像偶极子位置处多出了一项贡献。
+
+由此，场能量变换后给出半空间中的相互作用哈密顿量：
+\begin{align}
+\tilde{H}_{\mathrm{AF}} &= \frac{1}{2} \int \dd^3 r\, \rho(\vb{r})\phi(\vb{r}) + e\vb{r}_e \cdot \vb{E}^\perp(z\vu{z}) + \frac{1}{2\varepsilon_0} \int_{\text{all } z} \dd^3 r\, [\vb{P}^\perp(\vb{r})]^2 + \frac{1}{2\varepsilon_0} \int_{\text{all } z} \dd^3 r\, \vb{P}^\perp(\vb{r} - z\vu{z}) \cdot \vb{P}^\top(\vb{r} + z\vu{z}) \nonumber \\
+&= \tilde{H}_{\mathrm{Coulomb}} + \tilde{H}_{\vb{d}\cdot\vb{E}} + \tilde{H}_{\mathrm{self}} + \tilde{H}_{\text{dipole-image}},
+\end{align}
+其中反射极化定义为 $P_\alpha^\top(\vb{r}) := -e r_{e,\beta} \delta_{\alpha\beta}^\top(\vb{r})$，而导体后方（$z < 0$）的反射场算符 $\vb{E}^\top(-z\vu{z}) = 0$。除了通常的与 $z$ 无关的偶极自能项外，还多出了一项偶极–镜像相互作用项 $\tilde{H}_{\text{dipole-image}}$。
+
+为计算 $\tilde{H}_{\text{dipole-image}}$，先计算积分
+\begin{align}
+(I_3)_{\alpha\gamma} &= \int \dd^3 r\, \delta_{\alpha\beta}^\perp(\vb{r} - z\vu{z}) \delta_{\gamma\beta}^\top(\vb{r} + z\vu{z}) \nonumber \\
+&= \frac{1}{(2\pi)^3} \int \dd^3 k \left( \delta_{\alpha\gamma}^- - \frac{k_\alpha k_\gamma^-}{k^2} \right) \ee^{-\ii 2 k_z z}.
+\end{align}
+由轴对称性可知，当 $\alpha \neq \gamma$ 时积分为零，且 $\delta_{\alpha\gamma}^-$ 项的积分也为零（引入收敛因子 $\ee^{-k\sigma}$ 后取 $\sigma \to 0$ 极限即得）。当 $\alpha = \gamma = z$ 时，
+\begin{equation}
+(I_3)_{zz} = \frac{1}{(2\pi)^3} \int \dd^3 k\, \frac{k_z^2}{k^2} \ee^{-\ii 2 k_z z} = \frac{1}{(2\pi)^2} \left( -\frac{1}{4}\partial_z^2 \right) \frac{\pi}{2z} = -\frac{1}{16\pi z^3}.
+\end{equation}
+而当 $\alpha = \gamma = x$ 或 $y$ 时，由对称性有
+\begin{equation}
+(I_3)_{xx} = (I_3)_{yy} = -\frac{1}{(2\pi)^3} \int \dd^3 k\, \frac{k_\parallel^2}{2k^2} \ee^{-\ii 2 k_z z} = -\frac{1}{32\pi z^3}.
+\end{equation}
+综合起来，
+\begin{equation}
+(I_3)_{\alpha\beta} = -\frac{1}{32\pi z^3} \left( \delta_{\alpha x}\delta_{\beta x} + \delta_{\alpha y}\delta_{\beta y} + 2\delta_{\alpha z}\delta_{\beta z} \right).
+\end{equation}
+准确到 $e^2$ 阶，只需计算 $\tilde{H}_{\text{dipole-image}}$ 的一阶微扰：
+\begin{equation}
+\Delta E_{\text{dipole-image},\alpha} = \bra{\alpha} \tilde{H}_{\text{dipole-image}} \ket{\alpha} = \frac{e^2}{2\varepsilon_0} \bra{\alpha} r_{e,\mu} r_{e,\nu} \ket{\alpha} (I_3)_{\mu\nu} = \frac{1}{(4\pi\varepsilon_0) 16 z^3} \bra{\alpha} \left( d_{j,\parallel}^2 + 2 d_{j,z}^2 \right) \ket{\alpha}.
+\end{equation}
+这恰好与库仑哈密顿量引起的静偶极–镜像能移 $\Delta E_{\mathrm{Coulomb}}$ 大小相等、符号相反！
+
+重要的一点是：Power–Zienau 变换产生的边界项与静镜像库仑能精确抵消，这一结论普遍成立，与边界几何形状无关。因此，用电偶极哈密顿量计算时，直接套用自由空间形式即可，不必额外考虑镜像的库仑作用。
+
+\section{库仑规范下的计算}
+
+现在我们证明，如果采用 $\vb{A}$ 规范（库仑规范）形式的相互作用哈密顿量
+\begin{equation}
+H_{\mathrm{AF}}^{(A)} = \frac{e}{m_e} \vb{p}_e \cdot \vb{A} + \frac{e^2}{2m_e} \vb{A}^2,
+\end{equation}
+（包含有时被忽略的 $\vb{A}^2$ 项），将会得到完全相同的 Casimir–Polder 势。
+
+第一项引起的基态能级移动可类似地写作
+\begin{equation}
+\Delta E_{\vb{p}\cdot\vb{A}} = \frac{1}{16\pi^3 \varepsilon_0} \sum_j \left[ \left(\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2\right) I'_{1j} + \left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right) I'_{2j} \right],
+\end{equation}
+其中新的积分为
+\begin{align}
+I'_1 &= k_0^2 \int_{-\infty}^\infty \dd k_x \int_{-\infty}^\infty \dd k_y \int_{-\infty}^\infty \dd k_z\, \frac{1}{k(k + k_0)} \cos(2k_z z), \\
+I'_2 &= k_0^2 \int_{-\infty}^\infty \dd k_x \int_{-\infty}^\infty \dd k_y \int_{-\infty}^\infty \dd k_z\, \frac{k_z^2}{k^3(k + k_0)} \cos(2k_z z).
+\end{align}
+这是因为 $\vb{r}\cdot\vb{E}$ 与 $\vb{p}\cdot\vb{A}$ 相互作用哈密顿量的矩阵元在大小上相差因子 $\omega/\omega_{j0}$，从而被积函数相比 $\vb{E}$ 规范多了因子 $(k_{j0}/k)^2$。直接计算 $I'_1$ 得
+\begin{equation}
+I'_1 = \frac{2\pi k_0^2}{z} f(2k_0 z).
+\end{equation}
+回顾 $I_1 = \frac{2\pi k_0^2}{z} f(2k_0 z) - \frac{\pi k_0}{z^2}$，而第二项在能级求和中因 TRK 求和规则为零，因此两个积分对 Casimir–Polder 势的反对称偶极部分给出完全等价的结果。
+
+类似地计算 $I'_2$：
+\begin{align}
+I'_2 &= -\frac{\pi}{2} k_0^2 \left( \partial_z^2 \frac{1}{z} \right) \left( -4\partial_z^{-2} \right) f(2k_0 z) \nonumber \\
+&= -\frac{\pi}{2} \left( \partial_z^2 \frac{1}{z} \right) f(2k_0 z) + \frac{\pi^2}{2z^3} - \frac{\pi k_0}{z^2},
+\end{align}
+其中用到了反导数公式 $\partial_z^{-2} f(z) = -f(z) + \pi/2 + z\ln z - z$。与 $I_2 = -\frac{\pi}{2} \left(\partial_z^2 \frac{1}{z}\right) f(2k_0 z)$ 相比，$I'_2$ 多出了两项。第一项多出的贡献给出了形如
+\begin{equation}
+\frac{1}{32\pi\varepsilon_0 z^3} \sum_j \left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right) = \frac{1}{4\pi\varepsilon_0} \frac{1}{16z^3} \bra{g} \left( d_\parallel^2 + 2 d_z^2 \right) \ket{g}
+\end{equation}
+的能移，它与瞬时偶极矩同边界相互作用的静库仑能 $H_{\mathrm{Coulomb}} = \frac{1}{2} \int \dd^3 r\, \rho(\vb{r})\phi(\vb{r})$ 符号相反、大小相等，从而精确抵消了非推迟的静库仑能。
+
+第二项多出的贡献与 $k_{j0}$ 成正比，由 TRK 求和规则化为与能级无关的项：
+\begin{equation}
+-\frac{k_{j0}}{16\pi^2\varepsilon_0 z^2} \sum_j \left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right) = -\frac{e^2 \hbar}{16\pi^2 \varepsilon_0 m_e c z^2}.
+\end{equation}
+下面我们证明，该项恰好与 $\vb{A}$ 规范中 $\vb{A}^2$ 项的贡献相抵消。
+
+对于场自能项 $H_{\mathrm{AF},2} = \frac{e^2}{2m_e} \vb{A}^2$，在 $e^2$ 阶只需计算一阶微扰：
+\begin{equation}
+\Delta E_{A^2} = \bra{g} H_{\mathrm{AF},2} \ket{g} = \frac{e^2}{2m_e} \bra{g} \vb{A}^2 \ket{g} = \frac{e^2 \hbar}{4 m_e \varepsilon_0} \sum_{\vb{k},\zeta} \frac{1}{\omega_k} |\vb{f}_{\vb{k},\zeta}(\vb{r})|^2.
+\end{equation}
+代入半空间模式函数并完成偏振求和与大体积极限积分，得
+\begin{equation}
+\Delta E_{A^2} = \frac{e^2 \hbar}{8\pi^2 m_e \varepsilon_0 c} \int_0^\pi \dd\theta\, \sin\theta \int_0^\infty \dd k\, k \left[ 1 - \frac{k_z^2}{k^2} \cos(2k_z z) \right].
+\end{equation}
+积分中第一项与 $z$ 无关，给出对 Lamb 频移的修正 $\Delta E_{A^2,\mathrm{Lamb}} = \frac{e^2 \hbar}{4\pi^2 m_e \varepsilon_0 c} \int_0^\infty \dd k\, k$，在 Casimir–Polder 势的重整化中被去除。余下的 $z$ 依赖部分经积分可得
+\begin{equation}
+\Delta E_{A^2} = -\frac{e^2 \hbar}{16\pi^2 m_e \varepsilon_0 c} \partial_z^2 \ln z = \frac{e^2 \hbar}{16\pi^2 m_e \varepsilon_0 c z^2} = \frac{\hbar^2 \alpha_0}{4\pi m_e z^2},
+\end{equation}
+其中 $\alpha_0 := e^2/(4\pi\varepsilon_0 \hbar c)$ 为精细结构常数。该项与前面来自 $I'_2$ 的额外项大小相等、符号相反，因此精确抵消！由于该项与原子能级无关，这一抵消对任意原子能级均成立。
+
+可见 $\vb{A}$ 规范与 $\vb{E}$ 规范给出的 Casimir–Polder 势完全一致。同时这也凸显了\textbf{对所有激发态求和的重要性}：若只作二能级近似，两种规范算出的结果就会对不上。
+
+\section{展开计算形式}
+
+为了便于数值计算 Casimir–Polder 势，可将紧凑的导数形式展开。利用
+\begin{equation}
+\partial_{z'_j}^2 \left\{ \frac{1}{z'_j} \left[ f(z'_j) - \Theta_j \pi \cos z'_j \right] \right\} = \frac{1}{{z'_j}^2} + \left( \frac{2}{{z'_j}^3} - \frac{1}{z'_j} \right) \left[ f(z'_j) - \Theta_j \pi \cos z'_j \right] + \frac{1}{{z'_j}^2} \left[ g(z'_j) - \Theta_j \pi \sin z'_j \right],
+\end{equation}
+我们得到一般 Casimir–Polder 势的展开形式：
+\begin{align}
+V_\alpha &= \sum_j \frac{\operatorname{sgn}_j |\omega_{j\alpha}|^3}{(4\pi\varepsilon_0)\pi c^3} \left(\frac{d_{j,\parallel}^2}{2} - d_{j,z}^2\right) \frac{1}{z'_j} \left[ f(z'_j) - \Theta_j \pi \cos z'_j \right] \nonumber \\
+&\quad - \sum_j \frac{\operatorname{sgn}_j |\omega_{j\alpha}|^3}{(4\pi\varepsilon_0)\pi c^3} \left(\frac{d_{j,\parallel}^2}{2} + d_{j,z}^2\right) \left\{ \frac{1}{{z'_j}^2} + \left( \frac{2}{{z'_j}^3} - \frac{1}{z'_j} \right) \left[ f(z'_j) - \Theta_j \pi \cos z'_j \right] + \frac{1}{{z'_j}^2} \left[ g(z'_j) - \Theta_j \pi \sin z'_j \right] \right\}.
+\end{align}
+利用该式，即可通过正弦积分与余弦积分计算辅助函数并对所有能级求和，从而数值求得 Casimir–Polder 势。
+
+\section{数值计算：$^{87}\mathrm{Rb}$}
+
+上述定义中的偶极矩必须用连接两个超精细能级 $\ket{F, m_F}$ 与 $\ket{F', m'_F}$（带撇号表示激发态）的偶极矩阵元来表示。超精细偶极矩可利用 Wigner 3-$j$ 符号分解为
+\begin{equation}
+\bra{F m_F} e r_q \ket{F' m'_F} = \langle F \| e\vb{r} \| F' \rangle (-1)^{F'-1+m_F} \sqrt{2F+1} \begin{pmatrix} F' & 1 & F \\ m'_F & q & -m_F \end{pmatrix},
+\end{equation}
+其中 $I$ 为核自旋，$J$ 为电子总角动量。利用 6-$j$ 符号与精细结构约化矩阵元，可进一步分解为
+\begin{equation}
+\langle F \| e\vb{r} \| F' \rangle \equiv \langle J I F \| e\vb{r} \| J' I' F' \rangle = \langle J \| e\vb{r} \| J' \rangle (-1)^{F'+J+1+I} \sqrt{(2F'+1)(2J+1)} \begin{Bmatrix} J & J' & 1 \\ F' & F & I \end{Bmatrix}.
+\end{equation}
+这一形式尤为方便，因为精细结构约化矩阵元可直接用衰变路径 $J' \to J$ 的分寿命 $\tau_{J'J}$ 表示：
+\begin{equation}
+\frac{1}{\tau_{J'J}} = \frac{\omega_0^3}{3\pi\varepsilon_0 \hbar c^3} \frac{2J+1}{2J'+1} |\langle J \| e\vb{r} \| J' \rangle|^2,
+\end{equation}
+其中总寿命满足 $1/\tau_{J'} = \sum_J 1/\tau_{J'J}$。使用分寿命可以避免不同文献中偶极矩阵元与振子强度归一化约定各异带来的混淆。
+
+由于这里仅考虑宽带真空“光场”，在很好的近似下无需显式计入超精细分裂，只需对从特定超精细态 $\ket{F, m_F}$ 出发的偶极矩阵元求和。对于基态与 $\mathrm{D}_1$（$5P_{1/2}$）态，求和结果极为简洁：
+\begin{equation}
+\sum_{F'} |\bra{F, m_F} e r_0 \ket{F', m_F}|^2 = \frac{1}{3} |\langle J \| e\vb{r} \| J' \rangle|^2.
+\end{equation}
+对于 $\mathrm{D}_2$ 激发态（$5P_{3/2}$，$I = 3/2, J = 3/2$），耦合至基态（$5S_{1/2}$）或更高激发态（$J' = 1/2, 3/2, 5/2$）时的垂直与平行偶极矩求和均可以解析地表示为 $m_F$ 与 $F$ 的分段显式表达式，从而直接用于计算激发态的 Casimir–Polder 能移。
+
+\subsection{跃迁数据表}
+
+在计算 $^{87}\mathrm{Rb}$ 的基态（$5S_{1/2}$）、$\mathrm{D}_2$ 激发态（$5P_{3/2}$）以及 $\mathrm{D}_1$ 激发态（$5P_{1/2}$）的 Casimir–Polder 能移时，需要用到 $5S_{1/2} \to nP_{1/2,3/2}$（$n = 5,\dots,13$）以及 $5P_{1/2,3/2} \to nS_{1/2}, nD_{3/2,5/2}$ 等跃迁线的波长 $\lambda$ 与分寿命 $\tau_{J'J}$ 数据（数据来源于 Steck $^{87}\mathrm{Rb}$ D 线数据表、NIST、Morton、Gomez 与 Safronova 等文献）。例如，最强的两条主跃迁线为 $5S_{1/2} \to 5P_{3/2}$（$\lambda = 780.241\,\mathrm{nm}$，$\tau = 26.235\,\mathrm{ns}$）与 $5S_{1/2} \to 5P_{1/2}$（$\lambda = 794.979\,\mathrm{nm}$，$\tau = 27.679\,\mathrm{ns}$）。
+
+\subsection{计算结果}
+
+对 $^{87}\mathrm{Rb}$ 基态的数值计算表明：当原子距导体表面距离 $z$ 远小于主跃迁波长（约 $800\,\mathrm{nm}$）时，精确结果明显偏离长程 Casimir–Polder 渐近式（$\sim 1/z^4$）；而在大距离（数微米以上）处，精确结果与长程渐近式在视觉上几乎不可区分，且由偶极矩求和算得的长程能移与静态极化率 $\alpha_0 = h \cdot 0.122\,306(16)\,\mathrm{Hz}/(\mathrm{V/cm})^2$ 给出的结果在百分之几以内一致。同样，精确结果在中间区域也明显偏离短程静偶极近似（$\sim 1/z^3$）；后者只在极短距离处才准确。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{figures/ch13_fig2.png}
+  \caption{$^{87}\mathrm{Rb}$ 基态原子在理想导体表面附近的 Casimir–Polder 能级移动精确计算结果与长程近似（$\sim 1/z^4$）的对比。}
+  \label{fig:ch13-fig2}
+\end{figure}
+
+对于 $\mathrm{D}_1$ 激发态流形，由于原子自发辐射形成的驻波图样，能移强得多且随距离 $z$ 发生振荡；且此处的频移为标量频移，流形中所有超精细能级移动相同。对于 $\mathrm{D}_2$ 激发态流形，各超精细塞曼子能级 $(F, m_F)$ 的频移显著依赖于具体能级，但总体上呈现出相同的振荡行为。
+
+\section{Lamb 频移}
+
+我们在第 13.3 节重整化发散项时所忽略的效应正是\textbf{Lamb 频移}\footnote{参见 W. E. Lamb, Jr. and R. C. Retherford, \textit{Phys. Rev.} \textbf{72}, 241 (1947); H. A. Bethe, \textit{Phys. Rev.} \textbf{72}, 339 (1947); H. A. Bethe, L. M. Brown, and J. R. Stehn, \textit{Phys. Rev.} \textbf{77}, 370 (1950); E. A. Power, \textit{Am. J. Phys.} \textbf{34}, 516 (1966)。}——即使在自由空间中，量子真空也会引起任意原子跃迁频率的移动。
+
+\subsection{库仑规范}
+
+我们首先使用通常的库仑规范相互作用哈密顿量
+\begin{equation}
+H_{\mathrm{AF}}^{(A)} = \frac{e}{m_e} \vb{p}_e \cdot \vb{A} + \frac{e^2}{2m_e} \vb{A}^2
+\end{equation}
+进行传统的非相对论 Lamb 频移计算。在二阶微扰论下，能级 $\ket{\alpha}$ 的能移（至 $e^2$ 阶）为
+\begin{equation}
+\Delta E_\alpha = \bra{\alpha} H_{\mathrm{AF}} \ket{\alpha} + \sum_j \sum_{\vb{k},\zeta} \frac{|\bra{\alpha} H_{\mathrm{AF}} \ket{j, 1_{\vb{k},\zeta}}|^2}{E_{\alpha,0} - E_{j,1_{\vb{k},\zeta}}}.
+\end{equation}
+首先计算一阶微扰，只有 $\vb{A}^2$ 项有贡献。利用自由空间量子化矢势 $\vb{A}_{\vb{k},\zeta}(\vb{r},t) = \ii \sqrt{\frac{\hbar}{2\omega\varepsilon_0 V}} \hat{\bm{\varepsilon}}_{\vb{k},\zeta} \ee^{\ii\vb{k}\cdot\vb{r}} a_{\vb{k},\zeta}(t) + \text{H.c.}$，得
+\begin{equation}
+\Delta E_\alpha^{(1)} = \frac{e^2}{2m_e} \bra{\alpha} \vb{A}^2 \ket{\alpha} = \frac{e^2 \hbar}{4\pi^2 m_e \varepsilon_0 c} \int_0^\infty \dd k\, k.
+\end{equation}
+该结果与原子态 $\ket{\alpha}$ 无关，仅引起所有原子能级的整体平移，对可观测的跃迁能量移动没有贡献，故可忽略。
+
+在二阶微扰中，只有 $\vb{p}_e \cdot \vb{A}$ 项有贡献：
+\begin{equation}
+\Delta E_\alpha = \Delta E_\alpha^{(2)} = -\frac{e^2}{m_e^2} \frac{\hbar}{2\varepsilon_0 V} \sum_j \sum_{\vb{k},\zeta} \frac{1}{\omega_k} \frac{|\bra{\alpha}\vb{p}_e\ket{j} \cdot \hat{\bm{\varepsilon}}_{\vb{k},\zeta}|^2}{\hbar(\omega_{j\alpha} + \omega_k)},
+\end{equation}
+其中 $\hbar\omega_{j\alpha} := E_j - E_\alpha$。在连续极限下，模式求和的角度部分相当于对偶极与场方向的相对取向求均匀平均，将点积平方替换为因子 $1/3$，从而得到
+\begin{equation}
+\Delta E_\alpha = -\frac{e^2}{6\pi^2 m_e^2 \varepsilon_0 c^2} \sum_j |\bra{\alpha}\vb{p}_e\ket{j}|^2 \int_0^\infty \dd k\, \frac{k}{k_{j\alpha} + k}.
+\end{equation}
+显然该表达式在 $k \to \infty$ 时呈线性发散。根本原因在于高能行为只有在相对论理论中才能正确处理，而此处是非相对论计算。尽管如此，贝特（Bethe）以一种极为巧妙的方式利用这一非相对论理论给出了有限的能级移动预言。
+
+贝特论证的第一步是引入高能截断 $\Lambda$，截断能量高于 $\Lambda$ 的模式贡献：
+\begin{equation}
+\Delta E_\alpha = -\frac{e^2}{6\pi^2 m_e^2 \varepsilon_0 c^2} \sum_j |\bra{\alpha}\vb{p}_e\ket{j}|^2 \int_0^{\Lambda/\hbar c} \dd k\, \frac{k}{k_{j\alpha} + k}.
+\end{equation}
+第二步是贝特的\textbf{质量重整化}（mass renormalization）。上述能量移动中包含了自由电子的电磁自能，而这是不可观测的；我们只能观测束缚态跃迁频率的移动。令束缚势趋于零，即取 $k_{j\alpha} \to 0$ 极限，得到自由电子能移：
+\begin{equation}
+\Delta E_\alpha^{\mathrm{free}} = -\frac{e^2}{6\pi^2 m_e^2 \varepsilon_0 c^2} \sum_j |\bra{\alpha}\vb{p}_e\ket{j}|^2 \int_0^{\Lambda/\hbar c} \dd k.
+\end{equation}
+将两者相减，利用 $\frac{k}{k_{j\alpha}+k} - 1 = -\frac{k_{j\alpha}}{k_{j\alpha}+k}$，得到重整化后的能量移动：
+\begin{equation}
+\Delta E_\alpha - \Delta E_\alpha^{\mathrm{free}} = \frac{e^2}{6\pi^2 m_e^2 \varepsilon_0 c^2} \sum_j k_{j\alpha} |\bra{\alpha}\vb{p}_e\ket{j}|^2 \int_0^{\Lambda/\hbar c} \frac{\dd k}{k_{j\alpha} + k}.
+\end{equation}
+这一重整化至关重要：它将发散程度从线性降为了对数发散，从而使结果对截断 $\Lambda$ 的取值相对不敏感。其物理诠释是：自由电子与真空场耦合产生的能量修正了电子的静止质量，而我们在哈密顿量中使用实验观测到的（重整化）质量 $m_e$ 时已经包含了这一贡献，因此必须减去它以避免重复计算。
+
+完成对 $k$ 的积分（在 $\Lambda \gg \hbar|\omega_{j\alpha}|$ 下），得到\textbf{贝特对数}（Bethe logarithm）：
+\begin{equation}
+\Delta E_\alpha - \Delta E_\alpha^{\mathrm{free}} = \frac{e^2}{6\pi^2 m_e^2 \varepsilon_0 c^2} \sum_j k_{j\alpha} |\bra{\alpha}\vb{p}_e\ket{j}|^2 \ln \frac{\Lambda}{\hbar|\omega_{j\alpha}|}.
+\end{equation}
+最后一步是选取截断 $\Lambda = m_e c^2$（非相对论理论失效的合理能量标度），由此得到能级 $\ket{\alpha}$ 的非相对论 Lamb 频移基本公式：
+\begin{equation}
+\Delta E_\alpha - \Delta E_\alpha^{\mathrm{free}} = \frac{e^2}{6\pi^2 m_e^2 \varepsilon_0 c^2} \sum_j k_{j\alpha} |\bra{\alpha}\vb{p}_e\ket{j}|^2 \ln \frac{m_e c^2}{\hbar|\omega_{j\alpha}|}. \qquad \text{（Lamb 频移）}
+\end{equation}
+注意对于基态有 $k_{jg} > 0$，故 Lamb 频移为正。从 AC Stark 频移的视角来看，远高于主跃迁频率的紫外真空模式在决定 Lamb 频移中起主导作用。
+
+\subsubsection*{数值估算}
+
+贝特利用上述公式计算了氢原子 $2S \to 2P$ 精细结构跃迁的 Lamb 频移（按狄拉克方程，这两个态是简并的）。作为粗略近似，注意到对数宗量很大且对跃迁频率依赖较弱，贝特将其替换为某个平均激发能 $\hbar|(\omega_{j\alpha})_{\mathrm{avg}}|$ 并提到求和号外。利用对易关系与库仑势 $V(\vb{r}_e) = -Ze^2/r_e$（满足 $\nabla_e^2 V(\vb{r}_e) = 4\pi Z e^2 \delta^3(\vb{r}_e)$），能级求和可精确化简为
+\begin{equation}
+\sum_j k_{j\alpha} |\bra{\alpha}\vb{p}_e\ket{j}|^2 = \frac{\hbar}{2c} \bra{\alpha} \nabla_e^2 V \ket{\alpha} = \frac{2\pi \hbar Z e^2}{c} |\psi_\alpha(0)|^2.
+\end{equation}
+在此近似下，只有 $S$ 态（$l = 0$）具有非零的 Lamb 频移，因为只有它们在原子核处的概率密度非零。代入类氢 $nS$ 态在原点的波函数 $|\psi_n(0)|^2 = \frac{1}{\pi} (Z/n a_0)^3$（$a_0 = \hbar/(m_e c \alpha_0)$ 为玻尔半径），得到
+\begin{equation}
+\Delta E_n^{\mathrm{observed}} \approx \frac{8 \alpha_0^3 Z^4}{3\pi n^3} R_\infty \ln \frac{m_e c^2}{\hbar|(\omega_{j\alpha})_{\mathrm{avg}}|}, \qquad \text{（$S$ 态 Lamb 频移）}
+\end{equation}
+其中 $R_\infty = e^2/(2a_0) \approx 13.6\,\mathrm{eV}$ 为里德伯能量。贝特通过加权平均求得 $(\omega_{j\alpha})_{\mathrm{avg}} \approx 17.8\,R_\infty$（远大于 $R_\infty$，说明电离连续态对求和贡献显著），由此算出氢原子 $2S$ 态的 Lamb 频移为 $1040\,\mathrm{MHz}$（$2P$ 态频移可忽略）。考虑到这一计算的半经验性质，它与现代精确值约 $1058\,\mathrm{MHz}$ 的符合程度令人惊叹。
+
+\subsection{电偶极相互作用}
+
+同样值得考察的是，Lamb 频移如何在电偶极哈密顿量下导出。自由空间中的电偶极哈密顿量为
+\begin{equation}
+H_{\mathrm{AF}} = -\vb{d} \cdot \vb{E}^\perp(0) + \frac{1}{2\varepsilon_0} \int \dd^3 r\, [\vb{P}^\perp(\vb{r})]^2,
+\end{equation}
+其中最后一项是偶极自能，$P_\alpha^\perp(\vb{r}) := -e r_{e,\beta} \delta_{\alpha\beta}^\perp(\vb{r})$。
+
+先看 $-\vb{d}\cdot\vb{E}^\perp(0)$ 引起的二阶能移，这正是 Casimir–Polder 势表达式中与位置无关的部分。对球对称原子，偶极的反对称部分为零，故
+\begin{equation}
+\Delta E_\alpha^{\vb{d}\cdot\vb{E}} = -\frac{1}{6\pi^2 \varepsilon_0} \sum_j |d_{j\alpha}|^2 \int_0^\infty \dd k\, \frac{k^3}{k_{j\alpha} + k}.
+\end{equation}
+这里的积分上限同样理解为适当的紫外截断。注意此时被积函数的渐近标度为 $k^2$（而在 $\vb{p}\cdot\vb{A}$ 计算中为 $k^0$），显然还缺少使标度正确的贡献。
+
+\subsubsection*{偶极自能}
+
+接下来计算偶极自能项 $H_{P^\perp} = \frac{1}{2\varepsilon_0} \int \dd^3 r\, [\vb{P}^\perp(\vb{r})]^2$。利用横向 $\delta$ 函数的性质 $\int \dd^3 r\, \delta_{\alpha\beta}^\perp(\vb{r}) \delta_{\beta\gamma}^\perp(\vb{r}) = \delta_{\alpha\gamma}^\perp(0)$，得
+\begin{equation}
+H_{P^\perp} = \frac{e^2}{2\varepsilon_0} r_{e,\alpha} r_{e,\beta} \delta_{\alpha\beta}^\perp(0) = \frac{e^2}{2\varepsilon_0 (2\pi)^3} r_{e,\alpha} r_{e,\beta} \int \dd^3 k \left( \delta_{\alpha\beta} - \frac{k_\alpha k_\beta}{k^2} \right).
+\end{equation}
+准确到 $e^2$ 阶，只需计算一阶微扰。对球对称原子，
+\begin{equation}
+\Delta E_\alpha^{P^\perp} = \bra{\alpha} H_{P^\perp} \ket{\alpha} = \frac{1}{6\pi^2 \varepsilon_0} \sum_j |d_{\alpha j}|^2 \int_0^\infty \dd k\, k^2.
+\end{equation}
+将两项相加，得到总能移
+\begin{equation}
+\Delta E_\alpha = \Delta E_\alpha^{\vb{d}\cdot\vb{E}} + \Delta E_\alpha^{P^\perp} = \frac{1}{6\pi^2 \varepsilon_0} \sum_j k_{j\alpha} |d_{j\alpha}|^2 \int_0^\infty \dd k\, \frac{k^2}{k_{j\alpha} + k}.
+\end{equation}
+计入偶极自能后，发散阶数降低了一阶。
+
+\subsubsection*{质量重整化}
+
+同样必须减去自由电子能量。利用 TRK 求和规则 $\sum_j \omega_{j\alpha} |\bra{\alpha}\vb{r}_e\ket{j}|^2 = \frac{3\hbar}{2m_e}$，库仑规范中 $\vb{A}^2$ 项对应的自由电子能移可写为
+\begin{equation}
+\Delta E_\alpha^{(1),\mathrm{free}} = \frac{1}{6\pi^2 \varepsilon_0} \sum_j k_{j\alpha} |d_{j\alpha}|^2 \int_0^\infty \dd k\, k.
+\end{equation}
+将其从 $\Delta E_\alpha$ 中减去，得
+\begin{equation}
+\Delta E_\alpha - \Delta E_\alpha^{(1),\mathrm{free}} = -\frac{1}{6\pi^2 \varepsilon_0} \sum_j k_{j\alpha}^2 |d_{j\alpha}|^2 \int_0^\infty \dd k\, \frac{k}{k_{j\alpha} + k},
+\end{equation}
+这与质量重整化之前的库仑规范结果完全等价。再减去 $\vb{p}\cdot\vb{A}$ 项对应的自由电子能移 $\Delta E_\alpha^{(2),\mathrm{free}} = -\frac{1}{6\pi^2 \varepsilon_0} \sum_j k_{j\alpha}^2 |d_{j\alpha}|^2 \int_0^\infty \dd k$，最终得到
+\begin{equation}
+\Delta E_\alpha - \Delta E_\alpha^{\mathrm{free}} = \frac{1}{6\pi^2 \varepsilon_0} \sum_j k_{j\alpha}^3 |d_{j\alpha}|^2 \int_0^\infty \frac{\dd k}{k_{j\alpha} + k} = \frac{1}{6\pi^2 \varepsilon_0} \sum_j k_{j\alpha}^3 |d_{j\alpha}|^2 \ln \frac{m_e c^2}{\hbar|\omega_{j\alpha}|}.
+\end{equation}
+利用动量矩阵元与偶极矩阵元之间的转换关系，这与库仑规范下的 Lamb 频移公式完全一致。
+
+\section{稀薄介质表面的 Casimir–Polder 势}
+
+现在我们回到原子–表面相互作用势，但将理想导体换为占据半空间（$z < 0$）的平面电介质，原子位于电介质上方距离 $z$ 处。虽然这一问题用电磁格林张量（Green tensor）形式体系处理更为强大，但它也是将模式求和法推广到另一组模式上的极佳范例。这里我们采用略有不同的思路：先计算表面引起的局域（重整化）电磁场能量密度，再将其转化为 Casimir–Polder 势。为简化计算，假设电介质是“稀薄”的，即电极化率 $\chi \ll 1$（仅保留至 $\chi$ 的一阶），且忽略电介质的色散（$\chi$ 与频率无关）。
+
+真空态下的电磁场能量密度为
+\begin{equation}
+\mathcal{E}(\vb{r}) = \mathcal{E}_E(\vb{r}) + \mathcal{E}_B(\vb{r}) = \frac{\varepsilon_0}{2} \bra{0} \vb{E}^2(\vb{r},t) \ket{0} + \frac{\varepsilon_0 c^2}{2} \bra{0} \vb{B}^2(\vb{r},t) \ket{0}.
+\end{equation}
+虽然在自由真空中电场与磁场能量密度相等，但我们将看到平面边界对二者的改变并不相同。对于可极化的非磁性原子，主要贡献来自电场能量密度：
+\begin{equation}
+\mathcal{E}_E(\vb{r}) = \frac{1}{2} \sum_{\vb{k},\zeta} \frac{\hbar\omega_k}{2} |\vb{f}_{\vb{k},\zeta}(\vb{r})|^2.
+\end{equation}
+
+为构造模式函数，需要菲涅耳反射系数（$\theta$ 为入射角，展开至 $\chi$ 的最低阶）：
+\begin{align}
+r_{\mathrm{TE}}(\theta) &= \frac{\cos\theta - \sqrt{1+\chi-\sin^2\theta}}{\cos\theta + \sqrt{1+\chi-\sin^2\theta}} = -\frac{1}{4\cos^2\theta} \chi + O(\chi^2), \\
+r_{\mathrm{TM}}(\theta) &= \frac{\sqrt{1+\chi-\sin^2\theta} - (1+\chi)\cos\theta}{\sqrt{1+\chi-\sin^2\theta} + (1+\chi)\cos\theta} = \frac{1}{4}\left(\frac{1}{\cos^2\theta} - 2\right)\chi + O(\chi^2),
+\end{align}
+分别对应横电（TE，电场平行于表面）与横磁（TM，磁场平行于表面）两种偏振。
+
+\subsection{TE 能量密度}
+
+从上方入射的 TE 模式包含入射、反射与透射平面波分量（$k_z < 0$）：
+\begin{equation}
+\vb{f}_{\vb{k},\mathrm{TE}}^\downarrow(\vb{r}) = \hat{\bm{\varepsilon}}_{\vb{k},\mathrm{TE}} \left[ \ee^{\ii\vb{k}\cdot\vb{r}}\Theta(z) + r_{\mathrm{TE}}(\theta)\ee^{\ii\vb{k}_-\cdot\vb{r}}\Theta(z) + \sqrt{1 - |r_{\mathrm{TE}}|^2}\ee^{\ii\vb{k}_t\cdot\vb{r}}\Theta(-z) \right].
+\end{equation}
+从下方（电介质一侧）入射的 TE 模式在 $z > 0$ 区域只产生与 $z$ 无关的能量密度，在重整化中被完全舍去。因此，重整化后唯一保留的是入射波与反射波的干涉项：
+\begin{equation}
+\mathcal{E}_{E,\mathrm{TE}}(\vb{r}) = \frac{\hbar c}{2(2\pi)^3} \int_{k_z < 0} \dd^3 k\, k\, r_{\mathrm{TE}}(\theta) \cos(2k_z z) = \frac{\hbar c}{8\pi^2} \int_0^1 \dd\xi\, r_{\mathrm{TE}}(\xi) \int_0^\infty \dd k\, k^3 \cos(2kz\xi),
+\end{equation}
+其中 $\xi = \cos\theta$。
+
+若先对理想导体情形（$r_{\mathrm{TE}} = -1$）先作角度积分、再引入收敛因子 $\ee^{-ak}$ 作 $k$ 积分，可得
+\begin{equation}
+\mathcal{E}_{E,\mathrm{TE}}(\vb{r}) = \frac{3\hbar c}{32\pi^2 z^4} \left(\frac{1}{6}\right). \qquad \text{（理想导体，TE 电场能量密度）}
+\end{equation}
+对于稀薄电介质，若直接代入 $r_{\mathrm{TE}}(\xi) = -\chi/(4\xi^2)$，积分在 $\xi = 0$ 处发散。为此，我们先对 $k$ 积分作四次分部积分（略去在收敛因子下为零的边界项）以产生 $\xi^4$ 因子消除 $\xi = 0$ 处的奇点：
+\begin{equation}
+\mathcal{E}_{E,\mathrm{TE}}(\vb{r}) = \frac{\hbar c}{8\pi^2} \frac{(2z)^4}{840} \int_0^1 \dd\xi\, r_{\mathrm{TE}}(\xi) \xi^4 \int_0^\infty \dd k\, k^7 \cos(2kz\xi).
+\end{equation}
+再代入 $r_{\mathrm{TE}}(\xi) = -\chi/(4\xi^2)$ 并交换积分次序、换元 $k \to k/(2z)$，计算得
+\begin{equation}
+\mathcal{E}_{E,\mathrm{TE}}(\vb{r}) = \frac{3\hbar c}{32\pi^2 z^4} \left(\frac{\chi}{40}\right). \qquad \text{（稀薄电介质，TE 电场能量密度）}
+\end{equation}
+
+\subsection{TM 能量密度}
+
+对于 TM 模式，入射偏振矢量 $\hat{\bm{\varepsilon}}_{\vb{k},\mathrm{TM}}$ 与反射偏振矢量 $\hat{\bm{\varepsilon}}_{\vb{k},\mathrm{TM}}^-$ 之间的内积引入几何因子 $\cos 2\theta = 2\cos^2\theta - 1 = 2\xi^2 - 1$，从而重整化后的 TM 电场能量密度为
+\begin{equation}
+\mathcal{E}_{E,\mathrm{TM}}(\vb{r}) = \frac{\hbar c}{8\pi^2} \int_0^1 \dd\xi\, (2\xi^2 - 1) r_{\mathrm{TM}}(\xi) \int_0^\infty \dd k\, k^3 \cos(2kz\xi).
+\end{equation}
+同样对 $k$ 作四次分部积分并代入 $r_{\mathrm{TM}}(\xi) = \frac{1}{4}(\xi^{-2} - 2)\chi$，积分后得到
+\begin{equation}
+\mathcal{E}_{E,\mathrm{TM}}(\vb{r}) = \frac{3\hbar c}{32\pi^2 z^4} \left(\frac{43\chi}{120}\right). \qquad \text{（稀薄电介质，TM 电场能量密度）}
+\end{equation}
+而对于理想导体情形（$r_{\mathrm{TM}} = -1$），同理可得
+\begin{equation}
+\mathcal{E}_{E,\mathrm{TM}}(\vb{r}) = \frac{3\hbar c}{32\pi^2 z^4} \left(\frac{5}{6}\right). \qquad \text{（理想导体，TM 电场能量密度）}
+\end{equation}
+
+\subsection{可极化原子的总 Casimir–Polder 势}
+
+将 TE 与 TM 两部分的电场能量密度相加，对稀薄电介质有
+\begin{equation}
+\mathcal{E}_E(\vb{r}) = \frac{3\hbar c}{32\pi^2 z^4} \left(\frac{23\chi}{60}\right), \qquad \text{（稀薄电介质，总电场能量密度）}
+\end{equation}
+而对理想导体有
+\begin{equation}
+\mathcal{E}_E(\vb{r}) = \frac{3\hbar c}{32\pi^2 z^4}. \qquad \text{（理想导体，总电场能量密度）}
+\end{equation}
+无论是稀薄电介质（$43/120$ 对比 $1/40$）还是理想导体（$5/6$ 对比 $1/6$），TM 模式的贡献都远大于 TE 模式。
+
+为了将电场能量密度转化为原子的 Casimir–Polder 势，回顾可极化原子在电场中的偶极势为 $V_{\mathrm{dipole}} = -\frac{1}{2}\alpha_0 \expval{\vb{E}^2}$，在忽略色散的远场极限下可直接写作
+\begin{equation}
+V_{\mathrm{dipole}} = -\frac{\alpha_0}{\varepsilon_0} \mathcal{E}_E(\vb{r}). \qquad \text{（远场 Casimir–Polder 势）}
+\end{equation}
+由此，理想导体表面的远场 Casimir–Polder 势为
+\begin{equation}
+V_{\mathrm{dipole}} = -\frac{3\hbar c \alpha_0}{32\pi^2 \varepsilon_0 z^4},
+\end{equation}
+与第 13.6 节的结果完全一致；而稀薄电介质表面的远场 Casimir–Polder 势为
+\begin{equation}
+V_{\mathrm{dipole}} = -\frac{3\hbar c \alpha_0}{32\pi^2 \varepsilon_0 z^4} \left(\frac{23\chi}{60}\right), \qquad (\chi \ll 1)
+\end{equation}
+即为理想导体结果的 $23\chi/60$ 倍。
+
+\subsection{磁场能量密度}
+
+虽然磁场不对电可极化原子的 Casimir–Polder 势作出贡献，但计算磁场能量密度并与电场相加仍极具物理意义。由于磁场同时垂直于电场与波矢（$\vb{E}\times\vb{B}$ 指向 $\vb{k}$），磁场能量密度的推导与电场类似，仅需两处修改：（1）两种偏振的入射–反射干涉项均多出一个负号；（2）几何因子 $\cos 2\theta = 2\xi^2 - 1$ 从 TM 模式转移到了 TE 模式。
+
+对于稀薄电介质，按相同步骤分部积分可得
+\begin{equation}
+\mathcal{E}_{B,\mathrm{TE}}(\vb{r}) = \mathcal{E}_{B,\mathrm{TM}}(\vb{r}) = \frac{3\hbar c}{32\pi^2 z^4} \left(-\frac{7\chi}{120}\right),
+\end{equation}
+两者惊人地相等（本质上因为小 $\chi$ 时 $r_{\mathrm{TM}} = r_{\mathrm{TE}}(2\xi^2 - 1)$）。因此稀薄电介质的总磁场能量密度与总电磁场能量密度分别为
+\begin{equation}
+\mathcal{E}_B(\vb{r}) = \frac{3\hbar c}{32\pi^2 z^4} \left(-\frac{7\chi}{60}\right), \qquad \mathcal{E}(\vb{r}) = \mathcal{E}_E(\vb{r}) + \mathcal{E}_B(\vb{r}) = \frac{3\hbar c}{32\pi^2 z^4} \left(\frac{4\chi}{15}\right).
+\end{equation}
+而对于理想导体，有 $\mathcal{E}_{B,\mathrm{TE}} = -\frac{5}{6}\frac{3\hbar c}{32\pi^2 z^4}$，$\mathcal{E}_{B,\mathrm{TM}} = -\frac{1}{6}\frac{3\hbar c}{32\pi^2 z^4}$，从而总磁场能量密度为
+\begin{equation}
+\mathcal{E}_B(\vb{r}) = -\frac{3\hbar c}{32\pi^2 z^4},
+\end{equation}
+恰好与电场能量密度精确抵消，使得理想导体外的总电磁场能量密度变化为零：$\mathcal{E}(\vb{r}) = 0$！可见，电介质或导体边界在外部增强了电场涨落，同时却抑制了磁场涨落。换句话说，一个假设的纯磁性（电不可极化）原子在表面附近受到的将是\textbf{排斥}的 Casimir–Polder 力。
+
+\section{习题}
+
+\begin{enumerate}[label=\textbf{习题 13.\arabic*}]
+\item 正弦积分与余弦积分分别定义为 $\mathrm{Si}(x) := \frac{\pi}{2} - \int_x^\infty \frac{\sin t}{t}\dd t$ 与 $\mathrm{Ci}(x) := -\int_x^\infty \frac{\cos t}{t}\dd t$，辅助函数定义为 $f(z) = \sin z\,\mathrm{Ci}(z) + \cos z[\frac{\pi}{2} - \mathrm{Si}(z)]$ 与 $g(z) = -\cos z\,\mathrm{Ci}(z) + \sin z[\frac{\pi}{2} - \mathrm{Si}(z)]$。
+  \begin{enumerate}[label=(\alph*)]
+  \item 证明对 $|\arg z| < \pi$ 有
+    \[
+    f(z) = \int_0^\infty \frac{\sin t}{t + z} \dd t, \qquad g(z) = \int_0^\infty \frac{\cos t}{t + z} \dd t.
+    \]
+  \item 证明对 $\operatorname{Re}[z] > 0$ 有
+    \[
+    f(z) = \int_0^\infty \frac{\ee^{-zt}}{1 + t^2} \dd t, \qquad g(z) = \int_0^\infty \frac{t\ee^{-zt}}{1 + t^2} \dd t.
+    \]
+    （提示：考虑组合 $g(z) + \ii f(z)$，写出其积分表达式并将积分路径旋转至正虚轴。）
+  \end{enumerate}
+
+\item 证明余弦积分的支割线公式：
+  \[
+  \mathrm{Ci}(-z) = \mathrm{Ci}(z) - \ii\pi \quad (0 < \arg z < \pi), \qquad \mathrm{Ci}(-z) = \mathrm{Ci}(z) + \ii\pi \quad (-\pi < \arg z < 0).
+  \]
+  具体步骤如下：
+  \begin{enumerate}[label=(\alph*)]
+  \item 定义指数积分 $E_1(x) := \int_x^\infty \frac{\ee^{-t}}{t}\dd t$，证明 $E_1(x) = -\gamma - \ln x - \sum_{j=1}^\infty \frac{(-1)^j x^j}{j\cdot j!}$，其中 $\gamma := \lim_{n\to\infty}(1 + \frac{1}{2} + \cdots + \frac{1}{n} - \ln n)$ 为欧拉–马斯刻若尼常数。（提示：可先用数学归纳法证明 $\sum_{k=1}^n \frac{1}{k} = \int_0^1 \frac{1-(1-t)^n}{t}\dd t$，并由此证明 $\gamma = -\int_0^\infty \ee^{-t}\ln t\,\dd t$。）
+  \item 在 $E_1(x)$ 中作替换 $t \to xt$，证明 $\mathrm{Ci}(x) = -\frac{1}{2}[E_1(\ii x) + E_1(-\ii x)]$。
+  \item 利用 (a) 的结果证明 $\mathrm{Ci}(x) = \gamma + \ln x + \int_0^x \frac{\cos t - 1}{t}\dd t$。
+  \item 利用对数函数沿负实轴的支割线性质证明支割线公式。
+  \end{enumerate}
+
+\item 证明积分 $I_1 = \int \dd^3 k \frac{k}{k+k_0}\cos(2k_z z)$ 与 $I_2 = \int \dd^3 k \frac{k_z^2}{k(k+k_0)}\cos(2k_z z)$ 也可以在柱坐标系中计算，且在 $z > 0$ 区域与球坐标积分结果一致。（注意小心处理无穷大！）
+
+\item 证明积分 $I'_1 = k_0^2 \int \dd^3 k \frac{1}{k(k+k_0)}\cos(2k_z z)$ 与 $I'_2 = k_0^2 \int \dd^3 k \frac{k_z^2}{k^3(k+k_0)}\cos(2k_z z)$ 也可以在柱坐标系中计算，且在 $z > 0$ 区域与球坐标积分结果一致。
+
+\item 考虑一般基态 Casimir–Polder 势表达式：
+  \begin{enumerate}[label=(\alph*)]
+  \item 证明在长距离极限下它化简为 $V_{\mathrm{CP}} = -\sum_j \frac{c d_j^2}{(4\pi\varepsilon_0)4\pi\omega_{j0} z^4}$，从而即使对各向异性分子，远场势也与分子取向无关且仍按 $z^{-4}$ 标度。
+  \item 定义法向与平行静态极化率 $\alpha_{z0} := \sum_j \frac{2d_{j,z}^2}{\hbar\omega_{j0}}$ 与 $\alpha_{\parallel 0} := \sum_j \frac{d_{j,\parallel}^2}{\hbar\omega_{j0}}$，证明远场 Casimir–Polder 势可写为 $V_{\mathrm{CP}} = -\frac{\hbar c}{(4\pi\varepsilon_0)8\pi}(\alpha_{z0} + 2\alpha_{\parallel 0})\frac{1}{z^4}$，并验证对各向同性原子它退化为通常的远场公式。
+  \item 论证在近场（范德华区域），各向异性修正项（涉及 $d_{j,\parallel}^2/2 - d_{j,z}^2$）相比通常的球对称主项可以忽略。
+  \end{enumerate}
+
+\item 从 Casimir–Polder 势的积分表达式出发，不经过辅助函数 $f(z)$，直接求出球对称原子在 $z$ 很大时的渐近形式。（提示：大 $z$ 时 $\cos(2k_z z)$ 剧烈振荡，仅 $k_z$ 与 $k$ 接近零的区域有非零贡献。）
+
+\item 重新完成平面导体附近 Casimir–Polder 势的完整推导，但尽可能早地引入以下简化：一开始即假设原子球对称，并工作在仅低频模式重要的远场区域；同时从矩形腔中的模式函数出发。
+
+\item 利用习题 13.7 的设定（远场区域、球对称原子），计算原子位于 L 形导体（占据 $x < 0$ 与 $z < 0$ 区域）附近 $(x > 0, y, z > 0)$ 处的 Casimir–Polder 势。证明结果具有 $V_{\mathrm{CP}} = V_{\mathrm{CP}}^{(x)} + V_{\mathrm{CP}}^{(z)} + V_{\mathrm{CP}}^{(xz)}$ 的形式，其中 $V_{\mathrm{CP}}^{(x)}$ 与 $V_{\mathrm{CP}}^{(z)}$ 为单平面 Casimir–Polder 势，而 $V_{\mathrm{CP}}^{(xz)}$ 为非加和修正项（并给出其直观物理解释：它相当于原子距表面距离为 $\sqrt{x^2 + z^2}$ 时的 Casimir–Polder 势）。
+
+\item 推导二维电磁场中 Casimir–Polder 势的积分表达式——物理上对应于原子被夹在间距极小（$\ell$）的两块平行导体板正中，且距垂直于它们的第三块导体板距离为 $z$。为简单起见仅考虑球对称原子，证明大 $z$ 时势能渐近按 $z^{-3}$ 标度。
+
+\item 仅使用 TE 模式 $\vb{f}_{\vb{k}}^{(\mathrm{TE})}(\vb{r}) = \sqrt{\frac{2}{V}} (\vu{k}_\parallel \times \vu{z} \sin k_z z)\ee^{\ii\vb{k}_\parallel\cdot\vb{r}}$（忽略 TM 模式），重新计算球对称原子在理想导体平面附近的 Casimir–Polder 力，证明在远场区域 TE 模式仅贡献总势能的 $1/6$。
+
+\item 将无限大理想导体表面附近基态原子的 Casimir–Polder 势表达式推广到电磁场处于有限温度 $T$ 的情形。
+\end{enumerate}

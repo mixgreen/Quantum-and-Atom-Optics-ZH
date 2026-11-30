@@ -1,0 +1,730 @@
+
+--- [PDF PAGE 1107] ---
+Chapter 24
+Ordinary Differential Equations
+Here we’ll cover some of the basic ideas for numerically solving ordinary diﬀerential equations, particularly
+for solving equations of motion for the dynamical evolution of a system. We won’t be aiming for completeness
+in this vast area, but rather we will just cover some of the important and useful methods. First, however,
+we need a few mathematical preliminaries that will allow us to quantify how much of an error we’re making
+when generating a numerical—and hence approximate—solution to an ODE.
+24.1
+Convergence
+24.1.1
+Sequences
+First, let’s start oﬀwith the notion of a sequence. A real-valued sequence is a function x : Z+ −→R, where
+Z+ denotes the set of positive integers. The sequence is commonly written using the subscript notation
+xn. That is, the sequence associates a real number with every positive integer. The generalization of the
+real-valued sequence to complex values and n-tuples is obvious in the ideas of convergence to follow, so long
+as an appropriate “distance,” such as the Euclidean metric, is used.
+A sequence xn is said to converge to x (denoted xn −→x or limn→∞xn = x) if for every ǫ > 0, there
+is an N ∈Z+ such that if n > N, then |xn −x| < ǫ. In this case, x is the limit of the sequence xn. If the
+sequence does not converge to a limit, then the sequence is said to diverge, in which case there are still a
+couple of possibilities. If for any x ∈R, there is an N ∈Z+ such that if n > N, then xn > x, then the
+sequence xn is said to diverge to ∞. Similarly, if for the same conditions xn < x, then the sequence xn is
+said to diverge to −∞. If the sequence neither converges nor diverges to ±∞, it is said to oscillate.
+As a quick example, let’s prove formally that the sequence xn = 1/n converges to zero. We start
+by letting ǫ > 0. Choose N to be the smallest integer larger than 1/ǫ so that 1/N < ǫ. If n > N, then
+|xn −0| = xn = 1/n < 1/N < ǫ. Thus xn −→0.
+24.1.2
+O and o
+Now supposing that we have a sequence, we can address the question of how the sequence behaves asymp-
+totically by comparing the two sequences. Thus, let xn and yn be two sequences, not necessarily convergent.
+Then we write
+yn = O(xn),
+(24.1)
+read as “yn is big Oh of xn” or “yn is of the order of xn,” if there is a K > 0 and an N ∈Z+, such that
+if n > N, then |yn/xn| < K. On the other hand, if the sequence (yn/xn) −→0, then yn evidently converges
+more quickly than xn, and we write
+yn = o(xn).
+(24.2)
+This statement is read as “yn is little oh of xn,” or “yn is dominated by xn.” Note that the notation here
+can be deceptive, because the statement xn = O(yn) does not imply that yn = O(xn).
+
+
+--- [PDF PAGE 1108] ---
+1108
+Chapter 24. Ordinary Differential Equations
+24.1.2.1
+Example
+To illustrate these deﬁnitions, consider the sequence xn = 3 + 3n + 5n2.
+1. Then xn = O(n2), because we can pick N = 1 and K = 11, and then xn/n2 = (3/n2 + 3/n + 5) <
+3 + 3 + 5 = 11 = K for any n > 1 = N.
+2. Similarly, xn = o(n3), because xn/n3 = (3/n3 + 3/n2 + 5/n) −→0 as n −→∞.
+24.1.3
+Convergence and Scaling of Functions
+These same notions of convergence also apply to limits of functions. In particular, when we say that
+lim
+x→x0 f(x) = y,
+(24.3)
+we mean that for every sequence xn −→x0, the corresponding sequence f(xn) −→y. If it turns out that
+y = f(x0), then we say the function f is continuous at x0. If we consider only sequences of numbers larger
+than the limit, xn −x = |xn −x|, then the same deﬁnition gives the limit from above
+lim
+x→x+
+0
+f(x) = y+,
+(24.4)
+while if we consider only sequences of numbers smaller than the limit, x −xn = |x −xn|, then the same
+deﬁnition gives the limit from below
+lim
+x→x−
+0
+f(x) = y−,
+(24.5)
+assuming these limits exist. The function is then continuous if the limits agree, y+ = y−.
+The concepts of O and o can similarly be extended to functions of a continuum. In particular, we can
+write
+f(x) = O[g(x)]
+as
+x −→x0
+(24.6)
+if and only if for every convergent sequence xn −→x0, f(xn) = O[g(xn)]. In particular, this is equivalent to
+the condition that each sequence |f(xn)/g(xn)| is eventually bounded,
+lim
+n→∞
+
+f(xn)
+g(xn)
+ < ∞.
+(24.7)
+and thus we may equivalently write
+lim
+x→x0
+
+f(x)
+g(x)
+ < ∞.
+(24.8)
+For the little o, we can similarly write
+f(x) = o[g(x)]
+(24.9)
+if and only if for every divergent sequence xn −→∞, f(xn) = o[g(xn)]. From the above deﬁnitions of
+convergence, this latter statement is equivalent to the statement that limx→∞f(x)/g(x) = 0. Note that
+there is only a sense of “little oh” dominance of functions as the argument increases without bound.
+24.1.3.1
+Truncation Error
+The O notation is particularly useful for representing the error in a truncated series expansion, or the
+truncation error. That is, suppose we write the series expansion of the exponential function near x = 0 as
+e−x = 1 −x + x2
+2! + O(x3).
+(24.10)
+Since the remaining terms in the expansion are −x3/3!, x4/4!, and so on, we can compactly represent them
+by simply noting that all the unwritten terms are O(x3). This gives a rough idea of how the truncation error
+scales with x. The same idea obviously applies to asymptotic expansions about the point at ∞.
+
+
+--- [PDF PAGE 1109] ---
+24.2 Euler Methods
+1109
+24.1.3.2
+Example
+Again, as a simple example, consider f(x) = 2 + 5x + 7x2.
+1. As x −→0, f(x) = O(x0), because f(x)/x0 = 2 + 5x + 7x2 −→2 as x −→0.
+2. As x −→∞, f(x) = O(x2), because f(x)/x2 = 2/x2 + 5/x + 7 −→7 as x −→∞.
+3. Also, f(x) = o(x3) because f(x)/x3 = 2/x3 + 5/x2 + 7/x −→0 as x −→∞.
+24.2
+Euler Methods
+Consider an ordinary diﬀerential equation of the form
+˙y(t) = f(y(t), t)
+(24.11)
+that we wish to solve. The Euler method is the simplest way to generate the solution y(t) to the ODE.
+The idea is to consider the Taylor expansion of the evolved solution
+y(t + ∆t) = y(t) + ∆t ˙y(t) + O(∆t2)
+= y(t) + ∆t f(y(t), t) + O(∆t2).
+(24.12)
+Thus, the Euler method consists of making the approximation
+y(t + ∆t) ≈y(t) + ∆t f(y(t), t),
+(24.13)
+(Euler method)
+to obtain the advanced solution y(t + ∆t), since the function f and the present solution y(t) are known.
+This process is iterated to generate the further advanced solutions y(t + 2∆t), y(t + 3∆t), and so on. Pretty
+simple, and pretty easy to implement on a computer. This is the simplest example of a ﬁnite-diﬀerence
+method, since ﬁnite time steps are taken to approximate the continuous solution.
+In a slightly more compact notation, we may write the Euler method as the recurrence equation
+yn+1 = yn + ∆t f(yn, tn).
+(24.14)
+(Euler method)
+Here, we have deﬁned tn := n∆t and yn := y(tn).
+Of course, this same method can be applied to system of coupled ODEs. If we have a set of ODEs of
+the form
+˙yα(t) = fα(y(t), t),
+(24.15)
+then the ﬁnite-step update equations are
+yα(t + ∆t) ≈yα(t) + ∆t fα(y(t), t),
+(24.16)
+which is a pretty obvious generalization of the scalar case. In this sense, the Euler method may be applied
+generally to any problem, since any ODE can be decomposed into a system of ﬁrst-order ODEs (an nth-
+order ODE decomposes into n coupled, ﬁrst-order ODEs). However, typically a somewhat fancier method
+is usually appropriate.
+24.2.1
+Local and Global Truncation Error
+Evidently, the error in taking a single step in the Euler method is O(∆t2), as we see from Eq. (24.12). Thus,
+we say that the local trunction error of the Euler method is O(∆t2).
+The global truncation error refers to the error in generating the solution over a ﬁxed interval, say
+from 0 to t in time. This takes N = t/∆t steps, and in the worst case when the local truncation errors add,
+
+
+--- [PDF PAGE 1110] ---
+1110
+Chapter 24. Ordinary Differential Equations
+the accumulated error in taking the N steps is O(N ∆t2) = O(∆t). This is a reasonable assumption, since
+the errors are not random, but are predictably related to the form of f(y(t), t) and the solution y(t). In
+any case, in principle the solution converges to the true one as ∆t −→0. The Euler method is said to be
+a ﬁrst-order method, meaning that the local truncation is correct to ﬁrst order in ∆t, or that the global
+truncation error is ﬁrst order in ∆t.
+24.2.2
+Implicit Euler Method and Stiff Equations
+An alternative to the expansion in Eq. (24.12) is to expand y(t) about t + ∆t:
+y(t) = y(t + ∆t) −∆t ˙y(t + ∆t) + O(∆t2)
+= y(t + ∆t) −∆t f(y(t + ∆t), t + ∆t) + O(∆t2).
+(24.17)
+Thus, an alternative stepping scheme is the implicit Euler method, given by rearranging the expansion
+as
+y(t + ∆t) ≈y(t) + ∆t f(y(t + ∆t), t + ∆t).
+(24.18)
+(implicit Euler method)
+In the compact notation mentioned above, we can also write this as
+yn+1 = yn + ∆t f(yn+1, tn+1).
+(24.19)
+(implicit Euler method)
+This is the same as the Euler method in Eq. (24.13), except that the derivative function is evaluated at the
+advanced time, f(y(t + ∆t), t + ∆t), instead of at the old time, f(y(t), t). The problem with this is that
+evolving y(t) to y(t + ∆t) requires knowing y(t + ∆t) already, which is of course why the method is implicit.
+There are a few ways to solve this equation at each time step. For example, the most straightforward is to
+use y(t) as a guess for y(t + ∆t), and plug it into f(y(t + ∆t), t + ∆t). Then generate the next guess for
+y(t + ∆t). Plug it back in, and keep guessing until the process converges to a solution, which is the one you
+want. This procedure is called ﬁxed-point iteration, since the iteration converges to the desired steady
+state, or ﬁxed point.
+Obviously, the implicit Euler method is a lot more work than the explicit counterpart, so why bother?
+What we gain in exchange for the extra eﬀort is improved stability properties. Consider the simple model
+problem
+˙y = −α y,
+(24.20)
+where α is some large, positive constant. Obviously the solution is simply
+y(t) = y0 e−αt.
+(24.21)
+The (explicit) Euler method gives the update method
+yn+1 = yn −∆t α yn = (1 −α∆t) yn.
+(24.22)
+Clearly, this method has rather serious problems if α∆t > 1, since the solution y1 will be negative if y0
+is positive, which deﬁnitely shouldn’t happen: the the analytic solution says the initially positive solution
+should stay that way. It’s pretty clear that in fact the solution will oscillate about zero, changing sign on
+each iteration. Things get even worse if α∆t > 2, since now the coeﬃcient of yn has a modulus of more
+than unity, and thus |yn| diverges to ∞. If α is large, then it may take very small step sizes ∆t to obtain
+a stable recurrence. Even in more complicated systems of equations, the interesting dynamics may happen
+on relatively long time scales, but the step size may be limited to a short time interval by a fast decay (as
+in a set of rate equations with vastly diﬀerent decay rates) to obtain a stable solution. Such a system of
+equations is called a stiﬀsystem.
+The implicit Euler method helps here, since the recursion now becomes
+yn+1 = yn −∆t α yn+1,
+(24.23)
+
+
+--- [PDF PAGE 1111] ---
+24.3 Runge–Kutta Methods
+1111
+which when solved for yn+1 becomes
+yn+1 =
+yn
+1 + α∆t.
+(24.24)
+This recurrence is clearly stable (and not oscillatory) for any ∆t > 0, a distinct improvement over the explicit
+case. Of course, for a large step the solution still wouldn’t be very accurate. Often it’s the case that with
+an explicit method, a time step small enough to get an accurate solution also is small enough to guarantee
+stability. However, it sometimes helps to use an implicit method if a larger time step than would be explicitly
+stable gives an adequately accurate solution.
+The implicit Euler method is also called the backward Euler method, while the explicit Euler
+method is called the forward Euler method. Again, the improved stability properties inherited by the
+implicit method here also generally apply to more complicated implicit methods. Note that when going to
+the eﬀort of using an implicit method, it is probably worth using a better method than the simple implicit
+Euler method.
+24.3
+Runge–Kutta Methods
+Now we will seek ﬁnite-diﬀerence methods for solving ODEs that are higher order, or that is to say methods
+that have global truncation errors that are O(∆tn) with n > 1. Of course, these methods will be more
+complicated, so again, why bother? Obviously, with a higher-order method, the step size ∆t needed to
+generate a solution with a particular accuracy will be larger than for a lower-order method. Often it is the
+case that the number of steps required for a high-order method is drastically smaller than for a low-order
+method, and there is correspondingly a large overall savings in computer time to obtain a particular level
+of accuracy. Furthermore, with a low-order method, it may not even be possible to achieve decent accuracy
+with a low-order method. In principle, by making the step size very small, you could achieve any desired
+accuracy with the Euler method. However, when the ﬁnite diﬀerences start becoming comparable to machine
+epsilon, machine rounding errors will dominate any truncation errors, providing an eﬀective accuracy bound
+for a given numerical precision. A high-order method helps here because the step size to achieve a good
+accuracy will be much larger than for the low-order method. The accumulation of many small diﬀerences is
+replaced by a more complicated sequence of larger ﬁnite diﬀerences, which are less susceptible to roundoﬀ
+errors.
+24.3.1
+Second-Order Methods
+To construct a second-order method, consider the following forward and backward Taylor expansions, ex-
+panded to higher order:
+y(t + ∆t) = y(t) + ∆t ˙y(t) + ∆t2
+2! ¨y(t) + ∆t3
+3! ˙˙˙y(t) + ∆t4
+4! y(4)(t) + O(∆t5)
+y(t −∆t) = y(t) −∆t ˙y(t) + ∆t2
+2! ¨y(t) −∆t3
+3! ˙˙˙y(t) + ∆t4
+4! y(4)(t) + O(∆t5)
+(24.25)
+Subtracting these, we ﬁnd
+y(t + ∆t) −y(t −∆t) = 2∆t ˙y(t) + 2∆t3
+3! ˙˙˙y(t) + O(∆t5),
+(24.26)
+and now letting ∆t −→t + ∆t and then ∆t −→∆t/2,
+y(t + ∆t) = y(t) + ∆t ˙y(t + ∆t/2) + ∆t3
+4 · 3! ˙˙˙y(t) + O(∆t5).
+(24.27)
+Thus, the ﬁnite-diﬀerence method
+y(t + ∆t) ≈y(t) + ∆t f(y(t + ∆t/2), t + ∆t/2)
+yn+1 ≈yn + ∆t f(yn+1/2, tn+1/2)
+(24.28)
+
+
+--- [PDF PAGE 1112] ---
+1112
+Chapter 24. Ordinary Differential Equations
+is O(∆t3) (i.e., locally second-order accurate). It also has what turns out to be the useful property that all
+even powers in the expansion of the error term vanish. This is because of the symmetry of the expression
+about the middle time tn+1/2. However, it requires that we know the intermediate solution yn+1/2, which
+of course we don’t know, and we wouldn’t even necessarily want to know it if we are trying to generate the
+solution samples yn.
+To deal with the intermediate value, we need to come up with an approximation for it. There are a
+number of ways to do this, each leading to diﬀerent methods. One possibility is to take half of an Euler step
+to compute yn+1/2 and then use this result in the formula (24.28). Thus noting the two formulae
+y(t + ∆t/2) = y(t) + (∆t/2) f(y(t), t) + O(∆t2)
+y(t + ∆t) = y(t) + ∆t f(y(t + ∆t/2), t + ∆t/2) + O(∆t3),
+(24.29)
+we can write
+dn = yn + (∆t/2) f(yn, tn) = yn+1/2 + O(∆t2)
+yn+1 = yn + ∆t f(dn, tn+1/2) + O(∆t3),
+(24.30)
+since the error in using d2 in place of yn+1/2 is O(∆t2), and with the extra factor of ∆t leads to an
+overall O(∆t3) error. This leads to the midpoint method, an example of a second-order Runge–Kutta
+method:
+dn = yn + ∆t
+2 f(yn, tn)
+yn+1 = yn + ∆t f(dn, tn+1/2).
+(24.31)
+(Runge–Kutta method, order 2)
+Again, the local truncation error is O(∆t3), while the global truncation error is O(∆t2). There are other
+Runge–Kutta methods that achieve second-order accuracy, which involve diﬀerent choices for intermediate
+steps.
+24.3.1.1
+Variations
+The above choice of the second-order Runge–Kutta method is by no means unique.1 We can parameterize
+second-order Runge–Kutta methods more generally as
+dn = yn + (a ∆t) f(yn, tn)
+yn+1 = yn + b1 ∆t f(yn, tn) + b2 ∆t f(dn, tn + c∆t).
+(general Runge–Kutta method, order 2)
+(24.32)
+That is dn is the result yn+a of taking an Euler step of a ∆t. The ﬁnal solution yn+1 is a linear combination
+of taking a normal Euler step from (yn, tn) and an Euler step from (yn+a, tn+c). To see how we can obtain
+more second-order methods, we can write out the Taylor expansions of these evolution equations as
+dn = yn + a ∆t f(yn, tn)
+yn+1 = yn + b1 ∆t f(yn, tn)
++ b2 ∆t f(yn, tn) + b2 c ∆t2 ∂tf(yn, tn) + b2 a ∆t2 f(yn, tn) ∂yf(yn, tn) + O(∆t3).
+(24.33)
+Comparison to the exact Taylor expansion of yn+1
+yn+1 = yn + ∆t ˙yn + ∆t2
+2 ¨yn + O(∆t3)
+= yn + ∆t f(yn, tn) + ∆t2
+2 ∂tf(yn, tn) + ∆t2
+2 f(yn, tn) ∂yf(yn, tn) + O(∆t3),
+(24.34)
+1For a detailed treatment, see Arieh Iserles, A First Course in the Numerical Analysis of Diﬀerential Equations, (Cambridge,
+1996).
+
+
+--- [PDF PAGE 1113] ---
+24.3 Runge–Kutta Methods
+1113
+and matching terms up to O(∆t2) leads to the conditions
+b1 + b2 = 1,
+b2 c = 1
+2,
+a = c.
+(order 2 Runge–Kutta conditions)
+(24.35)
+Any method of the form (24.32) with coeﬃcients satisfying these three conditions is second order, which
+clearly leaves much wiggle room. Thus, we may regard the general order-two method as parameterized by
+the single parameter a:
+dn = yn + (a ∆t) f(yn, tn)
+yn+1 = yn +
+
+1 −1
+2a
+
+∆t f(yn, tn) + 1
+2a∆t f(dn, tn + a∆t).
+(general Runge–Kutta method, order 2)
+(24.36)
+The midpoint method (24.31) corresponds to a = 1/2. The choice that minimizes the coeﬃcient of the
+O(∆t3) error turns out to be2 a = 2/3.
+24.3.2
+Fourth-Order and General Schemes
+To construct higher-order general schemes, recall that to evolve yn+1 from yn, we are performing the integral
+from tn to tn+1:
+yn+1 = yn +
+Z tn+1
+tn
+dt′ f(y(t′), t′).
+(24.37)
+In constructing the second-order method above, we chose
+Z tn+1
+tn
+dt′ f(y(t′), t′) = f(yn+1/2, tn+1/2) ∆t + O(∆t3),
+(24.38)
+as we showed in Eq. (24.27). The midpoint approximation is one of the simplest choices to represent the
+integral. We could of course sample the interval (tn, tn+1) with additional points, hoping to approximate
+the integral more exactly using a higher-resolution discrete sum, thus ending up with higher order methods.
+Thus, we can for example write
+yn+1 ≈yn + ∆t
+X
+α
+bα f(y(tn + cα ∆t), tn + cα ∆t),
+(24.39)
+where the coeﬃcients bα and cα are to be determined to give the best possible approximation to the integral.
+Of course, more terms in the sum should lead to higher-order methods. And, of course, the problem with this
+scheme are that the solution at the intermediate times tn + cα ∆t is not known, and thus must be estimated
+numerically.
+Following the idea from the second-order case, we write down approximations for each of the interme-
+diate solutions, and then compute a linear combination of the intermediate solutions to obtain an accurate
+estimate for yn+1. Choosing c1 = 0 to include the (known) initial point in the linear combination, we may
+2Anthony Ralston, “Runge–Kutta Methods with Minimum Error Bounds,” Mathematics of Computation 16, 431 (1962).
+
+
+--- [PDF PAGE 1114] ---
+1114
+Chapter 24. Ordinary Differential Equations
+write down the general form for the Runge–Kutta methods as
+d1 = yn
+d2 = yn + a21 ∆t f(yn, tn)
+d3 = yn + a31 ∆t f(yn, tn) + a32 ∆t f(d2, tn + c2 ∆t)
+d4 = yn + a41 ∆t f(yn, tn) + a42 ∆t f(d2, tn + c2 ∆t) + a43 ∆t f(d3, tn + c3 ∆t)
+...
+dm = yn + ∆t
+m−1
+X
+α=1
+amα f(dα, tn + cα ∆t)
+yn+1 = yn + ∆t
+m
+X
+α=1
+bα f(dα, tn + cα ∆t).
+(24.40)
+This set of formulae is commonly rewritten in the form
+k1 = ∆t f(yn, tn)
+k2 = ∆t f(yn + a21k1, tn + c2 ∆t)
+k3 = ∆t f(yn + a31k1 + a32k2, tn + c3 ∆t)
+k4 = ∆t f(yn + a41k1 + a42k2 + a43k3, tn + c4 ∆t)
+...
+km = ∆t f
+ 
+yn +
+m−1
+X
+α=1
+amα, tn + cm ∆t
+!
+yn+1 = yn +
+m
+X
+α=1
+bαkα,
+(general form for Runge–Kutta methods)
+(24.41)
+which is somewhat more eﬃcient in terms of coding.
+The coeﬃcients for fairly low-order systems can be chosen by matching the Taylor expansions of these
+formulae with the exact Taylor expansion, just as in the second-order case. This is cumbersome, and more
+elegant methods are available for constructing high-order methods.3 Here we will just quote some results at
+fourth order, where there is a good compromise between complexity of the method and accuracy. One very
+popular method is the “classical” fourth-order Runge–Kutta method, which takes four intermediate steps
+and can be written explicitly as
+k1 = ∆t f(yn, tn)
+k2 = ∆t f
+
+yn + k1
+2 , tn + ∆t
+2
+
+k3 = ∆t f
+
+yn + k2
+2 , tn + ∆t
+2
+
+k4 = ∆t f(yn + k3, tn + ∆t)
+yn+1 = yn + k1
+6 + k2
+3 + k3
+3 + k4
+6 .
+(classical fourth-order Runge–Kutta method)
+(24.42)
+Again, it is possible to choose the coeﬃcients to not only cancel errors up to fourth order, but also to
+3Arieh Iserles, op. cit.
+
+
+--- [PDF PAGE 1115] ---
+24.3 Runge–Kutta Methods
+1115
+minimize the coeﬃcient of the O(∆t5) error term.4
+k1 = ∆t f(yn, tn)
+k2 = ∆t f(yn + a21k1, tn + c2 ∆t)
+k3 = ∆t f(yn + a31k1 + a32k2, tn + c3 ∆t)
+k4 = ∆t f(yn + a41k1 + a42k2 + a43k3, tn + ∆t)
+yn+1 = yn + b1k1 + b2k2 + b3k3 + b4k4.
+(fourth-order Runge–Kutta)
+(24.43)
+The coeﬃcients for the time increments are the free parameters, and are given by
+c2 = 2
+5
+≈
+0.4000 0000 0000 0000
+c3 = 7
+8 −3
+√
+5
+16
+≈
+0.4557 3725 4218 7894,
+(fourth-order Runge–Kutta coeﬃcients)
+(24.44)
+while the coeﬃcients for the linear combination are
+b1 = 263 + 24
+√
+5
+1812
+≈
+0.1747 6028 2262 6904
+b2 = 125(1 −8
+√
+5)
+3828
+≈−0.5514 8066 2878 7329
+b3 =
+1024
+4869
+√
+5 −10038 ≈
+1.2055 3559 9396 5235
+b4 =
+1
+9/2 + 3/
+√
+5
+≈
+0.1711 8478 1219 5190,
+(fourth-order Runge–Kutta coeﬃcients)
+(24.45)
+and the coeﬃcients for intermediate linear combinations of solutions are
+a21 = 2
+5
+≈
+0.4000 0000 0000 0000
+a31 = 3(476
+√
+5 −963)
+1024
+≈
+0.2969 7760 9247 7536
+a32 = 5(757 −324
+√
+5)
+1024
+≈
+0.1587 5964 4971 0358
+a41 = 2094
+√
+5 −3365
+6040
+≈
+0.2181 0038 8225 9205
+a42 = −975 + 3046
+√
+5
+2552
+≈−3.0509 6514 8692 9308
+a43 = 32(14595 + 6374
+√
+5)
+240845
+≈
+3.8328 6476 0467 0103.
+(fourth-order Runge–Kutta coeﬃcients)
+(24.46)
+This method produces an error bound about half that of the classical formula (24.42), though it takes
+somewhat more eﬀort to program and a few extra arithmetic operations.
+24.3.3
+Implicit Runge–Kutta Methods
+The Runge–Kutta methods we have considered so far are explicit. Looking for example at Eq. (24.40), the
+mth intermediate solution dm only depends on the previous dj where j < m. Of course this constraint can
+4Anthony Ralson, op. cit.
+
+
+--- [PDF PAGE 1116] ---
+1116
+Chapter 24. Ordinary Differential Equations
+be relaxed, and each dm can depend on function evaluations at every other dm. This generalization leads to
+implicit Runge–Kutta (Gauss–Legendre) methods. For example, the two-stage scheme
+d1 = yn + a11 ∆t f(yn, tn + c1 ∆t) + a12 ∆t f(d2, tn + c2 ∆t)
+d2 = yn + a21 ∆t f(yn, tn + c1 ∆t) + a22 ∆t f(d2, tn + c2 ∆t)
+yn+1 = yn + b1 ∆t f(d1, tn + c1 ∆t) + b2 ∆t f(d2, tn + c2 ∆t).
+(two-stage implicit Runge–Kutta method)
+(24.47)
+with coeﬃcients
+a11 = 1
+4
+a12 = 1
+4 −
+√
+3
+6
+a21 = 1
+4 +
+√
+3
+6
+a22 = 1
+4
+b1 = 1
+2
+b2 = 1
+2
+c1 = 1
+2 −
+√
+3
+6
+c2 = 1
+2 +
+√
+3
+6
+(fourth-order implicit Runge–Kutta coeﬃcients)
+(24.48)
+turns out to have fourth-order accuracy.5 This seems more compact than the four-stage explicit Runge–Kutta
+methods above, but of course there is extra complexity associated with functional iteration or whatever is
+used to deal with the implicit equations. However, the implicit method should be more stable and robust
+than the explicit counterpart, and better able to deal with stiﬀproblems.
+24.3.4
+Adaptive Stepping
+An important concept in numerical integration is adaptive time stepping.
+The idea is that, along with
+estimating the solution, we can also estimate the error in the solution. Then, assuming we have some goal to
+achieve for the local accuracy (truncation error), or tolerance, we can perform a sort of feedback to the step
+size to just meet the speciﬁed tolerance. In other words, if the error is too large, then the step is rejected,
+and a smaller step is taken. If the error estimate is below tolerance, then the next time step is chosen to be
+larger, so that the desired accuracy is achieved with the minimum level of work.
+This strategy has two main advantages. First, it removes the problem of choosing a sensible step size
+from the user, since the algorithm handles this automatically. This reduces potential for user error and
+wasted cpu cycles. More importantly, it may be that in some solutions, the nature of the solution may be
+continually in ﬂux, with long steps appropriate during slowly varying intervals, and short steps necessary
+during periods of intense action. If the quiet intervals are large, the time savings gained by using an adaptive
+method can be substantial.
+In the case of Runge–Kutta methods, the methods we have outlined don’t already have an error
+estimate built in. Thus, we must do extra work. For example, after computing yn+1 from yn by one Runge–
+Kutta step, we could recompute it using two half-steps, using the same algorithm. This is the strategy
+used, for example, in Richardson extrapolation (Section 26.3). However, the more common method used
+with Runge–Kutta integrators is to use two diﬀerent methods of diﬀerent order. A very popular choice
+is called the (explicit) Runge–Kutta–Fehlberg method,6 where a fourth-order and a ﬁfth-order method
+are computed simultaneously on each time step, and the diﬀerence between the two acts as an estimate
+for the O(∆t5) truncation error of the fourth-order method. The Runge–Kutta–Fehlberg method cleverly
+arranges both methods to make use of the same set of function evaluations, to minimize the extra eﬀort
+beyond the basic fourth-order method.
+Such methods are called embedded, because for example the
+fourth-order method is “embedded” within the ﬁfth-order method. Because we know how the error scales,
+it is reasonably straightforward to decide how to rescale the step size to achieve the desired error tolerance.
+5Arieh Iserles, op. cit.
+6Erwin Fehlberg, “Low-Order Classical Runge-Kutta Formulas with Stepsize Control and their Application to some Heat
+Transfer Problems,” NASA Technical Report R-315 (1969), Table III. See also Arieh Iserles, op. cit., p. 84.
+
+
+--- [PDF PAGE 1117] ---
+24.4 Multistep and Predictor–Corrector Methods
+1117
+Adjusting the time step is fairly straightforward with explicit Runge–Kutta methods, because the solution
+yn+1 only depends on yn. This property does not hold for the predictor-corrector methods below, and they
+are concomitantly much more complicated to code as adaptive-step methods.
+The ﬁxed-step Runge–Kutta methods are fairly straightforward to code, but the extra overhead in-
+volved with the adaptive methods makes them slightly more complicated to code. Fortunately, there are
+free, high-quality implementations available, such as RKSUITE on Netlib.7
+Now the adaptive-step method will obviously generate a solution that is not uniformly sampled in
+time, whereas often a uniform sampling is desirable. There are two main ways to deal with this. One is to go
+ahead and generate the solution with nonuniform samples, and then use numerical interpolation (e.g., cubic
+splines) to transfer the solution to the desired set of sample times. Another popular method is to decide on
+the desired sample times in advance, and then call the integrator to evolve the solution forward from one
+sample time to the next. The integrator steps adaptively to the next time, and terminates at the desired
+output time by adjusting its ﬁnal step to exactly hit the output time. The integrator subroutine is thus
+called once for each output time step (whereas in the former method, the integrator subroutine is called only
+once for the whole solution). The latter method is especially common in compiled languages (e.g., Fortran
+or C), as opposed to “canned” languages like Octave.
+24.4
+Multistep and Predictor–Corrector Methods
+Another important class of higher-order numerical methods goes by the name of multistep methods. The
+idea is that, as in the Runge–Kutta methods, to achieve higher order you need to estimate the solution at
+multiple points in time. Runge–Kutta methods do this by estimating the solution at several intermediate
+times between t and t+∆t. Multistep methods, however, use the additional points in the past, say at t−∆t,
+t −2∆t, and so on, to achieve the higher order. We won’t go into the derivation of these methods here,8 but
+for example, the second-order Adams–Bashforth method is
+yn+1 = yn + ∆t
+3
+2f(yn, tn) −1
+2f(yn−1, tn−2)
+
+,
+(24.49)
+while the third-order method is
+yn+1 = yn + ∆t
+23
+12f(yn, tn) −4
+3f(yn−1, tn−2) + 5
+12f(yn−2, tn−2)
+
+.
+(24.50)
+Common implicit versions of these methods are Adams–Moulton methods and backward diﬀerentia-
+tion formulae, which are better when improved stability is needed or when solving stiﬀproblems.
+Implementations of these methods can be complicated, especially in implementing adaptive-step ver-
+sions. Since the next step may rely on several steps in the past, changing future time steps require either
+interpolating the past solution onto the new time grid or using much more complicated formulae that can
+handle nonuniform time steps. Further, imagine: how would you start a high-order multistep method, given
+only initial data y(t0)? You could, for example step backwards using a low-order method (e.g., Euler) to
+generate the past steps. Sophisticated implementations start with the Euler method, and increase the or-
+der as the solution proceeds, adaptively choosing both the order of the method and the stepsize needed to
+maximize eﬃciency at the desired error tolerance.
+Multistep methods ﬁnd their biggest utility in predictor–corrector methods. The basic idea is to use
+two methods, one explicit and one implicit, such as an Adams–Bashforth and an Adams–Moulton method of
+the same order, and run them together. The explicit method (the predictor), generates the updated solution
+at the future time, which is then used as a starting point for iterating the implicit method (the corrector)
+to convergence. The diﬀerence between the two, or perhaps whether or not the iteration converges quickly
+enough, is used to determine whether or not the current step size is adequate. There are a number of diﬀerent
+7http://www.netlib.org/ode/rksuite/
+8See Arieh Iserles, A First Course in the Numerical Analysis of Diﬀerential Equations, (Cambridge, 1996), Chapter 2.
+
+
+--- [PDF PAGE 1118] ---
+1118
+Chapter 24. Ordinary Differential Equations
+strategies here, but these methods are again quite complicated to implement. Fortunately, high-quality, open-
+source integrators are available, such as the venerable ODEPACK9 and others10 at Netlib. These methods
+have the advantage of eﬃciently producing solutions of very high accuracy. However, they perform best
+on very smooth solutions. In cases where certain errors are involved in computing the derivative function
+(as when lookup tables are used), these methods may not perform so well. They may also not perform
+well in cases where the integrator must be restarted often, as when the solution has discontinuities (as in
+quantum-jump trajectories), since the restarting overhead can be substantial. In these cases it better to fall
+back to the less elegant but more robust Runge–Kutta methods.
+24.5
+Exercises
+Problem 24.1
+An alternate deﬁnition of the limit of a function is as follows. We say
+y = lim
+x→x0 f(x)
+(24.51)
+if for every ǫ > 0, there is a δ > 0 such that if |x −x0| < δ then |f(x) −f(xn)| < ǫ. Essentially, this is
+saying that a suﬃciently small perturbation to x can make an arbitrarily small perturbation to f(x).
+Show that this “ǫ-δ” deﬁnition of the limit is equivalent to the deﬁnition in terms of limits of sequences.
+9http://www.netlib.org/odepack/
+10http://www.netlib.org/ode/

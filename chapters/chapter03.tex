@@ -1,0 +1,250 @@
+\chapter{速率方程模型}
+
+在建立严格的量子原子模型之前，我们先用一个简单的分立能级模型来热身。这里暂不考虑任何相干效应，因此得到的速率方程属于“半量子”（semi-quantum）原子模型。同时，我们把光场也离散化，引入光子概念，让原子与光场之间的能量交换只能以 $\hbar\omega$ 为最小单位。不过，即便借用了光子的语言，整套处理依然停留在半经典框架内，原子和光场都还没有真正量子化。即便如此，靠着这个初步模型和几步简洁论证，不用搬出全套量子力学工具，我们就能推导出许多重要结论。
+
+\section{量子化}
+
+先说电磁场能量的量子化。频率为 $\omega$ 的单色光场（通常限制在光学腔等“量子化体积”内）可能取到的能量为
+\begin{equation}
+E = \left(n + \frac{1}{2}\right)\hbar\omega,
+\end{equation}
+其中非负整数 $n$ 表示光子数。这正是大家熟悉的量子谐振子能级。光子数总是针对某个特定模式（由传播方向、偏振和频率共同确定）而言的。
+
+原子和分子的能量同样量子化，具体能级结构取决于物质种类。将能级记为 $E_n$，则能级差对应跃迁频率：
+\begin{equation}
+\Delta E_{mn} := E_m - E_n = \hbar\omega_{mn}.
+\end{equation}
+核心图像很简单：能级差为 $\Delta E_{mn}$ 的原子倾向于和频率为 $\omega_{mn}$ 的共振光场相互作用——此时单光子能量恰好匹配能级差，满足能量守恒。不同类型的跃迁落在不同波段：原子电子跃迁能量最高，通常在可见光波段；分子振动跃迁对应分子内部不同模式的振动，一般在红外波段；分子转动跃迁能量更低，落在微波波段，这也是激光器前身——微波激射器（maser）的工作基础。
+
+\section{基本的光–原子相互作用}
+
+光与原子之间有三种基本相互作用。下面只考虑基态能量为 $E_1$、激发态能量为 $E_2$ 的二能级原子，并设光场处于共振频率 $\omega = (E_2 - E_1)/\hbar$。
+
+\begin{enumerate}
+\item \textbf{受激吸收（Absorption）}。一个光子被湮灭，原子跃迁到激发态。若共振模式里原本有 $n$ 个光子，吸收后就剩下 $n - 1$ 个。
+
+\item \textbf{受激辐射（Stimulated Emission）}。原子原本处于激发态，共振模式中有 $n$ 个光子。受激辐射发生后，原子落回基态，光场则变成 $n + 1$ 个光子。某种意义上它是受激吸收的逆过程——不过吸收可以停在 $0$ 个光子，受激辐射却不能从 $0$ 个光子开始。
+
+\item \textbf{自发辐射（Spontaneous Emission）}。同样是激发态原子落回基态，但光子是发射到一个原本空无一物的模式里，因此可能进入的方向和模式非常广泛。自发辐射可以看作经典辐射反作用之外，由量子真空涨落诱发的“受激辐射”。
+\end{enumerate}
+
+通常，我们把受激吸收和受激辐射归到已有光子（或经光学腔等选出）的单一模式上，而把自发辐射归到其余所有模式上。
+
+\section{爱因斯坦速率方程}
+
+现在考虑一个与光场相互作用的二能级原子系综，设 $N_1$、$N_2$ 分别为处于能量 $E_1$、$E_2$ 的原子数密度。激发态的爱因斯坦速率方程（Einstein rate equation）为\footnote{A. Einstein, ``Zur Quantentheorie der Strahlung,'' \textit{Physikalische Zeitschrift} \textbf{18}, 121 (1917).}
+\begin{equation}
+\frac{\dd N_2}{\dd t} = -A_{21} N_2 - B_{21}\rho(\omega) N_2 + B_{12}\rho(\omega) N_1.
+\label{eq:einstein_rate_N2}
+\end{equation}
+这里 $\rho(\omega)$ 是电磁场的谱能量密度，即频率区间 $[\omega, \omega + \dd\omega]$ 内的能量密度。右边第一项对应自发辐射——哪怕没有任何光场，它也会消耗激发态布居；第二、三项都正比于 $\rho(\omega)$，从正负号就能认出分别对应受激辐射和受激吸收。按惯例，$A_{21}$ 叫爱因斯坦 $A$ 系数，$B_{21}$ 和 $B_{12}$ 叫爱因斯坦 $B$ 系数。眼下我们先假定这三种过程按这种形式驱动原子演化，具体系数稍后再定。
+
+这里的 $A$ 系数表示原子损失能量的速率，因此可以直接等同于 Lorentz 原子模型里的阻尼率 $\gamma$，即 $A_{21} = \gamma$。至于 $B$ 系数和 Lorentz 原子的关系就没那么直接了，因为经典模型在这里算不对——这也正是第 1 章要用振子强度修补经典解的原因。等推导出二能级原子的吸收截面后，我们再回来做这个对比。
+
+如果原子是严格的二能级系统且留在原位（只要适当修正 $A_{21}$，这对气体激光器也相当适用），总原子数密度 $N_1 + N_2$ 就必须守恒，即 $\dd N_2/\dd t = -\dd N_1/\dd t$。于是基态布居 $N_1$ 的速率方程立刻写出：
+\begin{equation}
+\frac{\dd N_1}{\dd t} = A_{21} N_2 + B_{21}\rho(\omega) N_2 - B_{12}\rho(\omega) N_1.
+\label{eq:einstein_rate_N1}
+\end{equation}
+
+看看速率方程的稳态行为，能得到很深刻的物理直觉。稳态意味着 $\dd N_2/\dd t = 0$，由式~\eqref{eq:einstein_rate_N2} 解得
+\begin{equation}
+\frac{N_2}{N_1} = \frac{B_{12}\rho(\omega)}{A_{21} + B_{21}\rho(\omega)}.
+\label{eq:steady_state_ratio}
+\end{equation}
+如果能级没有简并，很快就会看到 $B_{12} = B_{21}$——从速率方程的角度看，受激辐射和受激吸收完全对称。此时稳态解写成
+\begin{equation}
+\frac{N_2}{N_1} = \frac{1}{\dfrac{A_{21}}{B_{21}\rho(\omega)} + 1}.
+\end{equation}
+稳态下恒有 $N_2 < N_1$。这对激光物理意义重大：二能级系统里不可能实现稳态布居反转（population inversion），光穿过二能级原子介质时也就不可能有净增益，因为平均来说吸收总是压过受激辐射。
+
+当光强极大（$\rho(\omega) \to \infty$）时，上下能级布居趋于相等。这揭示了 Lorentz 模型漏掉的一个关键效应：\textbf{原子饱和（atomic saturation）}。弱激发下，$N_2/N_1$ 正比于 $\rho(\omega)$；但随着光强增大，$N_2/N_1$ 的斜率逐渐变平，最终在强光下趋于饱和。确定速率系数之后，我们再来细看这个现象。
+
+\section{爱因斯坦系数之间的关系}
+
+下面简要回顾爱因斯坦关于 $A$、$B$ 系数关系的推导。若能级存在简并，记能量 $E_1$、$E_2$ 的简并度为 $g_1$、$g_2$（比如原子角动量态有 $g_{1,2} = 2J_{1,2} + 1$）。此时式~\eqref{eq:steady_state_ratio} 给出的稳态布居比也必须符合玻尔兹曼分布：
+\begin{equation}
+\frac{N_2}{N_1} = \frac{g_2}{g_1}\,\ee^{-\hbar\omega / k_{\mathrm{B}} T} = \frac{B_{12}\rho(\omega)}{A_{21} + B_{21}\rho(\omega)}.
+\end{equation}
+解出 $\rho(\omega)$，得
+\begin{equation}
+\rho(\omega) = \frac{A_{21}}{B_{21}} \frac{1}{\dfrac{B_{12} g_1}{B_{21} g_2}\,\ee^{\hbar\omega / k_{\mathrm{B}} T} - 1}.
+\end{equation}
+将它与普朗克黑体辐射公式\footnote{P. W. Milonni and M.-L. Shih, ``Zero-point energy in early quantum theory,'' \textit{American Journal of Physics} \textbf{59}, 684 (1991).}
+\begin{equation}
+\rho(\omega) = \frac{8\pi\hbar}{\lambda^3} \frac{1}{\ee^{\hbar\omega / k_{\mathrm{B}} T} - 1}
+\label{eq:planck_dist}
+\end{equation}
+逐项比对，两者完全一致的条件正是
+\begin{equation}
+g_2 B_{21} = g_1 B_{12}
+\label{eq:B_relation}
+\end{equation}
+和
+\begin{equation}
+\frac{A_{21}}{B_{21}} = \frac{8\pi\hbar}{\lambda^3}.
+\label{eq:AB_relation}
+\end{equation}
+别忘了，这里的 $\lambda$ 是光在原子介质中的波长。
+
+令人惊叹的是，这么简短的热力学论证竟然精确复现了完整量子理论的结果。道理在于：普朗克公式对热态这种特定量子态是严格成立的，某种程度上已经隐含了对光场模式的正确求和——这一点从正确的 $\omega^3$ 因子就能看出来。而爱因斯坦系数是原子自身的属性，与光场处于什么量子态无关，因此热平衡下导出的关系必然普适成立。
+
+\section{线型与光谱分布}
+
+到此为止，我们只讨论了单色光和具有无限尖锐能级的二能级原子。现在需要把模型做得更贴近实际。
+
+首先引入\textbf{线型函数（line-shape function）} $s(\omega)$，用来刻画能级具有一定宽度：定义 $s(\omega)\,\dd\omega$ 为自发辐射光子的频率落在 $[\omega, \omega + \dd\omega]$ 内的概率，或者等价地，该频段光子发生受激辐射或吸收的相对概率。作为概率密度，$s(\omega)$ 满足归一化条件：
+\begin{equation}
+\int_0^\infty s(\omega)\,\dd\omega = 1.
+\end{equation}
+和第 2 章讨论相干性时一样，这里用的是只定义在正频率上的“单边谱”。若用包含正负频率的“双边谱” $s_{\pm}(\omega)$ 表示，则当 $\omega \ge 0$ 时 $s(\omega) := s_{\pm}(\omega) + s_{\pm}(-\omega)$，当 $\omega < 0$ 时 $s(\omega) = 0$。
+
+引入线型函数并对所有频率积分后，速率方程变为
+\begin{equation}
+\frac{\dd N_2}{\dd t} = -A_{21} N_2 - B_{21} N_2 \int_0^\infty \rho(\omega) s(\omega)\,\dd\omega + B_{12} N_1 \int_0^\infty \rho(\omega) s(\omega)\,\dd\omega.
+\label{eq:rate_with_lineshape}
+\end{equation}
+定性来看，$s(\omega)$ 是以共振频率 $\omega_0$ 为中心的一条尖峰——典型光学频率 $\omega_0/2\pi \sim 10^{14}\text{–}10^{15}\ \mathrm{Hz}$，而线宽 $\Delta\omega/2\pi \sim 10^7\text{–}10^{12}\ \mathrm{Hz}$。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.58\textwidth]{figures/ch03_fig1.png}
+  \caption{原子跃迁线型函数（line-shape function）$s(\omega)$ 示意图，中心位于共振频率 $\omega_0$，典型线宽 $\delta\omega/2\pi \sim 10^7\text{--}10^{12}\,\mathrm{Hz}$。}
+  \label{fig:ch03-fig1}
+\end{figure}
+
+常见的 $s(\omega)$ 包括 Lorentz 线型、高斯线型或两者的卷积（Voigt 线型）。自发辐射、碰撞、气体中的多普勒频移以及固体掺杂原子的局域晶体场效应，都会让谱线展宽。比如没有辐射场时，速率方程退化为 $\dd N_2/\dd t = -A_{21} N_2$，解是指数衰减；指数衰减的傅里叶变换正是 Lorentz 函数，因此自发辐射对应的“自然线型”为 Lorentz 线型，其 FWHM 由 $A_{21}$ 决定（即下文式~\eqref{eq:lorentzian_lineshape} 中的 $\Delta\omega = A_{21}$）。碰撞通常也能用类似的衰减项建模，同样给出 Lorentz 线型；多普勒频移源于麦克斯韦–玻尔兹曼速度分布，因此导致高斯线型。当多种独立展宽机制同时存在时，总效应就是各线型函数的卷积。
+
+下面考察光谱分布的两种极限情形。两者对理解激光器都很关键，不过第二种更便于与相干量子光–原子相互作用作比较。
+
+\subsection{宽带光}
+
+如果 $\rho(\omega)$ 远比 $s(\omega)$ 宽，就称光场相对于原子跃迁是\textbf{宽带光（broadband light）}。此时 $\rho(\omega)$ 在 $s(\omega)$ 的宽度范围内变化平缓，可以提到积分号外面来估算式~\eqref{eq:rate_with_lineshape}：
+\begin{equation}
+\int_0^\infty \rho(\omega) s(\omega)\,\dd\omega \approx \rho(\omega_0) \int_0^\infty s(\omega)\,\dd\omega = \rho(\omega_0).
+\end{equation}
+这样就回到了前面尖锐能级的速率方程~\eqref{eq:einstein_rate_N2}。
+
+\subsection{准单色光}
+
+对\textbf{准单色光（nearly monochromatic light）}而言，光场谱宽很窄，$s(\omega)$ 远比 $\rho(\omega)$ 宽。用同样的缓变近似，得
+\begin{equation}
+\int_0^\infty \rho(\omega) s(\omega)\,\dd\omega \approx s(\omega_{\mathrm{field}}) \int_0^\infty \rho(\omega)\,\dd\omega.
+\end{equation}
+右边的积分是总光场能量密度，简记为 $\rho$。速率方程化为
+\begin{equation}
+\frac{\dd N_2}{\dd t} = -A_{21} N_2 - B_{21} N_2 s(\omega)\rho + B_{12} N_1 s(\omega)\rho,
+\end{equation}
+其中把 $s(\omega_{\mathrm{field}})$ 简写成了 $s(\omega)$。利用总能量密度与光强的关系 $\rho = I/c$，再代入爱因斯坦系数关系~\eqref{eq:B_relation} 和~\eqref{eq:AB_relation}，就得到单色光下的速率方程：
+\begin{equation}
+\frac{\dd N_2}{\dd t} = -A_{21} N_2 - \frac{\sigma(\omega) I}{\hbar\omega}\left(N_2 - \frac{g_2}{g_1} N_1\right).
+\label{eq:rate_monochromatic}
+\end{equation}
+这里定义了\textbf{吸收截面（absorption cross-section）}：
+\begin{equation}
+\sigma(\omega) = A_{21} \frac{\lambda^2}{4} s(\omega).
+\label{eq:cross_section}
+\end{equation}
+吸收截面具有面积的量纲：弱激发下，单个原子在光强 $I$ 照射下吸收的功率正好是 $\sigma(\omega) I$。对 Lorentz 线型
+\begin{equation}
+s(\omega) = \frac{\Delta\omega}{2\pi\left[(\omega_0 - \omega)^2 + (\Delta\omega/2)^2\right]},
+\label{eq:lorentzian_lineshape}
+\end{equation}
+共振吸收截面为
+\begin{equation}
+\sigma(\omega_0) = \frac{A_{21}}{\Delta\omega} \frac{\lambda^2}{2\pi}.
+\end{equation}
+若只有均匀展宽且 $\Delta\omega = A_{21}$ 取自然线宽，自然共振吸收截面就是
+\begin{equation}
+\sigma(\omega_0) = \frac{\lambda_0^2}{2\pi}.
+\end{equation}
+这与完全量子力学的计算完全一致，也正是我们在第 1 章推导振子强度时用到的截面——爱因斯坦 $B$ 系数与经典原子模型由此接上了头。别忘了，普朗克公式~\eqref{eq:planck_dist} 假设了各向同性辐射，所以上面算的是对原子所有取向平均后的结果。如果原子电偶极矩与光场偏振方向平行，共振吸收截面会增大 3 倍：
+\begin{equation}
+\sigma(\omega_0) = \frac{3\lambda_0^2}{2\pi},
+\end{equation}
+因为原本分摊到三个正交方向上的耦合全部集中到了一个方向上。
+
+\section{吸收系数与饱和}
+
+设频率为 $\omega$ 的准单色光穿过二能级原子蒸气。由速率方程~\eqref{eq:rate_monochromatic} 可见，单位体积内原子被泵浦到激发态的速率为
+\begin{equation}
+-\frac{\sigma(\omega) I}{\hbar\omega}\left(N_2 - \frac{g_2}{g_1} N_1\right).
+\label{eq:pumping_rate_vol}
+\end{equation}
+另一方面，定义\textbf{吸收系数（absorption coefficient）} $a(\omega)$ 为
+\begin{equation}
+\frac{\dd I}{\dd z} = -a(\omega) I(z).
+\label{eq:abs_coeff_def}
+\end{equation}
+把式~\eqref{eq:pumping_rate_vol} 乘上单光子能量 $\hbar\omega$，就得到单位体积的能量吸收速率（等价于光强随传播距离的衰减率），与式~\eqref{eq:abs_coeff_def} 右边对应，于是有
+\begin{equation}
+a(\omega) = -\sigma(\omega)\left(N_2 - \frac{g_2}{g_1} N_1\right).
+\label{eq:abs_coeff_pop}
+\end{equation}
+
+其中的布居差可以直接从速率方程~\eqref{eq:rate_monochromatic} 的稳态解算出：
+\begin{equation}
+\frac{N_2}{N_1} = \frac{g_2}{g_1} \left(\frac{\dfrac{\sigma I}{\hbar\omega A_{21}}}{1 + \dfrac{\sigma I}{\hbar\omega A_{21}}}\right).
+\end{equation}
+利用总原子数密度 $N_1 + N_2 = N$，整理得
+\begin{equation}
+\frac{N_2 - \dfrac{g_2}{g_1} N_1}{N} = \frac{\dfrac{g_1}{g_2}\dfrac{N_2}{N_1} - 1}{\dfrac{g_1}{g_2}\dfrac{N_2}{N_1} + \dfrac{g_1}{g_2}} = -\frac{g_2 / g_1}{1 + \left(1 + \dfrac{g_2}{g_1}\right)\dfrac{\sigma I}{\hbar\omega A_{21}}}.
+\end{equation}
+代回式~\eqref{eq:abs_coeff_pop}，即得吸收系数：
+\begin{equation}
+a(\omega) = \frac{\left(\dfrac{g_2}{g_1}\right)\sigma(\omega) N}{1 + \left(1 + \dfrac{g_2}{g_1}\right)\dfrac{\sigma(\omega) I}{\hbar\omega A_{21}}}.
+\end{equation}
+当上下能级简并度相等（$g_1 = g_2$）时，简化为
+\begin{equation}
+a(\omega) = \frac{\sigma(\omega) N}{1 + 2\,\dfrac{\sigma(\omega) I}{\hbar\omega A_{21}}}.
+\label{eq:abs_coeff_equal_g}
+\end{equation}
+
+弱光强下，上式退化为经典常数值 $\sigma(\omega) N$；强光强下，吸收系数趋于零，这就是介质的\textbf{饱和（saturation）}或\textbf{光学漂白（optical bleaching）}。共振频率处的吸收系数为
+\begin{equation}
+a(\omega_0) = \frac{\sigma_0 N}{1 + 2\,\dfrac{\sigma_0 I}{\hbar\omega_0 A_{21}}},
+\end{equation}
+其中 $\sigma_0 = \sigma(\omega_0)$。为了方便，定义\textbf{饱和光强（saturation intensity）} $I_{\mathrm{sat}}$：
+\begin{equation}
+I_{\mathrm{sat}} := \frac{\hbar\omega_0 A_{21}}{2\sigma_0},
+\label{eq:Isat}
+\end{equation}
+共振吸收系数便简洁地写成
+\begin{equation}
+a(\omega_0) = \frac{\sigma_0 N}{1 + \dfrac{I}{I_{\mathrm{sat}}}}.
+\end{equation}
+$I_{\mathrm{sat}}$ 标定了饱和效应开始显现的光强尺度：当 $I = I_{\mathrm{sat}}$ 时，吸收系数正好降到小信号值的一半。这再次凸显了经典模型的局限——经典谐振子的振幅可以无限增大，而量子原子最多只能被泵浦到激发态（二能级系统的稳态激发态布居更不能超过总数的一半）。
+
+\section{习题}
+
+\subsection*{习题 3.1}
+
+正文中指出，二能级原子介质不能作为激光增益介质，因为稳态下基态布居总多于激发态，吸收压过受激辐射（损耗大于放大）。
+
+要实现激发态布居多于基态的布居反转，最简单的办法是引入第三个能级。考虑如下三能级方案：能级 $1$（基态）、能级 $2$（亚稳态）和能级 $3$（最高能级）。泵浦光以速率 $R_{13}$ 将原子从能级 $1$ 泵浦到能级 $3$，能级 $3$ 以极快的速率 $A_{32}$ 衰变到能级 $2$，而激光跃迁（$2 \to 1$）则以很慢的速率 $A_{21}$ 衰变，即 $A_{21} \ll R_{13}, A_{32}$。对单色泵浦光（如另一台激光器），有
+\begin{equation}
+R_{13} = \frac{\sigma(\omega) I}{\hbar\omega},
+\end{equation}
+其中 $\sigma(\omega)$ 为 $1 \to 3$ 跃迁的吸收截面，$\omega$ 为泵浦光频率。三能级原子的速率方程为
+\begin{equation}
+\begin{aligned}
+\frac{\dd N_3}{\dd t} &= -R_{13}(N_3 - N_1) - A_{32} N_3, \\
+\frac{\dd N_2}{\dd t} &= A_{32} N_3 - A_{21} N_2, \\
+\frac{\dd N_1}{\dd t} &= A_{21} N_2 + R_{13}(N_3 - N_1),
+\end{aligned}
+\end{equation}
+由于 $N_1 + N_2 + N_3$ 守恒，这三个方程中有一个是冗余的。
+
+这一方案能在激光跃迁（$1 \to 2$）上实现布居反转，关键在于原子被泵浦到能级 $3$ 后，来不及被泵浦光通过受激辐射打回能级 $1$，就迅速衰变到了亚稳态能级 $2$。于是泵浦光不断抽空能级 $1$ 并填充能级 $2$，而不会把原子送回能级 $1$。
+
+\begin{enumerate}[label=(\alph*)]
+\item 求在 $A_{32}$ 远大于其他所有速率（即最快时间尺度）的极限下的稳态解。在什么条件下激光跃迁上会出现布居反转？为了获得尽可能高的反转，应当采取什么措施？
+
+提示：可以直接求解，也可以用更巧妙的办法。能级 $3$ 衰变极快，其衰变项相当于 $N_3$ 的强阻尼。因此可认为 $N_3$ 相对于演化缓慢的 $N_1$ 和 $N_2$ 始终处于准平衡态，令 $\dd N_3/\dd t \approx 0$ 得到 $N_3$ 的近似（“绝热”）表达式。把它代回另两个速率方程消去 $N_3$，就得到一组等效的二能级速率方程，稳态解极易求出。
+
+\item 现在把上述三能级原子“倒置”，考虑倒置三能级激光方案：能级 $0$（基态）、能级 $1$（激光下能级）和能级 $2$（激光上能级）。泵浦光以速率 $R_{02}$ 将原子从能级 $0$ 泵浦到能级 $2$，激光跃迁为 $2 \to 1$（自发辐射速率 $A_{21}$），随后能级 $1$ 以速率 $A_{10}$ 衰变回能级 $0$。
+
+定性论证：在各自的最优情形下（最优泵浦速率与衰变速率），若泵浦速率、激光跃迁截面和原子数密度都相同，常规三能级方案的小信号增益系数是倒置三能级方案的两倍。提示：增益对应负吸收，增益系数可写为 $\gamma(\omega) = -a(\omega) = \sigma(\omega)(N_{\mathrm{e}} - N_{\mathrm{g}})$，其中 $\mathrm{e}$ 和 $\mathrm{g}$ 分别指激光跃迁的上、下能级。无需重新解完整的稳态速率方程，直接利用二能级原子的分析推断最优情形下的稳态布居即可。
+
+\item 定性论证：若两种方案的激光跃迁截面相同，为何倒置三能级方案的饱和光强是常规三能级方案的两倍？
+\end{enumerate}

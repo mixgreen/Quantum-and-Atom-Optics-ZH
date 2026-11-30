@@ -1,0 +1,567 @@
+
+--- [PDF PAGE 95] ---
+Chapter 3
+Rate-Equation Model
+Before using a proper quantum model of the atom, we will use a simple model of the atom that includes
+discrete energy levels. However, we will not include any coherence eﬀects, so the resulting rate equations
+constitute a sort of “semi-quantum” model of the atom. At the same time, we must treat the ﬁeld with
+a discrete model, invoking the idea of photons, so that energy exchange between an atom and the ﬁeld
+occurs only in multiples of ℏω. Even with the language of photons, we will stick to a strictly semiclassical
+treatment, not really treating the atoms or the ﬁeld quantum mechanically. With this rudimentary model
+and some simple arguments, we can derive a number of important results without the full apparatus of
+quantum mechanics.
+3.1
+Quantization
+To elaborate, we will start with the observation that the energy in an electromagnetic ﬁeld is quantized. This
+means that a monochromatic ﬁeld of frequency ω (typically restricted to some “quantization volume” such
+as an optical cavity) has possible energies given by
+E =
+
+n + 1
+2
+
+ℏω,
+(3.1)
+where n is a nonnegative integer, representing the number of photons in the ﬁeld. This may be familiar as
+the energy-level structure of the quantum harmonic oscillator. The photon number is always deﬁned with
+respect to a particular mode (ﬁxing the direction, polarization, and frequency characteristics).
+The energies for atoms and molecules are also quantized, although the exact energy-level structure
+depends on the speciﬁc atom or molecule. If we denote the quantized energies by En, then the diﬀerences
+in energy levels correspond to frequencies via
+∆Emn := Em −En = ℏωmn.
+(3.2)
+The idea is that atoms with an energy diﬀerence ∆Emn prefer to interact with resonant ﬁelds of frequency
+ωmn.
+In this case, the energy of a single photon matches the atomic energy diﬀerence, and energy is
+conserved. There are diﬀerent types of transitions, generally corresponding to diﬀerent types of radiation.
+Electronic transitions in atoms are the most energetic of the type we will consider, and they correspond
+to visible optical frequencies. Vibrational transitions in a molecule correspond to diﬀerent amplitudes and
+types of motion internal to the molecule, and generally correspond to radiation in the infrared. Rotational
+transitions in molecules have yet lower energy, and they correspond to microwave radiation (which enables
+the maser, the microwave predecessor to the laser).
+
+
+--- [PDF PAGE 96] ---
+96
+Chapter 3. Rate-Equation Model
+3.2
+Fundamental Light–Atom Interactions
+There are three fundamental interactions between light and atoms. In all cases we will consider only a two-
+level atom with ground-state energy E1 and excited-state energy E2. We will also assume resonant light,
+ω = (E2 −E1)/ℏ.
+1. Absorption (stimulated). In the absorption process, a photon is destroyed and the atom is promoted
+to the excited state. More generally, if there are n photons to start with in some resonant mode, then
+there are n −1 photons after the absorption process.
+E1
+E2
+photon
+E1
+E2
+(no photon)
+2. Stimulated Emission. This process involves the atom initially being in the excited state, in the
+presence of n photons in some resonant mode.
+After the stimulated-emission event, the atom is
+demoted to the ground state and the ﬁeld is left with n + 1 photons. In some sense, this process is
+the opposite of stimulated absorption, although absorption ending with 0 photons is possible while
+stimulated emission beginning with 0 photons is not.
+E1
+E2
+n photons
+E1
+E2
+no+o1 photons
+3. Spontaneous Emission. This process is much like stimulated emission, but when the atom is de-
+moted, a photon is created in some mode that is initially unpopulated. Thus, a photon can go into a
+wide range of possible modes by spontaneous emission. It is possible to view spontaneous emission as
+stimulated emission due to quantum vacuum ﬂuctuations in addition to classical radiation reaction.
+E1
+E2
+(no photons)
+E1
+E2
+1 photon
+Generally, we can associate stimulated absorption and emission with a single mode that is already populated,
+or singled out by some other means, such as an optical cavity.
+We can associate spontaneous emission
+additionally with all other modes.
+3.3
+Einstein Rate Equations
+New let’s consider an ensemble of two-level atoms interacting with light. Let N1,2 denote the number density
+of atoms with energy E1,2. Then the Einstein rate equation for the excited state is1
+dN2
+dt
+= −A21N2 −B21ρ(ω)N2 + B12ρ(ω)N1.
+(3.3)
+(Einstein rate equation)
+Here, ρ(ω) is the energy density of the electromagnetic ﬁeld (the energy density in the frequency interval
+ω to ω + dω). The ﬁrst term corresponds to spontaneous emission, and we can see that it reduces the
+excited-state population, even in the absence of any ﬁeld. The second and third terms are proportional to
+ρ(ω), and correspond to stimulated emission and absorption, respectively, as we can see from their overall
+signs. By convention, the constant A21 is called the Einstein A coeﬃcient, while B21 and B12 are called
+1A. Einstein, “Zur Quantentheorie der Strahlung,” Physikalische Zeitschrift 18, 121 (1917).
+
+
+--- [PDF PAGE 97] ---
+3.4 Relations Between the Einstein Coefficients
+97
+the Einstein B coeﬃcients. At this point we are simply postulating that the three processes contribute
+to the atomic evolution in this form, with the rate coeﬃcients yet to be determined.
+The Einstein A coeﬃcient here represents the rate at which energy is lost from the atom. We can thus
+identify A21 = γ, where γ is the damping rate from the Lorentz atom. The connection of the Lorentz atom
+with the B coeﬃcients is less clear, in part because the classical model gets this wrong (hence the necessity
+of patching the classical solution with the oscillator strength). We will defer this comparison until we derive
+the cross section for the two-level atom.
+To be consistent, N1 +N2 must add up to some constant, assuming that we really have two-level atoms
+and that the atoms stay in place (something that even works fairly well for gas lasers as long as we modify
+A21 appropriately). Thus, dN2/dt = −dN1/dt, and so it is easy to write down the rate equation
+dN1
+dt
+= A21N2 + B21ρ(ω)N2 −B12ρ(ω)N1.
+(3.4)
+(steady-state solution)
+for the ground-state population N1.
+We can gain some valuable insight by looking at the equilibrium behavior of the rate equations. Steady
+state occurs when dN2/dt = 0, whence it follows from Eq. (3.3) that
+N2
+N1
+=
+B12ρ(ω)
+A21 + B21ρ(ω).
+(3.5)
+If the energy levels are not degenerate, it turns out that B12 = B21, as we will see shortly. That is, stimulated
+emission and absorption are exactly symmetric from the rate-equation point of view. Then we can rewrite
+the steady-state solution as
+N2
+N1
+=
+1
+A21
+B21ρ(ω) + 1
+.
+(3.6)
+We can see from this that N2 < N1 in steady state. This result has an important result for using atoms as
+a gain medium for a laser: there is no steady-state population inversion in a two-level system, and hence
+there is no net gain of light transmitted through a medium composed of two-level atoms. This is because on
+average, absorption (attenuation) occurs more often than stimulated emission (ampliﬁcation).
+In the limit of large intensity, ρ(ω) −→∞, the populations equalize. This points to an important eﬀect
+that is missed by the Lorentz model: atomic saturation. For small excitation, N2/N1 is proportional to ρ(ω),
+but as the excitation increases, the slope of N2/N1 decreases, dropping to zero for large intensities. We will
+treat this point more carefully after establishing some more results regarding the rate coeﬃcients.
+3.4
+Relations Between the Einstein Coefﬁcients
+Now we brieﬂy outline Einstein’s derivation of the relation between the A and B coeﬃcients. If the energy
+levels are degenerate, we can deﬁne the degeneracy factors g1,2 as the number of ways of having energy E1,2.
+For example g1,2 = 2J1,2 + 1 for atomic angular-momentum states. Then the steady-state population ratio
+from Eq. (3.4) can be written also via Boltzmann statistics as
+N2
+N1
+= g2
+g1
+e−ℏω/kBT =
+B12ρ(ω)
+A21 + B21ρ(ω).
+(3.7)
+Solving for ρ(ω),
+ρ(ω) = A21
+B21
+1
+B12g1
+B21g2
+eℏω/kBT −1
+.
+(3.8)
+This is equivalent to the Planck blackbody distribution2
+ρ(ω) = 8πℏ
+λ3
+1
+eℏω/kBT −1
+(3.9)
+2P. W. Milonni and M.-L. Shih, “Zero-point energy in early quantum theory,” American Journal of Physics 59, 684 (1991)
+(doi: 10.1119/1.16772).
+
+
+--- [PDF PAGE 98] ---
+98
+Chapter 3. Rate-Equation Model
+if we make the identiﬁcations
+g2B21 = g1B12.
+(3.10)
+(relation between B coeﬃcients)
+and
+A21
+B21
+= 8πℏ
+λ3 .
+(3.11)
+(relation between A and B coeﬃcients)
+Recall that λ here is the wavelength within the atomic medium.
+Remarkably, this simple thermodynamic argument reproduces the full quantum result that we will
+derive later. Essentially, this is because the Planck distribution is valid for a particular set of quantum
+(thermal) states (at some level, a proper summation over ﬁeld modes is buried in the Planck distribution, as
+evidenced by the correct frequency dependence of ω3). This is suﬃcient to establish the relationship between
+the coeﬃcients, since they are independent of the quantum state.
+3.5
+Line Shape and Spectral Distributions
+So far, we’ve considered only monochromatic light and two-level atoms with sharply deﬁned energy levels.
+Now it’s time to improve our model of the two-level atom and its interaction with light.
+We will ﬁrst introduce a line-shape function s(ω) to model the fact that the energy levels have
+some width. The line shape is deﬁned such that s(ω) dω is the probability that a spontaneously emitted
+photon will have frequency between ω and ω + dω. We can also interpret this as the relative probability of
+stimulated emission or absorption of a photon with frequency between ω and ω + dω. Since s(ω) represents
+a probability density, it is appropriately normalized:
+Z ∞
+0
+s(ω) dω = 1.
+(3.12)
+Note that as in our discussion of coherence in Chapter 2, we are using a “one-sided spectrum” that ranges
+only over positive frequencies. In terms of the “two-sided spectrum” s±(ω) with both positive and negative
+frequencies, the one-sided spectrum satisﬁes s(ω) := s±(ω) + s±(−ω) for ω ≥0 and s(ω) = 0 for ω < 0.
+When we apply the line shape and sum over all frequencies, the rate equation becomes
+dN2
+dt
+= −A21N2 −B21N2
+Z ∞
+0
+ρ(ω)s(ω) dω + B12N1
+Z ∞
+0
+ρ(ω)s(ω) dω.
+(3.13)
+Qualitatively, we can picture the line shape function as a relatively sharply peaked distribution centered
+around the resonant optical frequency ω0.
+dw/2p ~ 10oo -10 o Hz
+wº/2p ~ 10oo  -10 o Hz
+7
+14
+15
+12
+w
+s(w)
+Often, s(ω) turns out to be a Lorentzian, a Gaussian, or a convolution of the two (a Voigt proﬁle). The
+line-shape function models transition width due to spontaneous emission, collisions, Doppler shifts in gas
+lasers, and local crystal structure eﬀects on the dopant atoms.
+Note that in the absence of radiation,
+the rate equation is dN2/dt = −A21N2, which has an exponentially damping solution. As we discussed
+before, the Fourier transform of an exponential is a Lorentzian, so the line shape for spontaneous emission
+(the “natural line shape”) is Lorentzian, with a half-width at half maximum of A21. Collisions are often
+modeled by a spontaneous-emission-like term, and thus also lead to Lorentzian line shapes. Doppler shifts
+lead to Gaussian line shapes because the Maxwell–Boltzmann velocity distribution is Gaussian. If multiple,
+independent broadening eﬀects contribute, their combined eﬀect can be modeled by the convolution of the
+individual line shapes.
+
+
+--- [PDF PAGE 99] ---
+3.5 Line Shape and Spectral Distributions
+99
+Now we will consider two limiting cases for the light spectrum. Both are important in understanding
+laser operation, but the second is the more useful case for comparing to coherent quantum light–atom
+interactions.
+3.5.1
+Broadband Light
+Light is broadband (relative to the transition) if ρ(ω) is much broader than s(ω). Then we can evaluate the
+integral in Eq. (3.13) by noting that ρ(ω) varies slowly over the width of s(ω), so that we can pull it out of
+the integral:
+Z ∞
+0
+ρ(ω)s(ω) dω ≈ρ(ω0)
+Z ∞
+0
+s(ω) dω = ρ(ω0).
+(3.14)
+Thus, we recover the previous rate equations, corresponding to Eq. (3.3), with sharp energy levels.
+3.5.2
+Nearly Monochromatic Light
+For nearly monochromatic light, the ﬁeld spectrum is narrow, so s(ω) is much broader than ρ(ω). Thus, we
+can evaluate the integral with the same slowly varying approximation as for the broadband case:
+Z ∞
+0
+ρ(ω)s(ω) dω ≈s(ωﬁeld)
+Z ∞
+0
+ρ(ω) dω.
+(3.15)
+The integral on the right-hand side is the total ﬁeld energy density, summed over all frequencies. Let’s
+denote this simply by ρ. Then the rate equation becomes
+dN2
+dt
+= −A21N2 −B21N2s(ω)ρ + B12N1s(ω)ρ,
+(3.16)
+where we have written s(ω) in place of s(ωﬁeld). The total energy density is related to the total intensity I
+by ρ = I/c, so
+dN2
+dt
+= −A21N2 −σ(ω)I
+ℏω
+
+N2 −g2
+g1
+N1
+
+.
+(rate equation, monochromatic light)
+(3.17)
+Here, we have deﬁned the absorption cross-section
+σ(ω) = A21
+λ2
+4 s(ω).
+(3.18)
+(cross section)
+The cross section has the dimensions of area, and is deﬁned such that σ(ω)I is the power absorbed by a
+single atom when irradiated by intensity I (in the weak-excitation limit). Note that for a Lorentzian line
+shape s(ω),
+s(ω) =
+∆ω
+2π [(ω0 −ω)2 + (∆ω/2)2],
+(3.19)
+the resonant cross section σ(ω0) is given by
+σ(ω0) = A21
+∆ω
+λ2
+2π .
+(3.20)
+For homogeneous broadening, ∆ω is the natural line width given by ∆ω = A21, so that the natural cross
+section is
+σ(ω0) = λ 2
+0
+2π .
+(3.21)
+(natural, on-resonance cross section)
+This answer is consistent with a fully quantum-mechanical calculation, and this is the same cross-section
+that we used before [Eq. (1.35)] to derive the form of the oscillator strength. This relation also establishes
+the relation of the Einstein B coeﬃcient to the classical model of the atom. Note that this answer assumes an
+
+
+--- [PDF PAGE 100] ---
+100
+Chapter 3. Rate-Equation Model
+average over all possible atomic orientations, since the blackbody distribution of Eq. (3.9) assumes isotropic
+radiation. For atomic dipole moments aligned with the ﬁeld polarization, the resonant cross section is
+σ(ω0) = 3λ 2
+0
+2π ,
+(3.22)
+since the coupling that would normally be “distributed” among three orthogonal directions is concentrated
+into one.
+3.6
+Absorption Coefﬁcient and Saturation
+Let us assume that nearly monochromatic light of frequency ω passes through a vapor of two-level atoms.
+Evidently, from the rate equation (3.17), the rate per unit volume at which atoms are being promoted to
+the excited state by the pumping ﬁeld is
+−σ(ω)I
+ℏω
+
+N2 −g2
+g1
+N1
+
+.
+(3.23)
+We deﬁne the absorption coeﬃcient by
+dI
+dz = −a(ω)I(z).
+(3.24)
+(absorption coeﬃcient deﬁnition)
+Then we multiply the expression (3.23) by the photon energy ℏω to obtain the rate of energy absorption per
+unit volume, or equivalently the rate of intensity absorption per unit length, which matches the right-hand
+side of Eq. (3.24). Thus, we ﬁnd
+a(ω) = −σ(ω)
+
+N2 −g2
+g1
+N1
+
+.
+(3.25)
+We can get the population diﬀerence here from the steady state of the rate equation (3.17). This gives
+N2
+N1
+= g2
+g1
+
+
+
+
+σI
+ℏωA21
+1 +
+σI
+ℏωA21
+
+
+
+.
+(3.26)
+Noting that N1 + N2 = N, which implies
+N2 −g2
+g1
+N1
+N
+=
+g1
+g2
+N2
+N1
+−1
+
+g1
+g2
+N2
+N1
++ g1
+g2
+ = −
+g2/g1
+1 +
+
+1 + g2
+g1
+
+σI
+ℏωA21
+.
+(3.27)
+Putting this result into Eq. (3.25), we ﬁnd for the absorption coeﬃcient
+a(ω) =
+g2
+g1
+
+σ(ω)N
+1 +
+
+1 + g2
+g1
+ σ(ω)I
+ℏωA21
+.
+(3.28)
+Note that in the case of equal degeneracies, g1 = g2, we have
+a(ω) =
+σ(ω)N
+1 + 2 σ(ω)I
+ℏωA21
+.
+(3.29)
+(absorption coeﬃcient, g1 = g2)
+
+
+--- [PDF PAGE 101] ---
+3.6 Absorption Coefficient and Saturation
+101
+For small intensities, this expression is equivalent to the classical expression (1.33), which had the constant
+value σ(ω)N. For large intensities, the absorption coeﬃcient falls to zero. This is the eﬀect of saturation
+or optical bleaching of the medium. On resonance, the absorption coeﬃcient becomes
+a(ω0) =
+σ0N
+1 + 2
+σ0I
+ℏω0A21
+,
+(3.30)
+where σ0 = σ(ω0) is the resonant cross-section. It is convenient to deﬁne the saturation intensity Isat by
+Isat := ℏω0A21
+2σ0
+,
+(3.31)
+(saturation intensity)
+so that we can write the resonant absorption coeﬃcient as
+a(ω0) =
+σ0N
+1 +
+I
+Isat
+.
+(3.32)
+The saturation intensity gives the intensity scale over which saturation sets in. Speciﬁcally, we see that the
+absorption coeﬃcient drops to half the small-signal value when I = Isat. Again, this is one important feature
+of the light–matter interaction that the classical model misses: the harmonic oscillator can be excited to
+arbitrarily high amplitudes, but in a quantum-mechanical atom, the best excitation is when the maximum
+number of atoms are pumped into the excited state.
+
+
+--- [PDF PAGE 102] ---
+102
+Chapter 3. Rate-Equation Model
+3.7
+Exercises
+Problem 3.1
+We said that a medium of two-level atoms is no good as a laser gain medium, since the ground state
+ends up with more population than the excited state, and so absorption wins out over stimulated
+emission (i.e., loss wins out over ampliﬁcation).
+The simplest change that we can make to achieve a population inversion, where the excited state is
+more populated than the ground state, is to add a third level. The level scheme is shown here.
+1
+2
+3
+pump
+R13
+A21o(slow)
+A32o(fast)
+laser
+transition
+}
+The new level (with highest energy) decays quickly, while the laser (2 −→1) transition decays slowly.
+That is, we will assume A21 ≪R13, A32. Also, for a monochromatic pump (e.g., the pump is another
+laser),
+R13 = σ(ω)I
+ℏω
+,
+(3.33)
+where σ(ω) is the absorption cross section for the 1 −→3 transition, and ω is the frequency of the
+pumping ﬁeld. Then we can write the rate equations for the three-level atom as
+dN3
+dt
+= −R13(N3 −N1) −A32N3
+dN2
+dt
+= A32N3 −A21N2
+dN1
+dt
+= A21N2 + R13(N3 −N1),
+(3.34)
+where of course one of the equations is redundant since N1 +N2 +N3 must be a constant of the motion.
+The key to why this scheme gives a population inversion on the laser transition (1 −→2) is that
+atoms will be promoted to level 3 after absorbing a pump photon, and they will quickly decay to the
+metastable level 2 before stimulated emission by the pump ﬁeld returns them to level 1. In this way
+the pump depletes level 1 and populates level 2 without trying to return the atoms back to level 1.
+(a) Got all that? Outstanding. Now ﬁnd the steady-state solution in the limit where A32 is by far
+the fastest time scale in the problem. Under what conditions does a population inversion occur on the
+laser transition? What should you do to get the best possible inversion?
+You can do this directly, but here is the fancy-schmancy way. Note that level 3 decays quickly, and
+the decay term is like a damping term for N3. Thus, we can assume N3 is always in quasiequilibrium
+with respect to N1 and N2, which evolve comparatively slowly. So we can take dN3/dt ≈0 to obtain
+an approximate (“adiabatic”) expression for N3. Now use this to adiabatically eliminate the N3’s in
+the other two rate equations. By now you should have a set of eﬀective rate equations for a two-level
+atom. Finding the steady state of these new equations is a piece of cake.
+(b) Now that you’re comfortable with the three-level atom, let’s turn it upside down and consider the
+inverted three-level laser scheme shown here.
+
+
+--- [PDF PAGE 103] ---
+3.7 Exercises
+103
+0
+1
+2
+pump
+R02
+A10o
+A21o
+laser
+transition
+}
+Argue qualitatively that in the best possible cases (optimal pumping and decay rates), for the same
+pumping rate, laser cross section, and atomic number density, the small-signal gain coeﬃcient for the
+usual scheme is twice the small-signal gain coeﬃcient for the inverted scheme shown here.
+Recall
+that the gain corresponds to negative absorption, so we can write the gain coeﬃcient as γ(ω) =
+−a(ω) = σ(ω)[Ne−Ng], where “e” and “g” refer to the excited and ground levels of the laser transition,
+respectively.
+Note that you could go solving a new set of rate equations in steady state, but if you do some thinking,
+you will realize that you don’t really need to. Just use the analysis of the two-level atom to reason out
+what the steady-state populations would be in the optimal cases.
+(c) Give a qualitative argument for why the saturation intensity for the inverted three-level scheme
+will be twice that of the saturation intensity for the usual three-level scheme. Assume the laser cross
+sections are the same in both cases.
+
+
+--- [PDF PAGE 104] ---

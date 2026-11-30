@@ -1,0 +1,985 @@
+
+--- [PDF PAGE 1119] ---
+Chapter 25
+Fourier Transforms
+Fourier transforms are the basis for a number of powerful analytical tools for analyzing linear (and sometimes
+nonlinear) systems. But they are also important numerical tools, in part because they can be performed
+accurately and very eﬃciently. Knowing how to use them both analytically and numerically is a good way
+to get deep intuition into physical systems, in particular dynamical systems, and allows for the construction
+for sophisticated numerical analysis techniques.
+There are numerous conventions for the Fourier transform, and we will discuss a few of them. For the
+sake of concreteness, we will consider the usual time-frequency convention for the Fourier transform F of a
+function f(t)
+F [f] (ω) ≡˜f(ω) =
+Z ∞
+−∞
+f(t) eiωtdt
+(25.1)
+(Fourier-transform deﬁnition)
+and the inverse Fourier transform
+F −1  ˜f
+
+(t) ≡f(t) = 1
+2π
+Z ∞
+−∞
+˜f(ω) e−iωtdω.
+(inverse-Fourier-transform deﬁnition)
+(25.2)
+We will then discuss adaptations to other normalization conventions.
+25.1
+Sampling Theorem
+A critical aspect of the numerical computation of a Fourier transform is adapting the integral transform
+to a ﬁnite sample of the data. The sampling theorem provides the basis for doing this, especially for
+understanding the errors involved in doing so.
+To understand the sampling theorem, suppose that the
+spectrum of f(t) has compact support—that is, suppose that ˜f(ω) vanishes for |ω| > ωc, where ωc is some
+“cut-oﬀfrequency.” Then deﬁning the unit-rectangular-pulse function by
+rect(t) :=
+
+
+
+1
+if
+|t| < 1/2
+1/2
+if
+|t| = 1/2
+0
+if
+|t| > 1/2,
+(25.3)
+we can write the compact-support condition for the spectrum as
+˜f(ω) = ˜f(ω) rect
+ ω
+2ωc
+
+.
+(25.4)
+Recall (Section 17.1.2) that the convolution theorem for functions f(t) and g(t) reads
+F[f ∗g] = F[f]F[g],
+(25.5)
+
+
+--- [PDF PAGE 1120] ---
+1120
+Chapter 25. Fourier Transforms
+where “∗” denotes the convolution operation
+(f ∗g)(t) :=
+Z ∞
+−∞
+f(t′)g(t −t′) dt′.
+(25.6)
+We will also later need the frequency-domain version, which reads
+F −1  ˜f ∗˜g
+
+= 2πF −1  ˜f
+
+F −1 [˜g]
+(25.7)
+for frequency-domain functions ˜f(ω) and ˜g(ω), where the extra factor of 2π is due to the same factor in
+the inverse transform (25.2). Applying the original form (25.5) of the convolution theorem to the compact-
+support condition (25.4), we may write
+f(t) = ωc
+π sinc ωct ∗f(t),
+(25.8)
+(prelude to sampling theorem)
+where sinc x := sin x/x, and we have used the inverse Fourier transform
+F −1[rect(ω)] = 1
+2π sinc (t/2).
+(25.9)
+Thus, we see that f(t) is an invariant under convolution with the sinc function.
+25.1.1
+Critical Sampling
+Now suppose we discretely sample the function f(t) at uniform time intervals ∆t. That is, we represent f(t)
+by the countable set of values
+fj := f(j∆t) = f(tj),
+(25.10)
+where the sample times are tj = j∆t. In particular, suppose that we represent the function f(t) by the
+weighted comb function
+f (∆t)(t) :=
+∞
+X
+j=−∞
+fj ∆t δ(t −j∆t).
+(25.11)
+This is a function that (1) is determined only by the samples fj, and (2) has the same coarse-grained area
+as f(t), at least to O(∆t2). To compute the Fourier transform of this function, note that we may rewrite it
+as the product of f(t) and the usual comb function:
+f (∆t)(t) = f(t) ∆t
+∞
+X
+j=−∞
+δ(t −j∆t).
+(25.12)
+Now using the fact that the Fourier transform of a comb function is a comb function,
+F
+
+
+∞
+X
+j=−∞
+δ(t −j∆t)
+
+= 2π
+∆t
+∞
+X
+j=−∞
+δ
+
+ω −2πj
+∆t
+
+,
+(25.13)
+we can use the convolution theorem in the form (25.7) to write the Fourier transform of f (∆t)(t) as the
+convolution of ˜f(ω) with a comb function:
+˜f (∆t)(ω) = ˜f(ω) ∗
+
+
+∞
+X
+j=−∞
+δ
+
+ω −2πj
+∆t
+
+.
+(25.14)
+This spectrum is periodic in frequency due to convolution with the comb function. Now suppose we choose
+the sampling interval ∆t such that it is determined by the cut-oﬀfrequency by
+ωc = π
+∆t.
+(25.15)
+
+
+--- [PDF PAGE 1121] ---
+25.1 Sampling Theorem
+1121
+Then
+˜f (∆t)(ω) = ˜f(ω) ∗
+
+
+∞
+X
+j=−∞
+δ (ω −2ωcj)
+
+,
+(25.16)
+and we see that now the spacing between the “teeth” of the comb function is 2ωc, the same as the width of
+the (two-sided) spectrum ˜f(ω). This means that, provided we are interested in the range |ω| < ωc, only one
+of the delta functions eﬀectively contributes (in particular, j = 0), and thus
+˜f (∆t)(ω) =
+ ˜f ∗δ
+
+(ω) = ˜f(ω)
+(|ω| < ωc).
+(25.17)
+Another way to state this is that for any frequency, ω, the spectra satisfy
+˜f (∆t)(ω) rect
+ ω
+2ωc
+
+= ˜f(ω) rect
+ ω
+2ωc
+
+= ˜f(ω).
+(equivalence of sample-reconstructed and original spectra)
+(25.18)
+Thus, we see that the Fourier transforms of f(t) and f (∆t)(t) are the same. In other words, the samples fj,
+where the sampling interval satisﬁes the condition (25.15) for critical sampling of the signal, are suﬃcient
+to completely reconstruct the spectrum ˜f(ω), and thus the original function f(t). This is essentially the
+content of the sampling theorem, without going into the precise conditions for its validity (as is usual in a
+physicist’s treatment of the subject).
+Of course, what this means is that a function whose spectrum has compact support is in some sense
+a very special function. However, so long as the weight of an arbitrary spectrum is very small outside the
+range (−ωc, ωc), the error in the reconstruction of the spectrum is correspondingly very small. The other
+situation in which this works is if the spectrum ˜f(ω) is periodic in ω, since we can see from Eq. (25.16) that
+the reconstructed spectrum is periodic with period 2ωc. This makes sense, as we know from Fourier theory
+that a function that is either deﬁned on a bounded interval or is periodic can be represented by a Fourier
+series, rather than a Fourier transform. Thus, in writing down Eq. (25.11), we have essentially written down
+the Fourier series for ˜f(ω), but in the language of a Fourier transform.
+25.1.2
+Reconstruction
+The sampling theorem also provides a direct way to “reconstruct” the original function from its samples.
+We assume the spectrum has compact support—otherwise, a periodic spectrum implies that the modulated
+comb (25.11) is in fact the true form of f(t)—and then combine the compact-support condition (25.4) with
+the reconstructed-spectrum condition (25.18) to write
+˜f(ω) = ˜f (∆t)(ω) rect
+ ω
+2ωc
+
+.
+(25.19)
+Using the convolution theorem (25.5), we can thus write the inverse transform of this equation as
+f(t) = f (∆t)(t) ∗
+hωc
+π sinc (ωct)
+i
+,
+(25.20)
+where we have again used the inverse Fourier transform (25.9). Writing this out in terms of the samples,
+f(t) =
+∞
+X
+j=−∞
+fj∆tωc
+π δ(t −tj) ∗sinc (ωct).
+(25.21)
+Again using the critical-sampling condition (25.15) and carrying out the convolution, this relation becomes
+the Whittaker–Shannon sampling interpolation formula:1
+f(t) =
+∞
+X
+j=−∞
+fj sinc [ωc(t −tj)] =
+∞
+X
+j=−∞
+fj sinc [π(t −tj)/∆t]
+(Whittaker–Shannon sampling interpolation formula)
+(25.22)
+1The history of the sampling theorem is somewhat involved and unclear (convoluted?). For a nice overview see the Wikipedia
+entry, “Nyquist–Shannon sampling theorem,” http://en.wikipedia.org/wiki/Nyquist-Shannon_sampling_theorem.
+
+
+--- [PDF PAGE 1122] ---
+1122
+Chapter 25. Fourier Transforms
+The sinc functions are used to interpolate the function between the samples, and again, if the signal is
+bandwidth-limited and critically sampled, this reconstruction formula is exact.
+Note that the function
+sinc [ωc(t −tj)] is zero for any tk where j̸ = k, and is unity at tj, so the construction is obviously correct at
+the sample times. What is less obvious is the exactness of the formula between the sample times.
+25.2
+Discrete Fourier Transform
+Any real-world numerical calculation of a Fourier transform will obviously require operations on ﬁnite data
+sets. By sampling the temporal signal, we have reduced the information from a function f(t) on an un-
+countable set to a function fj on a countable (discrete) set, but we must further reduce the information to a
+ﬁnite set. Of course, since sampling implied a spectrum of ﬁnite width, we can obtain a ﬁnite set simply by
+also sampling the frequency spectrum to obtain samples ˜fk = ˜f(k∆ω) of the frequence spectrum at uniform
+frequency intervals ∆ω. This is equivalent to a truncation of the time samples, so that the time samples only
+occur within some frequency interval. Again, this will amount to the assumption that the temporal signal
+is either a pulse with compact support, or that it is periodic.
+When time and frequency are both sampled, we can use the arguments above to impose constraints
+on the sample intervals and ranges. For example, as above, when the signal is temporally sampled with N
+points with interval ∆t, we may regard the signal as extending from t = 0 to t = 2tmax, where
+tmax = N
+2 ∆t.
+(25.23)
+Note the factor of 2 here, since the sampling in both time and frequency imply the assumption that the
+sampled function f(t) is periodic. Thus, we can also regard the signal as extending from t = −tmax to
+t = tmax, which is why we have set up our notation this way. The sampling interval ∆t, from our arguments
+in the last section, implies a maximum frequency
+ωmax = π
+∆t,
+(25.24)
+which is called the Nyquist frequency, or the largest frequency that is critically sampled.
+Thus, the
+spectrum extends in frequency from ω = −ωmax to ω = ωmax. To have the same information, there will
+also be N samples in frequency, N/2 of which correspond to the range from ω = 0 to ωmax, so that the
+frequency-sampling interval is
+∆ω = 2ωmax
+N
+=
+2π
+N∆t =
+π
+tmax
+.
+(25.25)
+Thus, given the two free parameters, the total time 2tmax for the sample and the total number of samples
+N, the above three formulae give the rest of the discretization parameters ∆t, ∆ω, and ωmax.
+To avoid all these details of time and frequency scales, the discrete Fourier transform (DFT) is
+deﬁned to have the simple dimensionless form
+Fk =
+N−1
+X
+j=0
+fje2πijk/N,
+(25.26)
+(discrete Fourier transform)
+and essentially amounts to multiplying the fj vector by the matrix exp(2πijk/N).
+The inverse of this
+transform will obviously have the opposite sign in the exponential:
+ˆfj =
+N−1
+X
+k=0
+Fke−2πijk/N.
+(discrete inverse Fourier transform, unscaled)
+(25.27)
+However, this transformation does not exactly invert the DFT, because the inverted numbers are a factor of
+N larger than the originals,
+ˆfj = Nfj.
+(25.28)
+
+
+--- [PDF PAGE 1123] ---
+25.2 Discrete Fourier Transform
+1123
+This follows from the identity
+N−1
+X
+k=0
+e2πijk/Ne−2πij′k/N = Nδjj′,
+(25.29)
+which is obvious for j = j′, and in the case j̸ = j′ can be seen to vanish because the left-hand side amounts
+to a sum over all Nth roots of unity. Thus, the inverse DFT is often deﬁned with this factor of N:
+fj = 1
+N
+N−1
+X
+k=0
+Fke−2πijk/N.
+(discrete inverse Fourier transform, scaled)
+(25.30)
+Unfortunately, there is no standard convention over which inverse, (25.27) or (25.30) is implemented as the
+“inverse Fourier transform.” The unnormalized form (25.27) is commonly implented in low-level languages
+such as Fortran and C (a sensible choice since the user usually needs to multiply by extra normalization
+factors anyway), while the “normalized” inverse transform (25.30) is implemented in MATLAB and Octave.
+For any particular implementation of the DFT, you should consult the documentation, or just test the DFT,
+followed by an inverse DFT, on an array of ones to see if you get back the array with an extra factor of N,
+or if you get back the original array.
+To map our desired integral Fourier transforms onto the above DFTs, we start by writing down the
+truncated form for the approximation (25.12) for f(t), corresponding to N samples:
+f (∆t,N)(t) = f(t) ∆t
+N−1
+X
+j=0
+δ(t −j∆t).
+(25.31)
+The sum could equally well run over positive and negative times, since the function is eﬀectively assumed to
+be periodic anyway. Now putting this into the Fourier-transform formula (25.1), we ﬁnd
+˜f(ω) ≈
+Z ∞
+−∞
+f (∆t,N)(t)eiωtdt
+=
+Z ∞
+−∞
+f(t) ∆t
+N−1
+X
+j=0
+δ(t −tj)eiωtdt
+=
+N−1
+X
+j=0
+f(tj)eiωtj∆t.
+(25.32)
+The last expression is the usual discrete approximation for an integral, applied to the Fourier integral. The
+approximation formula usually has O(∆t2) error, but in view of the sampling theorem, the error is really due
+just to the truncation, and can thus be much smaller than O(∆t2), as we will discuss below. In particular,
+at the N frequencies ωk = k∆ω,
+˜fk ≡˜f(ωk) =
+N−1
+X
+j=0
+fjeiωktj∆t.
+(25.33)
+Noting that from Eq. (25.25), tjωk = jk∆t∆ω = 2πjk/N.
+˜fk ≡˜f(ωk) = ∆t
+N−1
+X
+j=0
+fje2πijk/N.
+(25.34)
+Thus, apart from the factor of ∆t, we have exactly that the DFT formula (25.26) approximates the Fourier
+integral, in the sense that
+˜fk = Fk ∆t.
+(25.35)
+(DFT as approximation to Fourier integral)
+so that we must multiply by ∆t after applying the DFT to obtain the approximation to the Fourier integral.
+
+
+--- [PDF PAGE 1124] ---
+1124
+Chapter 25. Fourier Transforms
+Similarly, if we adapt the inverse transform (without the factor of N) to the spectrum samples ˜fk, we
+ﬁnd
+fj = ∆ω
+2π
+N−1
+X
+k=0
+˜fke−2πijk/N.
+(25.36)
+That is, putting in the ˜fk for the Fk in the inverse DFT formula (25.27), the actual inverse transform samples
+are given by multiplying the results of the inverse DFT by ∆ω:
+fj = ˆfj
+∆ω
+2π .
+(inverse DFT as approximation to Fourier integral)
+(25.37)
+Of course, the factor of 2π here is the same factor in the inverse Fourier integral (25.2).
+25.2.1
+Periodicity and Transform Ordering
+One thing that should be clear from the above expressions is that the zero-frequency and zero-time com-
+ponents ( ˜f0 and f0, respectively) occur at the beginning of their respective arrays. This may seem odd, as
+the frequency spectrum has both positive and negative frequencies. Of course, the frequency spectrum is
+assumed by the DFT to be periodic with period 2ωmax, which corresponds to a shift by N in the index.
+Thus, rather than thinking of the ordering
+˜f0, ˜f1, . . . , ˜fN−1
+(25.38)
+where again ˜fj = ˜f(ωj) = ˜f(j∆ω), we can recognize that the right half of the array is “wrapped,” and thus
+we may regard the elements in the same order as
+˜f0, ˜f1, . . . , ˜fN/2−1, ˜f−N/2, ˜f−N/2+1, . . . , ˜f−2, ˜f−1.
+(25.39)
+Here, we have implicitly assumed that N is even, which is almost always the case in practice. It is often
+convenient to have the zero frequency actually in the center of the array, in which case we simply swap the
+left and right halves of the array to obtain
+˜f−N/2, ˜f−N/2+1, . . . , ˜f−2, ˜f−1, ˜f0, ˜f1, . . . , ˜fN/2−1.
+(25.40)
+Note the asymmetry here, since f−N/2 appears at the left boundary, while fN/2−1 appears at the right.
+However, the N-periodic nature of the discrete spectrum means that ˜fN/2 = ˜f−N/2, so in principle we can
+copy the left boundary onto the right boundary.
+The same ordering comments apply to the temporal signal.
+A straight signal out of your digital
+sampling oscilloscope would have the form
+f0, f1, . . . , fN−1
+(25.41)
+where again fj = ˜f(tj) = ˜f(j∆t). Of course, you can just plug this into the DFT formula and then get
+a spectrum of the form (25.38). On the other hand, you might have something like a correlation function
+that satisﬁes g(−τ) = g∗(τ), in which case it would be nice to impose this constraint explicitly by including
+the negative-time values. This is also easy to do, since the temporal array is also N-periodic (with period
+N∆t = 2tmax in time), so that the same array can be interpreted as
+f0, f1, . . . , fN/2−1, f−N/2, f−N/2+1, . . . , f−2, f−1.
+(25.42)
+For the correlation function, then we would impose the constraint f−N = f ∗
+N. You can also swap the left
+and right halves to get a properly time-ordered array after all the DFT operations are done, and again it is
+still true that fN/2 = f−N/2.
+
+
+--- [PDF PAGE 1125] ---
+25.3 Aliasing
+1125
+25.3
+Aliasing
+As we can see from the sampling theorem, the only error that we are introducing here is the fact that we
+are assuming f(t) and ˜f(ω) both have compact support (or equivalently, are periodic). If both had compact
+support, the DFT would be exact (at least up to rounding errors, if the DFT is performed on a computer).
+However, very few functions have compact support in both the time and frequency domain: remember that
+having compact support in one domain is equivalent to convolution with a sinc function in the other, and
+sinc x only falls oﬀlike 1/x. Thus, the set of all functions for which the DFT can be exact is the set of
+all functions on a compact domain whose Fourier series are eventually zero (i.e., truncated). This set is
+obviously of zero measure in the space of all functions that we would want to transform.
+So, then, what is the error associated with the DFT? For a general time signal f(t) sampled with time
+interval ∆t, in general the true spectrum ˜f(ω) will have some contributions beyond the Nyquist frequency
+ωmax. Since the frequency spectrum is assumed by the DFT to be periodic with period 2ωmax, the parts
+beyond ωmax are spuriously “folded” into the computed spectrum.
+This eﬀect is illustrated here for a
+Gaussian spectrum centered at ω = 0.
+max
+-ow
+w
+max
+w
+Gaussian
+aliased
+spectrum
+Another way to see why this must be is that the DFT (25.26) is a unitary transformation on N points
+(except for the factor N −1/2), and thus the total power of the sampled time signal must be equivalent to the
+total power of the sampled frequency spectrum—the discrete form of Parseval’s theorem—whether or not
+the spectrum “ﬁts” within the range ±ωmax. Yet another good way to visualize this is to look at a harmonic
+wave that is not critically sampled. Recall that a frequency is critically sampled if it is sampled at least twice
+per period. However, if the sampling is below the critical rate, the samples will be indistinguishable from
+those from a lower-frequency harmonic wave (not to mention an inﬁnity of yet higher-frequency harmonic
+waves).
+This problem even occurs in the time domain in the laboratory on digital sampling oscilloscopes: if you’re
+measuring a fast sin wave on such a scope, and you’re seeing a wave with a frequency way lower than you
+expect, try cranking the “time/div” knob to see if you get a more appropriate (non-aliased) signal on a
+faster time scale. (Incidentally, this is the same eﬀect that makes vibrating objects appear to be stationary
+or oscillate slowly with a strobe light, or that makes spinning wheels, propellers, and helicopter blades appear
+to precess slowly or even backwards on ﬁlm or television.2) Of course, the same comments apply to starting
+oﬀwith a frequency spectrum, and then using the inverse DFT to obtain a time signal (say, a correlation
+function): aliasing can still occur in the time domain.
+The point of all this is, to get accurate results with the DFT, say, when you are computing the spectrum
+of a pulse, you must pick your time grid such that the pulse and the spectrum ﬁt well within 2tmax and 2ωmax,
+respectively. That is, near the outer boundaries of the ω and t grids, the signals in both domains should
+have fallen very close to zero, so you can neglect the power that falls outside the boundaries. Sometimes,
+you want to compute the DFT of a signal that doesn’t fall oﬀ, such as a stationary, ﬂuctuating signal. In this
+case you should still choose an appropriate sampling rate to avoid spectral aliasing, and realize that there
+2For a good example, see http://www.youtube.com/watch?v=eJ6vadFVjYg.
+
+
+--- [PDF PAGE 1126] ---
+1126
+Chapter 25. Fourier Transforms
+may be some artifacts if the signal is not exactly periodic (as when sampling a sin wave, when the length of
+the sample does not match the period of the wave). The artifacts should be minor, however, so long as the
+sampling time is long compared to the correlation time of the signal.
+25.4
+Fast Fourier Transform
+A main reason why the DFT is such an important computational tool is that it can be done so eﬃciently.
+From the DFT formulae (25.26) and (25.27), the DFT can be viewed as a multiplication of a matrix and
+a vector, and so for an array of length N, the computational eﬀort (number of multiplications) should be
+O(N 2). However, using a class of algorithms called Fast Fourier Transforms (FFTs) can do the same
+calculation in only O(N log N) operations. By far the most common algorithms are speciﬁc to the case where
+N is a power of 2, in which case the operation count is O(N log2 N). Note that it is generally best to stick
+with these power-of-2 algorithms, and just live with this constraint on N: your data arrays can generally be
+interpolated or padded with zeros to get an appropriate array length. This savings in computational eﬀort
+is huge: on the computer I’m typing on right now, an FFT of a half-million (524288 = 219), 64-bit data
+points takes about 0.3 s. Using the scalings above, a direct implementation of the DFT formula would take
+on the order of 2.4 hours for the same calculation! You might think that a couple of hours isn’t so bad, but
+it is common for many FFTs to be needed in a single calculation. Also, because of the reduced operations
+count, round-oﬀerror does not accumulate nearly as much as in the straight DFT, and FFT algorithms are
+generally highly accurate. The FFT algorithms are so important that “FFT” is commonly used in place of
+“DFT.”
+The ﬁrst FFT algorithm dates back to Gauss in 1805, but was not widely known until it was redis-
+covered by Cooley and Tukey3 in 1965 (the Cooley-Tukey algorithm is a recursive method and remains a
+popular algorithm).4 Many other algorithms beyond the Cooley-Tukey method are possible. We will not
+go into the details of various FFT algorithms,5 since diﬀerent implementations have diﬀerent advantages,
+especially regarding accuracy and execution time on diﬀerent architectures.6 In this case, it is generally best
+to stick to algorithms written by specialists for reliability and good performance. Compiler vendors often
+provide highly optimized versions, but otherwise FFTPACK7 and FFTW8 are well-known libraries.
+25.5
+Conventions
+We have seen above how to use the general DFT formulae to construct numerical approximations to Fourier
+integral transforms. But keeping track of all the diﬀerent sign, normalization, and ordering conventions can
+be a pain, so we go through a few examples here, considering bits of pseudocode appropriate for MAT-
+LAB/Octave and Fortran 90/95.
+For MATLAB/Octave we will consider the built-in functions fft and
+ifft, which implement the formulae (25.26) and (25.30), respectively. In Fortran, we will use a ﬁctitious
+(but typical) subroutine fft(isign, data), where data is the data array (both input and output), and
+isign speciﬁes the sign of the transform exponent, so that isign=1 speciﬁes the “forward” transform (25.26),
+while isign=-1 speciﬁes the inverse transform (25.27). We will only consider one-dimensional transforms here,
+3James W. Cooley, John W. Tukey, “An Algorithm for the Machine Calculation of Complex Fourier Series,” Mathematics
+of Computation 19, 297 (1965).
+4For a nice overview of FFT algorithms, accuracy, and history, see the Wikipedia entry “Fast Fourier transform,”
+http://en.wikipedia.org/wiki/Fast_Fourier_transform.
+Another good source, particularly for history and algorithm de-
+tails is the Wikipedia entry “Cooley-Tukey FFT algorithm,” http://en.wikipedia.org/wiki/Cooley-Tukey_FFT_algorithm.
+5For the basic idea, see William H. Press, Brian P. Flannery, Saul A. Teukolsky, William T. Vetterling, Numerical Recipes
+in FORTRAN: The Art of Scientiﬁc Computing, 2nd ed. (Cambridge, 1992), Section 12.2, p. 498 (doi: 10.2307/2003354).
+6For an example of how much a careful choice of method can make a big diﬀerence in execution time, see David H. Bailey,
+“A High-Performance FFT Algorithm for Vector Supercomputers,” International Journal of Supercomputer Applications 2, 82
+(1988) (doi: 10.1177/109434208800200106). An algorithm that performs reasonably well with large arrays on modern cache-
+based computers is the Stockham FFT (implemented in FFTPACK), detailed in Paul N. Swarztrauber, “FFT algorithms for
+vector computers,” Parallel Computers 1, 45 (1984). For comparisons among many algorithms, see the benchFFT home page,
+http://www.fftw.org/benchfft/.
+7http://www.netlib.org/fftpack/
+8http://www.fftw.org/
+
+
+--- [PDF PAGE 1127] ---
+25.5 Conventions
+1127
+since the generalization to higher dimensions is reasonably obvious.
+25.5.1
+Temporal Signals
+The simplest case we will consider is computing the energy spectrum | ˜f(ω)|2 of a temporal signal f(t), or
+the power spectrum | ˜f(ω)|2/T, where T is the duration of the sample. The DFT formula (25.26) is easily
+adapted to this case for computing ˜f(ω), since we simply need to multiply by ∆t to obtain the correct
+scaling:
+˜fk = Fk∆t =
+
+
+N−1
+X
+j=0
+fje2πijk/N
+
+∆t.
+(25.43)
+The resulting spectrum array will have its zero frequency component ﬁrst, with the negative frequencies
+in the last half of the array. The negative frequencies can be discarded in the power spectrum, since they
+will just be a mirror reﬂection of the positive frequencies. In the MATLAB/Octave code below, we simply
+compute the Fourier transform of the signal array sig of length N, and multiply by dt. The result is stored
+in the temporary array spec (also of length N), and after the negative frequencies are discarded, the result
+is squared and scaled, and is then stored in energyspec or powerspec, which is of length N/2. The scaling factor
+is N*dt, which is the total time T of the sample, and we cast the vector scaling as a multiplication to avoid
+many slower divisions. A frequency grid w is also generated for illustration, using Eqs. (25.23)-(25.25), so
+that the resulting array could be plotted with plot(w, pwrspectrunc, '-').
+% dt is the time sampling interval
+spec = fft(sig) * dt;
+energyspec = abs(spec(1:N/2)).^2;
+powerspec
+= abs(spec(1:N/2)).^2 * (1/(N*dt));
+% w is the vector of frequencies
+wmax = pi/dt;
+dw = 2*wmax/N;
+w = (0:dw:(wmax-dw))’;
+Below is the equivalent code in Fortran 90/95. Note that the variable declarations are not included, but
+some things to note: wp is a parameter declaring the ﬂoating-point precision (e.g., declare as
+integer, parameter :: wp = selected_real_kind(p=14)
+for double precision on IEEE machines); sig is a real (kind=wp) array of length N; spec is a complex (kind=wp)
+array of length N; powerspec, energyspec, and w are real (kind=wp) arrays of length N/2; and note the trick of using
+π = 4 tan−1(1).
+! dt is the time sampling interval
+spec(1:N) = sig(1:N) * dt
+call fft( 1, spec)
+energyspec(1:N/2) = abs(spec(1:N/2))**2
+powerspec(1:N/2)
+= abs(spec(1:N/2))**2 * (1/(N*dt))
+! w is the vector of frequencies
+pi = atan(1.0_wp)*4
+wmax = pi/dt
+dw = 2*wmax/N
+w = (/ (real(j,kind=wp)*dw, j=0,N/2-1) /)
+Typically then the values w and pwrspectrunc would then be dumped to a ﬁle or standard output for further
+processing.
+In either case, to be accurate and avoid artifacts, the length of the sample of f(t) should be well beyond
+the correlation time. This could be checked, for example, by computing the correlation function from the
+power spectrum (see below) and verifying that it decays to zero before the array ends.
+25.5.2
+Temporal Correlation Functions
+As a more complicated example, suppose you have computed a correlation function g(τ) for τ ≥0, and now
+want to compute the corresponding power spectrum. Your data array is of length N. Before starting, to
+minimize artifacts it is useful to “enforce” the periodicity by pasting the complex-conjugated mirror image
+
+
+--- [PDF PAGE 1128] ---
+1128
+Chapter 25. Fourier Transforms
+of the correlation function onto the end of the array, to obtain a “periodic” array of length 2N. (There
+should be no discontinuity at the pasting point in the middle of the new array, because the samples should
+have decayed to zero by then.) Note one subtlety: we should paste all the original samples except the t = 0
+sample, since we don’t want to duplicate it, and this requires pasting in an extra zero. That’s because the
+new array should be 2N-periodic, and so the t = 0 (ﬁrst) element should repeat in the (2N + 1)th place.
+Again, we can adapt the DFT formula (25.26) for this purpose,
+˜gk = Gk∆t =
+
+
+2N−1
+X
+j=0
+fje2πijk/2N
+
+∆τ,
+(25.44)
+so that again after computing the DFT we simply multiply by ∆τ. Note that we have 2N in place of the
+usual N, since we have doubled the array length before the transform. Also, to center the dc component in
+the middle of the array, we swap the two halves of the transform with the fftshift function. To recover the
+correlation function from the power spectrum samples ˜gk, we adapt the inverse DFT formula (25.30)
+gj =
+"
+1
+2N
+2N−1
+X
+k=0
+˜gke−2πijk/2N
+#
+2N∆ω
+2π
+.
+(25.45)
+The diﬀerence here is that we need to multiply by ∆ω instead of ∆τ for the frequency integral, undo
+the factor of 2N in the inverse DFT, and divide by 2π for the time-frequency normalization convention
+of Eq. (25.2). This is the proper approach in MATLAB/Octave, where the ifft function implements the
+bracketed transform in Eq. (25.45).
+% dtau is the time sampling interval
+gext = [g(1:N); 0; conj(g(N:-1:2))];
+pwrspec = fftshift(fft(gext)) * dtau;
+% w is the vector of frequencies
+wmax = pi/dtau;
+dw = 2*wmax/(2*N);
+w = (-wmax:dw:(wmax-dw))’;
+% to recover g from pwrspec
+gext = ifft(fftshift(pwrspec))*2*N*dw/(2*pi);
+g = gext(1:N);
+In Fortran 90/95, though, typical implementations leave out the factor of 2N, so we are performing an
+inverse DFT as in Eq. (25.27):
+gj =
+"2N−1
+X
+k=0
+˜gke−2πijk/2N
+#
+∆ω
+2π .
+(25.46)
+Thus, we need not multiply by 2N after the DFT. Also, note that swapping the two halves of the frequency
+array is conveniently performed with the Fortran intrinsic cshift (cyclic array shift, speciﬁcally for half the
+array length).
+! dtau is the time sampling interval
+pwrspec = 0
+pwrspec(1:N) = g(1:N)
+pwrspec(N+2:2*N) = conjg(g(N:2:-1))
+call fft( 1, pwrspec)
+pwrspec = cshift(pwrspec, N) * dtau
+! w is the vector of frequencies
+pi = atan(1.0_wp)*4
+wmax = pi/dtau
+dw = 2*wmax/(2*N)
+w = (/ (real(j-N,kind=wp)*dw, j=0,2*N-1) /)
+! to recover g from pwrspec (destroys pwrspec in the process)
+pwrspec = cshift(pwrspec, N)
+call fft(-1, pwrspec)
+g(1:N) = pwrspec(1:N) * dw / (2*pi)
+In the above code, pwrspec and g are complex (kind=wp) arrays of length 2N, unless you are using an FFT routine
+especially adapted for real inputs and outputs.
+
+
+--- [PDF PAGE 1129] ---
+25.5 Conventions
+1129
+25.5.3
+Standard Frequency
+Often in DFT applications, we will want to deal with the standard frequency ν instead of the angular
+frequency ω = 2πν, in which case the alternate Fourier transform becomes
+¯f(ν) =
+Z ∞
+−∞
+f(t)ei2πνtdt,
+(25.47)
+and the inverse Fourier transform becomes
+f(t) =
+Z ∞
+−∞
+¯f(ν)e−i2πνtdt.
+(25.48)
+That is, there is no longer the factor of 1/2π scaling the inverse transform, and now there are explicit factors
+of 2π in the exponents. Everything is the same as in the ω–t convention, except the Nyquist frequency is
+now
+νmax = ωmax
+2π
+=
+1
+2∆t,
+(25.49)
+and the frequency-sampling interval is
+∆ν = ∆ω
+2π = ωmax
+πN
+=
+1
+N∆t =
+1
+2tmax
+.
+(25.50)
+Other than these changes in the frequency grid, the only other diﬀerence in the above code snippets is that
+the division by 2π after the inverse DFT should be omitted.
+25.5.4
+Wave Functions
+To transform a wave function between position and momentum space—as is useful, for example, in impl-
+menting split-operator methods for evolving the Schrödinger equation, as in Chapter 26—the conventions
+are a bit diﬀerent than for time and frequency. To compute the Fourier transform of ψ(x) to obtain the
+momentum-space version φ(p), the integral is
+φ(p) =
+1
+√
+2πℏ
+Z ∞
+−∞
+ψ(x)e−ipx/ℏdx,
+(25.51)
+while the inverse Fourier transform is
+ψ(x) =
+1
+√
+2πℏ
+Z ∞
+−∞
+φ(p)eipx/ℏdp.
+(25.52)
+Note the symmetric normalization and the presence of the extra ℏ. Furthermore, the x = 0 and p = 0
+components are generally at the center of the wave-function arrays, so the array halves must be swapped
+both before and after the transform. We can adapt the inverse DFT (25.30) for the Fourier transform here,
+because of the opposite sign convention of the phase factors,
+φk =
+
+1
+N
+N−1
+X
+j=0
+ψje−2πijk/N
+
+N∆x
+√
+2πℏ
+,
+(25.53)
+as well as the DFT (25.26) for the inverse Fourier transform,
+ψj =
+"N−1
+X
+k=0
+φke2πijk/N
+#
+∆p
+√
+2πℏ
+.
+(25.54)
+
+
+--- [PDF PAGE 1130] ---
+1130
+Chapter 25. Fourier Transforms
+Also, since p/ℏplays the role of frequency, the relations between the increments are as follows, if we take
+the number N of grid points and the extent of the grid from −xmax to xmax to be ﬁxed:
+∆x = 2xmax
+N
+pmax = ℏπ
+∆x
+∆p = 2pmax
+N
+= 2πℏ
+N∆x.
+(25.55)
+Thus, the MATLAB/Octave code would read as follows:
+% specify N and xmax for the x grid
+% x is the x grid
+dx = 2*xmax/N;
+x = (-xmax:dx:(xmax-dx))’;
+phi = fftshift(ifft(fftshift(psi))) * N * dx / sqrt(2*pi*hbar);
+% p is the vector of momenta
+pmax = hbar*pi/dx;
+dp = 2*pmax/N;
+p = (-pmax:dp:(pmax-dp))’;
+% to recover psi from phi
+psi = fftshift(fft(fftshift(phi))) * dp / sqrt(2*pi*hbar);
+In Fortran 90/95, we again simply specify the sign of the exponent for the transform, and forget about extra
+factors of N.
+! specify N and xmax for the x grid
+! x is the x grid
+dx = 2*xmax/N;
+x = (/ (real(j-N/2,kind=wp)*dx, j=0,N-1) /)
+phi = cshift(psi, N/2)
+call fft(-1, phi)
+phi = cshift(phi, N/2) * dx / sqrt(2*pi*hbar)
+! p is the vector of momenta
+pi = atan(1.0_wp)*4
+pmax = hbar*pi/dx;
+dp = 2*pmax/N;
+p = (/ (real(j-N/2,kind=wp)*dp, j=0,N-1) /)
+! to recover psi from phi
+phi = cshift(psi, N/2)
+call fft( 1, psi)
+psi = cshift(psi, N/2) * dp / sqrt(2*pi*hbar)
+In this code, psi and phi are obviously complex arrays of length N.
+25.6
+Discrete Wigner Transform
+Recall from Section 4.3 that the Wigner transform of a wave function ψ(x) is
+W(x, p) =
+1
+2πℏ
+Z ∞
+−∞
+dx′e−ipx′/ℏψ(x + x′/2)ψ∗(x −x′/2).
+(25.56)
+We can simply regard W(x, p) as a (quantum) Fourier transform of the form
+W(x, p) =
+1
+√
+2πℏ
+Z ∞
+−∞
+dξ e−ipξ/ℏf(ξ),
+(25.57)
+where the function to be transformed in
+f(ξ) =
+1
+√
+2πℏ
+ψ(x + ξ/2)ψ∗(x −ξ/2).
+(25.58)
+However, because of the appearance of x′/2 in the argument of ψ, if ψ(x) is sampled with N samples with
+an interval of ∆x, the appropriate sampling interval to use for the Fourier transform is ∆ξ = n∆x, where
+
+
+--- [PDF PAGE 1131] ---
+25.6 Discrete Wigner Transform
+1131
+n is even and n ≥2. Since ψ(x) is assumed to fall oﬀto zero at the ends of the sampling range, we can
+always pad ψ with zeros such that f(ξ) is always deﬁned from −nxmax to nxmax, and thus that f(ξ) is still
+represented by N samples. Then we have the following modiﬁed parameters for the grid for W(x, p):
+∆x = 2xmax
+N
+pmax = ℏπ
+∆ξ =
+ℏπ
+n∆x
+∆p = 2pmax
+N
+= 2πℏ
+N∆ξ =
+2πℏ
+Nn∆x.
+(25.59)
+The Fourier transform must be repeated for each point in the x grid from −xmax to xmax −∆x in steps of
+∆x. Of course, you can skip some of these position values, as when making a three-dimensional plot, it is
+generally best to keep the density of points the same in both the position and momentum directions. In any
+case, we can write the explicit formula for the discrete Wigner transform as
+W(xj, pk) = ∆ξ
+2πℏ
+N/2−1
+X
+l=−N/2
+e−2πikl/Nψ(xj + l∆ξ/2)ψ∗(xj −l∆ξ/2),
+(25.60)
+where xj = j∆x and pk = k∆p (with j and k running from −N/2 to N/2 + 1), and again ∆ξ = n∆x with
+the even integer n ≥2. Note that with this ordering of l, the zero-momentum component is in the center of
+the array, so array-swapping operations as in Section 25.5.4 are necessary to use the DFT/FFT formulae to
+evaluate the summations here.
+For the discrete Wigner transform, the MATLAB/Octave code would read as follows (NN corresponds
+to N above):
+n = 4; % must be even and >= 2; controls aspect ratio of Wigner transform
+NN = length(psi);
+NN2 = 2^floor(log2(NN)+0.49);
+if (NN ~= NN2), error(’input length not a power of 2’); end
+Wout = zeros(NN,NN);
+for j=1:NN,
+% order of indices is p, x for faster access
+extent = floor(min(j-1,NN-j)*2/n);
+lbd = j - extent*n/2;
+ubd = j + extent*n/2;
+lbdp = NN/2 - extent + 1;
+ubdp = NN/2 + extent + 1;
+Wout(lbdp:ubdp,j) = psi(ubd:(-n/2):lbd) .* conj(psi(lbd:(n/2):ubd));
+end %for j
+Wout = fftshift(ifft(fftshift(Wout)));
+% transpose to x,p order, if desired, and scale
+Wout = real(Wout)’*(dx*n*NN/(2*pi*hbar));
+In Fortran 90/95, we again refer to the ﬁctitious routine fft(isign, data). The wave-function input is in the
+array psi of length NN, and the output array W is a real array of dimension(NN,NN). The intermediate-storage array
+Wtmp is complex and of dimension(NN,NN). The variables lbd, ubd, lbdp, ubdp, rstep, and fstep are all of type integer, and
+pi is of type real.
+NN = size(psi)
+pi = 4*atan(-1.0_wp)
+if ( iand(NN, NN-1) .ne. 0 ) then
+write(0,*) "Error: array length not power of 2"
+stop
+end if
+if ( size(W,1) .ne. NN .or. size(W,2) .ne. NN ) then
+write(0,*) "Error: input and output array sizes do not match"
+stop
+end if
+if ( iand(n, 1) .ne. 0 .or. n .lt. 2 ) then
+write(0,*) "Error: n not even and positive"
+stop
+
+
+--- [PDF PAGE 1132] ---
+1132
+Chapter 25. Fourier Transforms
+end if
+Wtmp = 0;
+do j = 1, NN
+! order of indices is p, x for faster access
+! do shifted copy
+extent = floor(min(j-1,NN-j)*2/n*(1+epsilon(1.0_wp)))
+lbd = j - extent*n/2
+ubd = j + extent*n/2
+lbdp = NN/2 - extent + 1
+ubdp = NN/2 + extent + 1
+rstep = -n/2
+fstep = n/2
+Wtmp(lbdp:ubdp,j) = psi(ubd:lbd:rstep) * conjg(psi(lbd:ubd:fstep))
+! do FT
+Wtmp(:,j) = cshift(Wtmp(:,j), NN/2)
+call fft(-1, Wtmp(:,j))
+Wtmp(:,j) = cshift(Wtmp(:,j), NN/2)
+end do
+! transpose to x,p order and scale
+W = transpose(real(Wtmp)) * (n*dx/(2*pi*hbar))

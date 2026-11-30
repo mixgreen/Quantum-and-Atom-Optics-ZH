@@ -1,0 +1,899 @@
+\chapter{位置测量}
+
+本章研究对厄米可观测量的连续观测，重点讨论量子粒子的连续位置测量。我们先从较为抽象的一般框架入手，再结合原子的共振荧光给出具体实例，展示位置测量如何在实际物理过程中自然出现。
+
+\section{序幕：主方程的一般形式}
+
+在推导具体的连续测量过程之前，不妨先问一个更一般的问题：当测量涉及高斯噪声时，主方程最普遍的形式是什么？通过一个简明但非严格的论证，我们先建立无条件主方程的一般形式，再推广到随机主方程（stochastic master equation, SME）。我们将看到，包含 Wiener 噪声的马尔可夫随机主方程受到很强的结构约束；只要选定合适的测量算符（下文记为 $c$），就能直观地将它推广到各种测量过程。
+
+\subsection{正映射}
+
+在幺正（无条件）演化下，薛定谔方程告诉我们，在极短的时间间隔 $\dd t$ 内，态矢量经历如下变换：
+\begin{equation}
+\ket{\psi} \longrightarrow \ket{\psi} + \dd\ket{\psi} = \left(1 - \frac{\ii H}{\hbar}\dd t\right)\ket{\psi},
+\end{equation}
+其中 $H$ 为哈密顿量。将同一变换作用于密度算符，即可得到薛定谔–冯·诺依曼方程：
+\begin{equation}
+\rho + \dd\rho = \left(1 - \frac{\ii H}{\hbar}\dd t\right)\rho\left(1 + \frac{\ii H}{\hbar}\dd t\right) = \rho - \frac{\ii}{\hbar}[H, \rho]\,\dd t.
+\end{equation}
+任何物理上合理的密度算符变换都必须是\textbf{完全正的}（completely positive）——即变换后密度算符仍只有非负本征值，从而保证给出的概率非负。更精确地说，将该变换嵌入任意包含原系统的更大复合系统时，复合系统的密度算符也必须保持正性，不出现负本征值。结果表明，线性完全正变换的最一般形式为
+\begin{equation}
+\rho \longrightarrow \sum_n A_n \rho A_n^\dagger,
+\end{equation}
+其中 $A_n$ 为任意算符。上述哈密顿演化对应于单个无穷小变换算符 $A = 1 - \ii H\,\dd t/\hbar$。
+
+\subsection{Lindblad 形式}
+
+现在考察更一般的随机算符变换，其形式为
+\begin{equation}
+A = 1 - \frac{\ii H}{\hbar}\dd t + b\,\dd t + c\,\dd W,
+\end{equation}
+其中 $b$ 和 $c$ 为算符。我们将利用该算符来“推导”马尔可夫主方程，并随后说明如何将其进一步推广。这里可设 $b$ 为厄米算符——任何反厄米部分都能吸收到哈密顿量 $H$ 中。将 $A$ 代入完全正变换中，并保留到 $\dd t$ 的一阶项（利用 Itô 微积分规则 $(\dd W)^2 = \dd t$），得到
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H, \rho]\,\dd t + [b, \rho]_+\,\dd t + c\rho c^\dagger\,\dd t + \left(c\rho + \rho c^\dagger\right)\dd W,
+\end{equation}
+其中 $[A, B]_+ := AB + BA$ 表示反对易子。接下来我们对所有可能的 Wiener 过程取系综平均，仍用双尖括号 $\langle\!\langle \cdot \rangle\!\rangle$ 表示。利用 Itô 微积分的性质 $\langle\!\langle \rho\,\dd W \rangle\!\rangle = 0$，可得
+\begin{equation}
+\dd\langle\!\langle \rho \rangle\!\rangle = -\frac{\ii}{\hbar}[H, \langle\!\langle \rho \rangle\!\rangle]\,\dd t + [b, \langle\!\langle \rho \rangle\!\rangle]_+\,\dd t + c\langle\!\langle \rho \rangle\!\rangle c^\dagger\,\dd t.
+\end{equation}
+$\langle\!\langle \rho \rangle\!\rangle$ 是有效密度算符的系综平均，本身也必须是有效密度算符，因此满足 $\Tr[\langle\!\langle \rho \rangle\!\rangle] = 1$，即 $\dd\Tr[\langle\!\langle \rho \rangle\!\rangle] = \Tr[\dd\langle\!\langle \rho \rangle\!\rangle] = 0$。利用迹的循环不变性，这给出约束条件
+\begin{equation}
+\Tr\!\left[\langle\!\langle \rho \rangle\!\rangle \left(2b + c^\dagger c\right)\right] = 0.
+\end{equation}
+该式对任意密度算符成立的充要条件是
+\begin{equation}
+b = -\frac{c^\dagger c}{2}.
+\end{equation}
+由此我们得到无条件主方程（对所有噪声实现取平均）的\textbf{Lindblad 形式}：
+\begin{equation}
+\dd\langle\!\langle \rho \rangle\!\rangle = -\frac{\ii}{\hbar}[H, \langle\!\langle \rho \rangle\!\rangle]\,\dd t + \mathcal{D}[c]\langle\!\langle \rho \rangle\!\rangle\,\dd t.
+\end{equation}
+与前面一样，这里定义了\textbf{Lindblad 超算符}：
+\begin{equation}
+\mathcal{D}[c]\rho := c\rho c^\dagger - \frac{1}{2}\left(c^\dagger c\rho + \rho c^\dagger c\right),
+\end{equation}
+其中“超算符”指 $\mathcal{D}[c]$ 从左右两侧作用于 $\rho$。再次强调，$c\rho c^\dagger$ 项来自变换中的 $\dd W$ 部分；即使引入非厄米哈密顿量，也无法把它写成哈密顿演化。
+
+这是单个耗散过程所对应的最一般（马尔可夫）无条件主方程形式。对算符 $c$ 的不同选择，便给出了不同测量过程所对应的量子反作用（扰动）。
+
+\subsection{随机项}
+
+将 $b = -c^\dagger c / 2$ 代回前述随机演化方程，完整的变换成为
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H, \rho]\,\dd t + \mathcal{D}[c]\rho\,\dd t + \left(c\rho + \rho c^\dagger\right)\dd W.
+\end{equation}
+这就是\textbf{线性随机主方程}。从前文零差探测（其中 $c \to \sigma$）的讨论可知，该方程并不“完整”——它缺少非线性项。问题在于，这种形式的主方程一般不保持密度算符的迹不变，因为 $\Tr[\dd\rho] = 0$ 要求
+\begin{equation}
+\Tr\!\left[\rho\left(c + c^\dagger\right)\dd W\right] = 0.
+\end{equation}
+我们固然可以将此关系视为对 $c$ 的约束，但更一般的做法是保持 $c$ 为任意算符，并通过添加与上式左边成正比的项来显式重归一化 $\rho + \dd\rho$。结果便得到非线性形式：
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H, \rho]\,\dd t + \mathcal{D}[c]\rho\,\dd t + \mathcal{H}[c]\rho\,\dd W,
+\end{equation}
+其中\textbf{测量超算符}（measurement superoperator）定义为
+\begin{equation}
+\mathcal{H}[c]\rho := c\rho + \rho c^\dagger - \expval{c + c^\dagger}\rho.
+\end{equation}
+这在 $\dd t$ 的一阶精度下等价于采用归一化变换
+\begin{equation}
+\rho \longrightarrow \frac{A\rho A^\dagger}{\Tr[A\rho A^\dagger]},
+\end{equation}
+而非未归一化的变换 $\rho \to A\rho A^\dagger$。这一归一化变换恰好具有下文将讨论的 POVM 型态约化的形式。
+
+当取 $c = \sqrt{\Gamma}\,\sigma$ 时，我们精确地恢复了自发辐射零差探测的主方程。一般而言，通过选取不同的算符 $c$，就可以对各种不同的连续测量过程建模。
+
+\subsection{推广}
+
+更一般地，我们可以同时存在任意多个测量或输出通道。此时随机主方程为
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H, \rho]\,\dd t + \sum_n \left(\mathcal{D}[c_n]\rho\,\dd t + \mathcal{H}[c_n]\rho\,\dd W_n\right).
+\end{equation}
+这与单通道情形相同，只是对多个可能的测量算符 $c_n$ 求和（或积分），每个通道对应一个彼此独立的 Wiener 噪声过程 $\dd W_n$。这对应于一般正映射中含有多个项的情形。
+
+参照前文在零差探测中关于探测效率的论证，当测量是非理想（低效率）时，有
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H, \rho]\,\dd t + \sum_n \left(\mathcal{D}[c_n]\rho\,\dd t + \sqrt{\eta_n}\,\mathcal{H}[c_n]\rho\,\dd W_n\right),
+\end{equation}
+其中 $\eta_n$ 为第 $n$ 个探测通道的效率。第 $n$ 个过程对应的测量记录可写为（归一化因子可任意选取）：
+\begin{equation}
+\dd r_n(t) = \frac{\expval{c_n + c_n^\dagger}}{2}\,\dd t + \frac{\dd W_n}{\sqrt{4\eta_n}}.
+\end{equation}
+同样地，对于零差探测，若取 $c = \sigma$ 并将 $\dd r_n/(2\Gamma)$ 解释为重新标度后的测量记录，即可恢复正确的结果。
+
+\section{第二序幕：正算符值测度}
+
+为了处理广义测量，我们现在引入一个略显数学化的概念：\textbf{正算符值测度}（positive-operator-valued measure, POVM）。所谓广义测量，是为了将其与通常量子力学入门教材中的投影测量（或冯·诺依曼测量）区分开来。按常规描述，对处于态 $\ket{\psi}$ 的量子系统测量可观测量 $Q$，系统会以概率 $|\langle q|\psi \rangle|^2$ 塌缩到本征态 $\ket{q}$，测得“结果”为本征值 $q$。但这种理想投影在两类情形下不够用。第一，它无法恰当地描述原子辐射的光电探测：每次探测事件都会伴随能量损失（即原子总是被发现处于基态），而且即使在没有探测到光子的瞬间我们也在获取信息。因此，POVM 对于形式化定义连续测量至关重要。第二，当可观测量是位置算符时，本征态塌缩是非物理的：位置本征态具有无穷大能量。POVM 允许我们定义对可观测量的不精确测量或部分测量，这将成为定义连续位置测量的垫脚石。
+
+\subsection{离散有限维空间}
+
+考虑一个维数为 $N$ 的离散有限维希尔伯特空间，它由可观测量 $Q$ 的本征态集合 $\{\ket{q} : q = 1, \dots, N\}$ 张成。我们可以将正算符值测度（POVM）定义为一组半正定算符 $\Omega_q^\dagger \Omega_q$，其和等于单位算符：
+\begin{equation}
+\sum_{q=1}^{N_q} \Omega_q^\dagger \Omega_q = 1.
+\end{equation}
+注意，我们将第 $q$ 个正算符 $\Omega_q^\dagger \Omega_q$ 写成以\textbf{克劳斯算符}（Kraus operator）$\Omega_q$ 表示的分解形式，因为任何正算符总存在这样的分解。另需注意，正算符的个数 $N_q$ 不必等于希尔伯特空间的维数 $N$。
+
+这里的核心物理意义在于，一个 POVM 定义了希尔伯特空间上的一次量子测量。测量的第 $q$ 种可能结果对应于态矢量按如下规则变化：
+\begin{equation}
+\ket{\psi} \longrightarrow \frac{\Omega_q\ket{\psi}}{\sqrt{\expval{\Omega_q^\dagger \Omega_q}}},
+\end{equation}
+或者用密度算符表示为
+\begin{equation}
+\rho \longrightarrow \frac{\Omega_q \rho \Omega_q^\dagger}{\Tr[\Omega_q \rho \Omega_q^\dagger]} = \frac{\Omega_q \rho \Omega_q^\dagger}{\expval{\Omega_q^\dagger \Omega_q}}.
+\end{equation}
+也就是说，在第 $q$ 种结果下，量子态被算符 $\Omega_q$ “作用”一次，随后按需重新归一化。第 $q$ 种结果发生的概率为
+\begin{equation}
+P(q) = \Tr[\Omega_q \rho \Omega_q^\dagger] = \expval{\Omega_q^\dagger \Omega_q}.
+\end{equation}
+此时量子测量的（经典）“结果”就是 $q$（或 $q$ 的某个具有物理意义的函数）。这一概念看似抽象，但容易看出，通常的投影测量正是基于 POVM 的测量的特例。具体而言，通常的测量源于\textbf{投影值测度}（projection-valued measure），其中我们用一组（厄米）投影算符 $P_q := \ketbra{q}{q}$ 划分希尔伯特空间，它们同样满足单位分解：
+\begin{equation}
+\sum_{q=1}^N P_q^2 = 1.
+\end{equation}
+当然 $P_q^2 = P_q$，但写成这种形式是为了强调它与 POVM 完备性关系的相似性（取 $\Omega_q = P_q$ 且 $N_q = N$）。于是对可观测量 $Q$ 的标准投影测量在第 $q$ 种结果下使态约化到第 $q$ 个本征态 $\ket{q}$：
+\begin{equation}
+\ket{\psi} \longrightarrow \frac{P_q\ket{\psi}}{\sqrt{\expval{P_q^2}}} = \ket{q},
+\end{equation}
+用密度算符表示则为
+\begin{equation}
+\rho \longrightarrow \frac{P_q \rho P_q^\dagger}{\Tr[P_q \rho P_q^\dagger]} = \frac{P_q \rho P_q^\dagger}{\expval{P_q^2}} = \ketbra{q}{q}.
+\end{equation}
+该结果发生的概率为
+\begin{equation}
+P(q) = \Tr[P_q \rho P_q^\dagger] = \expval{P_q^2} = \expval{P_q},
+\end{equation}
+对于纯态 $\ket{\psi}$，这就成为熟悉的玻恩定则 $P(q) = |\langle q|\psi \rangle|^2$。可见，只要换一种恰当的写法，POVM 测量就是标准投影测量的直接推广。
+
+\subsection{测度}
+
+为什么 POVM 被称为“正算符值测度”？要回答这个问题需要一点数学背景。简而言之，测度（measure）通常是为集合赋予数值的规则，而正算符值测度则是为集合赋予正算符的测度，进而通过上述期望值将概率赋予同一集合。
+
+通俗地说，测度是为某个空间的子集赋予数值的规则。这在概率论中非常有用：在所有可能结果或事件组成的集合中，测度为每个结果或结果集合赋予概率。也可以把测度看作“体积”概念的抽象，表示主集合的子集的“体积”。正式定义测度之前要说明一点：如果试图给空间的每个子集都赋予测度，往往会导致矛盾。为此，必须只在精心挑选的一族子集上定义测度，以保证逻辑自洽。形式上，这个子集族称为 \textbf{$\sigma$-代数}（$\sigma$-algebra），定义为空间 $X$ 的子集族 $\mathcal{S}$，满足：
+\begin{enumerate}
+\item 包含空集：$\emptyset \in \mathcal{S}$。
+\item 对可数两两不交并封闭（“可数”指有限或可数无穷）：若 $\mathcal{U} \subset \mathcal{S}$ 可数，且对任意 $A, B \in \mathcal{U}$ 有 $A \cap B = \emptyset$，则
+\begin{equation}
+\bigcup_{A \in \mathcal{U}} A \in \mathcal{S}.
+\end{equation}
+\item 对补集封闭：若 $A \in \mathcal{S}$，则 $X - A \in \mathcal{S}$。
+\end{enumerate}
+$\sigma$-代数中的元素称为\textbf{可测集}（measurable set）。这一定义可与空间 $X$ 上的\textbf{拓扑}（topology）$\mathcal{T}$ 相对照：拓扑要求包含 $\emptyset$ 和 $X$，对任意并封闭，且对有限交封闭。拓扑中的元素称为开集，其补集称为闭集。因此，拓扑一般只包含开集，而 $\sigma$-代数同时包含开集和闭集。例如，在实直线 $\mathbb{R}$ 上，标准拓扑由所有开区间 $(a,b)$ 及其任意并（以及空集）构成；包含标准拓扑的最小 $\sigma$-代数称为 $\mathbb{R}$ 上的\textbf{博雷尔 $\sigma$-代数}（Borel $\sigma$-algebra），它同时包含所有开区间、闭区间 $[a,b]$ 以及许多其他集合。
+
+\textbf{测度}是定义在空间 $X$ 的 $\sigma$-代数 $\mathcal{S}$ 上的函数 $\mu : \mathcal{S} \to [0, \infty]$，满足：
+\begin{enumerate}
+\item 空集的测度为零：$\mu(\emptyset) = 0$。
+\item 可数两两不交并的测度具有可加性：若 $\mathcal{U} \subset \mathcal{S}$ 可数且元素两两不交，则
+\begin{equation}
+\mu\!\left(\bigcup_{A \in \mathcal{U}} A\right) = \sum_{A \in \mathcal{U}} \mu(A).
+\end{equation}
+\end{enumerate}
+严格来说，由于 $\mu$ 只取非负值，我们定义的是正测度。作为例子，实直线上的\textbf{勒贝格测度}（Lebesgue measure）定义在博雷尔 $\sigma$-代数上：
+\begin{enumerate}
+\item 任何开集 $A$ 可表示为可数个开区间 $(a_j, b_j)$ 的并，其勒贝格测度为各区间长度之和：$\mu(A) := \sum_j (b_j - a_j)$。
+\item 任何闭集 $B$ 可表示为闭区间 $[a,b]$ 除去可数个开区间 $(a_j, b_j)$（其中 $a_j > a, b_j < b$），即 $B = [a,b] - \bigcup_j (a_j, b_j)$，其勒贝格测度为 $\mu(B) := (b - a) - \sum_j (b_j - a_j)$。
+\item 对博雷尔 $\sigma$-代数中的任意其他集合 $C$，其勒贝格测度定义为包含 $C$ 的所有开集的勒贝格测度的下确界：$\mu(C) := \inf\{\mu(A) : A \text{ 为开集且 } C \subset A\}$。
+\end{enumerate}
+勒贝格测度将长度概念推广到了更复杂的集合：有理数集因可数而测度为零；康托三分集虽然不可数，但其勒贝格测度同样为零。对于测量问题，更有用的是\textbf{概率测度}（probability measure），它就是值域为 $[0,1]$ 且全空间测度为 $1$ 的测度。例如 $[0,1]$ 上的勒贝格测度就是一个概率测度，对应于该区间上的均匀概率密度。
+
+\subsection{一般定义}
+
+借助上述数学概念，我们现在可以给出比有限维情形更一般的 POVM 定义。一般而言，定义在空间 $X$ 的 $\sigma$-代数 $\mathcal{S}$ 上的\textbf{正算符值测度}（POVM）是一个映射 $\Pi$，它取值为希尔伯特空间 $\mathcal{H}$ 上的半正定厄米算符，使得对任意 $\ket{\psi} \in \mathcal{H}$，由
+\begin{equation}
+\mu(A) := \bra{\psi}\Pi(A)\ket{\psi}
+\end{equation}
+（对任意可测子集 $A \subset X$）定义的函数 $\mu : \mathcal{S} \to [0,1]$ 构成 $\mathcal{S}$ 上的一个概率测度。特别地，这意味着 $\Pi(X) = 1$（单位算符），这正是前述求和规则的推广。因此，POVM 将正算符与结果空间的可测子集相联系，再通过期望值与概率相联系，从而定义了一族由量子态“参数化”的概率测度。
+
+更一般地，我们可以用密度算符写出该概率测度：
+\begin{equation}
+\mu(A) = \Tr[\Pi(A)\rho].
+\end{equation}
+顺便一提，对于维数大于 2 的希尔伯特空间，这种迹的形式是构造量子概率测度的唯一方式，这本质上就是\textbf{格利森定理}（Gleason's theorem）的内容。
+
+\subsection{物理实现}
+
+尽管 POVM 测量推广了投影测量，但它并未给量子力学引入新的基本公设：任何广义测量都可以等价实现为——引入一个辅助系统（ancilla，或称环境），对复合系统施加幺正变换，再对辅助系统做标准投影测量。因此，广义测量对应于\textbf{间接测量}（indirect measurement），即关于系统的信息来自对与系统相互作用（从而发生纠缠）的“环境”所做的投影测量。
+
+这一结论称为\textbf{奈马克定理}（Naimark's theorem，亦作 Neumark's theorem）。这里我们仅对有限维情形勾勒其论证思路。设系统初始处于纯态 $\ket{\psi}$（若为混合态，可通过纯化扩展希尔伯特空间），我们将希尔伯特空间扩展以包含环境，环境的维数等于定义 POVM 的克劳斯算符个数，即 $\ket{\psi} \to \ket{\psi}\ket{0_E} \equiv \ket{\psi\,0_E}$，其中假设环境总是从特定初态 $\ket{0_E}$ 出发。定义算符 $U$ 在复合态上的作用为
+\begin{equation}
+U\ket{\psi\,0_E} = \sum_q \left(\Omega_q\ket{\psi}\right)\ket{q_E} = \sum_q \sqrt{\bra{\psi}\Omega_q^\dagger \Omega_q\ket{\psi}} \left(\frac{\Omega_q\ket{\psi}}{\sqrt{\bra{\psi}\Omega_q^\dagger \Omega_q\ket{\psi}}}\right)\ket{q_E},
+\end{equation}
+其中克劳斯算符 $\Omega_q$ 仅作用于原系统，环境态 $\ket{q_E}$ 两两正交。最后一步将原系统部分写成归一化态，从而显式地展示了叠加系数以及系统与环境在 $U$ 作用后的纠缠。计算变换后复合态的模方：
+\begin{equation}
+\bra{\psi\,0_E}U^\dagger U\ket{\psi\,0_E} = \sum_{q,q'} \bra{q_E}\bra{\psi}\Omega_q^\dagger \Omega_{q'}\ket{\psi}\ket{q'_E} = \sum_q \bra{\psi}\Omega_q^\dagger \Omega_q\ket{\psi} = \langle \psi|\psi \rangle,
+\end{equation}
+可见 $U$ 在原系统子空间上保范，即在该子空间上是幺正的；其作用于环境其余基矢的矩阵元总可以适当选取，使 $U$ 成为整个复合希尔伯特空间上的幺正算符。变换完成后，对环境态做投影测量得到 $\ket{q_E}$ 的概率为
+\begin{equation}
+\Tr\!\left[\ketbra{q_E}{q_E}\, U\ketbra{\psi\,0_E}{\psi\,0_E}U^\dagger\right] = \bra{\psi}\Omega_q^\dagger \Omega_q\ket{\psi}.
+\end{equation}
+此外，环境被投影到 $\ket{q_E}$ 会诱导原系统发生如下变换：
+\begin{equation}
+\ket{\psi} \longrightarrow \frac{\Omega_q\ket{\psi}}{\sqrt{\bra{\psi}\Omega_q^\dagger \Omega_q\ket{\psi}}}.
+\end{equation}
+由此我们便基于更大空间上的投影测量构造出了 POVM 测量。
+
+\subsection{例子：自发辐射}
+
+作为 POVM 的一个例子，我们回到原子共振荧光光电探测的量子跃迁随机主方程：
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H, \rho]\,\dd t - \frac{\Gamma}{2}[\sigma^\dagger \sigma, \rho]_+\,\dd t + \Gamma\expval{\sigma^\dagger \sigma}\rho\,\dd t + \left(\frac{\sigma\rho\sigma^\dagger}{\expval{\sigma^\dagger \sigma}} - \rho\right)\dd N.
+\end{equation}
+在任意给定的无穷小时间间隔 $\dd t$ 内，只有两种可能结果：未探测到光子，或探测到一个光子。设 $U(\dd t)$ 为原子–场复合系统的演化算符。在每个无穷小时间间隔之前，光场处于真空态 $\ket{0}$；之后探测器对光场做投影测量，若任意模式中发射了光子则记录一次探测事件（由于探测器不区分模式，将发射光子的场态简记为 $\ket{1}$）。于是对应两种测量结果的“跃迁算符”为
+\begin{equation}
+\begin{aligned}
+\Omega_0(\dd t) &= \bra{0}U(\dd t)\ket{0} = 1 - \frac{\ii H}{\hbar}\dd t - \frac{\Gamma}{2}\sigma^\dagger \sigma\,\dd t, \\
+\Omega_1(\dd t) &= \bra{1}U(\dd t)\ket{0} = \sqrt{\Gamma\,\dd t}\,\sigma.
+\end{aligned}
+\end{equation}
+当未探测到光子时，保留到 $\dd t$ 的一阶项，态按如下规则演化：
+\begin{equation}
+\rho \longrightarrow \frac{\Omega_0(\dd t)\rho\Omega_0^\dagger(\dd t)}{\Tr[\Omega_0(\dd t)\rho\Omega_0^\dagger(\dd t)]} = \rho - \frac{\ii}{\hbar}[H, \rho]\,\dd t - \frac{\Gamma}{2}[\sigma^\dagger \sigma, \rho]_+\,\dd t + \Gamma\expval{\sigma^\dagger \sigma}\rho\,\dd t;
+\end{equation}
+当探测器响起时，态按如下规则演化：
+\begin{equation}
+\rho \longrightarrow \frac{\Omega_1(\dd t)\rho\Omega_1^\dagger(\dd t)}{\Tr[\Omega_1(\dd t)\rho\Omega_1^\dagger(\dd t)]} = \frac{\sigma\rho\sigma^\dagger}{\expval{\sigma^\dagger \sigma}}.
+\end{equation}
+这两种变换恰好分别对应随机主方程中 $\dd N = 0$ 和 $\dd N = 1$ 的情形。探测概率也完全吻合：探测到一个光子的概率为
+\begin{equation}
+P(1) = \Tr[\Omega_1(\dd t)\rho\Omega_1^\dagger(\dd t)] = \Gamma\expval{\sigma^\dagger \sigma}\dd t,
+\end{equation}
+未探测到光子的概率为其补概率。注意，与无条件哈密顿演化相比，该 POVM（无论结果是 $\Omega_0$ 还是 $\Omega_1$）都倾向于将原子驱向基态。通过引入原子湮灭算符，POVM 推广了投影测量，从而能够刻画测量过程引起的耗散（在此例中，耗散的物理根源是光电探测器对辐射光子的吸收）。
+
+\subsection{例子：高斯投影算符}
+
+POVM 还可以推广投影测量以描述\textbf{部分测量}（partial measurement）或不精确测量。部分测量会在被测可观测量中留下一定的不确定度，而投影测量则使系统处于可观测量完全确定的本征态。
+
+作为一个简单例子，我们将测量算符 $\Omega_q$ 定义为对可观测量 $Q$ 的离散本征态 $\ket{j}$ ($j \in \mathbb{Z}$) 投影算符的高斯加权和：
+\begin{equation}
+\Omega_q = \frac{1}{N}\sum_{j=-\infty}^{\infty} \ee^{-\kappa(j-q)^2/4}\ketbra{j}{j},
+\end{equation}
+其中归一化常数 $N$ 满足
+\begin{equation}
+N^2 := \sum_{j=-\infty}^{\infty} \ee^{-\kappa(j-q)^2/2},
+\end{equation}
+从而满足 POVM 完备性条件 $\sum_{q=-\infty}^{\infty} \Omega_q^\dagger \Omega_q = 1$。高斯权重使得测量后我们仅获得关于 $Q$ 的部分信息。例如，对一个高度不确定的混合态（对所有 $j$ 有 $\bra{j}\rho\ket{j}$ 近似相等，且 $j \neq j'$ 时 $\bra{j}\rho\ket{j'} = 0$），测量导致的态塌缩为
+\begin{equation}
+\rho \longrightarrow \frac{\Omega_q\rho\Omega_q^\dagger}{\Tr[\Omega_q\rho\Omega_q^\dagger]} \approx \frac{1}{N^2}\sum_j \ee^{-\kappa(j-q)^2/2}\ketbra{j}{j}.
+\end{equation}
+第 $q$ 种可能的末态因此以本征值 $q$ 为峰值，并带有不确定度 $\Delta Q = 1/\sqrt{\kappa}$。
+
+在 $\kappa \to \infty$ 的极限下，这里的测量退化为通常的投影测量。因此，当 $\kappa$ 很大时，测量结果的方差（对大量全同制备系统的测量系综取平均）由量子态本身的不确定度主导；而当 $\kappa$ 很小时，测量方差由测量算符 $\Omega_q$ 引入的不确定度主导。这一区别将测量划分为两类：$\kappa$ 很大时的\textbf{强测量}（strong measurement）和 $\kappa$ 很小时的\textbf{弱测量}（weak measurement）。
+
+我们还可以将这些高斯投影算符推广到连续变量情形。例如，对于位置测量，正确归一化的测量算符具有如下形式：
+\begin{equation}
+\Omega(\alpha) = \left(\frac{\kappa}{2\pi}\right)^{1/4} \int_{-\infty}^{\infty} \dd x\,\ee^{-\kappa(x-\alpha)^2/4}\ketbra{x}{x}.
+\end{equation}
+同样地，若将该算符作用于一个初始高度不确定的态（如动量本征态），塌缩态的位置方差为 $1/\kappa$（即不确定度为 $1/\sqrt{\kappa}$）。接下来，我们将利用这种弱位置测量的序列，来构造位置的连续量子测量。为此，先算两个测量算符的乘积：
+\begin{equation}
+\begin{aligned}
+\Omega(\alpha'; \kappa')\Omega(\alpha; \kappa) &= \left(\frac{\kappa\kappa'}{(2\pi)^2}\right)^{1/4} \int_{-\infty}^{\infty} \dd x' \int_{-\infty}^{\infty} \dd x\,\ee^{-\kappa'(x'-\alpha')^2/4}\ketbra{x'}{x'}\ee^{-\kappa(x-\alpha)^2/4}\ketbra{x}{x} \\
+&= \left(\frac{\kappa\kappa'}{(2\pi)^2}\right)^{1/4} \int_{-\infty}^{\infty} \dd x\,\ee^{-\kappa'(x-\alpha')^2/4}\ee^{-\kappa(x-\alpha)^2/4}\ketbra{x}{x} \\
+&= \left(\frac{\kappa\kappa'}{(2\pi)^2}\right)^{1/4} \exp\!\left[-\frac{\kappa\kappa'}{4(\kappa+\kappa')}(\alpha-\alpha')^2\right] \\
+&\quad \times \int_{-\infty}^{\infty} \dd x\,\exp\!\left[-\frac{\kappa+\kappa'}{4}\left(x - \frac{\alpha\kappa+\alpha'\kappa'}{\kappa+\kappa'}\right)^2\right]\ketbra{x}{x},
+\end{aligned}
+\end{equation}
+它对应于先后两次高斯位置测量：第一次强度为 $\kappa$、结果为 $\alpha$，第二次强度为 $\kappa'$、结果为 $\alpha'$。该算符乘积仍为高斯形式（尽管其范数不再像单个 $\Omega(\alpha)$ 那样归一化，当 $|\alpha - \alpha'|$ 很大时范数趋于零），将其作用于初始不确定态后，所得位置方差为 $1/(\kappa+\kappa')$。因此，只要两次测量之间没有其他变换或演化，连续两次高斯测量就等效于单次高斯测量，其强度为两次测量强度之和。
+
+注意第二次测量的信息是如何与第一次结合的：第一次测量后，对量子系统位置的最佳估计为 $\alpha$，不确定度为 $1/\sqrt{\kappa}$；第二次测量（结果为 $\alpha'$）后，新的最佳位置估计是旧估计与新测量结果的加权平均，
+\begin{equation}
+\expval{x} = \frac{\alpha\kappa + \alpha'\kappa'}{\kappa+\kappa'},
+\end{equation}
+权重由各自的不确定度决定，而新的估计不确定度则减小为 $1/\sqrt{\kappa+\kappa'}$。
+
+\section{第三序幕：量子测量的贝叶斯视角}
+
+引入作为广义测量的 POVM 后，我们现在将量子测量与经典贝叶斯推断（Bayesian inference）加以比较，从而将量子测量理解为不断精化量子信息的过程。这里我们仅在较为浅显的层面上讨论这一现代观点。
+
+\subsection{贝叶斯定则}
+
+贝叶斯定则（Bayes' rule）是贝叶斯统计学派的核心，其推导非常简单。从条件概率 $P(B|A)$（已知事件 $A$ 发生时事件 $B$ 发生的概率）的定义出发：
+\begin{equation}
+P(A \wedge B) =: P(B|A)P(A),
+\end{equation}
+我们可以写出
+\begin{equation}
+P(A|B) = \frac{P(A \wedge B)}{P(B)} = \frac{P(B|A)P(A)}{P(B)}.
+\end{equation}
+这就是贝叶斯定则。将 $B$ 替换为一组完备、两两互斥的可能测量结果 $\{D_\alpha\}$ 中的某一个结果 $D_\alpha$，即得
+\begin{equation}
+P(A|D_\alpha) = \frac{P(D_\alpha|A)P(A)}{P(D_\alpha)}. \qquad \text{（贝叶斯定则）}
+\end{equation}
+尽管该公式只是条件概率定义的直接推论，关键在于其中各项的物理与统计诠释。基本思想是：在得知结果 $D_\alpha$ 实际发生后，我们依据这一新知识更新对事件 $A$ 赋予的概率。各因子的含义如下：
+\begin{enumerate}
+\item \textbf{先验概率}（prior）：$P(A)$ 表示在得知测量结果之前，基于已有知识或假设赋予事件 $A$ 的概率，它不以 $D_\alpha$ 为条件。
+\item \textbf{测量结果的概率}：$P(D_\alpha|A)$ 表示在事件 $A$ 实际发生的条件下，出现特定测量结果 $D_\alpha$ 的概率，亦称为\textbf{似然函数}（likelihood function）。
+\item \textbf{重归一化因子}：$P(D_\alpha)$ 为测量结果 $D_\alpha$ 发生的边际概率，用于保证后验概率正确归一化。它可以通过对一组完备互斥的事件 $A_\beta$ 求加权和来计算：
+\begin{equation}
+P(D_\alpha) = \sum_\beta P(D_\alpha|A_\beta)P(A_\beta).
+\end{equation}
+\item \textbf{后验概率}（posterior）：$P(A|D_\alpha)$ 是在已知测量结果 $D_\alpha$ 发生后，对事件 $A$ 更新后的概率。
+\end{enumerate}
+因此，后验概率反映了结果事件 $D_\alpha$ 所揭示或带来的信息。
+
+\subsection{例子：“蒙提霍尔问题”}
+
+应用贝叶斯定则的一个经典例子是\textbf{蒙提霍尔问题}（Monty Hall problem）。这个例子虽然老生常谈，但用来类比量子测量再合适不过。规则如下：
+\begin{enumerate}
+\item 你作为电视节目《Let's Make a Deal》的参赛者面对三扇门，分别编号为 1、2、3。
+\item 其中一扇门后是一辆崭新的汽车，另外两扇门后是山羊。假设汽车和山羊随机放置，问题对门编号的任意置换对称。
+\item 你选定一扇门，不失一般性记为 1 号门，最终你将获得所选门后的奖品。
+\item 主持人知晓门后情况，并有意打开另外两扇门中藏有山羊的一扇；不失一般性记为 3 号门（若两扇门后都是山羊，主持人随机打开其中一扇）。
+\item 问题是：你应该换选 2 号门，还是坚持 1 号门？
+\end{enumerate}
+略微反直觉的答案是：换门会使你赢得汽车的概率翻倍。利用贝叶斯定则可以很容易算出这一结果：
+\begin{itemize}
+\item \textbf{先验}：定义事件 $C_\alpha$ 为汽车在 $\alpha$ 号门后。由于随机放置，
+\begin{equation}
+P(C_\alpha) = \frac{1}{3} \qquad (\forall \alpha \in \{1,2,3\}).
+\end{equation}
+\item \textbf{数据}：提供信息的数据事件记为 $D_3$，表示 3 号门后是山羊且主持人选择打开了 3 号门。若汽车在 1 号门后，2 号与 3 号门后都是山羊，主持人打开 3 号门的概率为 $50\%$：
+\begin{equation}
+P(D_3|C_1) = \frac{1}{2}.
+\end{equation}
+若汽车在 2 号门后，主持人只能打开 3 号门：$P(D_3|C_2) = 1$；若汽车在 3 号门后，主持人不会打开 3 号门：$P(D_3|C_3) = 0$。于是 $D_3$ 发生的边际概率为
+\begin{equation}
+P(D_3) = \sum_\alpha P(D_3|C_\alpha)P(C_\alpha) = \frac{1}{2}\cdot\frac{1}{3} + 1\cdot\frac{1}{3} + 0\cdot\frac{1}{3} = \frac{1}{2}.
+\end{equation}
+\item \textbf{后验}：已知主持人的选择后，汽车位于各门后的后验概率为
+\begin{equation}
+\begin{aligned}
+P(C_1|D_3) &= \frac{P(D_3|C_1)P(C_1)}{P(D_3)} = \frac{1}{3}, \\
+P(C_2|D_3) &= \frac{P(D_3|C_2)P(C_2)}{P(D_3)} = \frac{2}{3}, \\
+P(C_3|D_3) &= \frac{P(D_3|C_3)P(C_3)}{P(D_3)} = 0.
+\end{aligned}
+\end{equation}
+\end{itemize}
+显然换选 2 号门对你有利，因为汽车在 2 号门后的概率翻了一倍。注意，在计入主持人的行为后，汽车位置的概率分布发生了不连续的跳变：原本均匀的分布瞬间变为一个选项概率最大、另一个选项被彻底排除。这非常令人联想到量子测量后的波函数塌缩。
+
+\subsubsection{量子语言表述}
+
+事实上，我们可以很容易地用 POVM 表示的量子测量记号来重写同一问题——这里除了记号之外并无真正的量子效应，只是为了凸显量子测量与贝叶斯定则的相似之处。用态 $\ket{\alpha}$ 标记三种可能，投影算符为 $P_\alpha := \ketbra{\alpha}{\alpha}$。初始等概率经典混合态对应的密度算符正比于单位算符：
+\begin{equation}
+\rho = \frac{1}{3}(P_1 + P_2 + P_3).
+\end{equation}
+我们可以猜测用如下算符表示揭示 3 号门后为山羊的事件：
+\begin{equation}
+\Omega := \frac{1}{\sqrt{2}}P_1 + P_2.
+\end{equation}
+由此 $\Omega^\dagger \Omega = \frac{1}{2}P_1 + P_2$，配以另一可能结果对应的算符 $\Omega' = \frac{1}{\sqrt{2}}P_1 + P_3$ 即可构成完备的 POVM。可以验证，$\Omega$ 给出了正确的条件概率（令 $\rho = P_\alpha$）：
+\begin{equation}
+\begin{aligned}
+P(D_3|C_1) &= \Tr[\Omega P_1 \Omega^\dagger] = \Tr\!\left[\frac{P_1^2}{2}\right] = \frac{1}{2}, \\
+P(D_3|C_2) &= \Tr[\Omega P_2 \Omega^\dagger] = \Tr[P_2^2] = 1, \\
+P(D_3|C_3) &= \Tr[\Omega P_3 \Omega^\dagger] = 0.
+\end{aligned}
+\end{equation}
+这正是经典条件概率，也正是定义该算符的依据。于是条件密度算符 $\rho_c$ 由 POVM 变换给出：
+\begin{equation}
+\rho_c = \frac{\Omega \rho \Omega^\dagger}{\Tr[\Omega \rho \Omega^\dagger]} = \frac{\left(\frac{P_1}{\sqrt{2}}+P_2\right)\frac{1}{3}(P_1+P_2+P_3)\left(\frac{P_1}{\sqrt{2}}+P_2\right)}{\Tr\!\left[\left(\frac{P_1}{\sqrt{2}}+P_2\right)\frac{1}{3}(P_1+P_2+P_3)\left(\frac{P_1}{\sqrt{2}}+P_2\right)\right]} = \frac{\frac{P_1}{2}+P_2}{\Tr\!\left[\frac{P_1}{2}+P_2\right]} = \frac{1}{3}P_1 + \frac{2}{3}P_2.
+\end{equation}
+最后，在未来测量中发现汽车位于各门后的后验（条件）概率为
+\begin{equation}
+P_c(C_1) = \Tr[P_1 \rho_c P_1] = \frac{1}{3}, \qquad P_c(C_2) = \Tr[P_2 \rho_c P_2] = \frac{2}{3}, \qquad P_c(C_3) = \Tr[P_3 \rho_c P_3] = 0,
+\end{equation}
+与标准贝叶斯定则所得结果完全一致。
+
+\subsection{作为数据推断的量子测量}
+
+推广蒙提霍尔问题的例子，我们可以将 POVM 约化重写为“量子贝叶斯定则”。设 $\{D_\alpha\}$ 为构成一个 POVM 的克劳斯算符集合，则第 $\alpha$ 个测量结果将量子态 $\rho$ 变为条件态 $\rho_c$：
+\begin{equation}
+\rho_c = \frac{D_\alpha \rho D_\alpha^\dagger}{\Tr[D_\alpha \rho D_\alpha^\dagger]}.
+\end{equation}
+其中的各要素与经典贝叶斯定则高度对应：
+\begin{enumerate}
+\item \textbf{先验}：初始密度算符 $\rho$。
+\item \textbf{约化}：算符 $D_\alpha$ 与 $D_\alpha^\dagger$ 类似于经典情形中的条件概率 $P(D_\alpha|A)$，负责响应结果 $D_\alpha$ 的出现而更新概率。
+\item \textbf{重归一化因子}：除以 $\Tr[D_\alpha \rho D_\alpha^\dagger]$（即经典情形中的 $P(D_\alpha)$），保证条件密度算符正确归一化。
+\item \textbf{后验}：条件态 $\rho_c$ 反映了在得知第 $\alpha$ 个测量结果后我们对量子态的知识。
+\end{enumerate}
+
+一个显见但偏表面的区别在于：经典定则只更新单个事件 $A$ 的概率，而量子定则同时刻画了未来所有可能测量的结果。尽管相似，量子定则与经典定则并不能完全划等号：一方面量子定则更一般，能够处理相干叠加（量子概率）；另一方面，对系统某些方面的测量必然扰动其互补方面（量子反作用）。
+
+我们以若干要点总结如何将量子贝叶斯定则作为思考量子测量的框架（尽管略带哲学意味，但在现代单量子系统与多步连续测量实验中极为实用）：
+\begin{itemize}
+\item 量子态 $\rho$ 是特定观测者关于量子系统所掌握的信息。
+\item 量子测量精化了观测者关于系统的信息，从而改变密度算符。
+\item 这消除了“波函数塌缩”作为不连续物理过程所带来的困扰：波函数实际上存在于观测者的认知中，塌缩只是信息的更新。
+\item 当多个观测者对同一系统各自执行弱测量且可能不共享结果时，这一视角尤为清晰：每位观测者都得到各自的条件密度算符，其中既包含了自身的测量信息，也包含了对其他观测者未知测量结果求偏迹的效应。
+\item 这种视角的代价是量子态具有主观性，依赖于观测者。不过它仍保留了许多客观要素：测量数据和更新规则本身是客观的；随着观测者不断积累数据，各自的量子态终将收敛（数据终将淹没先验）；此外，零概率断言是唯一能被未来测量绝对证伪的判断，因此不同观测者在“哪些结果概率为零”上应当达成一致；而且还可以借助最大熵原理等方法客观地构造先验态。
+\item 在任何量子或经典测量中，知识应当增加（至少不应减少）。例如，在量子投影测量中，混合态总是变为纯态，不确定度降至量子力学允许的最小值；一般 POVM 也具有类似性质。
+\item 量子测量中获得的信息并非关于某种预先存在的实在（隐变量），而是在测量中，对未来测量结果的预测不确定度减小了。
+\end{itemize}
+
+\section{连续位置测量}
+
+为构造连续位置测量，我们排出一系列间隔为 $\Delta t$ 的弱位置测量，并在高斯测量算符中把测量强度标度为 $\kappa \to 8\kappa\Delta t$，得到
+\begin{equation}
+\Omega(\alpha; \Delta t) = \left(\frac{4\kappa\Delta t}{\pi}\right)^{1/4} \int_{-\infty}^{\infty} \dd x\,\ee^{-2\kappa\Delta t(x-\alpha)^2}\ketbra{x}{x}.
+\end{equation}
+这里的因子 $8$ 只是为了给测量强度提供方便的归一化；而对时间间隔 $\Delta t$ 的这种标度方式，则是保证在 $\Delta t \to 0$ 极限下得到合理结果所必需的。
+
+对于这组测量算符，获得特定测量结果 $\alpha$ 的概率为
+\begin{equation}
+\begin{aligned}
+P(\alpha) &= \Tr[\Omega(\alpha)\rho\Omega^\dagger(\alpha)] \\
+&= \sqrt{\frac{4\kappa\Delta t}{\pi}} \int_{-\infty}^{\infty} \dd x\,\ee^{-4\kappa\Delta t(x-\alpha)^2}\bra{x}\rho\ket{x}.
+\end{aligned}
+\end{equation}
+在 $\Delta t$ 很小的极限下，被积函数中的高斯因子远比量子态的位置概率密度 $\bra{x}\rho\ket{x}$ 宽。由于它在 $\bra{x}\rho\ket{x}$ 的尺度上变化缓慢，可将高斯因子提至积分号外，并将 $x$ 替换为 $\bra{x}\rho\ket{x}$ 峰值附近的 $\expval{x}$。积分随之平庸化，我们得到
+\begin{equation}
+P(\alpha) = \sqrt{\frac{4\kappa\Delta t}{\pi}}\,\ee^{-4\kappa\Delta t(\expval{x}-\alpha)^2},
+\end{equation}
+由此可见测量结果 $\alpha$ 是一个方差为 $1/(8\kappa\Delta t)$ 的高斯随机变量。再注意到 $\expval{\alpha} = \expval{x}$，我们可以用 Wiener 增量 $\Delta W$（同样是高斯随机变量）将 $\alpha$ 显式写成
+\begin{equation}
+\alpha = \expval{x} + \frac{\Delta W}{\sqrt{8\kappa}\Delta t},
+\end{equation}
+其均值和方差与上述概率密度完全一致。虽然 $\alpha$ 是测量算符的指标（即时长 $\Delta t$ 内的测量结果），但由于测量随时间不断重复，我们可以将其视为一个随机动力学变量。
+
+\subsection{态塌缩与随机薛定谔方程}
+
+随着测量结果流 $\alpha(t)$ 不断到来，量子态必须根据新的测量信息相应更新。时长 $\Delta t$ 内测得结果 $\alpha$ 时，态按如下规则变换：
+\begin{equation}
+\ket{\psi(t+\Delta t)} = \frac{\Omega(\alpha)\ket{\psi(t)}}{\sqrt{\bra{\psi(t)}\Omega^\dagger(\alpha)\Omega(\alpha)\ket{\psi(t)}}}.
+\end{equation}
+为简化计算，先忽略归一化因子，记未归一化态矢量为 $\ket{\tilde{\psi}(t+\Delta t)} = \Omega(\alpha)\ket{\psi(t)}$：
+\begin{equation}
+\ket{\tilde{\psi}(t+\Delta t)} = \left(\frac{4\kappa\Delta t}{\pi}\right)^{1/4}\ee^{-2\kappa\Delta t(x-\alpha)^2}\ket{\psi(t)},
+\end{equation}
+其中指数上的 $x$ 为位置算符。略去常数归一化因子并代入 $\alpha$ 的表达式，得
+\begin{equation}
+\begin{aligned}
+\ket{\tilde{\psi}(t+\Delta t)} &= \exp\!\left[-2\kappa\Delta t\left(x - \expval{x} - \frac{\Delta W}{\sqrt{8\kappa}\Delta t}\right)^2\right]\ket{\psi(t)} \\
+&\propto \exp\!\left[-2\kappa\Delta t\, x^2 + x\left(4\kappa\expval{x}\Delta t + \sqrt{2\kappa}\,\Delta W\right)\right]\ket{\psi(t)},
+\end{aligned}
+\end{equation}
+其中略去了指数上不含位置算符的项。在无穷小极限下，按 Itô 微积分规则展开指数至 $\dd t$ 的一阶项和 $\dd W$ 的二阶项（并令 $(\dd W)^2 = \dd t$），得到
+\begin{equation}
+\begin{aligned}
+\ket{\tilde{\psi}(t+\dd t)} &= \left[1 - 2\kappa x^2\,\dd t + x\left(4\kappa\expval{x}\dd t + \sqrt{2\kappa}\,\dd W\right) + \kappa x^2 (\dd W)^2\right]\ket{\psi(t)} \\
+&= \left[1 - \left(\kappa x^2 - 4\kappa x\expval{x}\right)\dd t + \sqrt{2\kappa}\,x\,\dd W\right]\ket{\psi(t)}.
+\end{aligned}
+\end{equation}
+对新态矢量重新归一化并展开到 $\dd t$ 的一阶项（以及 $\dd W$ 的二阶项）：
+\begin{equation}
+\begin{aligned}
+\ket{\psi(t+\dd t)} &= \frac{\ket{\tilde{\psi}(t+\dd t)}}{\sqrt{\langle \tilde{\psi}(t+\dd t)|\tilde{\psi}(t+\dd t) \rangle}} \\
+&= \left[1 - \kappa(x - \expval{x})^2\dd t + \sqrt{2\kappa}(x - \expval{x})\dd W\right]\ket{\psi(t)},
+\end{aligned}
+\end{equation}
+由此我们得到连续位置测量的\textbf{随机薛定谔方程}（SSE）：
+\begin{equation}
+\dd\ket{\psi} = -\kappa(x - \expval{x})^2\ket{\psi}\dd t + \sqrt{2\kappa}(x - \expval{x})\ket{\psi}\dd W.
+\end{equation}
+伴随该随机薛定谔方程的测量记录在无穷小极限下成为
+\begin{equation}
+\dd y = \expval{x}\dd t + \frac{\dd W}{\sqrt{8\kappa}},
+\end{equation}
+其中 $\dd y := \alpha\,\dd t$；或者直接用 $\alpha$ 写为 $\alpha(t) = \expval{x} + \xi(t)/\sqrt{8\kappa}$，其中 $\xi(t) \equiv \dd W(t)/\dd t$。用 $\alpha$ 表示时，方差在无穷小极限下发散是合理的，因为在时间 $\dd t$ 内获得的信息量为零。为了获取位置信息，观测者必须在有限时间间隔内对 $\dd y(t)$ 取平均：
+\begin{equation}
+\frac{y(t)}{t} = \frac{1}{t}\int_0^t \dd t'\,\expval{x} + \frac{W(t)}{\sqrt{8\kappa}\,t}.
+\end{equation}
+第二项是测量不确定度，通常按 $1/\sqrt{t}$ 趋于零；第一项则携带位置信息。若 $\expval{x}$ 不随时间变化，这一项就等于 $\expval{x}$；但一般情况下，计算该积分必须先知道态的时间演化，也就需要求解随机薛定谔方程。
+
+\subsubsection{高斯噪声的普适性}
+
+在构造上述随机薛定谔方程时，我们显式假设了高斯塌缩算符 $\Omega(\alpha)$，从而导致方程中出现高斯噪声 $\dd W$。一个自然的问题是：如果假设其他形式的 $\Omega(\alpha)$，是否会得到不同的噪声过程？答案是：无穷小极限是一种理想化，实际测量记录应考虑有限时间增量 $\Delta y(t) := \int_t^{t+\Delta t} \dd y(t')$。这样的增量是任意多个无穷小噪声增量的总和，因此根据中心极限定理，只要噪声增量的概率分布具有“合理”形式（即塌缩算符的方差存在且有限，且无穷小增量的方差正比于 $\dd t$），其统计行为就与高斯噪声及高斯塌缩算符完全等价。
+
+\subsection{随机主方程}
+
+与光电探测情形类似，我们可以利用随机薛定谔方程展开到二阶，
+\begin{equation}
+\dd\rho = \left(\dd\ket{\psi}\right)\bra{\psi} + \ket{\psi}\left(\dd\bra{\psi}\right) + \left(\dd\ket{\psi}\right)\left(\dd\bra{\psi}\right),
+\end{equation}
+导出连续位置测量的\textbf{随机主方程}（SME）：
+\begin{equation}
+\begin{aligned}
+\dd\rho &= -\kappa[x, [x, \rho]]\,\dd t + \sqrt{2\kappa}\,(x\rho + \rho x - 2\expval{x}\rho)\,\dd W \\
+&= 2\kappa\mathcal{D}[x]\rho\,\dd t + \sqrt{2\kappa}\,\mathcal{H}[x]\rho\,\dd W.
+\end{aligned}
+\end{equation}
+由于 $\dd W$ 由测量记录定义，我们可以消去 $\dd W$，直接用测量结果 $\dd y$ 写出随机主方程：
+\begin{equation}
+\begin{aligned}
+\dd\rho &= -\kappa[x, [x, \rho]]\,\dd t + 4\kappa\,(x\rho + \rho x - 2\expval{x}\rho)(\dd y - \expval{x}\dd t) \\
+&= 2\kappa\mathcal{D}[x]\rho\,\dd t + 4\kappa\mathcal{H}[x]\rho\,(\dd y - \expval{x}\dd t).
+\end{aligned}
+\end{equation}
+以上尚未计入与测量过程并行进行的哈密顿演化。若系统具有哈密顿量 $H$，则随机主方程为
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H, \rho]\,\dd t - \kappa[x, [x, \rho]]\,\dd t + \sqrt{2\kappa}\,(x\rho + \rho x - 2\expval{x}\rho)\,\dd W.
+\end{equation}
+
+\subsection{非理想探测与多观测者}
+
+把上述随机主方程改写为
+\begin{equation}
+\dd\rho = -\kappa[x, [x, \rho]]\,\dd t + \sqrt{2\kappa_1}\,\mathcal{H}[x]\rho\,\dd W_1 + \sqrt{2\kappa_2}\,\mathcal{H}[x]\rho\,\dd W_2,
+\end{equation}
+其中 $\kappa_1 + \kappa_2 = \kappa$，$\dd W_1$ 和 $\dd W_2$ 为独立的 Wiener 过程（满足 $\sqrt{\kappa}\,\dd W = \sqrt{\kappa_1}\,\dd W_1 + \sqrt{\kappa_2}\,\dd W_2$）。我们可以将 $\dd W_1$ 与 $\dd W_2$ 分别对应于不同的观测者，或对应于单个观测者探测到与未探测到的信息。取 $\kappa_1 = \eta\kappa$（$\eta \in [0,1]$），对 $\dd W_2$ 的所有实现取系综平均（并将 $\dd W_1$ 重新记为 $\dd W$），即得非理想探测下的随机主方程：
+\begin{equation}
+\dd\rho = -\kappa[x, [x, \rho]]\,\dd t + \sqrt{2\eta\kappa}\,\mathcal{H}[x]\rho\,\dd W,
+\end{equation}
+其中 $\eta$ 为观测者实际获得信息的比例（探测效率）。相应的测量记录变为
+\begin{equation}
+\dd y = \expval{x}\dd t + \frac{\dd W}{\sqrt{8\eta\kappa}}.
+\end{equation}
+在完全无探测极限 $\eta = 0$ 下，得到位置测量的无条件主方程：
+\begin{equation}
+\dd\rho = -\kappa[x, [x, \rho]]\,\dd t,
+\end{equation}
+此时仅剩下测量引起的扰动项，下文将看到它对应于动量扩散。
+
+类似地，若两位观测者各自执行位置测量但不共享信息，则对每位观测者而言，对另一位的噪声过程求平均，各自满足的随机主方程为
+\begin{equation}
+\begin{aligned}
+\dd\rho_1 &= -(\kappa_1 + \kappa_2)[x, [x, \rho_1]]\,\dd t + \sqrt{2\kappa_1}\,\mathcal{H}[x]\rho_1\,\dd W'_1, \\
+\dd\rho_2 &= -(\kappa_1 + \kappa_2)[x, [x, \rho_2]]\,\dd t + \sqrt{2\kappa_2}\,\mathcal{H}[x]\rho_2\,\dd W'_2,
+\end{aligned}
+\end{equation}
+各自的测量记录为 $\dd y_j = \expval{x}_j\dd t + \dd W'_j/\sqrt{8\kappa_j}$ ($j=1,2$)。由于各观测者的期望值分别相对于 $\rho_1, \rho_2$ 计算，个体噪声 $\dd W'_{1,2}$ 与全知观测者的噪声 $\dd W_{1,2}$ 之间的关系为
+\begin{equation}
+\dd W'_1 = \sqrt{8\kappa_1}\left(\expval{x} - \expval{x}_1\right)\dd t + \dd W_1, \qquad
+\dd W'_2 = \sqrt{8\kappa_2}\left(\expval{x} - \expval{x}_2\right)\dd t + \dd W_2.
+\end{equation}
+
+\subsection{物理解释}
+
+为了更清楚地理解随机主方程中各测量项的物理效应，我们考察一阶与二阶矩的演化。任意算符 $A$ 的期望值满足运动方程
+\begin{equation}
+\dd\expval{A} = -\frac{\ii}{\hbar}\expval{[A, H]}\dd t - \kappa\expval{[x, [x, A]]}\dd t + \sqrt{2\eta\kappa}\left(\expval{[x, A]_+} - 2\expval{A}\expval{x}\right)\dd W.
+\end{equation}
+为简单起见，假设系统按谐振子哈密顿量演化：
+\begin{equation}
+H = \frac{p^2}{2m} + \frac{1}{2}m\omega_0^2 x^2.
+\end{equation}
+在假设系统处于高斯态的前提下，均值、方差 $V_\alpha := \expval{\alpha^2} - \expval{\alpha}^2$ 以及对称化协方差 $C_{xp} := \frac{1}{2}\expval{[x, p]_+} - \expval{x}\expval{p}$ 满足封闭的演化方程组：
+\begin{equation}
+\begin{aligned}
+\dd\expval{x} &= \frac{1}{m}\expval{p}\dd t + \sqrt{8\eta\kappa}\,V_x\,\dd W, \\
+\dd\expval{p} &= -m\omega_0^2\expval{x}\dd t + \sqrt{8\eta\kappa}\,C_{xp}\,\dd W, \\
+\partial_t V_x &= \frac{2}{m}C_{xp} - 8\eta\kappa V_x^2, \\
+\partial_t V_p &= -2m\omega_0^2 C_{xp} + 2\hbar^2\kappa - 8\eta\kappa C_{xp}^2, \\
+\partial_t C_{xp} &= \frac{1}{m}V_p - m\omega_0^2 V_x - 8\eta\kappa V_x C_{xp}.
+\end{aligned}
+\end{equation}
+推导中利用了高斯态的高阶矩分解关系：
+\begin{equation}
+\begin{aligned}
+\expval{x^3} &= 3\expval{x}V_x + \expval{x}^3, \\
+\frac{1}{2}\expval{[x, p^2]_+} &= 2\expval{p}C_{xp} + \expval{x}\left(V_p + \expval{p}^2\right), \\
+\frac{1}{4}\expval{[x, [x, p]_+]_+} &= 2\expval{x}C_{xp} + \expval{p}\left(V_x + \expval{x}^2\right).
+\end{aligned}
+\end{equation}
+由于谐振子哈密顿量和高斯位置测量均保持高斯态形式（即便初态不是高斯态，位置测量最终也会将系统驱动至高斯态），这一假设并无实质性限制。
+
+通过观察上述方程组中各项的系数，我们可以清晰地识别其物理来源：
+\begin{itemize}
+\item 每个方程的第一项来自谐振子的自然哈密顿演化。
+\item 源于 Lindblad 项 $\mathcal{D}[x]\rho$ 的项正比于 $\kappa\,\dd t$ 而不含 $\eta$；事实上，该项唯一的体现是 $V_p$ 方程中的 $2\hbar^2\kappa$。这表明强度为 $\kappa$ 的位置测量会以速率 $2\hbar^2\kappa$ 导致\textbf{动量扩散}（加热）——当位置不确定度因测量而收缩时，正是这种量子反作用维持着海森堡不确定性原理。
+\item 源于 $\mathcal{H}[x]\rho$ 的项正比于 $\sqrt{\eta\kappa}$ 或 $\eta\kappa$。$\expval{x}$ 与 $\expval{p}$ 方程中的 $\dd W$ 项体现了位置测量的随机性：$\expval{x}$ 中的随机项正比于 $V_x$（方差越大，塌缩范围越宽）；$\expval{p}$ 中的随机项正比于 $C_{xp}$（仅当 $x$ 与 $p$ 存在关联时，位置测量才会诱导动量塌缩）。
+\item 正比于 $\eta\kappa$ 的非随机项（如 $V_x$ 方程中的 $-8\eta\kappa V_x^2$）源于 Itô 微积分中的二阶项 $(\dd\expval{x})^2$。它对 $V_x$ 起到阻尼作用，代表通过测量过程获得的位置确定性。
+\end{itemize}
+
+以自由粒子（$H = p^2/2m$）为例：在无测量情形（$\kappa = 0$）下，波包方差 $V_x$ 随时间弹道式展宽；而在连续位置测量情形（$\kappa > 0$）下，波包方差因测量而收缩，直至色散展宽与测量局域化达到平衡，同时波包质心因测量的随机性而做随机运动。
+
+\subsection{线性随机演化方程}
+
+回顾 19.1.2 节，无穷小变换 $\rho \to \Omega(\dd W)\rho\Omega^\dagger(\dd W)$（其中 $\Omega(\dd W) = 1 - \frac{\ii H}{\hbar}\dd t - \frac{1}{2}c^\dagger c\,\dd t + c\,\dd W$）给出未归一化的\textbf{线性随机主方程}：
+\begin{equation}
+\dd\tilde{\rho} = -\frac{\ii}{\hbar}[H, \tilde{\rho}]\,\dd t + \mathcal{D}[c]\tilde{\rho}\,\dd t + \left(c\tilde{\rho} + \tilde{\rho}c^\dagger\right)\dd W,
+\end{equation}
+以及等价的\textbf{线性随机薛定谔方程}：
+\begin{equation}
+\dd\ket{\tilde{\psi}} = -\frac{\ii H}{\hbar}\ket{\tilde{\psi}}\dd t - \frac{1}{2}c^\dagger c\ket{\tilde{\psi}}\dd t + c\ket{\tilde{\psi}}\dd W.
+\end{equation}
+尽管线性方程不保持态的范数，但正因为它们是线性的，往往更便于求得解析解。
+
+\subsubsection{线性解的范数与诠释}
+
+若初态已归一化，则在无穷小时间间隔内，未归一化态的迹为
+\begin{equation}
+\Tr[\tilde{\rho}(t+\dd t)] = \Tr[\Omega(\dd W)\rho(t)\Omega^\dagger(\dd W)],
+\end{equation}
+它恰好等于由 $\dd W$ 标记的测量结果发生的概率。由于后续各时间间隔的归一化因子直接相乘，末态 $\tilde{\rho}(t)$ 的迹（范数）便给出了特定实现 $\dd W(t)$ 实际发生的概率。
+
+注意，对同一噪声实现 $\dd W(t)$，线性方程与归一化方程给出的演化并不等价：线性方程相当于把测量记录中的期望值部分去掉了（即取 $\dd r(t) = \dd W$）。不过，只要在最后将线性方程的末态重新归一化，它仍对应一条真实可能的测量轨迹，且该轨迹出现的实际概率正好等于末态范数。对位置测量而言，令 $c = \sqrt{2\kappa}\,x$，线性随机薛定谔方程和线性随机主方程分别为
+\begin{equation}
+\dd\ket{\tilde{\psi}} = -\kappa x^2\ket{\tilde{\psi}}\dd t + \sqrt{2\kappa}\,x\ket{\tilde{\psi}}\dd W,
+\end{equation}
+\begin{equation}
+\dd\tilde{\rho} = -\kappa[x, [x, \tilde{\rho}]]\,\dd t + \sqrt{2\kappa}\,(x\tilde{\rho} + \tilde{\rho}x)\,\dd W.
+\end{equation}
+
+\subsubsection{测量动力学的显式解}
+
+在线性形式下，若 $c$ 与 $H$ 对易且均不显含时间，利用 $\ee^{a\,\dd t + b\,\dd W} = 1 + (a + b^2/2)\dd t + b\,\dd W$，可将无穷小演化算符连乘得到解析解：
+\begin{equation}
+\ket{\tilde{\psi}(t)} = \exp\!\left[-\frac{\ii H t}{\hbar} - \frac{1}{2}\left(c^\dagger c + c^2\right)t + c W(t)\right]\ket{\psi(0)}.
+\end{equation}
+由于 $W(t)$ 是均值为零、方差为 $t$ 的高斯随机变量，计算末态时无需知道 $\dd W(t)$ 的全部历史。
+
+考虑对厄米可观测量 $Q$ 的量子非破坏（nondemolition）测量（即 $[Q, H] = 0$），取 $c = \sqrt{2\kappa}\,Q$，测量记录为 $\dd y = \expval{Q}\dd t + \dd W/\sqrt{8\kappa}$。将初态按 $Q$ 的本征态展开为 $\ket{\psi(0)} = \sum_q c_q \ket{q}$（其中 $H\ket{q} = E_q\ket{q}$），则末态为
+\begin{equation}
+\ket{\tilde{\psi}(t)} = \sum_q c_q \exp\!\left[-\frac{\ii E_q t}{\hbar} - 2\kappa q^2 t + \sqrt{2\kappa}\,q W(t)\right]\ket{q}.
+\end{equation}
+引入重新标度的 Wiener 过程 $Y(t) := W(t)/(\sqrt{8\kappa}\,t)$（它对应于时间平均后的测量记录 $Y(t) = \frac{1}{t}\int_0^t \dd y(t')$），则 $Y(t)$ 实际实现的概率密度等于模拟中选取 $W(t)$ 的高斯概率密度乘以末态范数 $\langle \tilde{\psi}(t)|\tilde{\psi}(t) \rangle$：
+\begin{equation}
+\begin{aligned}
+P(Y, t) &= \frac{1}{\sqrt{2\pi t}}\,\ee^{-W^2/(2t)}\frac{\dd W}{\dd Y}\langle \tilde{\psi}(t)|\tilde{\psi}(t) \rangle \\
+&= \sqrt{\frac{4\kappa t}{\pi}}\sum_q |c_q|^2 \ee^{-4\kappa t(Y - q)^2}.
+\end{aligned}
+\end{equation}
+可见，$Y(t)$ 的概率分布是以各本征值 $q$ 为中心、宽度为 $1/\sqrt{8\kappa t}$、按玻恩概率 $|c_q|^2$ 加权的高斯分布之和。可见，只要测量与哈密顿演化互不干扰，时间平均测量记录就会以 $1/\sqrt{t}$ 的速率几乎必然收敛到离散可观测量的某个本征值。
+
+\section{成像共振荧光作为位置测量}
+
+现在我们以单个原子作为量子粒子的具体实例，考察位置测量的物理实现。第一个例子是平面波激发下的普通共振荧光光电探测。然而，为了获取位置信息，仅仅探测光子是不够的，还必须像使用相机或显微镜定位微小物那样对散射光进行\textbf{成像}。
+
+\subsection{质心动力学}
+
+自发辐射的随机主方程照常写为
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H, \rho]\,\dd t - \frac{\Gamma}{2}\mathcal{H}[\sigma^\dagger \sigma]\rho\,\dd t + \mathcal{J}[\sigma]\rho\,\dd N,
+\end{equation}
+其中超算符 $\mathcal{J}[c]\rho := c\rho c^\dagger / \expval{c^\dagger c} - \rho$，Poisson 过程满足 $\langle\!\langle \dd N \rangle\!\rangle = \Gamma\expval{\sigma^\dagger \sigma}\dd t$。
+
+为了计入共振荧光对原子质心运动的力学效应，我们先考虑角度分辨的光电探测，将 Poisson 过程 $\dd N$ 分解为对应各发射方向 $(\theta, \phi)$ 的无穷小 Poisson 过程 $\dd N(\theta,\phi)/\dd\Omega$。当光子沿波矢 $\vb{k}$ 方向被探测到时，原子获得反冲动量 $-\hbar\vb{k}$，这等价于在每次探测事件中将降算符替换为 $\sigma \to \sigma\ee^{-\ii\vb{k}\cdot\vb{r}}$。对所有立体角积分，得
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H, \rho]\,\dd t - \frac{\Gamma}{2}\mathcal{H}[\sigma^\dagger \sigma]\rho\,\dd t + \int \dd\Omega\,\mathcal{J}\!\left[\sigma\ee^{-\ii\vb{k}\cdot\vb{r}}\right]\rho\,\frac{\dd N(\theta,\phi)}{\dd\Omega},
+\end{equation}
+其中 Poisson 过程满足 $\langle\!\langle \dd N(\theta,\phi)/\dd\Omega \rangle\!\rangle = \Gamma\expval{\sigma^\dagger \sigma}f_{\vu{\varepsilon}}(\theta,\phi)\,\dd t$，$f_{\vu{\varepsilon}}(\theta,\phi)$ 为单位偶极矢量 $\vu{\varepsilon}$ 的偶极辐射方向图。这也可以在 Weisskopf–Wigner 处理中直接通过将真空模耦合替换为 $g_{\vb{k}} \to g_{\vb{k}}\ee^{\ii\vb{k}\cdot\vb{r}}$ 得到。记住：测量项只包含光子发射时的动量反冲，吸收光子带来的反冲已经算在哈密顿演化里了。将角度积分合并后，可简写为
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H, \rho]\,\dd t - \frac{\Gamma}{2}\mathcal{H}[\sigma^\dagger \sigma]\rho\,\dd t + \mathcal{J}\!\left[\sigma\ee^{-\ii\vb{k}\cdot\vb{r}}\right]\rho\,\dd N,
+\end{equation}
+其中 $\langle\!\langle \dd N \rangle\!\rangle = \Gamma\expval{\sigma^\dagger \sigma}\dd t$，而发射角 $(\theta, \phi)$ 是概率密度为 $f(\theta,\phi)\sin\theta$ 的随机变量。
+
+\subsection{成像}
+
+上述主方程描述的是角度分辨探测器，它显式追踪了自发辐射导致的原子动量反冲。相反，成像探测器放弃了对发射光子波矢 $\vb{k}$ 方向的分辨，从而换取关于原子位置的信息：成像系统将来自多个方向的光场叠加并探测其干涉图样。
+
+限定原子沿 $z$ 轴作一维运动（$x = y = 0$），则只需波矢的 $z$ 分量 $k\cos\theta$，测量算符族为 $\sigma(\theta,\phi) = \sqrt{f(\theta,\phi)}\,\sigma\ee^{-\ii kz\cos\theta}$。设想用光阑只放行有限立体角内的辐射光，其光强透过率为 $T(\theta,\phi)$（忽略光阑引入的相移）。成像探测的塌缩算符正比于光阑函数角分布的傅里叶变换：
+\begin{equation}
+\tilde{\sigma}_{\alpha\beta} = \frac{\sigma}{\sqrt{4\pi}} \int_0^{2\pi} \dd\phi \int_{-1}^{1} \dd(\cos\theta)\,\sqrt{T(\theta,\phi)f(\theta,\phi)}\,\ee^{-\ii kz\cos\theta}\ee^{\ii\alpha\pi\cos\theta}\ee^{\ii\beta\phi}.
+\end{equation}
+由于方位角 $\phi$ 部分不含位置 $z$，对无关指标 $\beta$ 求偏迹后，测量算符约化为
+\begin{equation}
+\tilde{\sigma}_\alpha = \sqrt{\eta_\Omega}\,A(z - \alpha\lambda/2)\,\sigma,
+\end{equation}
+其中有效光阑函数和角光阑探测效率分别定义为
+\begin{equation}
+\tilde{T}(\theta) := \int_0^{2\pi} \dd\phi\,T(\theta,\phi)f(\theta,\phi), \qquad
+\eta_\Omega := \int_{-1}^{1} \dd(\cos\theta)\,\tilde{T}(\theta),
+\end{equation}
+而作用于位置自由度的测量算符为
+\begin{equation}
+A(z) = \frac{1}{\sqrt{2\eta_\Omega}} \int_{-1}^{1} \dd(\cos\theta)\,\sqrt{\tilde{T}(\theta)}\,\ee^{-\ii kz\cos\theta}.
+\end{equation}
+满足 $\sum_\alpha \tilde{\sigma}_\alpha^\dagger \tilde{\sigma}_\alpha = \eta_\Omega \sigma^\dagger \sigma$，因此算符 $\{A(z - \alpha\lambda/2)\}$ 构成一个 POVM。
+
+把被光阑挡住、未探测到的光子记为分布 $\tilde{R}(\theta) := \int_0^{2\pi} \dd\phi\,[1 - T(\theta,\phi)]f(\theta,\phi)$。对未探测光子取系综平均，再把通过光阑的探测项改写为位置敏感算符 $\tilde{\sigma}_\alpha$ 的求和，便得到成像探测的随机主方程：
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H, \rho]\,\dd t + \Gamma\int_{-1}^{1} \dd(\cos\theta)\,\tilde{R}(\theta)\mathcal{D}\!\left[\sigma\ee^{-\ii kz\cos\theta}\right]\rho\,\dd t - \eta_\Omega\frac{\Gamma}{2}\mathcal{H}[\sigma^\dagger \sigma]\rho\,\dd t + \mathcal{J}[\tilde{\sigma}_\alpha]\rho\,\dd N_\Omega,
+\end{equation}
+其中合并后的 Poisson 过程满足 $\langle\!\langle \dd N_\Omega \rangle\!\rangle = \eta_\Omega\Gamma\expval{\sigma^\dagger \sigma}\dd t$，整数结果 $\alpha$ 的概率分布为
+\begin{equation}
+P(\alpha) = \int \dd z\,\bra{e, z}\rho\ket{e, z}\,|A(z - \alpha\lambda/2)|^2.
+\end{equation}
+注意，位置测量结果并不是连续的，而是以 $\lambda/2$ 为间隔离散分布。原因在于傅里叶变换只取在有界区间 $\cos\theta \in [-1, 1]$ 上——这正是采样定理的直接推论。
+
+\subsubsection{例子：$4\pi$ 全立体角探测与小高斯光阑}
+
+对于沿 $z$ 轴取向的辐射原子偶极子，$f_{\vu{z}}(\theta,\phi) = \frac{3}{8\pi}\sin^2\theta$。在 $4\pi$ 全立体角探测（$T=1$）下，$\tilde{T}(\theta) = \frac{3}{4}\sin^2\theta$，给出位置塌缩算符
+\begin{equation}
+A(z) = \sqrt{\frac{3\pi^2}{8}}\,\frac{J_1(kz)}{kz},
+\end{equation}
+其中 $J_1(x)$ 为一阶 Bessel 函数，其尾部按 $z^{-3/2}$ 衰减。
+
+在实际实验中，光阑通常只张开很小的立体角。将光阑置于垂直于 $z$ 轴的方向（$\theta = \pi/2, \phi = 0$），并假设高斯型光强透过率：
+\begin{equation}
+T(\theta,\phi) = \exp\!\left[-\frac{2(\theta - \pi/2)^2}{(\delta\theta)^2}\right]\exp\!\left[-\frac{2\phi^2}{(\delta\phi)^2}\right].
+\end{equation}
+在小角度近似（$\delta\theta, \delta\phi \ll 1$）下，方位角积分给出 $\eta_\phi \approx 3\delta\phi/(8\sqrt{2\pi})$，总透过率为 $\eta_\Omega \approx \eta_\phi\sqrt{\pi/2}\,\delta\theta$，从而位置塌缩算符同样为高斯形式：
+\begin{equation}
+A(z) = \sqrt{\sqrt{\frac{\pi}{2}}\,\delta\theta}\,\exp\!\left[-\left(\frac{k\,\delta\theta}{2}\right)^2 z^2\right].
+\end{equation}
+
+\subsection{原子内部态的绝热消去}
+
+原子的内部动力学以自然线宽 $\Gamma \sim 10^7\ \mathrm{s}^{-1}$ 快速阻尼，而外部质心运动（例如激光偶极阱中的振荡）通常慢得多（kHz 量级或更小）。利用这种时间尺度分离，我们可以采用绝热近似消去内部态。
+
+在共振平面波驱动场 $\tilde{H}_{\mathrm{AF}} = \frac{\hbar\Omega}{2}\left(\sigma\ee^{-\ii k_{\mathrm{D}}z\cos\theta_{\mathrm{D}}} + \sigma^\dagger\ee^{\ii k_{\mathrm{D}}z\cos\theta_{\mathrm{D}}}\right)$ 作用下，光学 Bloch 方程的内部稳态解为
+\begin{equation}
+\expval{\sigma^\dagger \sigma}_{t\to\infty} = \frac{\Omega^2/\Gamma^2}{1 + 2\Omega^2/\Gamma^2}, \qquad
+\expval{\sigma}_{t\to\infty} = \frac{-\ii\Omega\ee^{\ii k_{\mathrm{D}}z\cos\theta_{\mathrm{D}}}/\Gamma}{1 + 2\Omega^2/\Gamma^2}.
+\end{equation}
+在弱激发区（$\Omega \ll \Gamma$），有 $\expval{\sigma^\dagger \sigma} \approx \expval{\sigma^\dagger}\expval{\sigma} \approx \Omega^2/\Gamma^2$。定义平均自发散射率 $\gamma := \Gamma\expval{\sigma^\dagger \sigma}$，并对内部自由度求偏迹得到外部密度算符 $\rho_{\mathrm{ext}} := \bra{e}\rho\ket{e} + \bra{g}\rho\ket{g}$，即得质心运动的主方程：
+\begin{equation}
+\begin{aligned}
+\dd\rho_{\mathrm{ext}} &= -\frac{\ii}{\hbar}[H_{\mathrm{CM}}, \rho_{\mathrm{ext}}]\,\dd t + \gamma\int_{-1}^{1} \dd(\cos\theta)\,\tilde{R}(\theta)\mathcal{D}\!\left[\ee^{\ii k_{\mathrm{D}}z\cos\theta_{\mathrm{D}}}\ee^{-\ii kz\cos\theta}\right]\rho_{\mathrm{ext}}\,\dd t \\
+&\quad + \mathcal{J}\!\left[A(z - \alpha\lambda/2)\ee^{\ii k_{\mathrm{D}}z\cos\theta_{\mathrm{D}}}\right]\rho_{\mathrm{ext}}\,\dd N_\Omega,
+\end{aligned}
+\end{equation}
+其中 $\langle\!\langle \dd N_\Omega \rangle\!\rangle = \eta_\Omega\gamma\,\dd t$，$H_{\mathrm{CM}}$ 为原子质心哈密顿量。若驱动激光垂直于 $z$ 轴入射（$\theta_{\mathrm{D}} = \pi/2$），则吸收带来的 $z$ 方向动量反冲消失。
+
+\subsection{白噪声极限：高斯光阑}
+
+对于小高斯光阑，单次光子探测将完全离域的原子局域到宽度量级为
+\begin{equation}
+\delta\alpha = \frac{1}{k\,\delta\theta} = \frac{\lambda}{2\pi\,\delta\theta}
+\end{equation}
+的区域内。由于 $\delta\alpha \gg \Delta\alpha = \lambda/2$，测量结果的离散性无法分辨，因此可取空间连续极限，将连续位置指标 $\alpha$ 对应的塌缩算符写为
+\begin{equation}
+A(z - \alpha) = \int \dd z\,\ketbra{z}{z}\,\sqrt{\frac{1}{\sqrt{2\pi}\,\delta\alpha}}\exp\!\left[-\frac{(z-\alpha)^2}{4(\delta\alpha)^2}\right].
+\end{equation}
+将其与 19.4 节连续位置测量的塌缩算符对比，令 $4\kappa\Delta t = 1/[2(\delta\alpha)^2]$ 且 $\Delta t = 1/(\eta_\Omega\gamma)$，即得测量强度：
+\begin{equation}
+\kappa = \frac{\eta_\Omega\gamma}{8(\delta\alpha)^2} = \frac{\pi^2\eta_\Omega\gamma(\delta\theta)^2}{2\lambda^2}.
+\end{equation}
+在时间粗粒化意义下取 $\Delta t \to 0$（保持 $\kappa$ 不变），主方程化为“量子态扩散”形式：
+\begin{equation}
+\dd\rho_{\mathrm{ext}} = -\frac{\ii}{\hbar}[H_{\mathrm{CM}}, \rho_{\mathrm{ext}}]\,\dd t + \gamma\int_{-1}^{1} \dd(\cos\theta)\,\tilde{R}(\theta)\mathcal{D}\!\left[\ee^{-\ii kz\cos\theta}\right]\rho_{\mathrm{ext}}\,\dd t + 2\kappa\mathcal{D}[z]\rho_{\mathrm{ext}}\,\dd t + \sqrt{2\kappa}\,\mathcal{H}[z]\rho_{\mathrm{ext}}\,\dd W.
+\end{equation}
+
+进一步分析动量扩散率：由 $2\kappa\mathcal{D}[z]\rho_{\mathrm{ext}}\,\dd t$ 引起的动量扩散率为 $D_\kappa = 2\hbar^2\kappa = \frac{1}{4}\eta_\Omega\gamma\hbar^2 k^2(\delta\theta)^2$，这恰好等于仅由被探测光子引起的动量扩散率 $D_\Omega$。而所有自发辐射光子引起的总动量扩散率为
+\begin{equation}
+D_{\mathrm{SE}} = \gamma\hbar^2 k^2 \int \dd\Omega\,f(\theta,\phi)\cos^2\theta = \frac{\gamma\hbar^2 k^2}{5}.
+\end{equation}
+将未探测光子与已探测光子的动量扩散合并，最终得到标准形式的非理想连续位置测量主方程：
+\begin{equation}
+\dd\rho_{\mathrm{ext}} = -\frac{\ii}{\hbar}[H_{\mathrm{CM}}, \rho_{\mathrm{ext}}]\,\dd t + 2\kappa_{\mathrm{eff}}\mathcal{D}[z]\rho_{\mathrm{ext}}\,\dd t + \sqrt{2\eta_{\mathrm{eff}}\kappa_{\mathrm{eff}}}\,\mathcal{H}[z]\rho_{\mathrm{ext}}\,\dd W,
+\end{equation}
+其中有效测量强度与有效测量效率分别为
+\begin{equation}
+\kappa_{\mathrm{eff}} = \frac{D_{\mathrm{SE}}}{2\hbar^2} = \frac{\gamma k^2}{10}, \qquad
+\eta_{\mathrm{eff}} = \frac{\kappa}{\kappa_{\mathrm{eff}}} = \frac{5}{4}\eta_\Omega(\delta\theta)^2.
+\end{equation}
+由于 $\delta\theta \ll 1$，按信息获取速率与扰动速率之比定义的有效效率 $\eta_{\mathrm{eff}}$ 远低于光子探测效率 $\eta_\Omega$。这说明，在 $\theta = \pi/2$ 附近辐射的光子携带的 $z$ 方向位置信息远不如 $\theta = 0$ 或 $\pi$ 方向丰富；换言之，换一种收集方式（例如测量近 $z$ 轴方向辐射光子的相位），效率可能比相机式成像高得多。
+
+\section{通过局域探测场激发实现位置测量}
+
+现在我们考察另一种利用共振荧光测量原子位置的方法：它不是依靠成像系统的空间分辨率，而是利用聚焦探测光束的空间分辨率来获取位置信息。这种方案更加简洁，因为探测效率仅由光子探测概率决定，而且塌缩算符的形状与宽度几乎可以独立于测量效率来选择。
+
+\subsection{局域探测场}
+
+考虑沿 $z$ 轴作一维运动的二能级原子，其质心哈密顿量为 $H_{\mathrm{CM}} = p_z^2/(2m_{\mathrm{A}}) + V(z)$，与共振局域探测场的相互作用哈密顿量在旋转表象中为
+\begin{equation}
+\tilde{H}_{\mathrm{AF}} = \frac{\hbar}{2}\left[\Omega^*(z)\sigma + \Omega(z)\sigma^\dagger\right],
+\end{equation}
+其中空间依赖的 Rabi 频率 $\Omega(z)$ 满足 $|\Omega(z)|^2$ 正比于局域光强。假设探测光垂直于 $z$ 轴传播，从而吸收引起的 $z$ 方向平均动量反冲为零。
+
+在弱激发区（$\Omega \ll \Gamma$），绝热消去原子内部态，用稳态值 $\expval{\sigma}_{t\to\infty} \approx -\ii\Omega(z)/\Gamma$ 替换 $\sigma$。定义积分 Rabi 频率 $\Omega_{\mathrm{R}} := \sqrt{\int_{-\infty}^{\infty} \dd z\,|\Omega(z)|^2}$ 及归一化塌缩算符 $A(z) := \Omega(z)/\Omega_{\mathrm{R}}$，角度分辨的随机主方程化为
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H_{\mathrm{CM}}, \rho]\,\dd t - \frac{\Omega_{\mathrm{R}}^2}{2\Gamma}\mathcal{H}\!\left[|A(z)|^2\right]\rho\,\dd t + \int \dd\Omega\,\mathcal{J}\!\left[A(z)\ee^{-\ii\vb{k}\cdot\vb{r}}\right]\rho\,\frac{\dd N(\theta,\phi)}{\dd\Omega},
+\end{equation}
+Poisson 过程满足 $\langle\!\langle \dd N(\theta,\phi)/\dd\Omega \rangle\!\rangle = \frac{\Omega_{\mathrm{R}}^2}{\Gamma}\expval{|A(z)|^2}f_{\vu{\varepsilon}}(\theta,\phi)\,\dd t$。信息获取的总速率由 $\Omega_{\mathrm{R}}^2/\Gamma$ 决定。注意两个与信息相关的项作用相反：当探测到光子时，最后一项将波函数乘以 $|A(z)|$ 并归一化，使其局域化到探测光所在区域；而在未探测到光子时，第二项则减小 $|A(z)|^2$ 峰值处的布居，将原子概率密度推离探测光。从物理上看，吸收探测光子先把信息“写进”激发态振幅 $\psi_e(z) \propto \Omega(z)\psi_g(z)$，随后的自发辐射再把原基态波函数 $\psi_g(z)$ “冲刷掉”，让 $\psi_e(z)$ 接替成为新的原子波函数。至于动量反作用，则来自原子吸收的局域探测光子本身处于不同波矢方向的叠加态。
+
+若仅探测荧光而不做成像或角度分辨，则对所有发射角求偏迹，得
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H_{\mathrm{CM}}, \rho]\,\dd t - \frac{\Omega_{\mathrm{R}}^2}{2\Gamma}\mathcal{H}\!\left[|A(z)|^2\right]\rho\,\dd t + \int_{-1}^{1} \dd(\cos\theta)\,\tilde{f}_{\vu{\varepsilon}}(\theta)\mathcal{J}\!\left[A(z)\ee^{-\ii kz\cos\theta}\right]\rho\,\dd N,
+\end{equation}
+其中 $\langle\!\langle \dd N \rangle\!\rangle = \frac{\Omega_{\mathrm{R}}^2}{\Gamma}\expval{|A(z)|^2}\dd t$，$\tilde{f}_{\vu{\varepsilon}}(\theta) := \int_0^{2\pi} \dd\phi\,f_{\vu{\varepsilon}}(\theta,\phi)$。
+
+\subsection{扫描探测场}
+
+上述静止探测光只能告知原子是否在探测光附近。为了获得标准的位置测量，可让探测光中心按锯齿波轨迹 $z_{\mathrm{probe}}(t)$ 在 $(-z_{\max}, z_{\max})$ 内以恒定速率快速扫描，且扫描周期 $\Delta t_r$ 远大于内部态弛豫时间 $\Gamma^{-1}$，但远小于原子质心运动时间尺度和平均自发散射间隔。假设原子始终位于扫描范围内，在扫描时间尺度上取平均后，未探测项对原子态无影响而被消去，随机主方程简化为
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H_{\mathrm{CM}}, \rho]\,\dd t + \int_{-1}^{1} \dd(\cos\theta)\,\tilde{f}_{\vu{\varepsilon}}(\theta)\mathcal{J}\!\left[A(z - z_{\mathrm{d}})\ee^{-\ii kz\cos\theta}\right]\rho\,\dd N,
+\end{equation}
+其中 $z_{\mathrm{d}} \in (-z_{\max}, z_{\max})$ 为光子探测时刻的探测光位置，其概率密度为 $P(z_{\mathrm{d}}) = \expval{|A(z - z_{\mathrm{d}})|^2}$，Poisson 过程由时间平均散射率 $\langle\!\langle \dd N(t) \rangle\!\rangle = \gamma\,\dd t$ 刻画。
+
+\subsection{例子：高斯探测光束}
+
+若探测光束具有腰斑半径为 $w_0$ 的高斯强度分布：
+\begin{equation}
+|A(z - z_{\mathrm{d}})|^2 \propto \exp\!\left[-\frac{2(z - z_{\mathrm{d}})^2}{w_0^2}\right],
+\end{equation}
+在白噪声极限（$\Delta t = 1/\gamma$，假设单位光子探测效率）下，测量强度为 $\kappa = \gamma/(2w_0^2)$，由吸收过程（即 $A(z)$ 算符）引起的动量扩散率为 $D_p = \hbar^2\kappa$。另一方面，自发辐射引起的额外动量扩散率（对沿 $z$ 轴的偶极子）为 $D_{\mathrm{SE}} = \gamma\hbar^2 k^2/5$。因此，该方案的有效测量信息效率为
+\begin{equation}
+\eta_{\mathrm{eff}} = \frac{D_p}{D_p + D_{\mathrm{SE}}} = \frac{1}{1 + 2w_0^2 k^2 / 5}.
+\end{equation}
+可见束腰 $w_0$ 越大，有效效率越低。实际中 $w_0$ 最小约在波长 $\lambda$ 量级；即使紧聚焦至 $w_0 = \lambda$，最大有效效率也仅约为 $6\%$，若计入有限的光子探测效率则更低。
+
+\section{基于电磁感应透明的连续动量测量}
+
+作为连续位置测量的替代方案，我们也可以考虑连续测量单个原子的动量。在某种意义上，连续位置测量与连续动量测量是等价的（例如对谐振子而言，位置与动量只是相空间中不同但等价的方向）。电磁感应透明（EIT）提供了一种无需光学腔即可实现的单原子动量敏感探测方案。
+
+\subsection{一般性讨论}
+
+回顾 EIT 现象：在强抽运场（Rabi 频率 $\Omega_1$）作用下，数密度为 $N$ 的原子气体对弱探测场（场 2）的电极化率为
+\begin{equation}
+\chi = -\frac{4N|\bra{g_2}\vu{\varepsilon}_2\cdot\vb{d}\ket{e}|^2}{\varepsilon_0\hbar}\,\frac{(\Delta_2 - \Delta_1) + \ii\gamma_g}{\Omega_1^2}.
+\end{equation}
+假设对静止原子两束光处于拉曼共振（$\Delta_1 = \Delta_2 = \Delta$），且抽运光与探测光反向传播，则多普勒频移给出 $\Delta_1 = \Delta + k_2 v$、$\Delta_2 = \Delta - k_2 v$（$v$ 为原子沿 EIT 光束方向的速度，$k_2$ 为探测光波数）。忽略基态弛豫率 $\gamma_g$，有
+\begin{equation}
+\chi = \frac{8N|\bra{g_2}\vu{\varepsilon}_2\cdot\vb{d}\ket{e}|^2}{\varepsilon_0\hbar\Omega_1^2}\,k_2 v.
+\end{equation}
+此时电极化率为实数且正比于原子速度，原子折射率 $n = 1 + \operatorname{Re}[\chi]/2$ 偏离真空值的大小正比于速度。因此，利用零差探测测量探测光束的相位，即可连续提取原子的动量（速度）信息。
+
+\subsection{EIT 探测光的零差探测}
+
+对 EIT 探测光束进行零差探测时，引入本振光振幅 $\beta$，合并经典场 $\beta' := \beta + \alpha_{\mathrm{probe}} = |\beta'|\ee^{-\ii\phi}$，塌缩算符具有标准零差探测形式 $C_{\mathrm{homodyne}} = \sqrt{\Gamma_2}(\sigma_2 + \beta')$，其中 $\Gamma_2$ 为探测跃迁 $\ket{g_2} \to \ket{e}$ 的分衰变率，$\sigma_2 := \ketbra{g_2}{e}$。相应的随机主方程为
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H, \rho]\,\dd t + \Gamma_2\mathcal{D}\!\left[\sigma_2\ee^{\ii\phi}\right]\rho\,\dd t + \sqrt{\eta\Gamma_2}\,\mathcal{H}\!\left[\sigma_2\ee^{\ii\phi}\right]\rho\,\dd W,
+\end{equation}
+其中效率 $\eta$ 为原子在 $\ket{g_2} \to \ket{e}$ 跃迁上辐射的光子进入探测光模式的比例。相应的标度化光电流（测量记录）为
+\begin{equation}
+\dd\tilde{r}(t) = \Gamma_2\expval{\sigma_2\ee^{\ii\phi} + \sigma_2^\dagger\ee^{-\ii\phi}}\dd t + \sqrt{\frac{\Gamma_2}{\eta}}\,\dd W.
+\end{equation}
+
+\subsection{绝热近似}
+
+由于原子运动远慢于内部动力学，可用探测跃迁的稳态相干项 $\expval{\sigma_2(t\to\infty)}$ 绝热消去内部态。在拉曼共振、$\gamma_g = 0$ 及反向传播条件下，保留到速度的一阶项，得
+\begin{equation}
+\expval{\sigma_2(t\to\infty)} = \frac{4k_2\Omega_2}{\Omega_1^2}\,v = \frac{4k_2\Omega_2}{m_{\mathrm{a}}\Omega_1^2}\,p,
+\end{equation}
+其中 $m_{\mathrm{a}}$ 为原子质量。选取本振相位 $\phi = 0$，并定义测量强度
+\begin{equation}
+\kappa := \frac{8k_2^2\Gamma_2\Omega_2^2}{m_{\mathrm{a}}^2\Omega_1^4},
+\end{equation}
+则随机主方程化为标准连续动量测量形式：
+\begin{equation}
+\dd\rho = -\frac{\ii}{\hbar}[H, \rho]\,\dd t + 2\kappa\mathcal{D}[p]\rho\,\dd t + \sqrt{2\eta\kappa}\,\mathcal{H}[p]\rho\,\dd W,
+\end{equation}
+重新标度后的测量记录为
+\begin{equation}
+\dd y := \frac{\dd\tilde{r}(t)}{\sqrt{8\kappa\Gamma_2}} = \expval{p}\dd t + \frac{\dd W}{\sqrt{8\eta\kappa}}.
+\end{equation}
+该结果在动量范围 $|p| \ll \frac{m_{\mathrm{a}}\Omega_1^2}{8k_2\sqrt{\Delta_2^2 + (\Gamma_2/2)^2}}$ 内有效。例如对 ${}^{87}\mathrm{Rb}$（$\lambda = 780\ \mathrm{nm}$），取 $\Omega_1 = \Gamma_2 \sim 20\times 10^6\ \mathrm{s}^{-1}$、$\Omega_2 = \Omega_1/10$，有效范围约为 $|p| \ll 200\hbar k_2$，测量强度 $\kappa \approx 9\,(\hbar k_2)^2\ \mathrm{s}^{-1}$。
+
+\subsection{自发散射}
+
+由于暗态的存在，当原子动量接近 $p = 0$ 时，自发散射率很小。将稳态相干项展开到动量二阶项，可得稳态激发态布居和自发散射率：
+\begin{equation}
+\rho_{ee}(t\to\infty) = \frac{32k_2^2\Omega_2^2}{m_{\mathrm{a}}^2\Omega_1^4}\,p^2 + O(p^3), \qquad
+R_{\mathrm{sc}}(t\to\infty) = (\Gamma_1 + \Gamma_2)\rho_{ee} = \frac{32k_2^2(\Gamma_1 + \Gamma_2)\Omega_2^2}{m_{\mathrm{a}}^2\Omega_1^4}\,p^2 + O(p^3).
+\end{equation}
+可见散射率在动量一阶上为零；因为 EIT 测量是色散型的（正比于偶极辐射场与探测场的干涉，故按 $p$ 标度），而自发辐射正比于偶极辐射场的平方（按 $p^2$ 标度）。计入未探测的自发散射后，主方程需附加扩散项 $\gamma\int_{-1}^{1}\dd(\cos\theta)\,\tilde{f}_{\vu{\varepsilon}}(\theta)\mathcal{D}[\ee^{-\ii kz\cos\theta}]\rho\,\dd t$（其中 $\gamma := \expval{R_{\mathrm{sc}}}$）。
+
+\subsection{相位关系}
+
+上述结果中原子偶极矩、EIT 探测场与本振场在原子处似乎全部同相（$\phi = 0$），这乍看有些反常：若探测光受到折射率引起的相移，原子辐射理应与探测光正交（相位差 $\pi/2$），且本振光也应与探测光正交才能探测其相位。
+
+这一疑难的解答在于\textbf{古依相移}（Gouy phase）。为实现强耦合，EIT 探测光需紧聚焦于原子处（如高斯光束）。高斯光束在傍轴近似下的纵向相位因子为 $\exp[\ii kz - \ii\arctan(z/z_0)]$（其中 $z_0 = \pi w_0^2/\lambda$ 为瑞利长度）。古依相移 $-\arctan(z/z_0)$ 从焦点 $z = 0$ 处的 $0$ 变化到远场 $z \to \infty$ 处的 $-\pi/2$。偶极辐射场和准直的本振光均无此相移变化。因此，尽管三者在焦点 $z = 0$ 处同相，但当探测光在远场重新准直后，已额外积累了 $-\pi/2$ 的相移，从而与原子偶极场和本振光恰好正交。由此，零差探测自然地抑制了探测光本身的直流背景，仅提取相移信号。
+
+\subsection{探测效率}
+
+此处的探测效率 $\eta$ 即原子辐射光子散射进入 EIT 探测光模式的概率。在远场傍轴近似下，计算线偏振原子偶极辐射场与高斯光束模式函数的重叠积分，可得
+\begin{equation}
+\eta = \iint \dd x\,\dd y\,\sqrt{f_{\vu{x}}(\vb{r})f_{\mathrm{Gaussian}}(\vb{r})} = \frac{\sqrt{3}\,w_0(4z_0^2 - w_0^2)}{8z_0^3} \approx \frac{\sqrt{3}\,\lambda}{2\pi w_0}.
+\end{equation}
+当束腰 $w_0 = 5\lambda$（远场发散半角 $3.6^\circ$）时，效率为 $5.5\%$；当紧聚焦至 $w_0 = \lambda$（发散半角 $18^\circ$，傍轴近似已不太精确）时，效率可达 $27\%$。
+
+\section{习题}
+
+\begin{enumerate}[label=\textbf{习题 19.\arabic*}]
+\item 假设一种（虚构的）严重疾病“贝叶斯综合征”在人群中的患病率为 $0.1\%$。你接受了该疾病的检测，该检测的假阳性率为 $0.1\%$，假阴性率也为 $0.1\%$（即无论实际是否患病，检测正确的概率均为 $99.9\%$）。如果你的检测结果呈阳性，你实际患病的概率是多少？请使用贝叶斯定则计算答案，并指明定则中的各个因子。（令人惊讶的是，答案为 $50\%$，原因在于先验患病率极低，高度偏斜的先验强烈影响了后验期望。）
+
+\item 在习题 19.1 的条件下，如果两次统计独立（即误差互不相关）且误差率相同的检测结果均呈阳性，请重新计算你实际患病的概率。
+
+\item 仅使用纯态，用量子力学语言重做蒙提霍尔问题：扩展希尔伯特空间以包含主持人蒙提·霍尔在打开 3 号门之前的状态。由此借助奈马克定理，论证算符
+\begin{equation}
+\Omega = \frac{1}{\sqrt{2}}P_1 + P_2
+\end{equation}
+正是主持人揭示 3 号门后为山羊的恰当表示。
+
+\item 证明对位置测量的随机主方程（不含哈密顿演化）
+\begin{equation}
+\dd\rho = 2\kappa\mathcal{D}[x]\rho\,\dd t + \sqrt{2\kappa}\,\mathcal{H}[x]\rho\,\dd W = \left[2\kappa x\rho x - \kappa(x^2\rho + \rho x^2)\right]\dd t + \sqrt{2\kappa}\,(x\rho + \rho x - 2\expval{x}\rho)\,\dd W(t)
+\end{equation}
+应用 Weyl 对应（Weyl correspondence），可得到 Wigner 函数的 Fokker–Planck 方程（无漂移项、动量扩散系数 $D = 2\hbar^2\kappa$）外加一个随机驱动项：
+\begin{equation}
+\dd W(x, p) = \hbar^2\kappa\,\partial_p^2 W(x, p)\,\dd t + \sqrt{8\kappa}\,(x - \expval{x})W(x, p)\,\dd W(t).
+\end{equation}
+
+\item 证明对位置平方测量的随机主方程（不含哈密顿演化）
+\begin{equation}
+\dd\rho = 2\kappa\mathcal{D}[x^2]\rho\,\dd t + \sqrt{2\kappa}\,\mathcal{H}[x^2]\rho\,\dd W = \left[2\kappa x^2\rho x^2 - \kappa(x^4\rho + \rho x^4)\right]\dd t + \sqrt{2\kappa}\,(x^2\rho + \rho x^2 - 2\expval{x^2}\rho)\,\dd W(t)
+\end{equation}
+应用 Weyl 对应，可得到 Wigner 函数的 Fokker–Planck 方程（无漂移项、依赖位置的动量扩散系数 $D = 8\hbar^2\kappa x^2$）外加一个随机驱动项：
+\begin{equation}
+\dd W(x, p) = 4\hbar^2\kappa x^2\partial_p^2 W(x, p)\,\dd t + \sqrt{8\kappa}\left(x^2 - \expval{x^2} - \frac{\hbar^2\partial_p^2}{4}\right)W(x, p)\,\dd W(t).
+\end{equation}
+
+\item 考虑一个受到如下形式噪声势作用的粒子：
+\begin{equation}
+V(x, t) = \hbar\sqrt{\kappa}\,x \circ \frac{\dd W(t)}{\dd t}.
+\end{equation}
+\begin{enumerate}[label=(\alph*)]
+\item 为什么将此势写成 Stratonovich 形式而非 Itô 形式更为合适？
+\item 写出该粒子的随机薛定谔方程，将其转换为 Itô 形式，并由此推导随机主方程。
+\item 证明在系综平均下，该随机主方程等价于位置测量的无条件主方程。（在条件演化情形下，两者并不等价；例如，噪声势生成的仍是线性随机主方程。）
+\end{enumerate}
+\end{enumerate}

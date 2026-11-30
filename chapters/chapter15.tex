@@ -1,0 +1,956 @@
+\chapter{预解算符}
+
+本章介绍一种基于\textbf{预解算符}（resolvent operator）的计算方法。\footnote{常被引用的经典参考文献为 Marvin L. Goldberger and Kenneth M. Watson, \textit{Collision Theory} (Wiley, 1964) 以及 Albert Messiah, \textit{Quantum Mechanics} (Wiley, 1958)。包含大量实例的详细阐述见 Claude Cohen-Tannoudji, Jacques Dupont-Roc, and Gilbert Grynberg, \textit{Atom–Photon Interactions: Basic Processes and Applications} (Wiley, 1992), Chapter III。关于自发辐射中的“Goldberger–Watson 方法”，另见 G. S. Agarwal, ``Quantum Statistical Theories of Spontaneous Emission and their Relation to Other Approaches,'' \textit{Springer Tracts in Modern Physics} \textbf{70}, 1 (1974) (doi: 10.1007/BFb0042382)。更一般的精彩导论见 Doron Cohen, ``Lecture Notes in Quantum Mechanics,'' arXiv:quant-ph/0605180v3 (2008)。关于预解算符方法在主方程中的应用，见 P. Lambropoulos, ``Spectral Line Shape in the Presence of Weak Collisions and Intense Fields,'' \textit{Physical Review} \textbf{164}, 84 (1967) (doi: 10.1103/PhysRev.164.84).} 这套方法虽然颇为形式化，威力却极强，尤其适合处理散射问题和向连续谱跃迁的过程。
+
+\section{定义}
+
+对不含时哈密顿量 $H$，预解算符在复平面上定义为
+\begin{equation}
+G(z) := \frac{1}{z - H}.
+\end{equation}
+在 $H$ 的本征态基底 $\{\ket{\alpha}\}$ 中展开——即在预解算符两侧插入该基底下的恒等算符——便得到
+\begin{equation}
+G(z) = \sum_\alpha \frac{\ket{\alpha}\bra{\alpha}}{z - E_\alpha}.
+\end{equation}
+显然，$G(z)$ 在 $H$ 的每个本征值 $E_\alpha$ 处都有一个单极点。若系统存在连续谱，本征值沿实轴密集排成连续区间，$G(z)$ 就会出现一条\textbf{支割线}（branch cut）。比如，对存在电离态的束缚系统，$G(z)$ 在各个束缚态能量处有极点，而在实轴上从最小电离能一直延伸到 $+\infty$ 则是一条支割线。处理支割线有一些微妙之处，稍后我们会专门讨论；不过在远离实轴的区域，预解算符总是解析的（即其所有矩阵元在实轴之外都是解析函数）。
+
+\section{薛定谔方程的格林函数}
+
+\subsection{能量空间格林函数}
+
+考虑由如下积分定义的函数：
+\begin{equation}
+G^+(E) := -\lim_{\delta \to 0^+} \frac{\ii}{\hbar} \int_0^\infty \dd\tau\, \ee^{\ii (E - H)\tau/\hbar} \ee^{-\tau\delta/\hbar},
+\end{equation}
+其中衰减因子 $\delta$ 用于保证积分收敛。直接积分可得
+\begin{align}
+G^+(E) &= -\lim_{\delta \to 0^+} \frac{\ii}{\hbar} \int_0^\infty \dd\tau\, \ee^{\ii (E - H + \ii\delta)\tau/\hbar} \nonumber \\
+&= -\lim_{\delta \to 0^+} \left. \frac{\ee^{\ii (E - H + \ii\delta)\tau/\hbar}}{E - H + \ii\delta} \right|_0^\infty \nonumber \\
+&= \lim_{\delta \to 0^+} \frac{1}{E - H + \ii\delta} \nonumber \\
+&= \frac{1}{E - H + \ii 0^+} = G(E + \ii 0^+).
+\end{align}
+类似地，定义函数
+\begin{equation}
+G^-(E) := \lim_{\delta \to 0^+} \frac{\ii}{\hbar} \int_{-\infty}^0 \dd\tau\, \ee^{\ii (E - H)\tau/\hbar} \ee^{+\delta\tau/\hbar},
+\end{equation}
+积分得到
+\begin{align}
+G^-(E) &= \lim_{\delta \to 0^+} \frac{\ii}{\hbar} \int_{-\infty}^0 \dd\tau\, \ee^{\ii (E - H - \ii\delta)\tau/\hbar} \nonumber \\
+&= \frac{1}{E - H - \ii 0^+} = G(E - \ii 0^+).
+\end{align}
+出于下文就会明朗的物理原因，$G^+(E)$ 称为能量（频率）空间中的\textbf{推迟格林函数}（retarded Green function），而 $G^-(E)$ 称为能量空间中的\textbf{超前格林函数}（advanced Green function）。两者都通过同一关系与预解算符相连：
+\begin{equation}
+G^\pm(E) = G(E \pm \ii 0^+) = \frac{1}{E - H \pm \ii 0^+}.
+\end{equation}
+换句话说，它们本质上就是预解算符紧贴实轴上方和下方的取值。由于预解算符在实轴上存在奇异性，这两个函数并不相同。
+
+\subsection{含时格林函数与传播子}
+
+注意到 $G^+(E)$ 的定义可以改写为
+\begin{equation}
+G^+(E) = \frac{1}{\ii\hbar} \int_{-\infty}^\infty \dd\tau\, \ee^{\ii (E + \ii 0^+)\tau/\hbar} U(\tau, 0) \Theta(\tau),
+\end{equation}
+其中 $\Theta(\tau)$ 是 Heaviside 阶跃函数，$U(\tau, 0) = \ee^{-\ii H\tau/\hbar}$ 是在不含时哈密顿量 $H$ 支配下从时刻 $0$ 到 $\tau$ 的幺正时间演化算符。也就是说，在特定的归一化约定下，$G^+(E)$ 正是时间演化算符“前一半” $U(\tau, 0)\Theta(\tau)$ 的傅里叶变换。同理，由 $G^-(E)$ 的定义有
+\begin{equation}
+G^-(E) = \frac{1}{\ii\hbar} \int_{-\infty}^\infty \dd\tau\, \ee^{\ii (E - \ii 0^+)\tau/\hbar} \left[-U(\tau, 0) \Theta(-\tau)\right],
+\end{equation}
+除一个负号外，$G^-(E)$ 则是时间演化算符“另一半” $U(\tau, 0)\Theta(-\tau)$ 的傅里叶变换。于是我们定义含时格林函数（推迟与超前格林函数）：
+\begin{equation}
+G^\pm(t, t_0) := \pm U(t, t_0) \Theta\left[\pm (t - t_0)\right],
+\end{equation}
+它们与能量空间格林函数互为傅里叶变换：
+\begin{equation}
+G^\pm(E) = \frac{1}{\ii\hbar} \int_{-\infty}^\infty \dd\tau\, \ee^{\ii [E + (\operatorname{sgn}\tau)\ii 0^+]\tau/\hbar} G^\pm(\tau, 0).
+\end{equation}
+既然能量空间格林函数 $G^\pm(E)$ 是时域函数 $G^\pm(\tau, 0)$ 的傅里叶变换，前者常记作 $\tilde{G}^\pm(E)$；不过后文主要在能量域中工作，此处只靠自变量来区分它们所处的空间。另外，由于系统不含时，$G^\pm(t, t_0)$ 仅依赖于时间差 $t - t_0$。
+
+为什么叫超前和推迟格林函数？回顾 [式~(4.36)]，时间演化算符满足薛定谔方程：
+\begin{equation}
+\ii\hbar \partial_t U(t, t_0) = H U(t, t_0).
+\end{equation}
+利用该式及 $\partial_\tau \Theta(\tau) = \delta(\tau)$ 对格林函数求导：
+\begin{align}
+\ii\hbar \partial_t G^\pm(t, t_0) &= \pm \ii\hbar \partial_t \left\{ U(t, t_0) \Theta\left[\pm (t - t_0)\right] \right\} \nonumber \\
+&= \pm H U(t, t_0) \Theta\left[\pm (t - t_0)\right] \pm \ii\hbar U(t, t_0) \left[ \pm \delta(t - t_0) \right] \nonumber \\
+&= H G^\pm(t, t_0) + \ii\hbar \delta(t - t_0),
+\end{align}
+最后一步用到了 $U(t_0, t_0) = 1$。这便证明了薛定谔方程的格林函数方程：
+\begin{equation}
+(\ii\hbar \partial_t - H) G^\pm(t, t_0) = \ii\hbar \delta(t - t_0).
+\end{equation}
+可见，$G^\pm(t, t_0)$ 是在 $t = t_0$ 处受 $\delta$ 函数脉冲“驱动”的薛定谔方程的解。具体而言，$G^+(t, t_0)$ 的“源”在过去，响应出现在脉冲之后（$t > t_0$），故称“推迟”格林函数；$G^-(t, t_0)$ 的“源”在未来，响应出现在脉冲之前（$t < t_0$），故称“超前”格林函数。两者满足同一个方程，区别仅在于边界条件。
+
+将傅里叶变换关系反演，得到格林函数的逆傅里叶变换：
+\begin{equation}
+G^\pm(\tau, 0) = -\frac{1}{2\pi\ii} \int_{-\infty}^\infty \dd E\, \ee^{-\ii E\tau/\hbar} G^\pm(E).
+\end{equation}
+其中 $G^+(\tau, 0)$ 尤为关键，因为它直接给出系统从 $t = 0$ 向前演化到 $\tau$ 的时间演化算符：
+\begin{equation}
+U(\tau, 0) = -\frac{1}{2\pi\ii} \int_{-\infty}^\infty \dd E\, \ee^{-\ii E\tau/\hbar} G^+(E) \qquad (\tau > 0).
+\end{equation}
+这一关系非常实用：它表明演化算符的矩阵元——统称为\textbf{传播子}（propagator）：
+\begin{equation}
+K(\beta, t; \alpha, t_0) := \bra{\beta} U(t, t_0) \ket{\alpha},
+\end{equation}
+可以直接由推迟格林函数的矩阵元算出。传播子给出了如下跃迁概率振幅：已知系统在较早时刻 $t_0$ 处于态 $\ket{\alpha}$，在时刻 $t$ 测得它处于态 $\ket{\beta}$ 的概率振幅。而对向前传播（$t > t_0$）的情形，由 $G^+(t, t_0)$ 的定义可知，传播子也就是推迟格林函数 $G^+(t, t_0)$ 的矩阵元。
+
+\subsection{与拉普拉斯变换的关系}
+
+其实我们在用拉普拉斯变换求解光学 Bloch 方程时，已经见过等价的形式体系。回顾第 5.5.2.1 节，时间导数的拉普拉斯变换为
+\begin{equation}
+\mathcal{L}[\dot{y}(t)] = s \mathcal{L}[y(t)] - y(0),
+\end{equation}
+其中拉普拉斯变换定义为
+\begin{equation}
+\mathcal{L}[y](s) := \int_0^\infty \dd t\, \ee^{-st} y(t).
+\end{equation}
+于是 $\partial_t U(t, t_0)$ 的拉普拉斯变换为
+\begin{equation}
+\mathcal{L}[\partial_t U(t, t_0)] = s \mathcal{L}[U(t, t_0)] - U(t_0, t_0) = s \mathcal{L}[U(t, t_0)] - 1.
+\end{equation}
+对演化算符的薛定谔方程作拉普拉斯变换，得
+\begin{equation}
+\ii\hbar s \mathcal{L}[U(t, t_0)] - \ii\hbar = H \mathcal{L}[U(t, t_0)],
+\end{equation}
+即
+\begin{equation}
+(\ii\hbar s - H) \mathcal{L}[U(t, t_0)] = \ii\hbar,
+\end{equation}
+从而演化算符的拉普拉斯变换为
+\begin{equation}
+\frac{1}{\ii\hbar} \mathcal{L}[U(t, t_0)] = \frac{1}{\ii\hbar s - H}.
+\end{equation}
+与预解算符的定义对比，不难认出重标度坐标 $z = \ii\hbar s$：$G(z)$ 正比于演化算符的拉普拉斯变换，只是坐标经过重标度并沿虚轴旋转。$\tau > 0$ 时的传播子积分公式本质上就是逆拉普拉斯变换，为我们提供了一条用代数方法求解传播子初值问题的捷径。
+
+\section{分立态之间的跃迁}
+
+考虑哈密顿量为
+\begin{equation}
+H = H_0 + V
+\end{equation}
+的量子系统，$H_0$ 是未微扰哈密顿量，相互作用 $V$ 引发 $H_0$ 各本征态之间的跃迁。此时手头有两个预解算符——一个对应完整哈密顿量 $H$，另一个对应未微扰系统：
+\begin{equation}
+G_0(z) := \frac{1}{z - H_0}.
+\end{equation}
+把这两个算符联系起来非常方便。对任意算符 $A, B$，恒等式 $B = A + (B - A)$ 成立；左乘 $B^{-1}$ 再右乘 $A^{-1}$，即得
+\begin{equation}
+\frac{1}{A} = \frac{1}{B} + \frac{1}{B} (B - A) \frac{1}{A}.
+\end{equation}
+取 $A = z - H_0 - V$、$B = z - H_0$，立刻得到微扰预解算符满足的 Dyson 型方程：
+\begin{equation}
+G(z) = G_0(z) + G_0(z) V G(z).
+\end{equation}
+这一关系既能直接求解，也能反复迭代，展开成关于未微扰预解算符的微扰级数：
+\begin{equation}
+G = G_0 + G_0 V G_0 + G_0 V G_0 V G_0 + G_0 V G_0 V G_0 V G_0 + \cdots.
+\end{equation}
+在非微扰情形下，我们在 $H_0$ 的本征态基底中取 $G(z) = G_0(z) + G_0(z) V G(z)$ 的矩阵元。对角元为
+\begin{align}
+\bra{\alpha} G(z) \ket{\alpha} &= \bra{\alpha} G_0(z) \ket{\alpha} + \bra{\alpha} G_0(z) V G(z) \ket{\alpha} \nonumber \\
+&= \frac{1}{z - E_\alpha} + \frac{1}{z - E_\alpha} \sum_j \bra{\alpha} V \ket{j} \bra{j} G(z) \ket{\alpha},
+\end{align}
+而 $\beta \neq \alpha$ 的非对角元为
+\begin{align}
+\bra{\beta} G(z) \ket{\alpha} &= \bra{\beta} G_0(z) \ket{\alpha} + \bra{\beta} G_0(z) V G(z) \ket{\alpha} \nonumber \\
+&= \frac{1}{z - E_\beta} \sum_j \bra{\beta} V \ket{j} \bra{j} G(z) \ket{\alpha}.
+\end{align}
+写得更紧凑些，预解算符矩阵元满足如下代数方程组：
+\begin{align}
+(z - E_\alpha) G_{\alpha\alpha}(z) &= 1 + \sum_j V_{\alpha j} G_{j\alpha}(z), \nonumber \\
+(z - E_\beta) G_{\beta\alpha}(z) &= \sum_j V_{\beta j} G_{j\alpha}(z) \qquad (\beta \neq \alpha).
+\end{align}
+这样一来，求解路线就很明确了：先解出这组代数方程，再对预解算符矩阵元作逆傅里叶变换，即可得到传播子。
+
+\subsection{例子：Rabi 振荡}
+
+作为示例，我们重新来看第 5.2.2 节中二能级原子的 Rabi 翻转问题。在激光场的旋转坐标系下，自由原子哈密顿量为
+\begin{equation}
+H_0 = -\hbar\Delta \ket{e}\bra{e},
+\end{equation}
+激光驱动相互作用为
+\begin{equation}
+V = \frac{\hbar\Omega}{2} (\sigma + \sigma^\dagger) = \frac{\hbar\Omega}{2} \left( \ket{g}\bra{e} + \ket{e}\bra{g} \right).
+\end{equation}
+此时预解算符矩阵元的代数方程组化为
+\begin{align}
+(z + \hbar\Delta) G_{ee} &= 1 + \frac{\hbar\Omega}{2} G_{ge}, & z G_{gg} &= 1 + \frac{\hbar\Omega}{2} G_{eg}, \nonumber \\
+(z + \hbar\Delta) G_{eg} &= \frac{\hbar\Omega}{2} G_{gg}, & z G_{ge} &= \frac{\hbar\Omega}{2} G_{ee}.
+\end{align}
+把第二个方程代入第三个方程消去 $G_{gg}$，解耦得到仅含 $G_{eg}$ 的方程：
+\begin{equation}
+(z + \hbar\Delta) G_{eg} = \frac{\hbar\Omega}{2} G_{gg} = \frac{\hbar\Omega}{2z} \left( 1 + \frac{\hbar\Omega}{2} G_{eg} \right).
+\end{equation}
+解出 $G_{eg}$：
+\begin{equation}
+G_{eg}(z) = \frac{\hbar\Omega/2}{z^2 + \hbar\Delta z - \hbar^2\Omega^2/4}.
+\end{equation}
+对二次分母因式分解：
+\begin{equation}
+G_{eg}(z) = \frac{\hbar\Omega/2}{\left(z + \frac{\hbar\Delta}{2} + \frac{\hbar\tilde{\Omega}}{2}\right)\left(z + \frac{\hbar\Delta}{2} - \frac{\hbar\tilde{\Omega}}{2}\right)}.
+\end{equation}
+可见该矩阵元在
+\begin{equation}
+z = -\frac{\hbar\Delta}{2} \pm \frac{\hbar\tilde{\Omega}}{2}
+\end{equation}
+处有两个极点，其中
+\begin{equation}
+\tilde{\Omega} := \sqrt{\Omega^2 + \Delta^2}
+\end{equation}
+仍为广义 Rabi 频率。对应的推迟格林函数矩阵元是
+\begin{equation}
+G^+_{eg}(E) = G_{eg}(E + \ii 0^+) = \frac{\hbar\Omega/2}{\left(E + \frac{\hbar\Delta}{2} + \frac{\hbar\tilde{\Omega}}{2} + \ii 0^+\right)\left(E + \frac{\hbar\Delta}{2} - \frac{\hbar\tilde{\Omega}}{2} + \ii 0^+\right)},
+\end{equation}
+其中 $\ii 0^+$ 的作用是把两个极点都向实轴下方推移无穷小距离。
+
+由逆傅里叶变换公式给出相应的传播子：
+\begin{equation}
+\bra{e} U(\tau, 0) \ket{g} = -\frac{1}{2\pi\ii} \int_{-\infty}^\infty \dd E\, \ee^{-\ii E\tau/\hbar} G^+_{eg}(E) \qquad (\tau > 0).
+\end{equation}
+观察指数因子可知，在下半复平面 $E = x - \ii y$（$y > 0$）中会出现衰减因子 $\ee^{-y\tau/\hbar}$，因此我们在下半平面闭合围道。由于这一指数衰减以及被积函数其余部分的 $E^{-2}$ 渐近行为，下半大圆弧上的积分贡献为零。闭合围道包围了两个极点；按 Cauchy 积分公式 [式~(14.79)]，积分等于 $2\pi\ii$ 乘以两极点留数之和，再因顺时针绕行而多乘一个负号。于是得到
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.55\textwidth]{figures/ch15_fig1.png}
+  \caption{用于计算延时 Green 函数逆 Fourier 变换的复平面下半平面闭合积分围道，围道包围了位于实轴下方无穷小处的两个极点。}
+  \label{fig:ch15-fig1}
+\end{figure}
+\begin{align}
+\bra{e} U(\tau, 0) \ket{g} &= \frac{(\hbar\Omega/2)\ee^{\ii(\Delta + \tilde{\Omega})\tau/2}}{-\hbar\tilde{\Omega}} + \frac{(\hbar\Omega/2)\ee^{\ii(\Delta - \tilde{\Omega})\tau/2}}{\hbar\tilde{\Omega}} \nonumber \\
+&= -\frac{\ii\Omega}{\tilde{\Omega}} \ee^{\ii\Delta\tau/2} \sin\left(\frac{\tilde{\Omega}\tau}{2}\right).
+\end{align}
+这正是已知原子在 $t = 0$ 处于基态时，在时刻 $\tau$ 处于激发态的概率振幅，与第 5.2.2.1 节的早期结果完全一致。
+
+\section{能级移动算符}
+
+回到哈密顿量 $H = H_0 + V$（$H_0$ 为未微扰哈密顿量）。在 $H_0$ 的本征态基底下，我们常常特别关心矩阵元 $G_{\alpha\alpha}(z)$，因为它刻画了态 $\ket{\alpha}$ 在微扰 $V$ 下的存活概率。定义投影到 $\ket{\alpha}$ 的算符以及投影到其余所有态的算符：\footnote{此处我们基本遵循 C. Cohen-Tannoudji 等人的推导（同前，Section III.B.2, p. 174）。本质上相同的推导亦见 P. Lambropoulos and P. Zoller, ``Autoionizing states in strong laser fields,'' \textit{Physical Review A} \textbf{24}, 379 (1981) (doi: 10.1103/PhysRevA.24.379).}
+\begin{equation}
+P_\alpha := \ket{\alpha}\bra{\alpha}, \qquad Q_\alpha := 1 - P_\alpha = \sum_{j \neq \alpha} \ket{j}\bra{j}.
+\end{equation}
+从预解算符的定义
+\begin{equation}
+(z - H) G(z) = (z - H_0 - V) G(z) = 1
+\end{equation}
+出发，在预解算符前插入 $(P_\alpha + Q_\alpha)$，并在右侧作用 $P_\alpha$：
+\begin{equation}
+(z - H_0 - V)(P_\alpha + Q_\alpha) G(z) P_\alpha = P_\alpha.
+\end{equation}
+利用 $P_\alpha^2 = P_\alpha$ 和 $Q_\alpha^2 = Q_\alpha$，改写为
+\begin{equation}
+(z - H_0 - V) P_\alpha [P_\alpha G(z) P_\alpha] + (z - H_0 - V) Q_\alpha [Q_\alpha G(z) P_\alpha] = P_\alpha.
+\end{equation}
+左侧作用 $P_\alpha$，并利用正交关系 $P_\alpha Q_\alpha = Q_\alpha P_\alpha = 0$（特别是 $P_\alpha (z - H_0) Q_\alpha = 0$），得
+\begin{equation}
+P_\alpha (z - H) P_\alpha [P_\alpha G(z) P_\alpha] - P_\alpha V Q_\alpha [Q_\alpha G(z) P_\alpha] = P_\alpha.
+\end{equation}
+若改为左侧作用 $Q_\alpha$，则得
+\begin{equation}
+-Q_\alpha V P_\alpha [P_\alpha G(z) P_\alpha] + Q_\alpha (z - H) Q_\alpha [Q_\alpha G(z) P_\alpha] = 0.
+\end{equation}
+由此解出 $Q_\alpha G(z) P_\alpha$：
+\begin{equation}
+Q_\alpha G(z) P_\alpha = \frac{Q_\alpha}{Q_\alpha (z - H) Q_\alpha} V P_\alpha [P_\alpha G(z) P_\alpha],
+\end{equation}
+代入前式消去 $Q_\alpha G(z) P_\alpha$，得到
+\begin{equation}
+P_\alpha (z - H) P_\alpha [P_\alpha G(z) P_\alpha] - P_\alpha V Q_\alpha \frac{Q_\alpha}{Q_\alpha (z - H) Q_\alpha} V P_\alpha [P_\alpha G(z) P_\alpha] = P_\alpha.
+\end{equation}
+整理并展开哈密顿量，有
+\begin{equation}
+P_\alpha \left( z - H_0 - V - V \frac{Q_\alpha}{z - Q_\alpha H_0 Q_\alpha - Q_\alpha V Q_\alpha} V \right) P_\alpha G(z) P_\alpha = P_\alpha.
+\end{equation}
+括号里涉及相互作用势的部分至关重要，称为\textbf{能级移动算符}（level-shift operator）：
+\begin{equation}
+R(z) := V + V \frac{Q_\alpha}{z - Q_\alpha H_0 Q_\alpha - Q_\alpha V Q_\alpha} V.
+\end{equation}
+于是上式简写为
+\begin{equation}
+P_\alpha \left[ z - H_0 - R(z) \right] P_\alpha G(z) P_\alpha = P_\alpha,
+\end{equation}
+即预解算符的投影为
+\begin{equation}
+P_\alpha G(z) P_\alpha = \frac{P_\alpha}{z - P_\alpha H_0 P_\alpha - P_\alpha R(z) P_\alpha}.
+\end{equation}
+比较 $P_\alpha$ 的系数，便得到用能级移动算符表示的预解算符矩阵元：
+\begin{equation}
+G_{\alpha\alpha}(z) = \frac{1}{z - E_\alpha - R_{\alpha\alpha}(z)}.
+\end{equation}
+到目前为止，这一表达式是完全精确的。这套形式体系也很容易推广到多态子空间中的存活问题：只需把 $P_\alpha$ 改为相关各态投影算符之和，仍令 $Q_\alpha = 1 - P_\alpha$，除了最后那个标量式外，前面所有代数推导都原样成立。
+
+\subsection{能级移动算符的分解}
+
+分析预解算符 $G(z)$ 时，我们通常需要它在紧邻实轴处的取值 $G(E \pm \ii 0^+)$；同样，我们也需要能级移动算符在该处的取值 $R(E \pm \ii 0^+)$。利用恒等式（习题 14.6）
+\begin{equation}
+\frac{1}{x \pm \ii 0^+} = \mathcal{P} \frac{1}{x} \mp \ii\pi \delta(x)
+\end{equation}
+（其中 $\mathcal{P}$ 表示积分取柯西主值），可将紧邻实轴处的 $R(z)$ 改写为
+\begin{equation}
+R(E \pm \ii 0^+) = V + \mathcal{P} V \frac{Q_\alpha}{E - Q_\alpha H Q_\alpha} V \mp \ii\pi V Q_\alpha \delta(E - Q_\alpha H Q_\alpha) Q_\alpha V.
+\end{equation}
+定义两个厄米算符：
+\begin{equation}
+\Delta(E) := \mathcal{P} \frac{1}{\hbar} V \frac{Q_\alpha}{E - Q_\alpha H Q_\alpha} V
+\end{equation}
+与
+\begin{equation}
+\Gamma(E) := \frac{2\pi}{\hbar} V Q_\alpha \delta(E - Q_\alpha H Q_\alpha) Q_\alpha V,
+\end{equation}
+分别对应能级移动算符的厄米部分与反厄米部分，从而将能级移动算符写作
+\begin{equation}
+R(E \pm \ii 0^+) = V + \hbar\Delta(E) \mp \frac{\ii\hbar\Gamma(E)}{2}.
+\end{equation}
+算符 $\Delta$ 和 $\Gamma$ 分别刻画微扰 $V$ 引起的色散效应（Stark 频移）与耗散效应（衰变）。这一点在推迟格林函数中一目了然：
+\begin{equation}
+G^+_{\alpha\alpha}(E) = G_{\alpha\alpha}(E + \ii 0^+) = \frac{1}{E - E_\alpha - V_{\alpha\alpha} - \hbar\Delta_{\alpha\alpha}(E) + \ii [\hbar\Gamma_{\alpha\alpha}(E)/2 + 0^+]}.
+\end{equation}
+从形式上看，预解算符似乎在满足
+\begin{equation}
+E = E_\alpha + V_{\alpha\alpha} + \hbar\Delta_{\alpha\alpha}(E) - \frac{\ii\hbar\Gamma_{\alpha\alpha}(E)}{2}
+\end{equation}
+的 $E$ 处有个极点，不过奇异性的确切性质当然取决于 $\Delta_{\alpha\alpha}(E)$ 和 $\Gamma_{\alpha\alpha}(E)$ 的具体形式。在\textbf{极点近似}（pole approximation）中，我们假定相互作用 $V$ 足够微弱，因而在上式右侧直接用 $E_\alpha$ 替换 $E$：
+\begin{equation}
+E \approx E_\alpha + V_{\alpha\alpha} + \hbar\Delta_{\alpha\alpha}(E_\alpha) - \frac{\ii\hbar\Gamma_{\alpha\alpha}(E_\alpha)}{2}.
+\end{equation}
+于是传播子变为
+\begin{align}
+U_{\alpha\alpha}(\tau, 0) &= -\frac{1}{2\pi\ii} \int_{-\infty}^\infty \dd E\, \ee^{-\ii E\tau/\hbar} G^+_{\alpha\alpha}(E) \qquad (\tau > 0) \nonumber \\
+&= \ee^{-\ii (E_\alpha + V_{\alpha\alpha})\tau/\hbar} \ee^{-\ii \Delta_{\alpha\alpha}(E_\alpha)\tau} \ee^{-\Gamma_{\alpha\alpha}(E_\alpha)\tau/2}.
+\end{align}
+可见，态 $\ket{\alpha}$ 的能量移动了一阶频移 $V_{\alpha\alpha}$ 与高阶频移 $\hbar\Delta_{\alpha\alpha}(E_\alpha)$，同时其布居以速率 $\Gamma_{\alpha\alpha}(E_\alpha)$ 指数衰变。
+
+\subsection{微扰展开}
+
+能级移动算符的原始表达式虽然精确，却不够直观。不过我们注意到
+\begin{equation}
+\frac{Q_\alpha}{z - Q_\alpha H_0 Q_\alpha} = \frac{Q_\alpha}{z - H_0},
+\end{equation}
+因为 $Q_\alpha$ 是 $H_0$ 本征态投影算符之和，它与 $(z - H_0)^{-1}$ 对易，且 $(z - H_0)^{-1}$ 与 $Q_\alpha$ 中的每个投影算符相乘时都只相当于标量。于是能级移动算符可改写为
+\begin{equation}
+R(z) = V + V \frac{Q_\alpha}{(z - Q_\alpha H_0 Q_\alpha) \left(1 - \frac{Q_\alpha V Q_\alpha}{z - Q_\alpha H_0 Q_\alpha}\right)} V = V + V \frac{Q_\alpha}{z - H_0} \frac{1}{1 - Q_\alpha V \frac{Q_\alpha}{z - H_0}} V.
+\end{equation}
+把分母因子按几何级数展开，得到能级移动算符的级数展开：
+\begin{equation}
+R(z) = V + V \frac{Q_\alpha}{z - H_0} V + V \frac{Q_\alpha}{z - H_0} V \frac{Q_\alpha}{z - H_0} V + \cdots.
+\end{equation}
+相应的矩阵元为
+\begin{equation}
+R_{\alpha\alpha}(z) = V_{\alpha\alpha} + \sum_{\beta \neq \alpha} \frac{V_{\alpha\beta} V_{\beta\alpha}}{z - E_\beta} + \sum_{\substack{\beta \neq \alpha \\ \gamma \neq \alpha}} \frac{V_{\alpha\beta} V_{\beta\gamma} V_{\gamma\alpha}}{(z - E_\beta)(z - E_\gamma)} + \cdots.
+\end{equation}
+该级数可在 $V$ 的任意阶截断。至少到二阶为止，令 $z = E_\alpha$ 给出的正是定态微扰论中未微扰能级 $\alpha$ 的能量移动。
+
+再换个角度看：把 $G_{\alpha\alpha}(z)$ 展开为
+\begin{equation}
+G_{\alpha\alpha}(z) = \frac{1}{z - E_\alpha} \left[ 1 + \frac{R_{\alpha\alpha}(z)}{z - E_\alpha} + \frac{R_{\alpha\alpha}^2(z)}{(z - E_\alpha)^2} + \cdots \right].
+\end{equation}
+哪怕把 $R_{\alpha\alpha}(z)$ 截断到 $V$ 的某一有限阶，以 $G_{\alpha\alpha}(z) = [z - E_\alpha - R_{\alpha\alpha}(z)]^{-1}$ 写出的预解算符仍包含 $V$ 的所有阶贡献，因此相当于一种非微扰展开。不妨将它与预解算符的直接级数展开对比：
+\begin{equation}
+G_{\alpha\alpha}(z) = \frac{1}{z - E_\alpha} \left[ 1 + \frac{V_{\alpha\alpha}}{z - E_\alpha} + \sum_\beta \frac{V_{\alpha\beta} V_{\beta\alpha}}{(z - E_\alpha)(z - E_\beta)} + \sum_{\beta,\gamma} \frac{V_{\alpha\beta} V_{\beta\gamma} V_{\gamma\alpha}}{(z - E_\alpha)(z - E_\beta)(z - E_\gamma)} + \cdots \right].
+\end{equation}
+注意这里的求和指标不像 $R_{\alpha\alpha}(z)$ 中那样受限。两个展开包含完全相同的项，只是重排方式不同：直接展开严格按微扰 $V$ 的幂次排列；而在 $R_{\alpha\alpha}(z)$ 中，分母从未出现 $(z - E_\alpha)$，因此上述 $G_{\alpha\alpha}(z)$ 的展开实际上是关于 $(z - E_\alpha)^{-1}$ 的幂级数（洛朗级数）。如果我们关心微扰对态 $\ket{\alpha}$ 的影响，这种聚焦于 $E_\alpha$ 处极点的做法非常合理——态 $\ket{\alpha}$ 的性质正是由预解算符在微扰后能量附近的行为决定的。只要微扰较弱、极点移动不大，我们在这一关键区域内就能保持高精度。\footnote{关于这一点，Claude Cohen-Tannoudji, Jacques Dupont-Roc, and Gilbert Grynberg（同前，Section III.B.1, p. 172）有详细讨论。} 譬如，移动后极点的留数直接决定微扰后的动力学，该邻域内的精度因而至关重要。
+
+用 $R(E \pm \ii 0^+)$ 的厄米与反厄米部分写出级数展开也很方便。厄米部分 $\hbar\Delta(E)$（计入 $V$）的展开与 $R(z)$ 相同：
+\begin{equation}
+V + \hbar\Delta(E) = V + \mathcal{P}\, V \frac{Q_\alpha}{E - H_0} V + \mathcal{P}\, V \frac{Q_\alpha}{E - H_0} V \frac{Q_\alpha}{E - H_0} V + \cdots,
+\end{equation}
+对角矩阵元为
+\begin{equation}
+V_{\alpha\alpha} + \hbar\Delta_{\alpha\alpha}(E) = V_{\alpha\alpha} + \mathcal{P}\sum_{\beta \neq \alpha} \frac{V_{\alpha\beta} V_{\beta\alpha}}{E - E_\beta} + \mathcal{P}\sum_{\substack{\beta \neq \alpha \\ \gamma \neq \alpha}} \frac{V_{\alpha\beta} V_{\beta\gamma} V_{\gamma\alpha}}{(E - E_\beta)(E - E_\gamma)} + \cdots.
+\end{equation}
+反厄米部分的同一对角矩阵元则为
+\begin{equation}
+\Gamma_{\alpha\alpha}(E) = \frac{2\pi}{\hbar} \sum_{\substack{\beta \neq \alpha \\ \gamma \neq \alpha}} V_{\alpha\beta} V_{\gamma\alpha} \delta(E - \delta_{\beta\gamma} E_\beta - V_{\beta\gamma}).
+\end{equation}
+它与费米黄金定则 [式~(11.51)] 十分相似，只是这里对所有可能的衰变路径都做了求和。
+
+\section{自发衰变}
+
+\subsection{极点近似}
+
+与第 11 章分析自发辐射时一样，设激发态 $\ket{e}$ 与态 $\ket{g, 1_{\vb{k}, \zeta}}$ 相耦合，相互作用哈密顿量的相关矩阵元为 [式~(11.56)]
+\begin{equation}
+\bra{e} H_{\text{AF}} \ket{g, 1_{\vb{k}, \zeta}} = \sqrt{\frac{\hbar\omega_k}{2\varepsilon_0 V}} (\vu{\varepsilon}_{\vb{k}, \zeta} \cdot \vb{d}_{ge}) \ee^{\ii\vb{k} \cdot \vb{r}}.
+\end{equation}
+我们要考察存活概率，因而聚焦于预解算符的对角矩阵元。用能级移动算符表示，它可写为
+\begin{equation}
+G_{ee}(z) = \frac{1}{z - E_e - R_{ee}(z)}.
+\end{equation}
+在实轴附近，利用 $(H_{\text{AF}})_{ee} = 0$，写成
+\begin{equation}
+G_{ee}(E \pm \ii 0^+) = \frac{1}{E - E_e - \hbar\Delta_{ee}(E) \pm \ii\hbar\Gamma_{ee}(E)/2}.
+\end{equation}
+第 15.4.1 节已经表明，在极点近似下，$\Gamma_{ee}(E_e)$ 是激发态的衰变率，$\Delta_{ee}(E_e)$ 是激发态的能量（Stark）移动。先计算色散矩阵元：
+\begin{equation}
+\hbar\Delta_{ee}(E) = \mathcal{P}\sum_{\beta \neq e} \frac{(H_{\text{AF}})_{e\beta} (H_{\text{AF}})_{\beta e}}{E - E_\beta} + \mathcal{P}\sum_{\substack{\beta \neq e \\ \gamma \neq e}} \frac{(H_{\text{AF}})_{e\beta} (H_{\text{AF}})_{\beta\gamma} (H_{\text{AF}})_{\gamma e}}{(E - E_\beta)(E - E_\gamma)} + \cdots.
+\end{equation}
+截断至最低阶并作极点近似（$E \approx E_e$），得
+\begin{equation}
+\hbar\Delta_{ee}(E) \approx \mathcal{P}\sum_{\beta \neq e} \frac{(H_{\text{AF}})_{e\beta} (H_{\text{AF}})_{\beta e}}{E_e - E_\beta},
+\end{equation}
+这正是二阶微扰论中激发态 $\ket{e}$ 的 Lamb 移位（第 13.12 节已算过）。显然，自洽求解完整展开式关于 $E$ 的方程，便能得到精确的 Lamb 移位后能量：
+\begin{equation}
+\tilde{E}_e = E_e + \hbar\Delta_{ee}(\tilde{E}_e).
+\end{equation}
+再来看吸收矩阵元：
+\begin{equation}
+\Gamma_{ee}(E) = \frac{2\pi}{\hbar} \sum_{\substack{\beta \neq e \\ \gamma \neq e}} (H_{\text{AF}})_{e\beta} (H_{\text{AF}})_{\gamma e} \delta\left(E - \delta_{\beta\gamma} E_\beta - (H_{\text{AF}})_{\beta\gamma}\right).
+\end{equation}
+在极点近似下，可以略去 $\beta \neq \gamma$ 的非对角项：既然微扰论成立，$H_{\text{AF}}$ 必足够微弱，缺少 $E_\beta$ 项时 $\delta$ 函数根本无法达到共振。因此
+\begin{equation}
+\Gamma_{ee}(E_e) \approx \frac{2\pi}{\hbar} \sum_{\beta \neq e} |(H_{\text{AF}})_{e\beta}|^2 \delta\left(E_e - E_\beta - (H_{\text{AF}})_{\beta\beta}\right).
+\end{equation}
+而偶极相互作用 $H_{\text{AF}}$ 不产生一阶能级移动，故
+\begin{equation}
+\Gamma_{ee}(E_e) \approx \frac{2\pi}{\hbar} \sum_{\beta \neq e} |(H_{\text{AF}})_{e\beta}|^2 \delta(E_e - E_\beta).
+\end{equation}
+这等价于显式对末态连续谱 $\ket{g, 1_{\vb{k}, \zeta}}$ 求和的费米黄金定则 [式~(11.51)]；由第 11.6.1 节可知，它给出自由空间中正确的自发衰变率。同样，若不作微扰展开，所得衰变率表达式形式完全相同，只是 $E_e$ 换成了 $\tilde{E}_e$——即衰变率公式~(11.61) 中的跃迁频率 $\omega_0$ 取包含各阶 Lamb 移位的精确值。此后，我们干脆把 Lamb 移位直接吸收进裸态能量 $E_\alpha$ 中，因为实际应用任何公式时，采用的本来就是已包含 Lamb 移位的实验观测原子能级。
+
+\subsection{自发衰变的线型}
+
+要计算自发衰变的线型，我们转向预解算符的非对角矩阵元 $\bra{g, 1_{\vb{k}, \zeta}} G(z) \ket{e}$，它给出频率为 $\omega_k = ck$ 的模式 $(\vb{k}, \zeta)$ 中产生一个光子的速率。由非对角矩阵元方程，有
+\begin{equation}
+\bra{g, 1_{\vb{k}, \zeta}} G(z) \ket{e} = \frac{1}{z - \hbar\omega_k} \bra{g, 1_{\vb{k}, \zeta}} H_{\text{AF}} \ket{e} \bra{e} G(z) \ket{e}.
+\end{equation}
+激发态的预解算符矩阵元由上一节确定的频移与衰变率给出：
+\begin{equation}
+\bra{e} G^+(E) \ket{e} = \frac{1}{E - \hbar\omega_0 - \hbar\Delta_{ee} + \ii\hbar\Gamma/2 + \ii 0^+}.
+\end{equation}
+在极点近似下，$\Gamma$ 是 $\ket{e}$ 的通常衰变率，$\Delta_{ee}$ 是激发态的 Lamb 移位。将后者吸收进激发态能量 $\hbar\omega_0$ 中，得
+\begin{equation}
+\bra{e} G^+(E) \ket{e} = \frac{1}{E - \hbar\omega_0 + \ii\hbar\Gamma/2 + \ii 0^+}.
+\end{equation}
+联立以上两式，即得格林函数：
+\begin{equation}
+\bra{g, 1_{\vb{k}, \zeta}} G^+(E) \ket{e} = \frac{\bra{g, 1_{\vb{k}, \zeta}} H_{\text{AF}} \ket{e}}{(E - \hbar\omega_k + \ii 0^+)(E - \hbar\omega_0 + \ii\hbar\Gamma/2 + \ii 0^+)}.
+\end{equation}
+作逆傅里叶变换求传播子：
+\begin{align}
+\bra{g, 1_{\vb{k}, \zeta}} U(\tau, 0) \ket{e} &= -\frac{1}{2\pi\ii} \int_{-\infty}^\infty \dd E\, \ee^{-\ii E\tau/\hbar} \bra{g, 1_{\vb{k}, \zeta}} G^+(E) \ket{e} \nonumber \\
+&= -\frac{\bra{g, 1_{\vb{k}, \zeta}} H_{\text{AF}} \ket{e}}{2\pi\ii} \int_{-\infty}^\infty \dd E\, \frac{\ee^{-\ii E\tau/\hbar}}{(E - \hbar\omega_k + \ii 0^+)(E - \hbar\omega_0 + \ii\hbar\Gamma/2 + \ii 0^+)}.
+\end{align}
+与第 15.3.1 节一样，在下半复平面闭合围道计算该积分，得到
+\begin{equation}
+\bra{g, 1_{\vb{k}, \zeta}} U(\tau, 0) \ket{e} = \bra{g, 1_{\vb{k}, \zeta}} H_{\text{AF}} \ket{e} \left[ \frac{\ee^{-\ii\omega_k\tau}}{\hbar(\omega_k - \omega_0) + \ii\hbar\Gamma/2} + \frac{\ee^{-\ii\omega_0\tau} \ee^{-\Gamma\tau/2}}{-\hbar(\omega_k - \omega_0) - \ii\hbar\Gamma/2} \right],
+\end{equation}
+第一项是极点 $E = \hbar\omega_k$ 处的留数，第二项是极点 $E = \hbar\omega_0 - \ii\hbar\Gamma/2$ 处的留数。化简为
+\begin{equation}
+\bra{g, 1_{\vb{k}, \zeta}} U(\tau, 0) \ket{e} = \frac{\bra{g, 1_{\vb{k}, \zeta}} H_{\text{AF}} \ket{e}}{\hbar(\omega_k - \omega_0 + \ii\Gamma/2)} \left[ \ee^{-\ii\omega_k\tau} - \ee^{-\ii\omega_0\tau} \ee^{-\Gamma\tau/2} \right].
+\end{equation}
+衰变到模式 $(\vb{k}, \zeta)$ 的概率便是该振幅的模平方：
+\begin{equation}
+P(\vb{k}, \zeta, \tau) = \left|\bra{g, 1_{\vb{k}, \zeta}} U(\tau, 0) \ket{e}\right|^2 = \frac{|\bra{g, 1_{\vb{k}, \zeta}} H_{\text{AF}} \ket{e}|^2}{\hbar^2 [(\omega_k - \omega_0)^2 + \Gamma^2/4]} \left[ 1 + \ee^{-\Gamma\tau} - 2\ee^{-\Gamma\tau/2} \cos(\omega_k - \omega_0)\tau \right].
+\end{equation}
+对量子化体积 $V$ 中的各向同性原子，展开矩阵元模平方：
+\begin{equation}
+|\bra{g, 1_{\vb{k}, \zeta}} H_{\text{AF}} \ket{e}|^2 = \frac{\hbar\omega_k}{6\varepsilon_0 V} |\vb{d}_{ge}|^2.
+\end{equation}
+取连续极限时，作替换
+\begin{equation}
+\sum_{\vb{k}} \longrightarrow \frac{V}{(2\pi)^3} \int \dd^3 k.
+\end{equation}
+转到球坐标，利用自由空间的各向同性完成角度积分并换元 $\omega = ck$，得
+\begin{equation}
+\sum_{\vb{k}} \longrightarrow \frac{V}{2\pi^2 c^3} \int_0^\infty \dd\omega\, \omega^2.
+\end{equation}
+由于后续概率计算中隐含了对模式的求和，这里可令 $V^{-1} \longrightarrow \frac{\omega^2}{2\pi^2 c^3} \dd\omega$，于是
+\begin{equation}
+|\bra{g, 1_{\vb{k}, \zeta}} H_{\text{AF}} \ket{e}|^2 = \frac{\hbar\omega^3}{12\pi^2\varepsilon_0 c^3} |\vb{d}_{ge}|^2 \dd\omega = \frac{\hbar^2 \Gamma}{4\pi} \dd\omega,
+\end{equation}
+其中
+\begin{equation}
+\Gamma := \frac{\omega_0^3 |\vb{d}_{ge}|^2}{3\pi\varepsilon_0 \hbar c^3}
+\end{equation}
+是通常的自由空间衰变率（已取 $\omega \approx \omega_0$）。由此可以把跃迁概率改写为在时刻 $\tau$ 发射频率为 $\omega = \omega_k$、偏振为 $\zeta$ 的光子的连续概率密度：
+\begin{equation}
+P(\omega, \zeta, \tau)\,\dd\omega = \frac{\Gamma}{4\pi [(\omega - \omega_0)^2 + \Gamma^2/4]} \left[ 1 + \ee^{-\Gamma\tau} - 2\ee^{-\Gamma\tau/2} \cos(\omega - \omega_0)\tau \right] \dd\omega.
+\end{equation}
+若不区分发射光子的偏振，对两个正交偏振求和，即得含时自发辐射线型：
+\begin{equation}
+P(\omega, \tau)\,\dd\omega = \frac{\Gamma}{2\pi [(\omega - \omega_0)^2 + \Gamma^2/4]} \left[ 1 + \ee^{-\Gamma\tau} - 2\ee^{-\Gamma\tau/2} \cos(\omega - \omega_0)\tau \right] \dd\omega.
+\end{equation}
+在长时极限（$\Gamma\tau \to \infty$，此时光子必然已经发射）下，上式化为标准的自发辐射线型：
+\begin{equation}
+P(\omega)\,\dd\omega = \frac{\Gamma}{2\pi [(\omega - \omega_0)^2 + \Gamma^2/4]} \dd\omega,
+\end{equation}
+这是一个严格归一化的 Lorentz 线型，FWHM 为 $\Gamma$。另一方面，把跃迁概率密度对所有频率积分，得到
+\begin{equation}
+P(\tau) = \int_0^\infty \dd\omega\, P(\omega, \tau) \approx \int_{-\infty}^\infty \dd\omega\, P(\omega, \tau) = 1 - \ee^{-\Gamma\tau},
+\end{equation}
+正好符合预期的指数衰变规律。
+
+当然，这一公式也预言了非平凡的时间依赖性——线型中包含振荡分量。这些偏离长时 Lorentz 线型的特征只在 $\Gamma\tau$ 不太大时出现；但要分辨出如此精细的频谱结构，测量时间又必须远大于 $\Gamma^{-1}$，实验上因而极难直接观测。直观来看，振荡源于指数衰变在时刻 $\tau$ 被“截断”：频谱响应正是长时 Lorentz 线型与一个随时间逐渐变窄的 $\operatorname{sinc}$ 函数的卷积。除非我们有办法在某个短时刻突然“冻结”相互作用——普通自发辐射很难做到这一点，但下文讨论的自发拉曼散射却可以。
+
+\subsection{预解算符的分支}
+
+上一节留下了一个看似矛盾的问题：激发态 $\ket{e}$ 的原子衰变到能量低 $\hbar\omega_0$ 的基态 $\ket{g}$，发射光子的能量却并不严格等于 $\hbar\omega_0$，而是分布在 $\hbar\omega_0$ 附近宽度约 $\hbar\Gamma$ 的范围内。能量在平均意义上固然守恒，但耦合的量子原子–场系统具有不含时哈密顿量，能量在每一次单独过程中都应当严格守恒才对。这怎么解释？首先，下面就会看到，耦合后的态 $\ket{e}$ 本身不再具有确定的能量。这也在情理之中：它会衰变，自然不是完整哈密顿量的本征态，也就谈不上确定能量。再者，把原子制备到 $\ket{e}$ 态本身就必然引入更大的能量不确定性——该态不稳定，制备过程必须在远短于 $1/\Gamma$ 的时间内完成。因此，发射光子能量的展宽完全可以由初态制备时的能量不确定性来解释。
+
+不妨深入剖析“耦合态 $\ket{e}$ 没有确定能量”这一图像。未微扰预解算符的矩阵元
+\begin{equation}
+\bra{e} G_0(z) \ket{e} = \frac{1}{z - \hbar\omega_0}
+\end{equation}
+在激发态能量 $\hbar\omega_0$ 处有一个单极点。而在耦合系统中，预解算符在实轴附近取值为
+\begin{equation}
+\bra{e} G(E \pm \ii 0^+) \ket{e} = \frac{1}{E - \hbar[\omega_0 + \Delta_{ee}(E)] \pm \ii\hbar\Gamma_{ee}(E)/2},
+\end{equation}
+当 $z$ 跨越实轴时，$G(z)$ 发生跳变。也就是说，原子与连续谱耦合后，裸原子能量处的极点变成了一条支割线，反映出该态的不稳定性以及它不再具有确定能量。第 15.3.1 节的 Rabi 翻转例子里并没有这种情况——这纯粹是与连续谱耦合的结果。特别地，推迟格林函数 $G^+_{ee}(E) = G_{ee}(E + \ii 0^+)$ 看似在实轴下方的 $E = \hbar[\omega_0 + \Delta_{ee}(E)] - \ii\hbar\Gamma_{ee}(E)/2$ 处有一个极点。但别忘了，$G^+_{ee}(E)$ 只定义在实轴上方；紧邻实轴下方时，预解算符取的是另一个值 $G^-_{ee}(E) = G_{ee}(E - \ii 0^+)$。所以，与其说极点变成了支割线，不如说它“躲”在了支割线背后。只要把 $G^+_{ee}(E) = G_{ee}(E + \ii 0^+)$ 解析延拓到下半平面，依然能找到这个极点：与其在跨越支割线时遭遇不连续跳变，不如认为我们平滑地穿过了实轴，进入了另一张黎曼面，即\textbf{第二黎曼面}（second Riemann sheet）。按这种方式延拓到下半平面 $\operatorname{Im}[z] < 0$ 的函数记为
+\begin{equation}
+G^{\mathrm{II}}_{ee}(z) = \frac{1}{z - \hbar[\omega_0 + \Delta_{ee}(z)] + \ii\hbar\Gamma_{ee}(z)/2},
+\end{equation}
+它与 $G^+_{ee}(E) = G_{ee}(E + \ii 0^+)$ 形式相同，却不同于原复平面下半平面的 $G_{ee}(z)$。
+
+穿过支割线作解析延拓，最经典的例子莫过于 $\log(z)$：作为单值函数定义时，它沿负实轴有一条支割线。对 $x > 0$，$\log(-x \pm \ii\delta) = \log(x) \pm \ii(\pi + \delta)$，二者相差 $2\pi\ii + 2\delta$，在 $\delta \to 0$ 时并不消失。把定义域限制在 $|\arg z| < \pi$，将不连续线排除在外，就能保证 $\log z$ 的解析性与单值性。当然，给 $\log z$ 加上 $2\pi\ii$ 的任意整数倍仍是合法的对数，因为 $\exp(\log z + 2\pi\ii n) = z$；每个整数 $n$ 正对应对数函数向不同黎曼面的延拓。
+
+\subsection{非指数衰变}
+
+回过头看，第 15.5.1 节用极点近似得出激发态按速率 $\Gamma$ 指数衰变时，处理得其实有些草率。我们隐含地沿用了第 15.3.1 节的做法，在下半平面闭合围道积分——但这样做必然要跨越支割线，因此必须更加小心。
+
+支割线究竟在哪里？回顾 $\Gamma_{ee}(E)$ 的表达式：凡是 $\Gamma_{ee}(E) \neq 0$ 的地方都存在支割线，因为它正代表跨越支割线时的跳变。只要存在可能的衰变能量 $E_\beta$，$\Gamma_{ee}(E)$ 就不为零。原子衰变到 $\ket{g, 1_{\vb{k}, \zeta}}$ 态，而原子基态能量取为零，因此可能的衰变能量为 $\hbar\omega_k$，即任意正实数。于是支割线从原点出发，沿整个正实轴延伸。计入支割线后闭合围道的正确走法是：从实轴上方进入下半复平面，跨越正实轴支割线进入第二黎曼面；再沿负虚轴返回原点（仍在第二黎曼面上），绕过原点的支点回到第一黎曼面，最后沿负虚轴向下并经由下半大圆弧闭合。
+
+这个围道依然包围了第二黎曼面上的极点，其留数给出先前的指数衰变项。额外的贡献来自沿负虚轴的两段积分：把传播子积分公式应用到这两段路径，并代入 $G_{ee}$ 与 $G^{\mathrm{II}}_{ee}$ 的表达式，得到
+\begin{align}
+\bra{e} U^{\parallel}(\tau, 0) \ket{e} &= -\frac{1}{2\pi\ii} \int_{-\infty}^0 \dd(\ii y)\, \ee^{y\tau/\hbar} \left[ G^{\mathrm{II}}_{ee}(\ii y) - G_{ee}(\ii y) \right] \nonumber \\
+&= -\frac{1}{2\pi} \int_{-\infty}^0 \dd y\, \ee^{y\tau/\hbar} \left( \frac{1}{\ii y - \hbar\omega_0 + \ii\hbar\Gamma/2} - \frac{1}{\ii y - \hbar\omega_0 - \ii\hbar\Gamma/2} \right) \nonumber \\
+&= \frac{1}{2\pi\ii} \int_0^\infty \dd y\, \ee^{-y\tau/\hbar} \left( \frac{1}{y - \ii\hbar\omega_0 - \hbar\Gamma/2} - \frac{1}{y - \ii\hbar\omega_0 + \hbar\Gamma/2} \right),
+\end{align}
+这里已把 Lamb 移位吸收进 $\omega_0$。为计算这个积分，回顾指数积分（习题 13.2）$E_1(z)$ 的定义：
+\begin{equation}
+E_1(z) := \int_z^\infty \dd y\, \frac{\ee^{-y}}{y}.
+\end{equation}
+作代换 $y \to \alpha y$（要求 $\operatorname{Re}[\alpha] > 0$ 以保证收敛），得
+\begin{equation}
+E_1(z) = \int_{z/\alpha}^\infty \dd y\, \frac{\ee^{-\alpha y}}{y},
+\end{equation}
+再作平移 $y \to y + \beta$（$\beta$ 不在负实轴上且 $\beta \neq 0$），得
+\begin{equation}
+E_1(z) = \ee^{-\alpha\beta} \int_{z/\alpha - \beta}^\infty \dd y\, \frac{\ee^{-\alpha y}}{y + \beta}.
+\end{equation}
+取 $z = \alpha\beta$，即得积分公式
+\begin{equation}
+\int_0^\infty \frac{\ee^{-\alpha y}}{y + \beta} \dd y = \ee^{\alpha\beta} E_1(\alpha\beta) \qquad (\operatorname{Re}[\alpha] > 0,\ \beta \notin \mathbb{R}^-,\ \beta \neq 0).
+\end{equation}
+于是支割线贡献化为
+\begin{equation}
+\bra{e} U^{\parallel}(\tau, 0) \ket{e} = \frac{\ee^{-\ii\omega_0\tau}}{2\pi\ii} \left[ \ee^{-\Gamma\tau/2} E_1(-\ii\omega_0\tau - \Gamma\tau/2) - \ee^{\Gamma\tau/2} E_1(-\ii\omega_0\tau + \Gamma\tau/2) \right].
+\end{equation}
+利用渐近展开式（习题 15.3）
+\begin{equation}
+E_1(z) = \frac{\ee^{-z}}{z} \left[ 1 - \frac{1}{z} + \frac{2}{z^2} - \frac{3!}{z^3} + \cdots + \frac{n!}{(-z)^n} + \cdots \right]
+\end{equation}
+并保留到最低阶，得
+\begin{align}
+\bra{e} U^{\parallel}(\tau, 0) \ket{e} &= \frac{1}{2\pi\ii} \left( \frac{1}{-\ii\omega_0\tau - \Gamma\tau/2} - \frac{1}{-\ii\omega_0\tau + \Gamma\tau/2} \right) + O(\tau^{-2}) \nonumber \\
+&= \frac{\ii\Gamma}{2\pi(\omega_0^2 + \Gamma^2/4)\tau} + O(\tau^{-2}).
+\end{align}
+按照这一结果，激发态布居在长时间下将按缓慢的幂律 $t^{-2}$ 衰减，最终压过指数衰变。遗憾的是，这个结果并不完全准确——我们偷了懒，直接用极点近似的常数 $\Gamma$ 代替了依赖能量 $E$ 的 $\Gamma_{ee}(E)$。
+
+\subsection{频率依赖的衰变率}
+
+要写出更准确的 $\Gamma_{ee}(E)$，需回到未作极点近似的式子：
+\begin{equation}
+\Gamma_{ee}(E) \approx \frac{2\pi}{\hbar} \sum_{\beta \neq e} |(H_{\text{AF}})_{e\beta}|^2 \delta(E - E_\beta).
+\end{equation}
+第 11.6 节用费米黄金定则处理自发辐射时已经证明，对连续谱模式的求和与 $\delta$ 函数会共同化为态密度 $\rho(E)$：
+\begin{equation}
+\Gamma_{ee}(E) = \frac{2\pi}{\hbar} |(H_{\text{AF}})_{e\beta}|^2 \rho(E).
+\end{equation}
+态密度为 [式~(11.59)]
+\begin{equation}
+\rho(E) = \frac{E^2 V}{\pi^2 \hbar^3 c^3},
+\end{equation}
+矩阵元模平方为 [式~(11.56)]
+\begin{equation}
+|(H_{\text{AF}})_{e\beta}|^2 = |\bra{e} H_{\text{AF}} \ket{g, 1_{\vb{k}, \zeta}}|^2 = \frac{\hbar\omega_k d_{ge}^2}{6\varepsilon_0 V} = \frac{E d_{ge}^2}{6\varepsilon_0 V},
+\end{equation}
+其中 $\delta$ 函数保证了初末态能量相等，$E = \hbar\omega_k$。合并各式，得
+\begin{equation}
+\Gamma_{ee}(E) = \frac{E^3 d_{ge}^2}{3\pi\varepsilon_0 \hbar^4 c^3} = \Gamma \frac{E^3}{(\hbar\omega_0)^3},
+\end{equation}
+这里用到了通常的衰变率 $\Gamma = \omega_0^3 d_{ge}^2 / (3\pi\varepsilon_0 \hbar c^3)$。
+
+然而，这还不是我们最想要的形式。上面的 $E^3$ 标度源于电偶极哈密顿量 $H_{\text{AF}} = -\vb{d} \cdot \vb{E}$；若改用第 9.3 节的库仑规范相互作用 $H_{\text{AF}} = (e/m_e)\vb{p}_e \cdot \vb{A}$，如第 9.3.2 节所述，偶极规范与库仑规范矩阵元之比为 $\omega/\omega_0 = E/(\hbar\omega_0)$。由于衰变率涉及矩阵元的平方，库仑规范下的衰变函数矩阵元变为
+\begin{equation}
+\Gamma_{ee}(E) = \frac{\Gamma}{\hbar\omega_0} E.
+\end{equation}
+当然，在极点近似下两者毫无区别，因为无论如何都取 $\omega \approx \omega_0$。
+
+为什么这里偏爱库仑规范而非偶极规范？要知道，只有计入全部原子能级时两种规范才严格等价，而我们只考虑了两个能级。从实用角度看，把三次多项式塞进支割线积分里，就得先分解三次多项式来找极点、再做围道积分——坦白说，没人愿意这么折腾。更深层的原因在于 $\Gamma(E)$ 作为 $\Delta(E)$ 奇异部分的起源。从能级移动算符的二阶截断出发：
+\begin{equation}
+R_{ee}(z) = V_{ee} + \sum_{\beta \neq e} \frac{V_{e\beta} V_{\beta e}}{z - E_\beta} = \sum_{\beta \neq e} \frac{V_{e\beta} V_{\beta e}}{z - E_\beta}
+\end{equation}
+（暂略一阶项，稍后说明）。在偶极规范下，通常的模式求和变为
+\begin{equation}
+\sum_{\beta \neq e} |V_{e\beta}|^2 \longrightarrow \frac{\hbar^2 \Gamma}{2\pi \omega_0^3} \int_0^\infty \dd\omega\, \omega^3,
+\end{equation}
+配以 $E_\beta \to \hbar\omega$，于是
+\begin{equation}
+R_{ee}(z) = \frac{\hbar^2 \Gamma}{2\pi \omega_0^3} \int_0^\infty \dd\omega\, \frac{\omega^3}{z - \hbar\omega}.
+\end{equation}
+这正是 RWA 下（尚未分离衰变时的）发散 Lamb 移位表达式。应用主值恒等式得
+\begin{align}
+R_{ee}(E \pm \ii 0^+) &= \frac{\hbar^2 \Gamma}{2\pi \omega_0^3} \mathcal{P}\int_0^\infty \dd\omega\, \frac{\omega^3}{E - \hbar\omega} \mp \ii \frac{\hbar^2 \Gamma}{2\omega_0^3} \int_0^\infty \dd\omega\, \omega^3 \delta(E - \hbar\omega) \nonumber \\
+&= \frac{\hbar^2 \Gamma}{2\pi \omega_0^3} \mathcal{P}\int_0^\infty \dd\omega\, \frac{\omega^3}{E - \hbar\omega} \mp \ii \frac{\hbar\Gamma E^3}{2(\hbar\omega_0)^3},
+\end{align}
+最后一项即 $(\mp\ii\hbar/2)\Gamma_{ee}(E)$，对应 $E^3$ 标度。但其中的第一项（Lamb 移位）按 $\omega^2$ 发散，必须补上一阶进入的偶极自能贡献 [式~(13.153)，第 13.12.2.1 节]
+\begin{equation}
+H_{P^\perp} = \frac{1}{2\varepsilon_0} \int \dd^3 r\, \vb{P}^{\perp 2}(\vb{r})
+\end{equation}
+并做质量重整化。重整化后的结果与库仑规范一致，而库仑规范本身只呈线性发散：
+\begin{equation}
+R_{ee}(E \pm \ii 0^+) = \frac{\hbar^2 \Gamma}{2\pi \omega_0} \mathcal{P}\int_0^\infty \dd\omega\, \frac{\omega}{E - \hbar\omega} \mp \ii \frac{\hbar\Gamma E}{2\hbar\omega_0}.
+\end{equation}
+既然最终总归要重整化才能得到物理结果，这里直接采用库仑规范显然更明智——何况当 $z$ 不固定在 $\omega_0$ 时，偶极规范的重整化远非显而易见。
+
+\subsection{支割线贡献}
+
+现在用改进后的 $\Gamma_{ee}(E) = (\Gamma/\hbar\omega_0) E$ 重新计算对指数衰变的修正。重复之前的推导：
+\begin{align}
+\bra{e} U^{\parallel}(\tau, 0) \ket{e} &= -\frac{1}{2\pi\ii} \int_{-\infty}^0 \dd(\ii y)\, \ee^{y\tau/\hbar} \left[ G^{\mathrm{II}}_{ee}(\ii y) - G_{ee}(\ii y) \right] \nonumber \\
+&= -\frac{1}{2\pi} \int_{-\infty}^0 \dd y\, \ee^{y\tau/\hbar} \left( \frac{1}{\ii y - \hbar\omega_0 + \ii\hbar\Gamma(\ii y)/2} - \frac{1}{\ii y - \hbar\omega_0 - \ii\hbar\Gamma(\ii y)/2} \right) \nonumber \\
+&= \frac{1}{2\pi\ii} \int_0^\infty \dd y\, \ee^{-y\tau/\hbar} \left( \frac{1}{y - \ii\hbar\omega_0 - \ii y\Gamma/2\omega_0} - \frac{1}{y - \ii\hbar\omega_0 + \ii y\Gamma/2\omega_0} \right) \nonumber \\
+&= \frac{\beta_-}{2\pi\ii} \int_0^\infty \dd y\, \frac{\ee^{-y\tau/\hbar}}{y - \ii\hbar\omega_0 \beta_-} - \frac{\beta_+}{2\pi\ii} \int_0^\infty \dd y\, \frac{\ee^{-y\tau/\hbar}}{y - \ii\hbar\omega_0 \beta_+} \nonumber \\
+&= \frac{1}{2\pi\ii} \left[ \beta_- \ee^{\ii\beta_-\omega_0\tau} E_1(\ii\beta_-\omega_0\tau) - \beta_+ \ee^{\ii\beta_+\omega_0\tau} E_1(\ii\beta_+\omega_0\tau) \right],
+\end{align}
+其中记号 $\beta_\pm$ 定义为
+\begin{equation}
+\beta_\pm := \frac{1}{1 \pm \ii \frac{\Gamma}{2\omega_0}} = \frac{\omega_0(\omega_0 \mp \ii\Gamma/2)}{\omega_0^2 + \Gamma^2/4}.
+\end{equation}
+在典型的 $\omega_0 \gg \Gamma$ 情形下，$\beta_\pm \approx 1$。此时渐近展开的最低阶项恰好抵消：
+\begin{equation}
+\bra{e} U^{\parallel}(\tau, 0) \ket{e} = \frac{1}{2\pi\ii} \left( \frac{\beta_-}{\ii\beta_-\omega_0\tau} - \frac{\beta_+}{\ii\beta_+\omega_0\tau} \right) + O(\tau^{-2}) = O(\tau^{-2}),
+\end{equation}
+因此必须保留到渐近展开式的二阶项：
+\begin{align}
+\bra{e} U^{\parallel}(\tau, 0) \ket{e} &= \frac{1}{2\pi\ii} \left[ -\frac{\beta_-}{(\ii\beta_-\omega_0\tau)^2} + \frac{\beta_+}{(\ii\beta_+\omega_0\tau)^2} \right] + O(\tau^{-3}) \nonumber \\
+&= \frac{1}{2\pi\ii\omega_0^2 \tau^2} \left( \frac{1}{\beta_-} - \frac{1}{\beta_+} \right) + O(\tau^{-3}) \nonumber \\
+&= -\frac{\Gamma}{2\pi\omega_0^3 \tau^2} + O(\tau^{-3}).
+\end{align}
+这一项在长时间下主导指数衰变，使存活概率 $P(t)$ 最终按 $t^{-4}$ 幂律衰减：\footnote{J. Mostowski and K. W\'odkiewicz, ``On the Decay Law of Unstable States,'' \textit{Bulletin de l'Acad\'emie Polonaise des Sciences, S\'erie des Sciences Math\'ematiques, Astronomiques et Physiques} \textbf{21}, 1027 (1973); P. L. Knight and P. W. Milonni, ``Long-Time Deviations from Exponential Decay in Atomic Spontaneous Emission Theory,'' \textit{Physics Letters A} \textbf{56}, 275 (1976) (doi: 10.1016/0375-9601(76)90306-6).}
+\begin{equation}
+P(t) \sim \left( \frac{\Gamma}{2\pi\omega_0^3} \right)^2 \frac{1}{t^4}.
+\end{equation}
+不过，对典型的 $\omega_0 \gg \Gamma$ 跃迁而言，从指数衰变过渡到幂律行为需要极其漫长的时间；届时存活概率已微弱到在实验上根本无从探测。
+
+\subsection{极点贡献}
+
+回到推迟格林函数
+\begin{equation}
+G^+_{ee}(E) = \frac{1}{E - E_e + \ii\hbar\Gamma_{ee}(E)/2}.
+\end{equation}
+利用 $\Gamma_{ee}(E) = (\Gamma/\hbar\omega_0) E$，我们也能超越极点近似，更精确地算出极点本身的贡献（极点近似下它只给出速率为 $\Gamma$ 的指数衰变）。现在有
+\begin{equation}
+G^+_{ee}(E) = \frac{1}{E - \hbar\omega_0 + \ii\Gamma E / 2\omega_0} = \frac{\beta_+}{E - \beta_+ \hbar\omega_0}.
+\end{equation}
+极点对传播子的贡献随之变为
+\begin{align}
+\bra{e} U^{\bullet}(\tau, 0) \ket{e} &= -\frac{1}{2\pi\ii} \int_{-\infty}^\infty \dd E\, \ee^{-\ii E\tau/\hbar} G^+_{ee}(E) \nonumber \\
+&= \beta_+ \ee^{-\ii\beta_+\omega_0\tau} \nonumber \\
+&= \frac{\omega_0(\omega_0 - \ii\Gamma/2)}{\omega_0^2 + \Gamma^2/4} \ee^{-\ii\tilde{\omega}_0\tau} \ee^{-\tilde{\Gamma}\tau/2} = \frac{\tilde{\omega}_0 - \ii\tilde{\Gamma}/2}{\omega_0} \ee^{-\ii\tilde{\omega}_0\tau} \ee^{-\tilde{\Gamma}\tau/2},
+\end{align}
+其中下半平面围道包围了位于 $\beta_+ \hbar\omega_0$ 处的单极点，且定义了频移后的共振频率
+\begin{equation}
+\tilde{\omega}_0 := \frac{\omega_0^3}{\omega_0^2 + \Gamma^2/4} = \frac{\omega_0}{1 + (\Gamma/2\omega_0)^2}
+\end{equation}
+与频移后的衰变率
+\begin{equation}
+\tilde{\Gamma} := \frac{\Gamma}{1 + (\Gamma/2\omega_0)^2}.
+\end{equation}
+由于计入了衰变率的频率依赖性，这两个量都获得了量级为 $(\Gamma/\omega_0)^2$ 的微小修正（对碱金属原子的电偶极跃迁，该比值通常只有 $\sim 10^{-16}$）。
+
+\subsection{短时行为}
+
+考察短时行为时，需要指数积分在 $z = 0$ 附近的级数展开（见习题 13.2）：
+\begin{equation}
+E_1(x) = -\gamma - \log x - \sum_{j=1}^\infty \frac{(-1)^j x^j}{j\, j!},
+\end{equation}
+其中 $\gamma \approx 0.577\,215\,664\,901\,532\,860\,607$ 是欧拉–马斯刻若尼常数。前面得到的支割线贡献为
+\begin{equation}
+\bra{e} U^{\parallel}(\tau, 0) \ket{e} = \frac{1}{2\pi\ii} \left[ \beta_- \ee^{\ii\beta_-\omega_0\tau} E_1(\ii\beta_-\omega_0\tau) - \beta_+ \ee^{\ii\beta_+\omega_0\tau} E_1(\ii\beta_+\omega_0\tau) \right],
+\end{equation}
+其中 $\beta_\pm = (\tilde{\omega}_0 \mp \ii\tilde{\Gamma}/2)/\omega_0$。可惜该式在短时发散：级数中的对数项导致短时标度行为为
+\begin{equation}
+\bra{e} U^{\parallel}(\tau, 0) \ket{e} = -\frac{1}{2\pi\ii} \left[ \beta_- \log(\ii\beta_-\omega_0\tau) - \beta_+ \log(\ii\beta_+\omega_0\tau) \right].
+\end{equation}
+两项无法精确抵消，短时便出现对数发散。显然，在短时极限下把积分一直积到无穷大频率会惹出麻烦。
+
+\subsubsection{硬截断}
+
+最直接的补救办法是为积分引入高能截断 $\Lambda$。这呼应了 Lamb 移位（第 13.12 节）中的处理：对数发散的积分应当在大能量 $\Lambda = m_e c^2$ 处截断，因为相对论效应会在该能标接管并自然截断积分。\footnote{关于此计算中硬截断与偶极近似的相关问题，见 J. Seke and W. N. Herfort, ``Deviations from exponential decay in the case of spontaneous emission from a two-level atom,'' \textit{Physical Review A} \textbf{38}, 833 (1988) (doi: 10.1103/PhysRevA.38.833); J. Seke and W. Herfort, ``Finite-time deviations from exponential decay in the case of spontaneous emission from a two-level hydrogenic atom,'' \textit{Physical Review A} \textbf{40}, 1926 (1989) (doi: 10.1103/PhysRevA.40.1926)。注意他们得到了略有不同的、依赖截断的渐近标度。} 为计算带截断的积分，写出
+\begin{align}
+\int_0^\Lambda \frac{\ee^{-\alpha y}}{y + \beta} \dd y &= \int_0^\infty \frac{\ee^{-\alpha y}}{y + \beta} \dd y - \int_\Lambda^\infty \frac{\ee^{-\alpha y}}{y + \beta} \dd y \nonumber \\
+&= \int_0^\infty \frac{\ee^{-\alpha y}}{y + \beta} \dd y - \ee^{-\alpha\Lambda} \int_0^\infty \frac{\ee^{-\alpha y}}{y + \beta + \Lambda} \dd y,
+\end{align}
+第二步作了换元 $y \to y + \Lambda$。由此得到截断积分公式：
+\begin{equation}
+\int_0^\Lambda \frac{\ee^{-\alpha y}}{y + \beta} \dd y = \ee^{\alpha\beta} E_1(\alpha\beta) - \ee^{\alpha(\beta + \Lambda)} E_1[\alpha(\beta + \Lambda)]
+\end{equation}
+（要求 $\operatorname{Re}[\alpha] > 0$，且 $\beta, \beta + \Lambda \notin \mathbb{R}^- \cup \{0\}$）。在能量 $\Lambda$ 处截断支割线积分，重复前述推导得
+\begin{align}
+\bra{e} U^{\parallel}(\tau, 0) \ket{e} &= \frac{1}{2\pi\ii} \left[ \beta_- \ee^{\ii\beta_-\omega_0\tau} E_1(\ii\beta_-\omega_0\tau) - \beta_+ \ee^{\ii\beta_+\omega_0\tau} E_1(\ii\beta_+\omega_0\tau) \right] \nonumber \\
+&\quad - \frac{1}{2\pi\ii} \Big\{ \beta_- \ee^{(\ii\beta_-\omega_0 - \Lambda/\hbar)\tau} E_1[(\ii\beta_-\omega_0 - \Lambda/\hbar)\tau] \nonumber \\
+&\qquad\qquad - \beta_+ \ee^{(\ii\beta_+\omega_0 - \Lambda/\hbar)\tau} E_1[(\ii\beta_+\omega_0 - \Lambda/\hbar)\tau] \Big\}.
+\end{align}
+在短时极限下，利用 $E_1(x)$ 的小自变量展开，上式变为
+\begin{equation}
+\bra{e} U^{\parallel}(\tau, 0) \ket{e} = \frac{1}{2\pi\ii} \left[ \beta_- \log\left(1 - \frac{\Lambda}{\ii\beta_-\hbar\omega_0}\right) - \beta_+ \log\left(1 - \frac{\Lambda}{\ii\beta_+\hbar\omega_0}\right) \right] + O(\tau),
+\end{equation}
+现在结果有限了。即便 $\Lambda$ 很大，由于 $\beta_\pm$ 都接近 1，两个对数项几乎相等且几乎抵消，差值的量级为
+\begin{equation}
+\beta_- - \beta_+ = \frac{\ii\omega_0\Gamma}{\omega_0^2 + \Gamma^2/4} \approx \ii\frac{\Gamma}{\omega_0},
+\end{equation}
+模远小于 1。因此，在 $\tau = 0$ 处，支割线贡献相对极点贡献可以忽略。原则上，衰变率在 $\tau = 0$ 处应当为零（第 11.7.1 节），但无论采用这里的硬截断还是下面的软截断，都没能体现这一特征。
+
+硬截断真正的毛病在于它破坏了长时标度行为。新截断项带来的 $O(\tau^{-1})$ 渐近贡献为
+\begin{equation}
+\bra{e} U^{\parallel}_\Lambda(\tau, 0) \ket{e} = \frac{1}{2\pi\ii} \left( \frac{\beta_-}{\ii\beta_-\omega_0\tau - \Lambda\tau/\hbar} - \frac{\beta_+}{\ii\beta_+\omega_0\tau - \Lambda\tau/\hbar} \right) + O(\tau^{-2}).
+\end{equation}
+由于 $\Lambda$ 的介入，这两项不再抵消，而是给出
+\begin{equation}
+\bra{e} U^{\parallel}_\Lambda(\tau, 0) \ket{e} = \frac{\chi}{\pi [\chi^2 + (1 - \ii\xi)^2] (\Lambda/\hbar)\tau} + O(\tau^{-2}) \approx \frac{\chi}{\pi (\Lambda/\hbar)\tau} + O(\tau^{-2}),
+\end{equation}
+其中 $\chi := \Gamma/(2\omega_0) \ll 1$，$\xi := \hbar\omega_0/\Lambda \ll 1$。长时标度行为因此变成了
+\begin{equation}
+P(t) \sim \frac{\chi^2}{\pi^2 (\Lambda/\hbar)^2 \tau^2} = \frac{\Gamma^2}{4\pi^2 \omega_0^2 (\Lambda/\hbar)^2 \tau^2},
+\end{equation}
+而不是预期的 $\tau^{-4}$。既然原本在长时极限下并无发散，这种人为引入的标度恰好说明硬截断方案不妥：长时行为不应依赖于截断。尽管该项按 $\Lambda^{-2}$ 缩放、系数很小，但在极长时间下它终究会占据主导。
+
+\subsubsection{软截断}
+
+另一种方案是在高频处把积分平滑地压制到零。物理上，这对应于原子的有限尺寸会削弱短波长电磁场的作用——原子在自身尺度上把高频电磁波“平滑”掉了。恰当的截断能量应取 $\Lambda \sim 2\pi\hbar c / a$，其中 $a$ 为原子半径（玻尔半径）。我们在把原子当作点粒子的偶极近似里，恰恰忽略了这一效应。一种简单的软截断是指数因子 $\ee^{-y/\Lambda}$，用以压制大能量 $y$——这相当于假定原子具有 Lorentz 空间分布，用截断来模拟原子轮廓与不同频率光场模式的卷积。于是支割线贡献变为
+\begin{align}
+\bra{e} U^{\parallel}(\tau, 0) \ket{e} &= \frac{1}{2\pi\ii} \int_0^\infty \dd y\, \ee^{-y\tau/\hbar} \left( \frac{1}{y - \ii\hbar\omega_0 - \ii y\Gamma/2\omega_0} - \frac{1}{y - \ii\hbar\omega_0 + \ii y\Gamma/2\omega_0} \right) \ee^{-y/\Lambda} \nonumber \\
+&= \frac{1}{2\pi\ii} \int_0^\infty \dd y\, \ee^{-y(\tau + \hbar/\Lambda)/\hbar} \left( \frac{1}{y - \ii\hbar\omega_0 - \ii y\Gamma/2\omega_0} - \frac{1}{y - \ii\hbar\omega_0 + \ii y\Gamma/2\omega_0} \right) \nonumber \\
+&= \frac{1}{2\pi\ii} \Big\{ \beta_- \ee^{\ii\beta_-\omega_0(\tau + \hbar/\Lambda)} E_1[\ii\beta_-\omega_0(\tau + \hbar/\Lambda)] \nonumber \\
+&\qquad\qquad - \beta_+ \ee^{\ii\beta_+\omega_0(\tau + \hbar/\Lambda)} E_1[\ii\beta_+\omega_0(\tau + \hbar/\Lambda)] \Big\},
+\end{align}
+这与无截断结果如出一辙，只是时间向前平移了 $\tau \to \tau + \hbar/\Lambda$。这样一来，不仅避开了 $\tau = 0$ 处的奇异性——在 $\tau = 0$ 处有
+\begin{equation}
+\bra{e} U^{\parallel}(\tau = 0, 0) \ket{e} = -\frac{1}{2\pi\ii} \left[ \beta_- \log(\ii\beta_-\hbar\omega_0/\Lambda) - \beta_+ \log(\ii\beta_+\hbar\omega_0/\Lambda) \right],
+\end{equation}
+它既有限又远小于 1——而且在长时间下 $\tau + \hbar/\Lambda \approx \tau$，从而干净利落地恢复了长时的 $\tau^{-4}$ 标度行为。
+
+\subsection{中间时间}
+
+把极点振幅与软截断下的支割线振幅相加，即得总存活概率：
+\begin{align}
+P(\tau) &= |\bra{e} U(\tau, 0) \ket{e}|^2 = \left| \bra{e} U^{\bullet}(\tau, 0) \ket{e} + \bra{e} U^{\parallel}(\tau, 0) \ket{e} \right|^2 \nonumber \\
+&= \left| \beta_+ \ee^{-\ii\beta_+\omega_0\tau} + \frac{1}{2\pi\ii} \Big\{ \beta_- \ee^{\ii\beta_-\omega_0(\tau + \hbar/\Lambda)} E_1[\ii\beta_-\omega_0(\tau + \hbar/\Lambda)] \right. \nonumber \\
+&\qquad\qquad\qquad\qquad\qquad \left. - \beta_+ \ee^{\ii\beta_+\omega_0(\tau + \hbar/\Lambda)} E_1[\ii\beta_+\omega_0(\tau + \hbar/\Lambda)] \Big\} \right|^2.
+\end{align}
+我们已经看到，短时间内极点贡献占主导，衰变呈指数规律；长时间内支割线贡献占主导，衰变过渡到幂律行为。而在两者势均力敌的中间时段，情况则复杂得多：极点贡献始终以光频振荡，支割线贡献在渐近区却不振荡，两者干涉便产生光频拍频。在 $\Gamma/\omega_0 = 10^{-1}$、$\Lambda/(\hbar\Gamma) = 10^2$ 这样夸张的大耦合参数下，过渡区里的这种振荡清晰可见；随着 $\Gamma/\omega_0$ 减小（如 $10^{-2}$）和 $\Lambda/(\hbar\Gamma)$ 增大（如 $10^3$），过渡区会推迟到更晚的时间和更低的存活概率。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.70\textwidth]{figures/ch15_fig2.png}
+  \caption{自发辐射存活概率 $P(\tau)$ 在 $\Gamma/\omega_0 = 10^{-1}$、软截断 $\Lambda/(\hbar\Gamma) = 10^2$ 下的演化：短时由极点指数衰减（pole）主导，长时由支割线渐近幂律 $\tau^{-4}$（asymptotic）主导，过渡区可见两者干涉产生的光频拍频（combined）。}
+  \label{fig:ch15-fig2}
+\end{figure}
+
+对于实际的 $^{87}\text{Rb}$ 原子 $780\,\text{nm}$ $D_2$ 跃迁，$\Gamma/2\pi = 6.07\,\text{MHz}$，$\omega_0/2\pi = 384.23\,\text{THz}$。取 $\Lambda = hc/a$，原子半径 $a = 2.99\,a_0$ 取自伸展态超精细跃迁 $\ket{F = 2, m_F = 2} \to \ket{F' = 3, m'_F = 3}$ 的偶极矩 $2.99\,ea_0$（$a_0 \approx 0.529\,\text{\AA}$ 为玻尔半径），所需参数为 $\Gamma/\omega_0 = 1.58 \times 10^{-8}$ 与 $\Lambda/(\hbar\Gamma) = 5 \times 10^{10}$。注意数值计算时的陷阱：要得到正确的渐近行为，各项之间需要极高精度的抵消，必须动用任意精度算术；标准双精度浮点运算会因舍入误差而给出虚假的 $\tau^{-2}$ 渐近标度。此外，若改用硬截断，即便取相对论截断，其 $\tau^{-2}$ 项也会在长时区造成明显偏差。在这些实际参数下，从指数衰变过渡到幂律衰变要等到约 130 个寿命之后，届时存活概率早已跌破 $10^{-50}$。因此，原子自发辐射的长时非指数衰变几乎不可能在实验中观测到。即便如此，长时非指数衰变仍是量子力学中的普遍现象，而预解算符方法正是求解完整含时衰变规律的利器。
+
+\subsection{非指数衰变的物理解释}
+
+衰变曲线末尾这条长长的非指数拖尾究竟意味着什么？指数衰变源于恒定的衰变率：
+\begin{equation}
+\partial_t P = -\Gamma P(t) \quad \longrightarrow \quad P(t) = P(0) \ee^{-\Gamma t}.
+\end{equation}
+它意味着系统在每一刻都以完全相同的方式衰变，对过去的历史毫无“记忆”。既然该解唯一，任何偏离指数衰变的行为都意味着系统存在某种“记忆”效应，换言之，马尔可夫近似失效了——第 4.5 节的玻恩–马尔可夫主方程与第 19.1 节的 Lindblad 主方程都基于马尔可夫近似，因此都无法预言这种非指数衰变。不过，原子对已发射光子的“记忆”听起来多少有些反直觉：光子的发射振幅明明迅速离开原子飞向无穷远，它却仍拖着一条长尾留在原子附近继续相互作用，并与后续衰变振幅发生干涉。
+
+\section{自发拉曼散射}
+
+作为预解算符方法的另一个应用，考虑三能级 $\Lambda$ 型原子中的\textbf{自发拉曼散射}（spontaneous Raman scattering）：激光场以失谐 $\Delta$ 耦合跃迁 $\ket{g} \to \ket{e}$，激发态 $\ket{e}$ 则以速率 $\Gamma$ 自发衰变至末态 $\ket{f}$。严格来说，只要激光能驱动 $\ket{g} \to \ket{e}$ 跃迁，$\ket{e}$ 也必然能衰变回 $\ket{g}$；这里我们假设这一通道远慢于向 $\ket{f}$ 的衰变（参见习题 15.5）。同一模型也适用于通过耦合到快速衰变态来猝灭亚稳态的过程，或者用来分析耦合到另一衰变能级如何影响态的亚稳性。\footnote{Claude Cohen-Tannoudji, Jacques Dupont-Roc, and Gilbert Grynberg, \textit{Atom–Photon Interactions: Basic Processes and Applications} (Wiley, 1992), Section III.C.3.}
+
+在激光场的旋转坐标系中（第 5.1.5 节），取 $\ket{e}$ 的能量 $E_e = 0$，自由哈密顿量为
+\begin{equation}
+H_0 = \hbar\Delta \ket{g}\bra{g} - \hbar\omega_{ef} \ket{f}\bra{f},
+\end{equation}
+其中 $\omega_{ef} = (E_e - E_f)/\hbar$。在 RWA 下，原子–光场耦合为
+\begin{equation}
+V = \frac{\hbar\Omega}{2} (\sigma + \sigma^\dagger) + \sum_{\vb{k}, \zeta} \hbar \left[ g_{\vb{k}, \zeta}(\vb{r}) \sigma_f^\dagger a_{\vb{k}, \zeta} + \text{H.c.} \right],
+\end{equation}
+其中 $\sigma := \ket{g}\bra{e}$，$\sigma_f := \ket{f}\bra{e}$，$\Omega$ 是激光场的 Rabi 频率，$g_{\vb{k}, \zeta}$ 是自由空间真空场的耦合系数 [式~(11.7)]。
+
+现在聚焦于 $\ket{g}$ 与 $\ket{e}$ 之间的耦合。定义投影算符 $P := \ket{g}\bra{g} + \ket{e}\bra{e}$ 与正交投影算符 $Q := 1 - P$，利用能级移动算符的投影公式：
+\begin{equation}
+P G(z) P = \frac{P}{z - P H_0 P - P R(z) P}.
+\end{equation}
+在 $\ket{g}$ 和 $\ket{e}$ 张成的子空间里，预解算符可写成矩阵形式：
+\begin{equation}
+\begin{pmatrix} G_{ee}(z) & G_{eg}(z) \\ G_{ge}(z) & G_{gg}(z) \end{pmatrix} = \begin{pmatrix} z - E_e - R_{ee}(z) & -R_{eg}(z) \\ -R_{ge}(z) & z - E_g - R_{gg}(z) \end{pmatrix}^{-1}.
+\end{equation}
+我们需要分析 $\ket{g}$ 的存活概率，利用 $2 \times 2$ 矩阵求逆公式
+\begin{equation}
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix},
+\end{equation}
+即得
+\begin{equation}
+G_{gg}(z) = \frac{z - E_e - R_{ee}(z)}{[z - E_e - R_{ee}(z)][z - E_g - R_{gg}(z)] - R_{ge}(z) R_{eg}(z)}.
+\end{equation}
+下面逐一算出其中的矩阵元。
+
+由能级移动算符的分解式，矩阵元 $R_{ee}(E + \ii 0^+)$ 为
+\begin{equation}
+R_{ee}(E + \ii 0^+) = V_{ee} + \hbar\Delta_{ee}(E) - \frac{\ii\hbar\Gamma_{ee}(E)}{2}.
+\end{equation}
+在极点近似下取 $E = E_e$：$\hbar\Delta_{ee}(E_e)$ 是 $\ket{e}$ 耦合真空连续谱引起的 Lamb 移位，照例吸收进激发态能量；$\Gamma = \Gamma_{ee}(E_e)$ 则是真空耦合导致的 $\ket{e} \to \ket{f}$ 自发衰变率。因此
+\begin{equation}
+R_{ee}(E + \ii 0^+) = -\frac{\ii\hbar\Gamma}{2}.
+\end{equation}
+类似地，因为 $\ket{g}$ 不与真空连续谱耦合，有
+\begin{equation}
+R_{gg}(E + \ii 0^+) = 0.
+\end{equation}
+对非对角矩阵元，采用能级移动算符到二阶的微扰展开：
+\begin{equation}
+R(z) = V + V \frac{Q}{z - H_0} V,
+\end{equation}
+在二阶精度下得到
+\begin{equation}
+R_{eg}(z) = V_{eg} = \frac{\hbar\Omega}{2},
+\end{equation}
+$R_{ge}(z)$ 亦然——同样因为 $\ket{g}$ 不耦合到真空，二阶项严格为零：
+\begin{equation}
+\bra{e} V Q V \ket{g} = \sum_{\vb{k}, \zeta} \bra{e} V \ket{f, 1_{\vb{k}, \zeta}} \bra{f, 1_{\vb{k}, \zeta}} V \ket{g} = 0.
+\end{equation}
+
+现在我们有了 $\ket{g}$、$\ket{e}$ 子空间中的能级移动算符。此时 $P G(z) P$ 有一个十分直观的物理解释：它正是有效子空间哈密顿量
+\begin{equation}
+P [H_0 + R(z)] P = \begin{pmatrix} E_e - \ii\hbar\Gamma/2 & \hbar\Omega/2 \\ \hbar\Omega/2 & E_g \end{pmatrix}
+\end{equation}
+的预解算符——由于存在衰变，这个有效哈密顿量是非厄米的。代回 $G_{gg}(z)$，得
+\begin{equation}
+G^+_{gg}(E) = G_{gg}(E + \ii 0^+) = \frac{E - E_e + \ii\hbar\Gamma/2}{(E - E_e + \ii\hbar\Gamma/2)(E - E_g) - (\hbar\Omega/2)^2},
+\end{equation}
+其极点为移动后的能量：
+\begin{equation}
+E_\pm = \frac{1}{2} \left[ E_e + E_g - \frac{\ii\hbar\Gamma}{2} \pm \sqrt{\left(E_e - E_g - \frac{\ii\hbar\Gamma}{2}\right)^2 + (\hbar\Omega)^2} \right],
+\end{equation}
+正好就是上述有效哈密顿量的本征值。
+
+于是，逆傅里叶变换给出存活振幅：
+\begin{equation}
+\bra{g} U(\tau, 0) \ket{g} = -\frac{1}{2\pi\ii} \int_{-\infty}^\infty \dd E\, \ee^{-\ii E\tau/\hbar} G^+_{gg}(E).
+\end{equation}
+在下半平面闭合围道计算该积分；围道同时包围了两个极点，因为上式平方根虚部的绝对值总小于 $\hbar\Gamma/2$（把复数平方和开方看作辐角加倍与减半即可明白）。将 $G^+_{gg}(E)$ 写成
+\begin{equation}
+G^+_{gg}(E) = \frac{E - E_e + \ii\hbar\Gamma/2}{(E - E_+)(E - E_-)},
+\end{equation}
+算得存活振幅：
+\begin{equation}
+\bra{g} U(\tau, 0) \ket{g} = \frac{1}{E_+ - E_-} \left[ \left(E_+ - E_e + \frac{\ii\hbar\Gamma}{2}\right) \ee^{-\ii E_+ \tau/\hbar} - \left(E_- - E_e + \frac{\ii\hbar\Gamma}{2}\right) \ee^{-\ii E_- \tau/\hbar} \right].
+\end{equation}
+一般式颇为繁复，不妨在弱抽运和强抽运两个极限下分别看清它的物理图像。
+
+\subsection{弱抽运}
+
+在弱抽运极限下，$\Omega$ 很小，把 $E_\pm$ 中的平方根按 $\Omega$ 展开到最低阶：
+\begin{equation}
+E_\pm \approx \frac{1}{2} \left\{ E_e + E_g - \frac{\ii\hbar\Gamma}{2} \pm \left(E_e - E_g - \frac{\ii\hbar\Gamma}{2}\right) \left[ 1 + \frac{(\hbar\Omega)^2}{2 \left(E_e - E_g - \frac{\ii\hbar\Gamma}{2}\right)^2} \right] \right\},
+\end{equation}
+即
+\begin{align}
+E_+ &\approx E_e - \frac{\ii\hbar\Gamma}{2} + \frac{(\hbar\Omega)^2}{4 \left(E_e - E_g - \frac{\ii\hbar\Gamma}{2}\right)}, \nonumber \\
+E_- &\approx E_g - \frac{(\hbar\Omega)^2}{4 \left(E_e - E_g - \frac{\ii\hbar\Gamma}{2}\right)}.
+\end{align}
+此时的本征值只是在原值基础上作了微小修正。代入 $E_e = 0$ 与 $E_g = \hbar\Delta$，有
+\begin{align}
+\frac{E_+}{\hbar} &\approx -\frac{\ii\Gamma}{2} - \frac{\Omega^2}{4(\Delta + \ii\Gamma/2)} = -\frac{\ii\Gamma}{2} - \frac{\Omega^2 (\Delta - \ii\Gamma/2)}{4(\Delta^2 + \Gamma^2/4)} = -\frac{\ii\Gamma}{2} - \tilde{\Delta} + \frac{\ii\tilde{\Gamma}}{2}, \nonumber \\
+\frac{E_-}{\hbar} &\approx \Delta + \frac{\Omega^2}{4(\Delta + \ii\Gamma/2)} = \Delta + \frac{\Omega^2 (\Delta - \ii\Gamma/2)}{4(\Delta^2 + \Gamma^2/4)} = \Delta + \tilde{\Delta} - \frac{\ii\tilde{\Gamma}}{2},
+\end{align}
+其中定义了 $\ket{g}$ 的频移
+\begin{equation}
+\tilde{\Delta} := \left[ \frac{\Omega^2}{4(\Delta^2 + \Gamma^2/4)} \right] \Delta
+\end{equation}
+以及 $\ket{g}$ 的衰变率
+\begin{equation}
+\tilde{\Gamma} := \left[ \frac{\Omega^2}{4(\Delta^2 + \Gamma^2/4)} \right] \Gamma.
+\end{equation}
+代回存活振幅，得到
+\begin{equation}
+\bra{g} U(\tau, 0) \ket{g} = \frac{\left(\tilde{\Delta} - \frac{\ii\tilde{\Gamma}}{2}\right) \ee^{\ii\tilde{\Delta}\tau} \ee^{-(\Gamma - \tilde{\Gamma})\tau/2} + \left[\Delta + \tilde{\Delta} + \frac{\ii(\Gamma - \tilde{\Gamma})}{2}\right] \ee^{-\ii(\Delta + \tilde{\Delta})\tau} \ee^{-\tilde{\Gamma}\tau/2}}{(\Delta + \ii\Gamma/2) + 2(\tilde{\Delta} - \ii\tilde{\Gamma}/2)}.
+\end{equation}
+由于 $\tilde{\Gamma} \ll \Gamma$ 且 $\tilde{\Delta} \ll \Delta$，弱抽运下的存活振幅可近似为
+\begin{equation}
+\bra{g} U(\tau, 0) \ket{g} \approx \ee^{-\ii(\Delta + \tilde{\Delta})\tau} \ee^{-\tilde{\Gamma}\tau/2}.
+\end{equation}
+这说明存活振幅以自然频率 $\Delta$ 加上抽运激光引起的 AC Stark 频移 $\tilde{\Delta}$ 旋转，同时 $\ket{g}$ 以较慢的速率 $\tilde{\Gamma}$ 衰变。完整表达式里其实还有一项以 $\Gamma - \tilde{\Gamma}$ 快速衰变的成分，能量相对零点移动了 $-\tilde{\Delta}$——这是因为弱光场把基态和激发态轻微混合在了一起，混入 $\ket{g}$ 中的 $\ket{e}$ 分量大体按 $\ket{e}$ 的速率衰变，且带有相反符号的 Stark 频移，这与二能级系统的预期完全相符。
+
+还有一个耐人寻味的现象：当 $\Gamma \to \infty$ 时，$\tilde{\Gamma} \to 0$。从 $\ket{e}$ 到 $\ket{f}$ 的衰变（伴随光子发射）相当于对“原子是否处于 $\ket{e}$ 态”作了一次测量，因此 $\Gamma$ 本质上就是测量速率。只要测量速率足够大，原子一开始就根本无法从 $\ket{g}$ 跃迁到 $\ket{e}$——这正是\textbf{量子芝诺效应}（quantum Zeno effect）的一个经典实例。
+
+\subsection{强抽运}
+
+在强抽运极限（$\Omega \gg \Gamma$）下，本征值（极点）化简为
+\begin{equation}
+E_\pm \approx \frac{1}{2} \left( E_e + E_g - \frac{\ii\hbar\Gamma}{2} \pm \hbar\tilde{\Omega} \right) = \frac{\hbar}{2} \left( \Delta - \frac{\ii\Gamma}{2} \pm \tilde{\Omega} \right),
+\end{equation}
+其中 $\tilde{\Omega} := \sqrt{\Omega^2 + \Delta^2}$ 仍为广义 Rabi 频率。存活振幅于是变为
+\begin{equation}
+\bra{g} U(\tau, 0) \ket{g} = \frac{1}{2\tilde{\Omega}} \left[ (\tilde{\Omega} - \Delta) \ee^{-\ii\Delta\tau/2} \ee^{-\Gamma\tau/4} \ee^{-\ii\tilde{\Omega}\tau/2} + (\tilde{\Omega} + \Delta) \ee^{-\ii\Delta\tau/2} \ee^{-\Gamma\tau/4} \ee^{\ii\tilde{\Omega}\tau/2} \right],
+\end{equation}
+即强抽运下的存活振幅为
+\begin{equation}
+\bra{g} U(\tau, 0) \ket{g} = \ee^{-\ii\Delta\tau/2} \ee^{-\Gamma\tau/4} \left[ \cos\left(\frac{\tilde{\Omega}\tau}{2}\right) - \frac{\ii\Delta}{\tilde{\Omega}} \sin\left(\frac{\tilde{\Omega}\tau}{2}\right) \right].
+\end{equation}
+这正是通常的广义 Rabi 振荡 [参见式~(5.59)，注意 $\Delta$ 的符号约定不同]，只不过现在以速率 $\Gamma/2$ 阻尼。强光场把 $\ket{g}$ 和 $\ket{e}$ 等权重地混合在一起，因此 $\ket{g}$ 也就以 $\ket{e}$ 衰变率的一半向外衰变。
+
+\subsection{一般情形}
+
+一般情形则在简单指数衰变与阻尼 Rabi 振荡之间平滑过渡。在共振时（$\Delta = 0$），随着 $\Omega/\Gamma$ 从 $0.1$ 增至 $5$，存活概率 $P_g(t)$ 从近似指数衰变逐渐过渡为显著的阻尼 Rabi 振荡。哪怕在较弱抽运（如 $\Omega/\Gamma = 0.1$）下，整体虽近乎指数衰变，短时间内却仍明显偏离指数形式——因为整个过程必须通过从 $\ket{g}$ 到 $\ket{e}$ 的 Rabi 振荡来启动。当然，第 11.7.1 节早已告诉我们，短时衰变在任何情况下都不可能是指数式的。而在失谐情形（如 $\Omega/\Gamma = 1$ 时改变 $\Delta/\Gamma$），Rabi 振荡既不完全、频率又更快（以广义 Rabi 频率振荡）；失谐越大，整体衰变越慢，快速振荡也会在平滑衰变接管之前先行阻尼消失。
+
+\section{习题}
+
+\begin{enumerate}[label=\textbf{习题 15.\arabic*}]
+\item 证明哈密顿量 $H$ 的预解算符
+\begin{equation*}
+G(z) := \frac{1}{z - H}
+\end{equation*}
+在实轴之外解析，即对任意态 $\ket{\psi}$、$\ket{\psi'}$，矩阵元 $\bra{\psi} G(z) \ket{\psi'}$ 在远离实轴的任意位置都是解析函数。请明确说明你所使用的解析性判据。
+
+\item 非齐次亥姆霍兹方程
+\begin{equation*}
+(\nabla^2 + k^2) \psi(\vb{r}) = -f(\vb{r})
+\end{equation*}
+（其中 $f(\vb{r})$ 为任意源函数）在 $d$ 维空间中的格林函数（预解算符）定义为 [参见式~(14.57)，此处省去 $\varepsilon_0$ 但保留负号]
+\begin{equation*}
+(-\nabla^2 - k^2) G(\vb{r}, \vb{r}'; k^2) = \delta^d(\vb{r} - \vb{r}').
+\end{equation*}
+\begin{enumerate}[label=(\alph*)]
+\item 假设亥姆霍兹方程定义在紧致区域上，证明推迟“能量空间”格林函数 $G^+(\vb{r}, \vb{r}'; k^2)$ 可写为\footnote{参见 Marco Sch\"afer, Idrish Huet, and Holger Gies, ``Energy-momentum tensors with worldline numerics,'' \textit{International Journal of Modern Physics: Conference Series} \textbf{14}, 511 (2012) (doi: 10.1142/S2010194512007647), arXiv:quant-ph/0605180v3.}
+\begin{equation*}
+G^+(\vb{r}, \vb{r}'; k^2) = \sum_n \frac{\psi_n(\vb{r}) \psi_n^*(\vb{r}')}{k_n^2 - k^2 - \ii 0^+},
+\end{equation*}
+其中 $\psi_n(\vb{r})$ 是齐次亥姆霍兹方程对应于（分立）本征值 $k = k_n$ 的本征函数。请特别注意此处虚部微小偏移的符号！
+\item 证明在 $k_n \to \vb{p}$ 的连续极限下，$d$ 维空间中的推迟格林函数可写为
+\begin{equation*}
+G^+(\vb{r}, \vb{r}'; k^2) = \frac{1}{(2\pi)^d} \int \dd^d p\, \frac{\psi_{\vb{p}}(\vb{r}) \psi_{\vb{p}}^*(\vb{r}')}{p^2 - k^2 - \ii 0^+}.
+\end{equation*}
+\end{enumerate}
+
+\item 推导指数积分的渐近展开式：
+\begin{equation*}
+E_1(z) = \frac{\ee^{-z}}{z} \left[ 1 - \frac{1}{z} + \frac{2}{z^2} - \frac{3!}{z^3} + \cdots + \frac{n!}{(-z)^n} + \cdots \right].
+\end{equation*}
+
+\item 利用以预解算符表示传播子的积分公式，推导逆拉普拉斯变换的公式，并说明该公式成立的限制条件。
+
+\item 在分析自发拉曼散射问题时，我们忽略了向初态（基态）$\ket{g}$ 的衰变。假设现在修改装置，显式计入从 $\ket{e} \to \ket{g}$ 的衰变率 $\Gamma'$。
+\begin{enumerate}[label=(\alph*)]
+\item 为什么预解算符方法并不是处理这一新问题的自然途径？
+\item 推导弱抽运极限下计入新衰变通道后 $\ket{g}$ 衰变率的修正公式。提示：建立并求解该系统的爱因斯坦型速率方程，适当推广预解算符方法所得结果（例如引入辅助衰变通道）。若能直接指出相应修改之处，无需重复预解算符方法的完整推导。
+\end{enumerate}
+
+\item 考虑位于光学腔内固定位置处的一个原子。光学腔初始处于真空态，共振频率 $\omega$ 不一定与原子共振频率 $\omega_0$ 重合；原子初始处于激发态。
+\begin{enumerate}[label=(\alph*)]
+\item 在大 $\kappa$ 的“坏腔”极限下，忽略向非腔模式的衰变，计算原子的衰变率。提示：该问题的能级结构是什么？
+\item 光学腔对原子自发辐射速率的增强称为 \textbf{Purcell 效应}。现称作 Purcell 因子的量由 Purcell\footnote{E. M. Purcell, ``Spontaneous Emission Probabilities at Radio Frequencies,'' \textit{Physical Review} \textbf{69}, 681 (1946) (doi: 10.1103/PhysRev.69.674.2).} 给出为
+\begin{equation*}
+\eta_{\mathrm{P}} = \frac{3 Q \lambda^3}{4\pi^2 V},
+\end{equation*}
+其中 $Q$ 为腔的品质因数，$\lambda$ 为发射波长，$V$ 为腔模体积。Purcell 的结论是：将原子自由空间衰变率乘以该因子，即得腔修正后的衰变率。证明当腔共振频率与原子匹配，且原子偶极矩与腔模偏振方向对齐（$\vu{\varepsilon} \cdot \vb{d}_{ge} = d_{ge}$，不含 $1/\sqrt{3}$ 因子）时，你的结果与 Purcell 的公式一致。
+\end{enumerate}
+
+\item 假设共振频率为 $\omega$ 的光学腔，其光强以速率 $\kappa$ 指数衰变。由于腔谱存在下界，它在长时间下应当呈现非指数衰变——例如，若腔内初始恰好有一个光子，其存活概率在长时间下应偏离指数规律。
+\begin{enumerate}[label=(\alph*)]
+\item 将腔衰变率近似视为与频率无关，给出长时间下渐近存活概率的表达式。
+\item 考虑一个线性双镜腔：腔长 $10\,\text{cm}$，两面全同反射镜的光强反射率均为 $99\%$，共振波长为 $532\,\text{nm}$。估算它过渡到非指数衰变时的无量纲时间 $\kappa t$，以及过渡时刻的存活概率。
+\end{enumerate}
+
+\item 考虑第 15.6 节中的自发拉曼散射问题（此前已推导 $\ket{g}$ 的存活概率）。在弱激发条件下（小 $\Omega$ 或大 $|\Delta|$），推导发射光的频谱线型表达式（假设处于长时极限），并对结果作出物理解释。
+\end{enumerate}

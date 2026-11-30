@@ -1,0 +1,531 @@
+\chapter{傅里叶变换}
+\label{ch:fourier-transforms}
+
+傅里叶变换不仅是分析线性（有时也包括非线性）系统的强力解析工具，也是极重要的数值工具——这很大程度上归功于它算得既准又快。兼通解析和数值两端的傅里叶变换，既能帮我们吃透物理系统（尤其是动力学系统），也能用来设计精巧的数值算法。
+
+傅里叶变换存在多种约定，本章会涉及其中几种。为具体起见，先采用常用的时间–频率约定：函数 $f(t)$ 的傅里叶变换 $\mathcal{F}$ 定义为
+\begin{equation}
+\mathcal{F}[f](\omega) \equiv \tilde{f}(\omega) = \int_{-\infty}^{\infty} f(t)\,\ee^{\ii\omega t}\,\dd t, \qquad (\text{傅里叶变换定义})
+\label{eq:ft-def}
+\end{equation}
+其逆变换为
+\begin{equation}
+\mathcal{F}^{-1}[\tilde{f}](t) \equiv f(t) = \frac{1}{2\pi} \int_{-\infty}^{\infty} \tilde{f}(\omega)\,\ee^{-\ii\omega t}\,\dd\omega. \qquad (\text{逆傅里叶变换定义})
+\label{eq:ift-def}
+\end{equation}
+后面再介绍如何适配其他归一化约定。
+
+\section{采样定理}
+\label{sec:sampling-theorem}
+
+数值计算傅里叶变换，关键在于把积分变换落到有限的离散采样上。\textbf{采样定理}（sampling theorem）为此提供了理论基石，也帮我们看清离散化引入的误差。先假定 $f(t)$ 的频谱具有\textbf{紧支集}（compact support）：当 $|\omega| > \omega_c$ 时 $\tilde{f}(\omega) = 0$，这里 $\omega_c$ 是某个“截止频率”（cut-off frequency）。定义单位矩形脉冲函数
+\begin{equation}
+\operatorname{rect}(t) :=
+\begin{cases}
+1, & |t| < 1/2, \\
+1/2, & |t| = 1/2, \\
+0, & |t| > 1/2,
+\end{cases}
+\end{equation}
+则紧支集条件可写为
+\begin{equation}
+\tilde{f}(\omega) = \tilde{f}(\omega)\,\operatorname{rect}\!\left(\frac{\omega}{2\omega_c}\right).
+\label{eq:compact-support}
+\end{equation}
+回想（第 17.1.2 节）函数 $f(t)$ 与 $g(t)$ 的\textbf{卷积定理}（convolution theorem）为
+\begin{equation}
+\mathcal{F}[f * g] = \mathcal{F}[f]\mathcal{F}[g],
+\label{eq:conv-time}
+\end{equation}
+其中“$*$”表示卷积
+\begin{equation}
+(f * g)(t) := \int_{-\infty}^{\infty} f(t') g(t - t')\,\dd t'.
+\end{equation}
+稍后还会用到频域卷积定理：
+\begin{equation}
+\mathcal{F}^{-1}[\tilde{f} * \tilde{g}] = 2\pi\,\mathcal{F}^{-1}[\tilde{f}]\,\mathcal{F}^{-1}[\tilde{g}],
+\label{eq:conv-freq}
+\end{equation}
+其中 $\tilde{f}(\omega)$ 和 $\tilde{g}(\omega)$ 是频域函数，多出的因子 $2\pi$ 来自逆变换~\eqref{eq:ift-def}。把时域卷积定理~\eqref{eq:conv-time} 用在紧支集条件~\eqref{eq:compact-support} 上，得
+\begin{equation}
+f(t) = \frac{\omega_c}{\pi}\operatorname{sinc}(\omega_c t) * f(t), \qquad (\text{采样定理前奏})
+\end{equation}
+其中 $\operatorname{sinc} x := \sin x / x$，并利用了逆傅里叶变换
+\begin{equation}
+\mathcal{F}^{-1}[\operatorname{rect}(\omega)] = \frac{1}{2\pi}\operatorname{sinc}(t/2).
+\label{eq:ift-rect}
+\end{equation}
+也就是说，$f(t)$ 与该 $\operatorname{sinc}$ 函数卷积后保持不变。
+
+\subsection{临界采样}
+\label{subsec:critical-sampling}
+
+现在以等间隔 $\Delta t$ 对 $f(t)$ 离散采样，用可数个采样值
+\begin{equation}
+f_j := f(j\Delta t) = f(t_j)
+\end{equation}
+表示 $f(t)$，采样时刻为 $t_j = j\Delta t$。具体地，用加权梳状函数来代表 $f(t)$：
+\begin{equation}
+f^{(\Delta t)}(t) := \sum_{j=-\infty}^{\infty} f_j\,\Delta t\,\delta(t - j\Delta t).
+\label{eq:weighted-comb}
+\end{equation}
+该函数有两大特点：(1) 完全由采样值 $f_j$ 决定；(2) 与 $f(t)$ 具有相同的粗粒化面积（至少精确到 $O(\Delta t^2)$）。为求其傅里叶变换，把它改写成 $f(t)$ 与标准梳状函数的乘积：
+\begin{equation}
+f^{(\Delta t)}(t) = f(t)\,\Delta t \sum_{j=-\infty}^{\infty} \delta(t - j\Delta t).
+\label{eq:prod-comb}
+\end{equation}
+利用“梳状函数的傅里叶变换仍是梳状函数”这一事实：
+\begin{equation}
+\mathcal{F}\!\left[\sum_{j=-\infty}^{\infty} \delta(t - j\Delta t)\right] = \frac{2\pi}{\Delta t} \sum_{j=-\infty}^{\infty} \delta\!\left(\omega - \frac{2\pi j}{\Delta t}\right),
+\end{equation}
+再套用频域卷积定理~\eqref{eq:conv-freq}，就把 $f^{(\Delta t)}(t)$ 的傅里叶变换写成 $\tilde{f}(\omega)$ 与梳状函数的卷积：
+\begin{equation}
+\tilde{f}^{(\Delta t)}(\omega) = \tilde{f}(\omega) * \left[\sum_{j=-\infty}^{\infty} \delta\!\left(\omega - \frac{2\pi j}{\Delta t}\right)\right].
+\end{equation}
+与梳状函数卷积后，该频谱在频率上呈周期性。选取采样间隔 $\Delta t$，使其与截止频率满足
+\begin{equation}
+\omega_c = \frac{\pi}{\Delta t},
+\label{eq:critical-sampling}
+\end{equation}
+则有
+\begin{equation}
+\tilde{f}^{(\Delta t)}(\omega) = \tilde{f}(\omega) * \left[\sum_{j=-\infty}^{\infty} \delta(\omega - 2\omega_c j)\right].
+\label{eq:periodic-spectrum}
+\end{equation}
+此时梳状函数相邻“齿”的间距恰好是 $2\omega_c$，正好等于（双边）频谱 $\tilde{f}(\omega)$ 的总宽度。只要把视线限定在 $|\omega| < \omega_c$ 内，就只有 $j = 0$ 这一项 $\delta$ 函数起作用，于是
+\begin{equation}
+\tilde{f}^{(\Delta t)}(\omega) = (\tilde{f} * \delta)(\omega) = \tilde{f}(\omega) \qquad (|\omega| < \omega_c).
+\end{equation}
+等价地，对任意频率 $\omega$ 有
+\begin{equation}
+\tilde{f}^{(\Delta t)}(\omega)\,\operatorname{rect}\!\left(\frac{\omega}{2\omega_c}\right) = \tilde{f}(\omega)\,\operatorname{rect}\!\left(\frac{\omega}{2\omega_c}\right) = \tilde{f}(\omega). \qquad (\text{采样重构频谱与原频谱等价})
+\label{eq:reconstructed-spectrum}
+\end{equation}
+这样，在截止频率以内，$f^{(\Delta t)}(t)$ 与 $f(t)$ 的频谱完全一致。换句话说，只要采样间隔满足\textbf{临界采样}（critical sampling）条件~\eqref{eq:critical-sampling}，光凭离散采样 $f_j$ 就能无损还原整个频谱 $\tilde{f}(\omega)$，进而还原原函数 $f(t)$。这正是采样定理的核心内容（按物理学家的惯例，这里不深究其严格成立的数学条件）。
+
+当然，这意味着频谱具有紧支集的函数在某种意义上是非常特殊的。不过，只要任意频谱在区间 $(-\omega_c, \omega_c)$ 之外的权重非常小，频谱重构的误差也就相应地非常小。另一种适用情形是频谱 $\tilde{f}(\omega)$ 本身以 $2\omega_c$ 为周期，因为由式~\eqref{eq:periodic-spectrum} 可见重构频谱以 $2\omega_c$ 为周期。这在直觉上很自然：由傅里叶理论可知，定义在有界区间上或周期的函数可以用傅里叶级数而非傅里叶变换来表示。因此，写出式~\eqref{eq:weighted-comb} 本质上就是用傅里叶变换的语言写出了 $\tilde{f}(\omega)$ 的傅里叶级数。
+
+\subsection{信号重构}
+\label{subsec:reconstruction}
+
+采样定理还提供了从采样值直接“重构”原函数的方法。假定频谱具有紧支集（否则周期频谱意味着调制梳状函数~\eqref{eq:weighted-comb} 本身就是 $f(t)$ 的真实形式），将紧支集条件~\eqref{eq:compact-support} 与重构频谱条件~\eqref{eq:reconstructed-spectrum} 结合，写出
+\begin{equation}
+\tilde{f}(\omega) = \tilde{f}^{(\Delta t)}(\omega)\,\operatorname{rect}\!\left(\frac{\omega}{2\omega_c}\right).
+\end{equation}
+利用卷积定理~\eqref{eq:conv-time} 及逆变换~\eqref{eq:ift-rect}，对上式作逆傅里叶变换得
+\begin{equation}
+f(t) = f^{(\Delta t)}(t) * \left[\frac{\omega_c}{\pi}\operatorname{sinc}(\omega_c t)\right].
+\end{equation}
+用采样值展开为
+\begin{equation}
+f(t) = \sum_{j=-\infty}^{\infty} f_j\,\frac{\Delta t\,\omega_c}{\pi}\,\delta(t - t_j) * \operatorname{sinc}(\omega_c t).
+\end{equation}
+再次利用临界采样条件~\eqref{eq:critical-sampling} 并完成卷积，即得 \textbf{Whittaker–Shannon 采样插值公式}：\footnote{采样定理的历史颇为曲折。一个很好的概述可参阅维基百科词条“Nyquist–Shannon sampling theorem”，\url{http://en.wikipedia.org/wiki/Nyquist-Shannon_sampling_theorem}。}
+\begin{equation}
+f(t) = \sum_{j=-\infty}^{\infty} f_j\,\operatorname{sinc}[\omega_c(t - t_j)] = \sum_{j=-\infty}^{\infty} f_j\,\operatorname{sinc}[\pi(t - t_j)/\Delta t]. \qquad (\text{Whittaker–Shannon 采样插值公式})
+\end{equation}
+这里用 $\operatorname{sinc}$ 函数在采样点之间进行插值；如果信号是带宽受限且临界采样的，该重构公式是精确的。注意 $\operatorname{sinc}[\omega_c(t - t_j)]$ 在所有 $t_k$（$k \neq j$）处为零，而在 $t_j$ 处为 $1$，因此该构造在采样时刻显然正确；不太显而易见的是，它在采样时刻之间也是精确的。
+
+\section{离散傅里叶变换}
+\label{sec:dft}
+
+任何实际的数值计算都只能处理有限的数据集。对时域信号采样，只是把不可数的连续函数 $f(t)$ 压成可数的离散序列 $f_j$，还不够——还得进一步截成有限集。既然时域离散采样意味着频宽有限，我们只需反过来对频谱也按均匀间隔 $\Delta\omega$ 采样，取 $\tilde{f}_k = \tilde{f}(k\Delta\omega)$，就能得到有限数据集。这等价于把时间采样截断到某个有限区间内，背后暗含的假设是：时域信号要么是紧支集脉冲，要么是周期函数。
+
+当时间和频率同时被采样时，我们可以利用前述论证导出采样间隔与范围之间的约束关系。例如，当信号以间隔 $\Delta t$ 采样 $N$ 个点时，可将信号视为从 $t = 0$ 延伸到 $t = 2t_{\max}$，其中
+\begin{equation}
+t_{\max} = \frac{N}{2}\Delta t.
+\label{eq:tmax}
+\end{equation}
+注意这里的因子 $2$：由于时间和频率同时采样隐含了 $f(t)$ 为周期函数的假设，我们也可以将信号视为从 $t = -t_{\max}$ 延伸到 $t = t_{\max}$，这正是采用此记号的原因。由上节的论证，采样间隔 $\Delta t$ 决定了最大频率
+\begin{equation}
+\omega_{\max} = \frac{\pi}{\Delta t},
+\label{eq:nyquist}
+\end{equation}
+称为 \textbf{Nyquist 频率}，即能够被临界采样的最高频率。因此，频谱的范围是从 $\omega = -\omega_{\max}$ 到 $\omega = \omega_{\max}$。为保持相同的信息量，频域也有 $N$ 个采样点，其中 $N/2$ 个对应 $\omega = 0$ 到 $\omega_{\max}$，于是频率采样间隔为
+\begin{equation}
+\Delta\omega = \frac{2\omega_{\max}}{N} = \frac{2\pi}{N\Delta t} = \frac{\pi}{t_{\max}}.
+\label{eq:domega}
+\end{equation}
+这样，只要给定两个自由参数——总采样时间 $2t_{\max}$ 和总采样点数 $N$——上述三式就确定了其余离散化参数 $\Delta t$、$\Delta\omega$ 和 $\omega_{\max}$。
+
+为了撇开这些时间与频率尺度的细节，\textbf{离散傅里叶变换}（DFT，discrete Fourier transform）被定义为如下简洁的无量纲形式：
+\begin{equation}
+F_k = \sum_{j=0}^{N-1} f_j\,\ee^{2\pi\ii j k / N}, \qquad (\text{离散傅里叶变换})
+\label{eq:dft}
+\end{equation}
+本质上就是将向量 $f_j$ 乘以矩阵 $\exp(2\pi\ii j k / N)$。其逆变换的指数显然具有相反的符号：
+\begin{equation}
+\hat{f}_j = \sum_{k=0}^{N-1} F_k\,\ee^{-2\pi\ii j k / N}. \qquad (\text{未归一化离散逆傅里叶变换})
+\label{eq:idft-unscaled}
+\end{equation}
+不过，它还不是 DFT 的严格逆变换——算出来比原值大了 $N$ 倍：
+\begin{equation}
+\hat{f}_j = N f_j.
+\end{equation}
+这源于恒等式
+\begin{equation}
+\sum_{k=0}^{N-1} \ee^{2\pi\ii j k / N} \ee^{-2\pi\ii j' k / N} = N \delta_{jj'}.
+\end{equation}
+当 $j = j'$ 时上式显然成立；当 $j \neq j'$ 时，左边相当于对所有 $N$ 次单位根求和，结果正好为零。因此，逆 DFT 也常带上一个因子 $1/N$：
+\begin{equation}
+f_j = \frac{1}{N} \sum_{k=0}^{N-1} F_k\,\ee^{-2\pi\ii j k / N}. \qquad (\text{归一化离散逆傅里叶变换})
+\label{eq:idft-scaled}
+\end{equation}
+遗憾的是，实际软件里究竟把式~\eqref{eq:idft-unscaled} 还是式~\eqref{eq:idft-scaled} 当作“逆傅里叶变换”，并没有统一标准。未归一化形式~\eqref{eq:idft-unscaled} 常见于 Fortran 和 C 等底层语言（其实很合理，因为用户通常本来就要另乘归一化因子），而“归一化”版本~\eqref{eq:idft-scaled} 则见于 MATLAB 和 Octave。用任何具体库之前，最好先查文档，或者拿全 1 数组连续做一次 DFT 和逆 DFT，看看吐回来的是原数组还是放大了 $N$ 倍的数组。
+
+为了将所需的积分傅里叶变换映射到上述 DFT 上，我们先写出对应 $N$ 个采样点的 $f(t)$ 截断近似式（参照式~\eqref{eq:prod-comb}）：
+\begin{equation}
+f^{(\Delta t, N)}(t) = f(t)\,\Delta t \sum_{j=0}^{N-1} \delta(t - j\Delta t).
+\end{equation}
+由于函数实际上已被假定为周期的，求和指标同样可以遍及正负时间。将上式代入傅里叶变换公式~\eqref{eq:ft-def}，得
+\begin{equation}
+\begin{aligned}
+\tilde{f}(\omega) &\approx \int_{-\infty}^{\infty} f^{(\Delta t, N)}(t)\,\ee^{\ii\omega t}\,\dd t \\
+&= \int_{-\infty}^{\infty} f(t)\,\Delta t \sum_{j=0}^{N-1} \delta(t - t_j)\,\ee^{\ii\omega t}\,\dd t \\
+&= \sum_{j=0}^{N-1} f(t_j)\,\ee^{\ii\omega t_j}\,\Delta t.
+\end{aligned}
+\end{equation}
+最后的表达式正是积分的常规离散近似应用于傅里叶积分的结果。该近似通常具有 $O(\Delta t^2)$ 误差，但根据采样定理，误差实际上仅来源于截断，因此可以远小于 $O(\Delta t^2)$（下文将讨论）。特别地，在 $N$ 个离散频率 $\omega_k = k\Delta\omega$ 处，有
+\begin{equation}
+\tilde{f}_k \equiv \tilde{f}(\omega_k) = \sum_{j=0}^{N-1} f_j\,\ee^{\ii\omega_k t_j}\,\Delta t.
+\end{equation}
+注意到由式~\eqref{eq:domega} 有 $t_j \omega_k = j k \Delta t \Delta\omega = 2\pi j k / N$，于是
+\begin{equation}
+\tilde{f}_k \equiv \tilde{f}(\omega_k) = \Delta t \sum_{j=0}^{N-1} f_j\,\ee^{2\pi\ii j k / N}.
+\end{equation}
+因此，除去因子 $\Delta t$ 之外，DFT 公式~\eqref{eq:dft} 恰好近似了傅里叶积分：
+\begin{equation}
+\tilde{f}_k = F_k\,\Delta t, \qquad (\text{DFT 作为傅里叶积分的近似})
+\end{equation}
+也就是说，做完 DFT 后必须乘以 $\Delta t$ 才能得到傅里叶积分的近似值。
+
+类似地，若将（不含因子 $1/N$ 的）逆变换应用于频谱采样 $\tilde{f}_k$，可得
+\begin{equation}
+f_j = \frac{\Delta\omega}{2\pi} \sum_{k=0}^{N-1} \tilde{f}_k\,\ee^{-2\pi\ii j k / N}.
+\end{equation}
+即把 $\tilde{f}_k$ 代入逆 DFT 公式~\eqref{eq:idft-unscaled} 中的 $F_k$ 后，需将结果乘以 $\Delta\omega/(2\pi)$ 才能得到实际的逆变换采样值：
+\begin{equation}
+f_j = \hat{f}_j\,\frac{\Delta\omega}{2\pi}. \qquad (\text{逆 DFT 作为傅里叶积分的近似})
+\end{equation}
+显然，这里的因子 $2\pi$ 正是逆傅里叶积分~\eqref{eq:ift-def} 中的同一因子。
+
+\subsection{周期性与变换排序}
+\label{subsec:periodicity-ordering}
+
+从上面式子不难看出，零频分量 $\tilde{f}_0$ 和零时刻分量 $f_0$ 都排在各自数组的第一个位置。这乍看有点怪，因为频谱明明同时包含正频率和负频率。不过，DFT 假定频谱以 $2\omega_{\max}$ 为周期，对应下标平移 $N$。与其把数组元素死板地看作
+\begin{equation}
+\tilde{f}_0, \tilde{f}_1, \dots, \tilde{f}_{N-1}
+\label{eq:order-std}
+\end{equation}
+（其中 $\tilde{f}_j = \tilde{f}(\omega_j) = \tilde{f}(j\Delta\omega)$），不如认识到数组的右半部分是“回绕”的，从而将同一顺序的元素理解为
+\begin{equation}
+\tilde{f}_0, \tilde{f}_1, \dots, \tilde{f}_{N/2-1}, \tilde{f}_{-N/2}, \tilde{f}_{-N/2+1}, \dots, \tilde{f}_{-2}, \tilde{f}_{-1}.
+\end{equation}
+这里我们隐含假定了 $N$ 为偶数，实际中几乎总是如此。有时让零频率真正位于数组中心会更方便，此时只需将数组的左右两半互换，即得
+\begin{equation}
+\tilde{f}_{-N/2}, \tilde{f}_{-N/2+1}, \dots, \tilde{f}_{-2}, \tilde{f}_{-1}, \tilde{f}_0, \tilde{f}_1, \dots, \tilde{f}_{N/2-1}.
+\end{equation}
+注意这里的不对称性：左边界为 $\tilde{f}_{-N/2}$，而右边界为 $\tilde{f}_{N/2-1}$。不过，离散频谱的 $N$-周期性意味着 $\tilde{f}_{N/2} = \tilde{f}_{-N/2}$，因此原则上可以把左边界复制到右边界。
+
+同样的排序说明也适用于时域信号。从数字采样示波器直接读出的信号具有形式
+\begin{equation}
+f_0, f_1, \dots, f_{N-1},
+\end{equation}
+其中 $f_j = f(t_j) = f(j\Delta t)$。你可以直接将其代入 DFT 公式，得到形如~\eqref{eq:order-std} 的频谱。另一方面，如果你处理的是满足 $g(-\tau) = g^*(\tau)$ 的关联函数，那么通过显式包含负时间值来强制施加这一约束会很方便。这同样容易做到，因为时域数组也是 $N$-周期的（时间周期为 $N\Delta t = 2t_{\max}$），同一数组可以解释为
+\begin{equation}
+f_0, f_1, \dots, f_{N/2-1}, f_{-N/2}, f_{-N/2+1}, \dots, f_{-2}, f_{-1}.
+\end{equation}
+对于关联函数，便可施加约束 $f_{-j} = f_j^*$。所有 DFT 运算完成后，也可以交换左右两半以得到按正常时间顺序排列的数组，且同样有 $f_{N/2} = f_{-N/2}$。
+
+\section{混叠}
+\label{sec:aliasing}
+
+由采样定理可知，离散化引入的唯一误差，来自我们假定 $f(t)$ 与 $\tilde{f}(\omega)$ 同时具有紧支集（等价地，两者都是周期的）。如果确实如此，DFT 就是精确的（只受限于机器舍入误差）。可惜极少有函数在时域和频域同时具有紧支集：别忘了，在一个域里紧支集，等价于在另一个域里和 $\operatorname{sinc}$ 函数卷积，而 $\operatorname{sinc} x$ 只按 $1/x$ 衰减。因此，能让 DFT 严格精确的函数，只是紧域上傅里叶级数最终截断为零的那些函数——在我们需要处理的全体函数空间里，这显然只是微不足道的零测集。
+
+那么，用 DFT 到底会引入什么误差？对按 $\Delta t$ 采样的一般信号 $f(t)$，真实频谱 $\tilde{f}(\omega)$ 在 Nyquist 频率 $\omega_{\max}$ 之外往往还有尾巴。由于 DFT 假定频谱以 $2\omega_{\max}$ 为周期，超出 $\omega_{\max}$ 的那部分功率就会被生硬地“折叠”回主区间，这就是\textbf{混叠}（aliasing）。例如，对以 $\omega = 0$ 为中心的高斯频谱，超出 $\pm\omega_{\max}$ 的尾部会折回 $[-\omega_{\max}, \omega_{\max}]$ 内，把边界附近的谱值抬高（如图~\ref{fig:ch25-fig1} 所示）。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch25_fig1.png}
+  \caption{高斯频谱的混叠效应示意图：超出 Nyquist 频率 $\pm\omega_{\max}$ 的频谱尾部被折叠回主区间。}
+  \label{fig:ch25-fig1}
+\end{figure}
+
+也可以从另一个角度理解：除去因子 $N^{-1/2}$，DFT~\eqref{eq:dft} 是 $N$ 点上的幺正变换。因此不管频谱有没有完整“装进” $[-\omega_{\max}, \omega_{\max}]$，采样时域信号的总功率都必须等于采样频谱的总功率——这就是离散 Parseval 定理。还有个更直观的图像：观察一个未达到临界采样的谐波（如图~\ref{fig:ch25-fig2} 所示）。临界采样要求每个周期至少采两个点；一旦采样率低于这个门槛，采样点就会和某个低频谐波（以及无穷多个高频谐波）完全重合、无法区分。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch25_fig2.png}
+  \caption{欠采样谐波信号导致的混叠效应：稀疏采样点与低频包络无法区分。}
+  \label{fig:ch25-fig2}
+\end{figure}
+
+实验室里用数字采样示波器测时域信号时也会撞见这事：测一个高频正弦波，屏幕上却冒出个慢吞吞的低频波形？把“time/div”旋钮往快了拧一拧，看看缩短采样间隔后是不是立马现出干净无混叠的真波形。（顺便一提，这和频闪灯下振动物体看起来静止或慢动作摆动，以及电影里转动的车轮、螺旋桨看起来慢悠悠甚至倒转，完全是同一个道理。\footnote{一个很好的视频示例见 \url{http://www.youtube.com/watch?v=eJ6vadFVjYg}。}）当然，从频谱出发用逆 DFT 求时域信号（如关联函数）时，混叠同样会发生在时域里。
+
+总而言之，要用 DFT 算出精确结果（比如求脉冲频谱），必须选好网格，让脉冲和频谱分别稳稳收进 $2t_{\max}$ 和 $2\omega_{\max}$ 之内——在网格边界附近，两个域的信号都该衰减到几乎为零，边界外的功率可以忽略。有时你需要处理不会衰减的信号（例如平稳涨落信号），此时仍要挑好采样率防止频谱混叠，并留意非严格周期信号（比如采样总长不是正弦波周期的整数倍）会带来一些伪影；好在只要采样总时长远大于信号的关联时间，这些伪影通常都很轻微。
+
+\section{快速傅里叶变换}
+\label{sec:fft}
+
+DFT 之所以成为数值计算的支柱工具，很大程度上是因为它算得飞快。从公式~\eqref{eq:dft} 和~\eqref{eq:idft-unscaled} 看，DFT 本质上是矩阵乘向量，长度为 $N$ 的数组按理需要 $O(N^2)$ 次乘法。但一类叫\textbf{快速傅里叶变换}（FFT）的算法，只用 $O(N\log N)$ 次运算就能搞定！最主流的算法专门针对 $N$ 为 $2$ 的幂次的情形，运算量仅 $O(N\log_2 N)$。平时最好尽量迁就这个限制，通过插值或补零把数组凑成 $2$ 的幂次长，省下来的机时相当惊人：就在我敲下这行字的电脑上，对五十万（$524\,288 = 2^{19}$）个 64 位数据点做一次 FFT 只要约 $0.3\text{ s}$；按上面的标度律估算，硬算直接 DFT 大概要磨蹭 $2.4$ 小时！几小时听起来似乎还能忍？可别忘了，一次完整模拟里往往要跑成千上万次 FFT。而且运算次数大减之后，舍入误差的累积也远低于直接 DFT，因此 FFT 的精度通常高得多。FFT 实在太重要了，以至于大家平时直接用“FFT”指代“DFT”。
+
+第一个 FFT 算法可追溯到 1805 年的高斯，但直到 1965 年被 Cooley 和 Tukey 重新发现后才广为人知（Cooley–Tukey 算法是一种递归方法，至今仍是流行算法）。\footnote{James W. Cooley, John W. Tukey, ``An Algorithm for the Machine Calculation of Complex Fourier Series,'' \textit{Mathematics of Computation} \textbf{19}, 297 (1965).}\footnote{关于 FFT 算法、精度和历史的良好概述，可参阅维基百科词条“Fast Fourier transform”（\url{http://en.wikipedia.org/wiki/Fast_Fourier_transform}）以及“Cooley-Tukey FFT algorithm”（\url{http://en.wikipedia.org/wiki/Cooley-Tukey_FFT_algorithm}）。}除 Cooley–Tukey 方法外，还有许多其他算法。我们在此不深入各种 FFT 算法的细节，\footnote{基本思想可参阅 William H. Press 等，《Numerical Recipes in FORTRAN: The Art of Scientific Computing》，第 2 版（Cambridge，1992），第 12.2 节，第 498 页。}因为不同实现各有优劣，尤其是在不同体系结构上的精度与执行时间方面。\footnote{关于审慎选择算法对执行时间产生的巨大影响，可参阅 David H. Bailey, ``A High-Performance FFT Algorithm for Vector Supercomputers,'' \textit{International Journal of Supercomputer Applications} \textbf{2}, 82 (1988)。在现代基于 cache 的计算机上处理大数组时表现颇佳的一种算法是 Stockham FFT（在 FFTPACK 中实现），详见 Paul N. Swarztrauber, ``FFT algorithms for vector computers,'' \textit{Parallel Computers} \textbf{1}, 45 (1984)。多种算法的对比可见 benchFFT 主页：\url{http://www.fftw.org/benchfft/}。}在这方面，为兼顾可靠性与性能，通常最好直接使用专家编写的算法库。编译器厂商常提供高度优化的版本，此外 \texttt{FFTPACK}\footnote{\url{http://www.netlib.org/fftpack/}} 和 \texttt{FFTW}\footnote{\url{http://www.fftw.org/}} 也是著名的程序库。
+
+\section{常用约定与代码实现}
+\label{sec:conventions}
+
+前面我们已经看到如何利用一般 DFT 公式构造傅里叶积分变换的数值近似。然而，厘清各种不同的符号、归一化和排序约定往往颇为头疼，因此本节通过若干示例加以说明，并给出适用于 MATLAB/Octave 和 Fortran 90/95 的伪代码片段。在 MATLAB/Octave 中，我们使用内置函数 \texttt{fft} 和 \texttt{ifft}，它们分别实现式~\eqref{eq:dft} 和式~\eqref{eq:idft-scaled}。在 Fortran 中，我们使用一个虚构（但很典型）的子程序 \texttt{fft(isign, data)}，其中 \texttt{data} 是数据数组（兼作输入与输出），\texttt{isign} 指定变换指数的符号：\texttt{isign=1} 表示“正向”变换~\eqref{eq:dft}，而 \texttt{isign=-1} 表示逆变换~\eqref{eq:idft-unscaled}。这里仅考虑一维变换，高维情形的推广相当直观。
+
+\subsection{时域信号}
+\label{subsec:temporal-signals}
+
+我们考虑的最简单情形是计算时域信号 $f(t)$ 的能量谱 $|\tilde{f}(\omega)|^2$，或功率谱 $|\tilde{f}(\omega)|^2/T$，其中 $T$ 为采样持续时间。DFT 公式~\eqref{eq:dft} 可轻松适配用于计算 $\tilde{f}(\omega)$，只需乘以 $\Delta t$ 即可得到正确标度：
+\begin{equation}
+\tilde{f}_k = F_k\,\Delta t = \left[\sum_{j=0}^{N-1} f_j\,\ee^{2\pi\ii j k / N}\right] \Delta t.
+\end{equation}
+得到的频谱数组中，零频率分量位于首位，负频率位于数组后半部分。在功率谱中可以丢弃负频率，因为它们只是正频率的镜像。在下面的 MATLAB/Octave 代码中，我们对长度为 $N$ 的信号数组 \texttt{sig} 计算傅里叶变换并乘以 \texttt{dt}，结果存入临时数组 \texttt{spec}（长度亦为 $N$）；丢弃负频率后，取模平方并缩放，存入长度为 $N/2$ 的 \texttt{energyspec} 或 \texttt{powerspec}。缩放因子为 \texttt{N*dt}（即采样总时间 $T$），我们将向量缩放写成乘法以避免大量较慢的除法。同时利用式~\eqref{eq:tmax}–\eqref{eq:domega} 生成频率网格 \texttt{w}，以便用 \texttt{plot(w, powerspec, '-')} 绘图。
+
+\begin{verbatim}
+% dt is the time sampling interval
+spec = fft(sig) * dt;
+energyspec = abs(spec(1:N/2)).^2;
+powerspec  = abs(spec(1:N/2)).^2 * (1/(N*dt));
+% w is the vector of frequencies
+wmax = pi/dt;
+dw = 2*wmax/N;
+w = (0:dw:(wmax-dw))';
+\end{verbatim}
+
+下面是等价的 Fortran 90/95 代码。注意其中省略了变量声明，但需说明几点：\texttt{wp} 是声明浮点精度的参数（例如在 IEEE 机器上双精度可声明为 \texttt{integer, parameter :: wp = selected\_real\_kind(p=14)}）；\texttt{sig} 是长度为 $N$ 的 \texttt{real(kind=wp)} 数组；\texttt{spec} 是长度为 $N$ 的 \texttt{complex(kind=wp)} 数组；\texttt{powerspec}、\texttt{energyspec} 和 \texttt{w} 是长度为 $N/2$ 的 \texttt{real(kind=wp)} 数组；另外注意使用了 $\pi = 4\tan^{-1}(1)$ 的技巧。
+
+\begin{verbatim}
+! dt is the time sampling interval
+spec(1:N) = sig(1:N) * dt
+call fft( 1, spec)
+energyspec(1:N/2) = abs(spec(1:N/2))**2
+powerspec(1:N/2)  = abs(spec(1:N/2))**2 * (1/(N*dt))
+! w is the vector of frequencies
+pi = atan(1.0_wp)*4
+wmax = pi/dt
+dw = 2*wmax/N
+w = (/ (real(j,kind=wp)*dw, j=0,N/2-1) /)
+\end{verbatim}
+随后通常将 \texttt{w} 和 \texttt{powerspec} 输出到文件或标准输出以作进一步处理。
+
+无论哪种语言，为了保证精度并避免伪影，$f(t)$ 的采样长度都应远大于关联时间。这一点可以通过从功率谱反算关联函数（见下文）并验证其在数组末端之前已衰减至零来检验。
+
+\subsection{时间关联函数}
+\label{subsec:temporal-correlation}
+
+假设你已经算出了 $\tau \ge 0$ 的关联函数 $g(\tau)$，现在想求它的功率谱，手头的数据数组长度为 $N$。在动手之前，为了尽量压低伪影，最好把关联函数的复共轭镜像拼到数组末尾，强行凑出周期性，得到一个长度为 $2N$ 的“周期”数组（只要信号在末端已经衰减到零，拼接处就不会有跳变间断）。有个细节得留心：拼接时应跳过 $t = 0$ 这个点，只贴其余采样点的复共轭镜像（免得重复 $t = 0$），并在正中间补一个额外的零。原因在于新数组需要满足 $2N$ 周期性——第 1 个元素（$t = 0$）应当对应到第 $(2N+1)$ 个位置。
+
+同样，我们可以适配 DFT 公式~\eqref{eq:dft}：
+\begin{equation}
+\tilde{g}_k = G_k\,\Delta\tau = \left[\sum_{j=0}^{2N-1} g_j\,\ee^{2\pi\ii j k / (2N)}\right] \Delta\tau,
+\end{equation}
+即计算完 DFT 后只需乘以 $\Delta\tau$。注意这里用 $2N$ 代替了通常的 $N$，因为变换前数组长度加倍了。此外，为了将直流（零频）分量置于数组中心，我们用 \texttt{fftshift} 函数交换变换结果的左右两半。为了从功率谱采样 $\tilde{g}_k$ 恢复关联函数，我们适配逆 DFT 公式~\eqref{eq:idft-scaled}：
+\begin{equation}
+g_j = \left[\frac{1}{2N} \sum_{k=0}^{2N-1} \tilde{g}_k\,\ee^{-2\pi\ii j k / (2N)}\right] \frac{2N\Delta\omega}{2\pi}.
+\label{eq:corr-ifft-matlab}
+\end{equation}
+区别在于，频率积分需要乘以 $\Delta\omega$ 而非 $\Delta\tau$，需要抵消逆 DFT 中的因子 $1/(2N)$，并按照式~\eqref{eq:ift-def} 的时间–频率归一化约定除以 $2\pi$。这正是 MATLAB/Octave 中的正确做法，其中 \texttt{ifft} 函数实现式~\eqref{eq:corr-ifft-matlab} 中括号内的变换：
+
+\begin{verbatim}
+% dtau is the time sampling interval
+gext = [g(1:N); 0; conj(g(N:-1:2))];
+pwrspec = fftshift(fft(gext)) * dtau;
+% w is the vector of frequencies
+wmax = pi/dtau;
+dw = 2*wmax/(2*N);
+w = (-wmax:dw:(wmax-dw))';
+% to recover g from pwrspec
+gext = ifft(fftshift(pwrspec))*2*N*dw/(2*pi);
+g = gext(1:N);
+\end{verbatim}
+
+而在 Fortran 90/95 中，典型实现省略了因子 $1/(2N)$，即执行如式~\eqref{eq:idft-unscaled} 的逆 DFT：
+\begin{equation}
+g_j = \left[\sum_{k=0}^{2N-1} \tilde{g}_k\,\ee^{-2\pi\ii j k / (2N)}\right] \frac{\Delta\omega}{2\pi}.
+\end{equation}
+因此，做完逆 DFT 后无需乘以 $2N$。此外，交换频率数组两半可以方便地用 Fortran 内置函数 \texttt{cshift}（循环移位，移动半个数组长度）完成：
+
+\begin{verbatim}
+! dtau is the time sampling interval
+pwrspec = 0
+pwrspec(1:N) = g(1:N)
+pwrspec(N+2:2*N) = conjg(g(N:2:-1))
+call fft( 1, pwrspec)
+pwrspec = cshift(pwrspec, N) * dtau
+! w is the vector of frequencies
+pi = atan(1.0_wp)*4
+wmax = pi/dtau
+dw = 2*wmax/(2*N)
+w = (/ (real(j-N,kind=wp)*dw, j=0,2*N-1) /)
+! to recover g from pwrspec (destroys pwrspec in the process)
+pwrspec = cshift(pwrspec, N)
+call fft(-1, pwrspec)
+g(1:N) = pwrspec(1:N) * dw / (2*pi)
+\end{verbatim}
+在上述代码中，除非使用专门针对实数输入输出的 FFT 例程，否则 \texttt{pwrspec} 和 \texttt{g} 均为长度为 $2N$ 的 \texttt{complex(kind=wp)} 数组。
+
+\subsection{标准频率}
+\label{subsec:standard-frequency}
+
+在 DFT 应用中，我们经常希望使用标准频率 $\nu$ 而非角频率 $\omega = 2\pi\nu$，此时另一种傅里叶变换变为
+\begin{equation}
+\bar{f}(\nu) = \int_{-\infty}^{\infty} f(t)\,\ee^{\ii 2\pi\nu t}\,\dd t,
+\end{equation}
+逆傅里叶变换变为
+\begin{equation}
+f(t) = \int_{-\infty}^{\infty} \bar{f}(\nu)\,\ee^{-\ii 2\pi\nu t}\,\dd\nu.
+\end{equation}
+也就是说，逆变换前不再有 $1/(2\pi)$ 因子，而在指数上显式出现了因子 $2\pi$。其余一切与 $\omega$–$t$ 约定相同，只是 Nyquist 频率现在为
+\begin{equation}
+\nu_{\max} = \frac{\omega_{\max}}{2\pi} = \frac{1}{2\Delta t},
+\end{equation}
+频率采样间隔为
+\begin{equation}
+\Delta\nu = \frac{\Delta\omega}{2\pi} = \frac{\omega_{\max}}{\pi N} = \frac{1}{N\Delta t} = \frac{1}{2t_{\max}}.
+\end{equation}
+除了频率网格上的这些变化外，上述代码片段中唯一的区别是在逆 DFT 之后应省去除以 $2\pi$ 的操作。
+
+\subsection{波函数}
+\label{subsec:wave-functions}
+
+在位置空间与动量空间之间变换波函数——例如在实现第 26 章中演化薛定谔方程的分裂算符法时——所用约定与时间和频率的情形略有不同。由 $\psi(x)$ 计算动量空间波函数 $\phi(p)$ 的傅里叶积分为
+\begin{equation}
+\phi(p) = \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} \psi(x)\,\ee^{-\ii p x / \hbar}\,\dd x,
+\end{equation}
+而逆傅里叶变换为
+\begin{equation}
+\psi(x) = \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} \phi(p)\,\ee^{\ii p x / \hbar}\,\dd p.
+\end{equation}
+注意其对称的归一化因子以及额外出现的 $\hbar$。此外，$x = 0$ 和 $p = 0$ 分量通常位于波函数数组的中心，因此在变换前后都必须交换数组的左右两半。由于相位因子符号相反，我们可以用逆 DFT~\eqref{eq:idft-scaled} 来实现正向傅里叶变换：
+\begin{equation}
+\phi_k = \left[\frac{1}{N} \sum_{j=0}^{N-1} \psi_j\,\ee^{-2\pi\ii j k / N}\right] \frac{N\Delta x}{\sqrt{2\pi\hbar}},
+\end{equation}
+而用 DFT~\eqref{eq:dft} 来实现逆傅里叶变换：
+\begin{equation}
+\psi_j = \left[\sum_{k=0}^{N-1} \phi_k\,\ee^{2\pi\ii j k / N}\right] \frac{\Delta p}{\sqrt{2\pi\hbar}}.
+\end{equation}
+同样，由于 $p/\hbar$ 扮演频率的角色，若固定网格点数 $N$ 以及从 $-x_{\max}$ 到 $x_{\max}$ 的网格范围，各增量之间的关系为
+\begin{equation}
+\Delta x = \frac{2x_{\max}}{N}, \qquad p_{\max} = \frac{\hbar\pi}{\Delta x}, \qquad \Delta p = \frac{2p_{\max}}{N} = \frac{2\pi\hbar}{N\Delta x}.
+\end{equation}
+于是，MATLAB/Octave 代码如下：
+\begin{verbatim}
+% specify N and xmax for the x grid
+% x is the x grid
+dx = 2*xmax/N;
+x = (-xmax:dx:(xmax-dx))';
+phi = fftshift(ifft(fftshift(psi))) * N * dx / sqrt(2*pi*hbar);
+% p is the vector of momenta
+pmax = hbar*pi/dx;
+dp = 2*pmax/N;
+p = (-pmax:dp:(pmax-dp))';
+% to recover psi from phi
+psi = fftshift(fft(fftshift(phi))) * dp / sqrt(2*pi*hbar);
+\end{verbatim}
+在 Fortran 90/95 中，我们同样只需指定变换指数的符号，而不必操心额外的因子 $N$：
+\begin{verbatim}
+! specify N and xmax for the x grid
+! x is the x grid
+dx = 2*xmax/N
+x = (/ (real(j-N/2,kind=wp)*dx, j=0,N-1) /)
+phi = cshift(psi, N/2)
+call fft(-1, phi)
+phi = cshift(phi, N/2) * dx / sqrt(2*pi*hbar)
+! p is the vector of momenta
+pi = atan(1.0_wp)*4
+pmax = hbar*pi/dx
+dp = 2*pmax/N
+p = (/ (real(j-N/2,kind=wp)*dp, j=0,N-1) /)
+! to recover psi from phi
+psi = cshift(phi, N/2)
+call fft( 1, psi)
+psi = cshift(psi, N/2) * dp / sqrt(2*pi*hbar)
+\end{verbatim}
+在这段代码中，\texttt{psi} 和 \texttt{phi} 显然是长度为 $N$ 的复数数组。
+
+\section{离散 Wigner 变换}
+\label{sec:discrete-wigner}
+
+回想第 4.3 节，波函数 $\psi(x)$ 的 Wigner 变换定义为
+\begin{equation}
+W(x, p) = \frac{1}{2\pi\hbar} \int_{-\infty}^{\infty} \dd x'\,\ee^{-\ii p x' / \hbar}\,\psi(x + x'/2)\,\psi^*(x - x'/2).
+\end{equation}
+我们可以简单地将 $W(x, p)$ 视为形如
+\begin{equation}
+W(x, p) = \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} \dd\xi\,\ee^{-\ii p\xi / \hbar}\,f(\xi)
+\end{equation}
+的（量子）傅里叶变换，其中待变换函数为
+\begin{equation}
+f(\xi) = \frac{1}{\sqrt{2\pi\hbar}}\,\psi(x + \xi/2)\,\psi^*(x - \xi/2).
+\end{equation}
+然而，由于 $\psi$ 的自变量中出现了 $x'/2$，如果 $\psi(x)$ 以间隔 $\Delta x$ 采样 $N$ 个点，那么用于傅里叶变换的恰当采样间隔应为 $\Delta\xi = n\Delta x$，其中 $n$ 为偶数且 $n \ge 2$。由于假定 $\psi(x)$ 在采样范围两端衰减为零，我们总可以对 $\psi$ 补零，使得 $f(\xi)$ 定义在 $[-n x_{\max}, n x_{\max}]$ 上，从而 $f(\xi)$ 仍由 $N$ 个采样点表示。于是，我们得到 $W(x, p)$ 网格的修正参数：
+\begin{equation}
+\Delta x = \frac{2x_{\max}}{N}, \qquad p_{\max} = \frac{\hbar\pi}{\Delta\xi} = \frac{\hbar\pi}{n\Delta x}, \qquad \Delta p = \frac{2p_{\max}}{N} = \frac{2\pi\hbar}{N\Delta\xi} = \frac{2\pi\hbar}{Nn\Delta x}.
+\end{equation}
+对于从 $-x_{\max}$ 到 $x_{\max} - \Delta x$、步长为 $\Delta x$ 的 $x$ 网格上的每一个点，都必须重复执行一次傅里叶变换。当然，也可以跳过其中部分位置点——例如绘制三维图时，通常最好使位置方向和动量方向上的点密度保持一致。无论如何，我们可以写出离散 Wigner 变换的显式公式：
+\begin{equation}
+W(x_j, p_k) = \frac{\Delta\xi}{2\pi\hbar} \sum_{l=-N/2}^{N/2-1} \ee^{-2\pi\ii k l / N}\,\psi(x_j + l\Delta\xi/2)\,\psi^*(x_j - l\Delta\xi/2),
+\end{equation}
+其中 $x_j = j\Delta x$，$p_k = k\Delta p$（$j$ 和 $k$ 从 $-N/2$ 跑到 $N/2 - 1$），且同样有 $\Delta\xi = n\Delta x$（偶数 $n \ge 2$）。注意在此 $l$ 的排序下，零动量分量位于数组中心，因此要使用 DFT/FFT 公式计算这里的求和，必须像第~\ref{subsec:wave-functions} 节那样执行数组两半互换操作。
+
+对于离散 Wigner 变换，MATLAB/Octave 代码如下（其中 \texttt{NN} 对应上述 $N$）：
+\begin{verbatim}
+n = 4; % must be even and >= 2; controls aspect ratio of Wigner transform
+NN = length(psi);
+NN2 = 2^floor(log2(NN)+0.49);
+if (NN ~= NN2), error('input length not a power of 2'); end
+Wout = zeros(NN,NN);
+for j=1:NN,
+   % order of indices is p, x for faster access
+   extent = floor(min(j-1,NN-j)*2/n);
+   lbd = j - extent*n/2;
+   ubd = j + extent*n/2;
+   lbdp = NN/2 - extent + 1;
+   ubdp = NN/2 + extent + 1;
+   Wout(lbdp:ubdp,j) = psi(ubd:(-n/2):lbd) .* conj(psi(lbd:(n/2):ubd));
+end %for j
+Wout = fftshift(ifft(fftshift(Wout)));
+% transpose to x,p order, if desired, and scale
+Wout = real(Wout)'*(dx*n*NN/(2*pi*hbar));
+\end{verbatim}
+
+在 Fortran 90/95 中，我们同样引用虚构例程 \texttt{fft(isign, data)}。输入的波函数位于长度为 \texttt{NN} 的数组 \texttt{psi} 中，输出数组 \texttt{W} 是 \texttt{dimension(NN,NN)} 的实数数组；中间存储数组 \texttt{Wtmp} 是 \texttt{dimension(NN,NN)} 的复数数组；变量 \texttt{lbd}、\texttt{ubd}、\texttt{lbdp}、\texttt{ubdp}、\texttt{rstep} 和 \texttt{fstep} 均为整型，\texttt{pi} 为实型。
+\begin{verbatim}
+NN = size(psi)
+pi = 4*atan(1.0_wp)
+if ( iand(NN, NN-1) .ne. 0 ) then
+   write(0,*) "Error: array length not power of 2"
+   stop
+end if
+if ( size(W,1) .ne. NN .or. size(W,2) .ne. NN ) then
+   write(0,*) "Error: input and output array sizes do not match"
+   stop
+end if
+if ( iand(n, 1) .ne. 0 .or. n .lt. 2 ) then
+   write(0,*) "Error: n not even and positive"
+   stop
+end if
+Wtmp = 0
+do j = 1, NN
+   ! order of indices is p, x for faster access
+   ! do shifted copy
+   extent = floor(min(j-1,NN-j)*2/n*(1+epsilon(1.0_wp)))
+   lbd = j - extent*n/2
+   ubd = j + extent*n/2
+   lbdp = NN/2 - extent + 1
+   ubdp = NN/2 + extent + 1
+   rstep = -n/2
+   fstep = n/2
+   Wtmp(lbdp:ubdp,j) = psi(ubd:lbd:rstep) * conjg(psi(lbd:ubd:fstep))
+   ! do FT
+   Wtmp(:,j) = cshift(Wtmp(:,j), NN/2)
+   call fft(-1, Wtmp(:,j))
+   Wtmp(:,j) = cshift(Wtmp(:,j), NN/2)
+end do
+! transpose to x,p order and scale
+W = transpose(real(Wtmp)) * (n*dx/(2*pi*hbar))
+\end{verbatim}

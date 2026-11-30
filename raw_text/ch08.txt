@@ -1,0 +1,5246 @@
+
+--- [PDF PAGE 397] ---
+Chapter 8
+Quantization of the Electromagnetic
+Field
+Now we will switch to exclusively quantum-mechanical models. Before, we had treated the atom quantum
+mechanically, and introduced the idea of the photon, but now we will give a proper description of the
+quantum electromagnetic ﬁeld.
+8.1
+Classical Electromagnetic Field
+Recall that we can write the source-free Maxwell equations in free space as
+∇· E = 0
+∇· B = 0
+∇× E = −∂tB
+∇× B = 1
+c2 ∂tE.
+(8.1)
+(Maxwell’s equations)
+In addition to the ﬁelds, we can consider the potentials A and φ. For nonrelativistic calculations in vacuum,
+it is convenient to choose the Coulomb gauge,1 where ∇· A = 0. In this gauge, φ = 0 in the absence of
+charges (we will reintroduce the sources later when we treat the atom–ﬁeld interaction), so the ﬁelds are
+given by
+E = −∂tA,
+B = ∇× A.
+(8.2)
+(Coulomb gauge)
+The last of the Maxwell equations thus implies the wave equation for the vector potential [using the gauge
+relations and ∇× ∇× A = ∇(∇· A) −∇2A]:
+∇2A −1
+c2 ∂2
+t A = 0.
+(8.3)
+(vector-potential wave equation)
+This equation is essentially the entire content of the Maxwell equations in this gauge, since the other three
+equations are implied by the Coulomb-gauge condition and the relations between the ﬁelds and the potentials.
+The ﬁrst equation follows from
+∇· E = −∂t∇· A = 0,
+(8.4)
+1The choice of Coulomb gauge is common in quantum optics, where the calculations are typically nonrelativistic, though
+relativistic ﬁeld theorists prefer the Lorenz gauge. See L. Lorenz, “On the Identity of the Vibrations of Light with Electrical
+Currents,” Philosophical Magazine 34, 287 (1867). Incidentally, the Lorenz gauge is still commonly misattributed to Hendrik
+A. Lorentz; see J. van Bladel, “Lorenz or Lorentz?” IEEE Antennas and Propagation Magazine 33, No. 2 (April 1991); and
+Robert Nevels and Chang-Seok Shin, “Lorenz, Lorentz, and the Gauge,” IEEE Antennas and Propagation Magazine 43, No. 3
+(June 2001) (doi: 10.1109/74.934904).
+
+
+--- [PDF PAGE 398] ---
+398
+Chapter 8. Quantization of the Electromagnetic Field
+the second follows from
+∇· B = ∇· (∇× A) = 0,
+(8.5)
+and the third follows from
+∇× E = −∂t∇× A = −∂tB.
+(8.6)
+The vector potential A thus compactly represents the ﬁelds. It also turns out to be fundamentally important
+in preserving the locality of quantum-mechanical particle-ﬁeld interactions, so we will often work with it.
+8.2
+Hamiltonian Structure of the Classical Electromagnetic Field
+In order to quantize the ﬁeld, we need the Lagrangian (and action principle), to identify the canonical
+coordinates and the Hamiltonian for the ﬁeld, and then promote the canonical coordinates to operators.2
+Before doing this, though, we will review brieﬂy the ideas that underlie the Hamiltonian.
+8.2.1
+Variational Calculus
+First oﬀ, a (real-valued) functional3 is a function F : F −→R, where F is a space of functions. Usually a
+functional will involve an integral to reduce functions to scalars, as in the action functional that we consider
+below. Let x(t) ∈F; then F[x] is a real number, and the ﬁrst variation of the functional F[x] is given by
+δF[x; δx] := lim
+ǫ→0
+F[x + ǫδx] −F[x]
+ǫ
+= d
+dǫF[x + ǫδx]
+
+ǫ=0
+,
+(8.7)
+(ﬁrst variation)
+where ǫ and δx are subject to the constraint that x + ǫδx ∈F. The ﬁrst variation is essentially the “linear
+response” of F[x] to a small perturbation x(t) −→x(t) + ǫδx(t).
+We will then deﬁne the functional derivative δF/δx such that
+δF
+δx , δx
+
+:=
+Z t2
+t1
+δF
+δx δx dt := δF[x; δx].
+(8.8)
+(functional derivative)
+Note that the brackets here denote an inner product of two vectors (here, functions), which is deﬁned by
+the integral over the two vectors (functions). Thus, the functional derivative is the part of the ﬁrst variation
+after dropping the integral and the variation δx.
+We can generalize this derivative in a couple of ways. A functional may depend on derivatives of the
+function; suppose that
+F[x, xt, xtt, . . . ; t] =
+Z t2
+t1
+f(t, x, xt, xtt, . . .) dt,
+(8.9)
+where xt ≡∂x/∂t. Then the ﬁrst variation becomes
+δF[x, xt, xtt, · · · ; t] =
+Z t2
+t1
+∂f
+∂xδx + ∂f
+∂xt
+δxt + ∂f
+∂xtt
+δxtt + · · ·
+
+dt.
+(8.10)
+Integrating by parts,
+δF[x, xt, xtt, · · · ; t] =
+Z t2
+t1
+∂f
+∂x −d
+dt
+∂f
+∂xt
++ d2
+dt2
+∂f
+∂xtt
++ · · ·
+
+δx dt +
+ ∂f
+∂xt
+δx + · · ·
+t2
+t1
+,
+(8.11)
+2Dirac discusses this basic “quantization recipe” and its advantages compared to alternatives in: Paul A. M. Dirac, Lectures
+on Quantum Mechanics (Belfer Graduate School of Science, 1964), Lecture 1.
+3For more details on variational calculus and action principles, see P. J. Morrison, “Hamiltonian description of the ideal
+ﬂuid,” Reviews of Modern Physics 70, 467 (1998) (doi: 10.1103/RevModPhys.70.467).
+
+
+--- [PDF PAGE 399] ---
+8.2 Hamiltonian Structure of the Classical Electromagnetic Field
+399
+and typically the variation is arranged such that the surface terms vanish. This is usually enforced via
+ﬁxed-endpoint variations δx(t1) = δx(t2) = 0. Then, using the deﬁnition (8.8), we can read oﬀthe
+functional derivative,
+δF
+δx = ∂f
+∂x −d
+dt
+∂f
+∂xt
++ d2
+dt2
+∂f
+∂xtt
++ · · · ,
+(8.12)
+being just the remaining bracketed expression in the integrand.
+The other generalization to the functional derivative is to many functions and dimensions, which occurs
+in the natural way,
+δF
+δy , δy
+
+:=
+Z
+D
+δF
+δyα
+δyα dnx := δF[y; δy]
+(8.13)
+for functions y(x), where D is the domain of integration, and recall that we are implicitly summing over the
+repeated index α.
+8.2.2
+Action Principles
+The calculus of variations is important in physics in setting up action principles, where equations of motion
+follow from the stationary points of some functional. For example, in a least-action principle, functions that
+minimize the functional correspond to physical solutions.
+As a concrete example, we can state an “action principle” for straight lines, in the sense of constructing
+an action principle that says that the shortest path between two points p1 and p2 is a straight line. That is,
+consider the length functional ℓfor the curve y(x), with x1,2 marking the points p1,2:
+ℓ[y] =
+Z x2
+x1
+s
+1 +
+dy
+dx
+2
+dx.
+(8.14)
+Then the condition δℓ= 0 (under ﬁxed-endpoint variations) implies that y(x) is a straight line. We can see
+this from
+δℓ[y] =
+Z x2
+x1
+"
+−d
+dx
+yx
+p
+1 + y 2
+x
+#
+dx = 0.
+(8.15)
+Setting the integrand to zero, after a bit of algebra we see that the only way the integrand can vanish is for
+y = αx + β, where α and β are constants.
+8.2.2.1
+Lagrangian
+In general, we will deﬁne a scalar Lagrangian function L(q, ˙q; t) to describe our system. Naturally, this
+may be generalized to higher time derivatives. The action functional is deﬁned by the integral
+S[L] :=
+Z t2
+t1
+L(q, ˙q; t) dt,
+(8.16)
+where the Lagrangian L is typically of the form L = T( ˙q) −V (q) in particle mechanics. Then Hamilton’s
+principle
+δS[L] = 0
+(8.17)
+(Hamilton’s principle)
+implies the Euler–Lagrange equation
+∂L
+∂qα −d
+dt
+∂L
+∂˙qα = 0
+(8.18)
+(Euler–Lagrange equation)
+under the condition of ﬁxed-endpoint variation δq(t1) = δq(t2) = 0, by applying the vector generalization
+of Eq. (8.11). This proceeds along the lines of Eq. (8.13), noting that each variation δqα(t) is independent.
+For a particle Lagrangian of the form
+L = 1
+2m ˙q2 −V (q),
+(8.19)
+
+
+--- [PDF PAGE 400] ---
+400
+Chapter 8. Quantization of the Electromagnetic Field
+the Euler–Lagrange equation implies
+m¨q = −∂qV,
+(8.20)
+which is Newton’s Second Law.
+8.2.2.2
+Hamiltonian
+The Hamiltonian is deﬁned by a Legendre transformation of the Lagrangian via
+H(q, p; t) := ˙qαpα −L(q, ˙q; t),
+(8.21)
+(Hamiltonian)
+where the conjugate momentum to the generalized coordinate qα is
+pα := ∂L
+∂˙qα .
+(8.22)
+(conjugate momentum)
+The conjugate momentum is used to eliminate dependence on ˙q in the Hamiltonian introduced by the
+Lagrangian. Then the phase-space action
+S[q, p] :=
+Z t2
+t1
+
+˙qαpα −H(q, p; t)
+
+dt
+(8.23)
+(phase-space action)
+(note the bracketed quantity is basically the Lagrangian) along with the action principle
+δS
+δqα = 0,
+δS
+δpα
+= 0,
+(8.24)
+(phase-space action principle)
+imply Hamilton’s equations,
+∂tpα = −∂H
+∂qα ,
+∂tqα = ∂H
+∂pα
+,
+(8.25)
+(Hamilton’s equations)
+again under the condition of ﬁxed position endpoints δq(t1) = δq(t2) = 0, but now p(t1) and p(t2) are allowed
+to vary. For example, for the particle Lagrangian (8.19), the conjugate momentum is p = ∂L/∂˙q = m ˙q, so
+the Hamiltonian becomes
+H = p2
+2m + V (q).
+(8.26)
+Then Hamilton’s equations become
+∂tp = −∂qH = −∂qV,
+∂tq = ∂pH = p
+m.
+(8.27)
+The ﬁrst is again Newton’s Second Law, while the second is just the deﬁnition of the momentum.
+8.2.3
+Electromagnetic Lagrangian and Hamiltonian
+We now identify the Lagrangian for the electromagnetic ﬁeld, which in terms of the vector potential is
+L = ǫ0
+2
+Z
+d3r
+
+(∂tA)2 −c2(∇× A)2
+.
+(8.28)
+(electromagnetic Lagrangian)
+We can see that this is the appropriate Lagrangian by employing the Euler–Lagrange equation (generalized
+for functional derivatives, since the generalized coordinates are ﬁelds)
+δL
+δA −∂t
+δL
+δ(∂tA) = 0,
+(8.29)
+
+
+--- [PDF PAGE 401] ---
+8.2 Hamiltonian Structure of the Classical Electromagnetic Field
+401
+where we take the generalized coordinate to be the vector potential A. Computing the functional derivatives
+(see below), we ﬁnd
+−ǫ0c2(∇× (∇× A)) −∂tǫ0(∂tA) = 0,
+(8.30)
+which we see is equivalent to the wave equation (8.3) for the vector potential.
+Since A is the “position” coordinate, which we can see from the “kinetic energy” term (∂tA)2 term in
+the Lagrangian, the conjugate momentum is given by
+Π :=
+δL
+δ(∂tA) = ǫ0∂tA = −ǫ0E.
+(8.31)
+(conjugate momentum to A)
+Then the Hamiltonian is given by the Legendre transform of the Lagrangian:
+H :=
+Z
+d3r (Π · ∂tA) −L
+= ǫ0
+Z
+d3r (∂tA)2 −L
+= ǫ0
+2
+Z
+d3r
+
+(∂tA)2 + c2(∇× A)2
+= ǫ0
+2
+Z
+d3r
+
+E2 + c2(∇× A)2
+.
+(8.32)
+In terms of the conjugate variables, the Hamiltonian is
+H =
+Z
+d3r
+ Π2
+2ǫ0
++ 1
+2ǫ0c2(∇× A)2
+
+,
+(8.33)
+(electromagnetic Hamiltonian)
+while in terms of the ﬁelds,
+H = ǫ0
+2
+Z
+d3r
+
+E2 + c2B2
+,
+(8.34)
+(electromagnetic Hamiltonian)
+it is clear that the Hamiltonian is just the total energy of the electromagnetic ﬁeld.
+Hamilton’s equations then recover the Maxwell equations. The ﬁrst Hamilton equation is
+∂tΠ = −δH
+δA,
+(8.35)
+which gives
+−ǫ0∂tE = −ǫ0c2∇× (∇× A) = −ǫ0c2∇× B,
+(8.36)
+and thus yields the last Maxwell equation of Eqs. (8.1). The other Hamilton equation,
+∂tA = δH
+δΠ,
+(8.37)
+contains essentially no information, as it implies
+−ǫ0E = δH
+−δE.
+(8.38)
+The other three Maxwell equations, as we indicated before, follow simply from the fact that the ﬁelds derive
+from the vector potential. Thus, we see how the Hamiltonian structure of the electromagnetic ﬁeld arises
+within the Coulomb gauge, which will now allow us to quantize the ﬁeld.
+
+
+--- [PDF PAGE 402] ---
+402
+Chapter 8. Quantization of the Electromagnetic Field
+8.2.3.1
+Electromagnetic Functional Derivatives
+Here we compute the functional derivatives that arise in Eqs. (8.29), (8.35), and (8.37) as follows. Recall that
+a functional is a function that maps functions to scalars. The Lagrangian and Hamiltonian here satisfy this
+deﬁnition, due to the spatial integration, in the same way as the action integral above. The ﬁrst variation
+of the Lagrangian is
+δL(A, ∂tA) := d
+dǫL(A + ǫδA, ∂tA + ǫδ(∂tA))
+
+ǫ=0
+(8.39)
+for variations δA and δ(∂tA) of the potential. This is easy to evaluate, as this is just a linearization in the
+variations, giving
+δL(A, ∂tA) = ǫ0
+Z
+d3r
+
+(∂tA) · δ(∂tA) −c2(∇× A) · (∇× δA)
+
+.
+(8.40)
+Using the vector identity
+∇· (δA × (∇× A)) = (∇× A) · (∇× δA) −δA · (∇× (∇× A)),
+(8.41)
+we can use the divergence theorem and integrate by parts to obtain
+δL(A, ∂tA) = ǫ0
+Z
+d3r
+
+(∂tA) · δ(∂tA) −c2(∇× (∇× A)) · δA
+
++ ǫ0c2
+Z
+surface
+(δA × B) · da.
+(8.42)
+We will assume a ﬁxed-boundary variation, so that δA = 0 on the surface of the integration volume, so that
+the surface term vanishes.
+We deﬁned the functional derivatives in terms of the ﬁrst variation via inner products with the varia-
+tions
+δL(A, ∂tA) =:
+
+δL
+δ(∂tA), δ(∂tA)
+
++
+ δL
+δA, δA
+
+.
+(8.43)
+Interpreting the spatial integral with the dot product as the inner product here, we can write down the
+functional derivatives:
+δL
+δ(∂tA) = ǫ0∂tA
+δL
+δA = −ǫ0c2∇× (∇× A).
+(8.44)
+Note that from the form of the Hamiltonian, the same functional derivatives of the Hamiltonian have the
+same forms, except that the functional derivative with respect to A changes sign.
+8.3
+Quantization of a Single Field Mode
+Now we can proceed to quantize the ﬁeld, considering only a single ﬁeld mode.4 The idea is to take advantage
+of the fact that we have a linear ﬁeld theory (because the QED Hamiltonian is quadratic in Π and A), so
+we can perform separation of variables and decompose the ﬁeld operators into noninteracting normal modes.
+These normal modes are much simpler to deal with than the full ﬁelds. Taking an implicit Fourier transform,
+we can assume a monochromatic solution of frequency ω:
+A(r, t) = α(t)f(r) + c.c.
+= α(0)e−iωtf(r) + c.c.
+(8.45)
+4For further reading, see Peter W. Milonni, The Quantum Vacuum (Academic Press, 1993), Section 2.4, p. 40. The ﬁrst
+quantum treatment of the electromagnetic ﬁeld was M. Born, W. Heisenberg, and P. Jordan, “Zur Quantenmechanik II,”
+Zeitschrift für Physik 35, 557 (1926).
+Other important early papers on ﬁeld quantization include P. A. M. Dirac, “The
+Quantum Theory of the Emission and Absorption of Radiation,” Proceedings of the Royal Society of London. Series A 114,
+243 (1927); W. Heisenberg and W. Pauli, “Zur Quantendynamik der Wellenfelder,” Zeitschrift für Physik 56, 1 (1929); and
+Enrico Fermi, “Sopra l’etettrodinamica quantistica,” Atti della Reale Accademia Nazionale dei Lincei, 12, 431 (1930).
+
+
+--- [PDF PAGE 403] ---
+8.3 Quantization of a Single Field Mode
+403
+The space and time dependences are now explicitly separated—the separation of variables is allowed by the
+form of the wave equation for A. The function f(r) is the mode function, which contains all the spatial
+dependence of the ﬁeld. (In general, there are many possible mode functions for a given frequency, so we
+will simply choose one.) We assume them to be normalized such that
+Z
+d3r |f(r)|2 = 1.
+(8.46)
+The wave equation (8.3) then implies that the mode function satisﬁes the Helmholtz equation
+ ∇2 + k2
+f(r) = 0,
+(8.47)
+(Helmholtz equation for mode function)
+where k = ω/c.
+We can now simplify the ﬁeld Hamiltonian in the case of a single mode. We will need the relation
+Z
+d3r (∇× A)2 =
+Z
+d3r A · (∇× (∇× A))
+= −
+Z
+d3r A · (∇2A)
+= k2
+Z
+d3r A2,
+(8.48)
+where we again integrated by parts and discarded the surface term, then used the fact that the vector
+potential (8.45) satisﬁes the Helmholtz equation. Then the Hamiltonian becomes
+H =
+Z
+d3r
+ Π2
+2ǫ0
++ 1
+2ǫ0ω2A2
+
+.
+(8.49)
+This form suggests the Hamiltonian for a harmonic oscillator of frequency ω and mass ǫ0, again with mo-
+mentum Π = −ǫ0E and position A.
+Of course, the spatial integral does not appear in the usual harmonic-oscillator Hamiltonian. However,
+the spatial dependence of the mode is ﬁxed, so we can go ahead and carry out the integral to complete the
+analogy. Noting that the mode electric ﬁeld is given by
+E = −∂tA = −iωα(t)f(r) + c.c.,
+(8.50)
+we can deﬁne a momentum coordinate to be the temporal part of Π, but with a diﬀerent phase choice for
+α(0),
+p := −ωǫ0[α(t) + c.c.],
+(8.51)
+and a position coordinate to be the temporal part of A, with the same phase choice,
+q := −[iα(t) + c.c.],
+(8.52)
+so that p = ǫ0∂tq. Then we can rewrite the Hamiltonian as
+H = ǫ0
+2
+Z
+d3r
+
+E2 + ω2A2
+= ǫ0
+2
+Z
+d3r
+
+4ω2|α(t)|2|f(r)|2
+= ǫ0
+2
+
+4ω2|α(t)|2
+= p2
+2m + 1
+2mω2q2,
+(8.53)
+with m = ǫ0. Here, the connection to the harmonic oscillator is more obvious, and the variables p and q are
+still clearly canonically conjugate.
+
+
+--- [PDF PAGE 404] ---
+404
+Chapter 8. Quantization of the Electromagnetic Field
+The usual quantum relations for the coordinate operators in terms of the creation and annihilation
+operators are
+q =
+r
+ℏ
+2mω
+ a + a†
+p =
+r
+mℏω
+2
+a −a†
+i
+
+,
+(8.54)
+and the usual commutation relation is [a, a†] = 1. Comparing the relations (8.51) and (8.52) to the quantum
+relations, we can identify
+α(t) −→i
+r
+ℏ
+2ωǫ0
+a(t),
+(quantization replacement, single ﬁeld mode)
+(8.55)
+which will be our “recipe” for quantization: after a rescaling, we replace the function α(t) with the annihi-
+lation operator a(t) (and a scaling factor). We can thus write the quantum ﬁelds as
+A(r, t) = i
+r
+ℏ
+2ωǫ0
+f(r) a(t) + H.c.
+E(r, t) = −
+r
+ℏω
+2ǫ0
+f(r) a(t) + H.c.
+B(r, t) = i
+r
+ℏ
+2ωǫ0
+[∇× f(r)] a(t) + H.c.
+(8.56)
+(quantized ﬁelds)
+Note that the mode functions in the quantum ﬁelds are entirely classical; the quantum part of the ﬁeld modes
+only enters in the “time dependence.”
+Also, with the relations (8.54), the Hamiltonian (8.53) becomes
+H = ℏω
+2
+ a†a + aa†
+= ℏω
+
+a†a + 1
+2
+
+.
+(8.57)
+(Hamiltonian for single ﬁeld mode)
+Of course, this is the usual quantum Hamiltonian for the harmonic oscillator. Thus, we have explicitly
+shown that a single ﬁeld mode behaves both classically and quantum-mechanically as an ordinary harmonic
+oscillator, and we have deﬁned the annihilation operator for this oscillator. Of course, the energy level |n⟩
+is colloquially called the “number of photons,” and a(t) is the annihilation operator that removes a photon
+from the ﬁeld.
+8.4
+Quantization of Many Modes
+Classically, there are orthogonal modes corresponding to diﬀerent wave vectors k: diﬀerent frequencies
+correspond to diﬀerent magnitudes |k|, and for the same frequency, diﬀerent directions correspond to diﬀerent
+spatial mode proﬁles. Also, there are two distinct polarizations for each possible wave vector (due the the
+three-vector nature of A and the constraint ∇· A = 0), which we will label by ζ (ζ = 1 or 2). In this case,
+we have the orthonormal mode functions fk,ζ(r), satisfying
+Z
+V
+d3r fk,ζ(r) · f ∗
+k′,ζ′(r) = δ3
+k,k′δζ,ζ′,
+(8.58)
+(mode orthnormality)
+where V is the volume of the cavity enclosing the mode functions (the quantization volume).
+Then
+each mode is completely independent of the others, and by extending the above analysis, the Hamiltonian
+
+
+--- [PDF PAGE 405] ---
+8.4 Quantization of Many Modes
+405
+becomes
+H =
+X
+k,ζ
+ℏωk
+
+a†
+k,ζak,ζ + 1
+2
+
+,
+(8.59)
+(many-mode Hamiltonian)
+where ωk = c|k|. In this case, we also have
+h
+ak,ζ, a†
+k′,ζ′
+i
+= δ3
+k,k′δζ,ζ′
+(8.60)
+(bosonic commutation relation)
+for the bosonic commutation relations for the ﬁeld operators. We can now write the ﬁeld operators as a sum
+over the ﬁeld modes, including the operator parts:
+A(r, t) =
+X
+k,ζ
+i
+r
+ℏ
+2ωkǫ0
+fk,ζ(r) ak,ζ(t) + H.c.
+E(r, t) =
+X
+k,ζ
+−
+r
+ℏωk
+2ǫ0
+fk,ζ(r) ak,ζ(t) + H.c.
+B(r, t) =
+X
+k,ζ
+i
+r
+ℏ
+2ωkǫ0
+[∇× fk,ζ(r)] ak,ζ(t) + H.c.
+(8.61)
+(quantized ﬁelds)
+Since we have quantized the classical ﬁeld theory while preserving its Hamiltonian structure, we have per-
+formed canonical quantizationindexcanonical quantization or second quantization of the electromag-
+netic ﬁeld.
+8.4.1
+Example: Quantization in a Perfectly Conducting Box
+For a perfectly conducting box of lengths Lx, Ly, and Lz (with one corner at the origin), the transverse
+components of the electric ﬁelds must vanish at the boundaries, and thus the mode functions become
+fk,ζ(r) =
+r
+8
+V
+
+ˆx(ˆεk,ζ · ˆx) cos(kxx) sin(kyy) sin(kzz)
++ ˆy(ˆεk,ζ · ˆy) sin(kxx) cos(kyy) sin(kzz)
++ ˆz(ˆεk,ζ · ˆz) sin(kxx) sin(kyy) cos(kzz)
+
+,
+(mode functions, perfectly conducting box)
+(8.62)
+where V := LxLyLz, ˆεk,ζ is the unit polarization vector of the mode, and the ˆxj are the Cartesian unit
+vectors along the xj-direction. The wave vectors are given by
+kx = πnx
+Lx
+,
+ky = πny
+Ly
+,
+kz = πnz
+Lz
+,
+(8.63)
+where the nα are nonnegative integers (and not all zero). Since ∇· E = 0, we have
+nxEx
+Lx
++ nyEy
+Ly
++ nzEz
+Lz
+= 0,
+(8.64)
+which constrains the number of independent polarizations per (nx, ny, nz) triple to at most 2.
+8.4.2
+Example: Quantization in Free Space
+Quantization in free space5 is similar to the case of the box cavity, and in fact free-space results can be
+obtained with some care as the limit of a box where V −→∞.6 However, it is aesthetically better to have
+5For further reading, see Peter W. Milonni, The Quantum Vacuum (Academic Press, 1993), Section 2.5, p. 43.
+6Note that in principle, we should always quantize in free space, if we treat all matter quantum mechanically. However, it
+should be a good approximation to treat macroscopic “boundaries” of matter in terms of classical boundary conditions, which
+
+
+--- [PDF PAGE 406] ---
+406
+Chapter 8. Quantization of the Electromagnetic Field
+mode functions that have amplitudes that are independent of r. To avoid problems with the normalization,
+we will impose a ﬁctitious array of boxes ﬁlling free space, each of volume V = L3, with periodic boundary
+conditions on the vector potential
+A(x + L, y, z, t) = A(x, y + L, z, t) = A(x, y, z + L, t) = A(x, y, z, t),
+(8.65)
+which is satisﬁed by the mode functions
+fk,ζ(r) =
+1
+√
+V
+ˆεk,ζeik·r,
+(8.66)
+(mode functions, free space)
+where the components of the wave vector k is given by
+kx,y,z = 2πnx,y,z
+L
+= 2πnx,y,z
+3√
+V
+,
+(8.67)
+and the nxj are any integers.
+We can write out the potential explicitly here as
+Ak,ζ(r, t) = i
+r
+ℏ
+2ωǫ0V ˆεk,ζeik·rak,ζ(t) + H.c.
+= i
+r
+ℏ
+2ωǫ0V ˆεk,ζei(k·r−ωt)ak,ζ(0) + H.c.,
+(8.68)
+and the electric ﬁeld similarly becomes
+Ek,ζ(r, t) =
+r
+ℏω
+2ǫ0V ˆεk,ζeik·rak,ζ(t) + H.c.
+=
+r
+ℏω
+2ǫ0V ˆεk,ζei(k·r−ωt)ak,ζ(0) + H.c..
+(8.69)
+Strictly speaking, we must let V −→∞in any calculation in free space, unless the problem obeys periodic
+boundary conditions. This limit is straightforward, where, for example, δ3
+k,k′ −→δ3(k −k′), and the sum
+over modes changes to an integral.
+8.4.3
+Example: Quantization in Half Space
+A case intermediate to the above two is the case of a perfectly conducting plane deﬁned by z = 0, where
+we quantize the half-space z > 0. The parallel components of the ﬁeld must vanish on the plane, and so we
+choose
+fk,ζ(r) =
+r
+2
+V
+ ˆεk,ζ,∥sin kzz −iˆεk,ζ,z cos kzz
+
+eik∥·r,
+(half-space mode functions)
+(8.70)
+where the subscript ∥denotes the part of the vector parallel to the surface, v∥= [ˆx(ˆx · v) + ˆy(ˆy · v)], while
+the z subscript denotes the part of the vector perpendicular to the surface, vz = ˆz(ˆz · v). Here we have
+quantized inside a cube of length L = V 1/3, imposing periodic boundary conditions in the x- and y-directions
+and conducting boundary conditions in the z-direction. The components of the wave vector are then given
+by
+kx = 2πnx
+L
+,
+ky = 2πny
+L
+,
+kz = πnz
+L ,
+(8.71)
+justiﬁes our quantization inside a cavity and in half space. See P. W. Milonni, “Casimir forces without the vacuum radiation
+ﬁeld,” Physical Review A, 25, 1315 (1982) (doi: 10.1103/PhysRevA.25.1315); and J. D. Cresser, “Unequal Time EM Field
+Commutators in Quantum Optics,” Physica Scripta T21, 52 (1988) (doi: 10.1088/0031-8949/1988/T21/010).
+
+
+--- [PDF PAGE 407] ---
+8.4 Quantization of Many Modes
+407
+where nx and ny are any integers, and nz is nonnegative. The transverse condition ∇· E = 0 then implies
+nx(ˆx · ˆεk,ζ) + ny(ˆy · ˆεk,ζ) + nz(ˆz · ˆεk,ζ) = 0,
+(8.72)
+again restricting the number of distinct polarizations to two.
+Note that we may also write Eq. (8.70) in the form
+fk,ζ(r) = −
+i
+√
+2V
+
+ˆεk,ζeik·r −ˆεk−,ζeik−·r
+,
+(8.73)
+where
+k−= kxˆx + kyˆy −kzˆz
+(8.74)
+is the wave vector reﬂected through the conducting plane, and
+ˆεk−,ζ = ˆεk,ζ,xˆx + ˆεk,ζ,yˆy −ˆεk,ζ,zˆz
+(8.75)
+is the unit polarization vector with the same reﬂection. In this form, it is clear that each mode consists of a
+plane wave propagating along k, along with its reﬂection oﬀthe mirror, which travels along k−. For the two
+polarizations, it is conventional to choose one polarization to be oriented parallel to the mirror. This is the
+transverse electric (TE) polarization—or S-polarization, for senkrecht or perpendicular to the plane
+of incidence of the incident wave—and is given by
+f
+(TE)
+k
+(r) =
+r
+2
+V
+
+ˆk∥× ˆz sin kzz
+
+eik∥·r.
+(8.76)
+(TE polarization)
+Here ˆk∥is the projection of the k into the plane of the conductor, renormalized to unit length. The other
+polarization, the transverse magnetic (TM)—or P-polarization, for parallel to the plane of incidence—
+is orthogonal to both the TE polarization vector and k, and is given by
+f
+(TM)
+k
+(r) =
+r
+2
+V
+
+ˆk∥
+kz
+k sin kzz + iˆz k∥
+k cos kzz
+
+eik∥·r.
+(8.77)
+(TM polarization)
+It thus always suﬃces to assume that the unit polarization vectors ˆεk,ζ are real.
+8.4.4
+Example: Quantization in a Spherical Cavity
+An important but much more complicated cavity than the rectangular one is the spherical cavity. In spherical
+coordinates, the Laplacian in the Helmholtz equation (8.47) is
+∇2 = 1
+r2 ∂rr2∂r +
+1
+r2 sin θ∂θ sin θ ∂θ +
+1
+r2 sin2 θ∂2
+φ
+= 1
+r ∂2
+r r +
+1
+r2 sin θ∂θ sin θ ∂θ +
+1
+r2 sin2 θ∂2
+φ ,
+(8.78)
+where the derivative operators are understood to operate on everything to the right, including an arbitrary
+test function.
+8.4.4.1
+Scalar Field
+In the scalar case, we can separate the Helmholtz equation (∇2 + k2)ψ = 0 by taking the solution to be
+the product ψ(r) = R(r)Θ(θ)Φ(φ). Substitution of this ansatz into the scalar Helmholtz equation yields the
+equations
+r2∂2
+r R + 2r∂rR + (k2r2 −c2
+1)R = 0
+1
+sin θ∂θ (sin θ ∂θΘ) +
+
+c 2
+1 −
+c 2
+2
+sin2 θ
+
+Θ = 0
+∂2
+φ Φ + c 2
+2 Φ = 0,
+(8.79)
+
+
+--- [PDF PAGE 408] ---
+408
+Chapter 8. Quantization of the Electromagnetic Field
+where c1 and c2 are separation constants [e.g., if R(r) = Θ(θ), then there is a constant c such that R(r) =
+c = Θ(θ)]. The last equation is easiest to solve, giving
+Φ(φ) = e±ic2φ.
+(8.80)
+Since Φ(φ) must be 2π periodic, clearly, c2 must be an integer, c2 = m, so that
+Φm(φ) = eimφ,
+(8.81)
+where m can be positive or negative (or zero). The second separation equation thus becomes, letting x = cos θ
+and regarding Θ to be function of x,
+ 1 −x2
+∂2
+x Θ −2x∂xΘ +
+
+c 2
+1 −
+m2
+1 −x2
+
+Θ = 0.
+(8.82)
+Taking c 2
+1 = l(l + 1), this equation becomes the general Legendre equation,
+ 1 −x2
+∂2
+x Θ −2x∂xΘ +
+
+l(l + 1) −
+m2
+1 −x2
+
+Θ = 0.
+(8.83)
+which has nondivergent solutions on the domain [−1, 1] only if l is a nonnegative integer and |m| ≤0. These
+solutions are the associated Legendre functions, denoted by P m
+l (x). They are given explicitly by
+P m
+l (x) = (−1)m
+2ll!
+(1 −x2)m/2∂l+m
+x
+(x2 −1)l
+(m ≥0)
+P m
+l (x) = (−1)m (l −m)!
+(l + m)!P m
+l (x).
+(8.84)
+Clearly, P m
+l (x) is a polynomial if m is even, and P 0
+l (x) is an ordinary Legendre polynomial. The P m
+l (x)
+obey the orthogonality condition
+Z 1
+−1
+P m
+l (x) P m
+l′ (x) dx =
+2(l + m)!
+(2l + 1)(l −m)!δll′
+(m ≥0).
+(8.85)
+The full solution to the Helmholtz equation is also orthogonal for diﬀerent values of m, due to the form of
+Φ(φ) above.
+The angular solutions are generally combined, and thus the solution Θ(θ)Φ(φ) is given by the spherical
+harmonics
+Y m
+l (θ, φ) :=
+s
+(2l + 1)(l −m)!
+4π(l + m)!
+P m
+l (cos θ) eimφ,
+(8.86)
+(spherical harmonic)
+which are more conveniently normalized such that
+Y m∗
+l
+(θ, φ) = (−1)mY −m
+l
+(θ, φ)
+Z
+dΩY m
+l (θ, φ) Y m′
+l′ (θ, φ) = δll′δmm′.
+(8.87)
+(orthonormality relations)
+(See also Section 7.3.2 for a more quantum-mechanical introduction.) They also obey the sum rule
+l
+X
+m=−l
+|Y m
+l (θ, φ)|2 = 2l + 1
+4π
+,
+(8.88)
+(sum rule)
+
+
+--- [PDF PAGE 409] ---
+8.4 Quantization of Many Modes
+409
+showing that the m “quantum number” determines the orientation of the modes; summing over it results
+in an isotropic angular distribution.
+Some examples of the lowest few (monopole and dipole) spherical
+harmonics are
+Y 0
+0 (θ, φ) =
+1
+√
+4π ,
+Y 0
+1 (θ, φ) =
+r
+3
+4π cos θ,
+Y ±1
+1
+(θ, φ) = ∓
+r
+3
+8π sin θ e±iφ,
+(8.89)
+The spherical harmonics form a complete set for the angular dependence of the scalar-ﬁeld solutions.
+As for the radial dependence, the equation for the radial function R(r) becomes
+r2∂2
+r R + 2r∂rR + [k2r2 −l(l + 1)]R = 0.
+(8.90)
+Changing variables by setting χ(r) :=
+√
+kr R(r) leads to
+r2∂2
+r χ + r∂rχ +
+"
+k2r2 −
+
+l + 1
+2
+2#
+χ = 0.
+(8.91)
+This is Bessel’s equation (with independent variable kr), and the solutions are ordinary Bessel functions
+of the ﬁrst kind, Jl+1/2(r), of order l + 1/2, as well as the ordinary Bessel functions of the second kind,
+Yl+1/2(r), of the same order. The solutions R(r) are thus generally written as spherical Bessel functions
+of the ﬁrst and second kind, deﬁned by
+jl(r) :=
+r π
+2r Jl+1/2(r)
+yl(r) :=
+r π
+2r Yl+1/2(r),
+(8.92)
+(spherical Bessel functions)
+respectively. Near the origin, these functions have the asymptotic forms7
+jl(r) ≈
+rl
+(2l + 1)!!
+yl(r) ≈−(2l −1)!!
+rl+1
+,
+(8.93)
+where n!! = 1 · 3 · 5 · · · n. The yl(r) thus correspond to singular modes, and we can henceforth dump them.
+Technically, the yl(r) are not even square-normalizable over the cavity for l > 0, but y0(r) can be normalized,
+so we can’t necessarily discard it based on normalizability or ﬁnite-energy arguments. However, when we
+go over to the vector-ﬁeld case, the derivatives involve will also make it non-normalizable. In any case,
+our desired radial solutions are R(r) = jl(kr). They form a complete set, as follows for example from the
+representation8
+eik·r =
+∞
+X
+l=0
+(2l + 1)iljl(kr)Pl(ˆk · ˆr),
+(8.94)
+where Pl(x) = P 0
+l (x) is a Legendre polynomial. Since an arbitrary plane wave may be decomposed into
+spherical Bessel functions of the ﬁrst kind, and plane waves are complete, so are the j1(r).
+Of course, the radial solutions must satisfy the boundary condition jl(kR) = 0, where R is now the
+radius of the spherical cavity. But jl(r) is an oscillatory function, and so there is a countable inﬁnity of k
+values where the boundary condition is satisﬁed. Thus, we will deﬁne these k values by
+jl(knlR) = 0,
+(8.95)
+(transcendental equation for knl)
+7For this and other properties see Milton Abramowitz and Irene A. Stegun, Handbook of Mathematical Functions (Dover,
+1965), pp. 437-41.
+8Eugen Merzbacher, Quantum Mechanics, 3rd ed. (Wiley, 1998), p. 261.
+
+
+--- [PDF PAGE 410] ---
+410
+Chapter 8. Quantization of the Electromagnetic Field
+where the solution is commonly written
+knl = anl
+R ,
+(8.96)
+(allowed wave numbers)
+where anl is the nth positive zero of jl(r). We may thus write the scalar-ﬁeld, spherical cavity modes as
+ψnlm(r) = Nnl jl(knlr) Y m
+l (θ, φ),
+(8.97)
+(scalar modes of spherical cavity)
+where the radial normalization factor is given by
+Nnl :=
+1
+sZ R
+0
+dr r2 j 2
+l (knlr)
+(8.98)
+(radial normalization factor)
+The integral in the normalization factor can be performed analytically, with the result (Problem 8.15)
+N −2
+nl
+=
+Z R
+0
+dr r2 j 2
+l (knlr) = R3
+2 [j′
+l(knlR)]2 = R3
+2 j 2
+l+1(knlR),
+(radial normalization factor)
+(8.99)
+We see that the modes are parameterized by three indices (quantum numbers, in the case of a quantum
+particle in a spherical cavity), as we expect for three dimensions: a radial number n, and two angular
+numbers l and m.
+8.4.4.2
+Vector Field
+Now given the solutions ψ(r) to the scalar Helmholtz equation (∇2 + k2)ψ = 0, we can construct the solutions
+to the vector Helmholtz equation (∇2 + k2)f = 0 by simply diﬀerentiating ψ.9 In fact, three independent
+vector solutions are (Problem 8.14)
+L = ∇ψ,
+M = ∇× (rψ),
+N = 1
+k ∇× M.
+(8.100)
+Clearly L is longitudinal (as deﬁned below), since ∇× L = ∇× ∇ψ = 0, whereas M and N are both
+transverse (as deﬁned below), since ∇·M = ∇·N = 0. Thus, M and N are the ones that we’re interested in
+for the cavity modes; as we will see later, only transverse ﬁelds transport energy. Alternately, starting from
+N = (1/k)∇×M, we can compute the curl to ﬁnd ∇×N = (1/k)∇×∇×M = (1/k)[∇(∇·M)−∇2M] = kM,
+where we used (∇2 + k2)M = 0, and thus
+M = 1
+k ∇× N.
+(8.101)
+We can therefore see that M and N are proportional to each others’ curl, and thus are obvious candidates to
+represent E and H. In general, we will only use the ﬁeld modes to represent transverse waves, as is consistent
+with the above use of plane and standing waves in the free space and the rectangular cavity, so we need not
+consider the L ﬁeld. Furthermore, L is orthogonal to M, since
+M = ∇ψ × r = L × r,
+(8.102)
+and evidently M is also orthogonal to r.
+Writing out the ﬁrst ﬁeld, using the form (8.97) for the scalar solution (though relaxing for the moment
+the boundary conditions, which we will apply directly to the vector solution),
+Mnlm(r) = Nnl∇× [r jl(knlr) Y m
+l (θ, φ)].
+(8.103)
+9Julius Adams Stratton, Electromagnetic Theory (McGraw–Hill, 1941).
+
+
+--- [PDF PAGE 411] ---
+8.4 Quantization of Many Modes
+411
+Noting that
+∇× [r ψ(r)] = ∇ψ × r + ψ∇× r
+= −r × ∇ψ
+= −r ×
+
+ˆr∂rψ + ˆθ1
+r ∂θψ + ˆφ
+1
+r sin θ∂φψ
+
+= −ˆφ∂θψ + ˆθ
+1
+sin θ∂φψ.
+(8.104)
+Also noting that the following derivative of an angular function has the same form,
+r × ∇g(θ, φ) = r ×
+
+ˆθ1
+r ∂θg + ˆφ
+1
+r sin θ∂φg
+
+= −ˆφ∂θg + ˆθ
+1
+sin θ∂φg,
+(8.105)
+we can thus write
+Mnlm(r) = Nnl jl(knlr) r × ∇Y m
+l (θ, φ).
+(8.106)
+The angular part here is often written in normalized form as a vector spherical harmonic
+Xm
+l (θ, φ) := −
+i
+p
+l(l + 1)
+r × ∇Y m
+l (θ, φ),
+(8.107)
+(vector spherical harmonic)
+which may also be written
+Xm
+l (θ, φ) = −
+i
+p
+l(l + 1)
+
+ˆθ m
+sin θ + iˆφ ∂θ
+
+Y m
+l (θ, φ)
+(8.108)
+(vector spherical harmonic)
+after writing out the gradient and cross product.
+These angular vector ﬁelds obey the orthonormality
+relations10
+Z
+dΩXm′∗
+l′
+(θ, φ) · Xm
+l (θ, φ) = δll′δmm′
+Z
+dΩXm′∗
+l′
+(θ, φ) · [r × Xm
+l (θ, φ)] = 0,
+(8.109)
+(orthonormality relations)
+as well as the sum rule
+l
+X
+m=−l
+|Xm
+l (θ, φ)|2 = 2l + 1
+4π
+,
+(8.110)
+(sum rule)
+which follows from the scalar sum rule (8.88). Thus, we ﬁnally write this solution as the transverse electric
+(TE) mode
+f
+(TE)
+nlm (r) ≡Mnlm(r) = Nnl jl(knlr) Xm
+l (θ, φ),
+(8.111)
+(TE mode)
+so called because the polarization vector of f(r) (the same as for E) is parallel to the cavity surface and
+orthogonal to ˆr, as we can see from Eq. (8.104) or from Eq. (8.102). This is consistent with our previous
+notation in the half-space case of Section 8.4.3. Since the transverse component of the electric ﬁeld vanishes
+at the cavity surface, the allowed wave numbers are identical to the scalar case,
+jl(knlR) = 0.
+(8.112)
+(allowed wave numbers, TE mode)
+10See John David Jackson, Classical Electrodynamics, 3rd ed. (Wiley, 1999), p. 431.
+
+
+--- [PDF PAGE 412] ---
+412
+Chapter 8. Quantization of the Electromagnetic Field
+and the normalization is likewise the same as for the scalar case:
+Nnl :=
+1
+sZ R
+0
+dr r2 j 2
+l (knlr)
+.
+(8.113)
+(radial normalization factor)
+Since the radial boundary condition is the same as for the scalar case, the integral in the normalization factor
+can again be performed analytically, with the result (Problem 8.15)
+N −2
+nl
+=
+Z R
+0
+dr r2 j 2
+l (knlr) = R3
+2 [j′
+l(knlR)]2 = R3
+2 j 2
+l+1(knlR),
+(radial normalization factor, TE mode)
+(8.114)
+However, the angular dependence is somewhat more complicated than for the scalar case, due to the vector
+nature of the ﬁeld.
+Of course, we must deal with the other solutions N(r) to the vector Helmholtz equation. To do this,
+we essentially just compute the curls of the TE modes
+Nnlm(r) =
+1
+knl
+∇× Mnlm(r).
+(8.115)
+Using once again the vector identity ∇× (ψA) = ∇ψ × A + ψ∇× A, this solution becomes
+Nnlm(r) = Nnl
+knl
+∇× [jl(knlr) Xm
+l (θ, φ)]
+= Nnl
+knl
+[∇jl(knlr) × Xm
+l (θ, φ) + jl(knlr)∇× Xm
+l (θ, φ)]
+= Nnl
+
+j′
+l(knlr) ˆr × Xm
+l (θ, φ) + 1
+knl
+jl(knlr) ∇× Xm
+l (θ, φ)
+
+.
+(8.116)
+The ﬁrst term is clearly transverse to the cavity surface, but the second isn’t necessarily. However, if this
+mode represents the electric ﬁeld, then the orientation of the corresponding magnetic ﬁeld is of the form
+∇× ∇× Xm
+l (θ, φ) = ∇[∇· Xm
+l (θ, φ)] −∇2Xm
+l (θ, φ),
+(8.117)
+which has no component along ˆr. Thus, the Nnlm(r) modes are called the transverse magnetic (TM)
+modes,
+f
+(TM)
+nlm (r) ≡Nnlm(r) = Nnl
+knl
+∇× [jl(knlr) Xm
+l (θ, φ)] .
+(8.118)
+(TM mode)
+The TM mode function must satisfy the boundary condition that the ˆθ and the ˆφ components must vanish
+at the surface of the cavity. Noting that in spherical coordinates,
+∇× A = ˆr
+1
+r sin θ
+
+∂θ(sin θ Aφ) −∂φAθ
+
++ ˆθ
+
+1
+r sin θ∂φAr −1
+r ∂r(rAφ)
+
++ ˆφ1
+r
+
+∂r(rAθ) −∂θAr
+
+,
+(8.119)
+we see that the ∂r(rAθ) and ∂r(rAφ) terms vanish at the boundary provided
+∂r
+
+r jl(knlr)
+
+r=R = 0.
+(8.120)
+(allowed wave numbers, TM mode)
+The other terms of the form ∂φAr and ∂θAr vanish automatically, since ˆr · Xm
+l (θ, φ) = 0. The normalization
+
+
+--- [PDF PAGE 413] ---
+8.4 Quantization of Many Modes
+413
+factor in the integral form (8.113) is the same as for the TE mode, as we can verify by integrating by parts:
+Z
+d3r
+f
+(TM)
+nlm (r)
+2 =
+1
+k 2
+nl
+Z
+d3r |∇× Mnlm(r)|2
+=
+1
+k 2
+nl
+Z
+d3r M∗
+nlm(r) · ∇× ∇× Mnlm(r) +
+I
+da · M∗
+nlm(r) × ∇× Mnlm(r)
+= −1
+k 2
+nl
+Z
+d3r M∗
+nlm(r) · ∇2Mnlm(r)
+=
+Z
+d3r M∗
+nlm(r) · Mnlm(r)
+= 1.
+(8.121)
+Here, we have used ∇· M = 0. We have also discarded the surface term, since it amounts to the surface
+integral of M∗× N, or in other words the Poynting vector, and for cavity modes no energy is transported
+across the cavity boundary. However, the analytic solution for the integral has a somewhat diﬀerent form,
+N −2
+nl
+=
+Z R
+0
+dr r2 j 2
+l (knlr) = R3
+2
+
+1 −l(l + 1)
+k 2
+nlR2
+
+j 2
+l (knlR),
+(radial normalization factor, TM mode)
+(8.122)
+because the boundary condition here is diﬀerent from the TE case (Problem 8.15).
+In either the TE or the TM case, note that since the lowest scalar spherical harmonic Y 0
+0 (θ, φ) = 1/
+√
+4π
+is constant, the corresponding vector spherical harmonic vanishes, X0
+0(θ, φ) = 0, being the curl of the scalar
+version. Thus, the lowest-order vector ﬁelds have l = 0, essentially because there are no monopolar vector
+waves. Note that near the center of the sphere, j1(r) ≈rl/(2l + 1)!! as we noted before, so that j′
+1(r) =
+lrl−1/(2l+1)!!. If an atom is at the center of the spherical cavity, evidently it only has nonvanishing coupling
+to the l = 1 TM modes, since their mode functions involve j′
+l(r).
+It is also useful to represent the vector solutions in terms of the scalar solution ψnlm(r), Eq. (8.97).
+Using the expression (8.100) for the TE mode M, as well as the expression (8.119) for the curl, we may
+write
+f
+(TE)
+nlm (r) =
+1
+p
+l(l + 1)
+
+ˆθ
+1
+sin θ∂φ −ˆφ∂θ
+
+ψnlm(r),
+(8.123)
+(TE mode)
+where recall that we need the extra factor of
+p
+l(l + 1) to normalize the vector angular distribution. Writing
+out the scalar solution,
+f
+(TE)
+nlm (r) =
+N
+(TE)
+nl
+p
+l(l + 1)
+jl(knlr)
+
+ˆθ
+1
+sin θ∂φ −ˆφ∂θ
+
+Y m
+l (θ, φ),
+(8.124)
+(TE mode)
+which is essentially what we have already written out in terms of the vector spherical harmonic. However,
+for the TM case, we can obtain a relatively simple explicit expression, compared to what we could otherwise
+get by expanding the above expressions. To write it, we use the expression (8.100) for N, again with the
+curl (8.119), to write
+p
+l(l + 1)f
+(TM)
+nlm (r) = −
+ˆr
+kr sin θ
+
+∂θ(sin θ ∂θψnlm) +
+1
+sin2 θ∂2
+φ ψnlm
+
++
+ˆθ
+kr∂θ∂r(rψnlm) +
+ˆφ
+kr sin θ∂φ∂r(rψnlm).
+(8.125)
+Now we use the fact that ψnlm satisﬁes Eqs. (8.79), and thus we may simplify the r component to the form
+f
+(TM)
+nlm (r) = ˆr
+p
+l(l + 1)
+kr
+ψnlm +
+ˆθ
+p
+l(l + 1) kr
+∂θ∂r(rψnlm) +
+ˆφ
+p
+l(l + 1) kr sin θ
+∂φ∂r(rψnlm),
+(8.126)
+(TM mode)
+
+
+--- [PDF PAGE 414] ---
+414
+Chapter 8. Quantization of the Electromagnetic Field
+so that we obtain the explicit form
+f
+(TM)
+nlm (r) = N
+(TM)
+nl
+"
+ˆr
+p
+l(l + 1)jl(knlr)
+kr
+Y m
+l (θ, φ) + ∂r[rjl(knlr)]
+p
+l(l + 1) kr
+
+ˆθ∂θY m
+l (θ, φ) + ˆφ∂φY m
+l (θ, φ)
+sin θ
+#
+.
+(TM mode)
+(8.127)
+after writing out the scalar solution. It is once again clear here that the TM solutions have a stronger
+presence near the origin than do the TE modes.
+8.4.4.3
+Asymptotics
+In general, the spherical Bessel functions make things somewhat diﬃcult to work with. For example, we
+can’t write down analytic expressions for the allowed wave numbers knl. However, for very large spherical
+cavities, such that for a given wavelength many modes can be excited, it is useful to use the asymptotic
+forms of the spherical Bessel functions with large arguments. From Rayleigh’s formula
+jl(z) = zl
+
+−1
+z ∂z
+l sin z
+z
+,
+(8.128)
+we evidently have the asymptotic form
+jl(z) ∼(−1)l ∂l
+z sin z
+z
++ O(z−2) = 1
+z sin
+
+z −lπ
+2
+
++ O(z−2).
+(8.129)
+This asymptotic form also follows from the asymptotic form for the ordinary (cylindrical) Bessel function,
+Jα(z) ∼
+r
+2
+πz cos
+
+z −απ
+2 −π
+4
+
+,
+(8.130)
+along with the deﬁnition of jl(z) in Eq. (8.92). This form has zeroes whenever the argument of the sin is
+equal to nπ for integer n, and thus for the TE modes leads from Eq. (8.112) to the asymptotic condition
+knlR = πn + π
+2 l.
+(8.131)
+(allowed radial TE modes, knlR ≫1)
+Since the ﬁrst positive zeros always happen away from z = 0 in jl(z), the radial quantum number here
+obviously has n > 0. On the other hand, for the TM mode, the allowed modes from the condition (8.120)
+has a function of the form
+∂z[zjl(z)] ∼∂z sin
+
+z −lπ
+2
+
++ O(z−1) = −sin
+
+z −(l + 1)π
+2
+
++ O(z−1),
+(8.132)
+and thus gives the condition.
+knlR = πn + π
+2 (l + 1)
+(8.133)
+(allowed radial TM modes, knlR ≫1)
+The ﬁrst positive zeros here occur for any n ≥0, unlike the TE case.
+In this asymptotic regime, we can also analytically evaluate the normalization constant, since from
+Eq. (8.113), the radial normalization integral becomes
+N −2
+nl
+=
+Z R
+0
+dr r2 j 2
+l (knlr) ≈
+1
+k 2
+nl
+Z R
+0
+dr sin2
+
+knlr −lπ
+2
+
+=
+R
+2k 2
+nl
+,
+(8.134)
+and thus the normalization factor is
+Nnl ≈knl
+r
+2
+R,
+(8.135)
+(radial normalization factor)
+with the appropriate value of knl for the TE or TM modes.
+
+
+--- [PDF PAGE 415] ---
+8.4 Quantization of Many Modes
+415
+8.4.4.4
+Vector Multipole Modes
+Now that we have the mathematical apparatus, we may as well generalize the above spherical-cavity modes
+a bit. In the above treatment of the spherical cavity modes, we excluded the solutions yl(r) because they
+were divergent at the origin. However, if we consider the exterior modes of a spherical cavity, or we simply
+exclude from consideration a neighborhood around the origin, then these divergent modes are perfectly
+acceptable, because the divergence is removed. When they apply, it is common to deﬁne the spherical
+Hankel functions
+h(1)
+l
+(z) = jl(z) + iyl(z)
+h(2)
+l
+(z) = jl(z) −iyl(z).
+(8.136)
+Again from Rayleigh’s formulae
+jl(z) = zl
+
+−1
+z ∂z
+l sin z
+z
+yl(z) = −zl
+
+−1
+z ∂z
+l cos z
+z
+,
+(8.137)
+we can write the corresponding formulae for the spherical Hankel functions
+h(1)
+l
+(z) = −izl
+
+−1
+z ∂z
+l eiz
+z
+h(2)
+l
+(z) = izl
+
+−1
+z ∂z
+l e−iz
+z
+.
+(8.138)
+The phase dependence clearly indicates that h(1)
+l
+(kr) represents an outgoing wave, while h(2)
+l
+(kr) represents
+an ingoing wave. The jl(kr) and yl(kr) are thus spherical-coordinate analogues to the standing waves sin(kx)
+and cos(kx) in Cartesian coordinates, while the h(1)
+l
+(kr) and h(2)
+l
+(kr) are analogues to the traveling waves
+exp(ikx) and exp(−ikx).
+Then proceeding as above, but in free space, we may write the TE modes, but now separating them
+into ingoing and outgoing parts, as
+f
+(TE)→
+klm
+(r) = h(1)
+l
+(kr) Xm
+l (θ, φ)
+f
+(TE)←
+klm
+(r) = h(2)
+l
+(kr) Xm
+l (θ, φ),
+(8.139)
+(TE modes)
+where k is a positive, real number, while l and m are still integer indices, with l positive and m nonnegative.
+Of course, there may be further restrictions on k if there are boundary conditions, such as when treating the
+exterior modes of a spherical, conducting shell. Correspondingly, the outgoing and ingoing TM modes are
+f
+(TM)→
+klm
+(r) = 1
+k ∇×
+h
+h(1)
+l
+(kr) Xm
+l (θ, φ)
+i
+f
+(TM)←
+klm
+(r) = 1
+k ∇×
+h
+h(2)
+l
+(kr) Xm
+l (θ, φ)
+i
+.
+(8.140)
+(TM modes)
+If we work out the outgoing l = 1, m = 0 TE mode, we ﬁnd for the radial part
+h(1)
+1 (r) = i∂r
+eir
+r = −ieir
+r2 −eir
+r = −eir
+r
+
+1 + i
+r
+
+,
+(8.141)
+and the angular part,
+X0
+1(θ, φ) = −i
+√
+2r × ∇
+r
+3
+4π cos θ
+= −i
+r
+3
+8π r × ∇cos θ
+= ˆφ i
+r
+3
+8π sin θ,
+(8.142)
+
+
+--- [PDF PAGE 416] ---
+416
+Chapter 8. Quantization of the Electromagnetic Field
+so that the complete mode function is
+f
+(TE)→
+k10
+(r) = ˆφ
+r
+3
+8π
+eikr
+k2
+ 1
+r2 −ik
+r
+
+sin θ.
+(8.143)
+Similarly, computing the outgoing l = 1, m = 0 TM mode, using Eq. (8.119) for the curl, we need the
+derivatives
+1
+r sin θ∂θ sin θi
+r
+3
+8π sin θ = i
+r
+3
+2π
+cos θ
+r
+−1
+r ∂rr
+
+−eikr
+kr
+
+1 + i
+kr
+
+= −ieikr
+k2
+ 1
+r3 −i k
+r2 −k2
+r
+
+,
+(8.144)
+so that we ﬁnd the mode function
+f
+(TM)→
+k10
+(r) =
+r
+3
+8π
+eikr
+k2
+
+ˆr 2
+ 1
+r3 −i k
+r2
+
+cos θ + ˆθ
+ 1
+r3 −i k
+r2 −k2
+r
+
+sin θ
+
+.
+(8.145)
+Recalling the electric-dipole ﬁelds from Eq. (1.42),
+E(+)(r, t) =
+1
+4πǫ0
+[3(ˆε · ˆr)ˆr −ˆε]
+d(+)(tr)
+r3
++
+˙d(+)(tr)
+cr2
+
++
+1
+4πǫ0
+[(ˆε · ˆr)ˆr −ˆε]
+¨d(+)(tr)
+c2r
+H(+)(r, t) = c
+4π (ˆε × ˆr)
+ ˙d(+)(tr)
+cr2
++
+¨d(+)(tr)
+c2r
+
+,
+(8.146)
+which for monochromatic ﬁelds become,
+E(+)(r, t) = d(+)(ω)
+4πǫ0
+eikr
+
+[3(ˆε · ˆr)ˆr −ˆε]
+ 1
+r3 −i k
+r2
+
+−[(ˆε · ˆr)ˆr −ˆε] k2
+r
+
+H(+)(r, t) = −icd(+)(ω)
+4π
+eikr(ˆε × ˆr)
+ k
+r2 −ik2
+r
+
+.
+(8.147)
+Comparing to the above mode functions for ˆε = ˆz, we see the dipole ﬁelds may be written as
+E(+)(r, t) =
+1
+√
+6π
+ω2d(+)(ω)
+ǫ0c2
+f
+(TM)→
+k10
+(r)
+H(+)(r, t) = −iω2d(+)(ω)
+c
+√
+6π
+f
+(TE)→
+k10
+(r).
+(8.148)
+Similarly, f
+(TE)→
+k10
+(r) represents the dimensionless electric-ﬁeld mode proﬁle due to a magnetic dipole, and
+f
+(TM)→
+k10
+(r) represents the dimensionless magnetic-ﬁeld mode proﬁle due to a magnetic dipole.
+In general, the f
+(TM)→
+klm
+(r) represent the dimensionless electric-ﬁeld mode proﬁles due to electric multi-
+poles of order l, and the f
+(TE)→
+klm
+(r) represent the dimensionless magnetic-ﬁeld mode proﬁles due to electric
+multipoles of order l. For magnetic multipoles, the proﬁles exchange identity. From the form of h(1)
+l
+(kr) in
+Eq. (8.138), we can see that in the far ﬁeld, all the multipole ﬁelds decay as r−1, corresponding to radiation.
+Similarly, in the near ﬁeld, for example, the electric ﬁeld due to an electric multipole of order l goes as rl+2,
+while the magnetic ﬁeld goes as rl+1.
+8.5
+Transverse and Longitudinal Fields
+8.5.1
+Helmholtz Theorem
+Before continuing, it is convenient to distinguish between transverse and longitudinal part of a vector ﬁeld11.
+For an arbitrary ﬁeld C(r), the Helmholtz theorem states that there is a unique decomposition
+C(r) = C⊥(r) + C∥(r)
+(8.149)
+(Helmholtz theorem)
+11For further reading, see Peter W. Milonni, The Quantum Vacuum (Academic Press, 1993), Appendix F, p. 501.
+
+
+--- [PDF PAGE 417] ---
+8.5 Transverse and Longitudinal Fields
+417
+such that the transverse ﬁeld is divergenceless,
+∇· C⊥(r) = 0,
+(8.150)
+(transverse ﬁeld condition)
+and the longitudinal ﬁeld is irrotational,
+∇× C∥(r) = 0.
+(8.151)
+(longitudinal ﬁeld condition)
+We can see this by starting with the delta-function identity
+C(r) =
+Z
+d3r′C(r′)δ3(r −r′).
+(8.152)
+Thus using the delta-function identity
+∇2
+1
+|r −r′| = −4πδ3(r −r′)
+(8.153)
+(which is essentially Poisson’s equation ∇2φ = −ρ/ǫ0 for a point charge) with the vector identity
+∇2C = ∇(∇· C) −∇× (∇× C),
+(8.154)
+we can write
+C(r) = −1
+4π
+Z
+d3r′C(r′)∇2
+1
+|r −r′|
+= 1
+4π ∇× ∇×
+Z
+d3r′ C(r′)
+|r −r′| −1
+4π ∇
+Z
+d3r′ ∇· C(r′)
+|r −r′|
+= 1
+4π ∇× ∇×
+Z
+d3r′ C(r′)
+|r −r′| + 1
+4π ∇
+Z
+d3r′ C(r′) · ∇′
+1
+|r −r′|
+= 1
+4π ∇× ∇×
+Z
+d3r′ C(r′)
+|r −r′| −1
+4π ∇
+Z
+d3r′ ∇′ · C(r′)
+|r −r′|
+= C⊥(r) + C∥(r),
+(8.155)
+where we have assumed that the boundary terms vanish, and we have deﬁned
+C⊥(r) := 1
+4π ∇× ∇×
+Z
+d3r′ C(r′)
+|r −r′|
+C∥(r) := −1
+4π ∇
+Z
+d3r′ ∇′ · C(r′)
+|r −r′|
+(transverse and longitudinal ﬁelds)
+(8.156)
+From their forms, the two components clearly have the desired properties.
+Now for uniqueness of the decomposition. Once the divergence and curl of a vector ﬁeld are speciﬁed,
+along with its boundary conditions, the vector ﬁeld itself is uniquely speciﬁed. That is, suppose that
+∇· C1(r) = ∇· C2(r)
+(8.157)
+∇× C1(r) = ∇× C2(r).
+(8.158)
+Then the diﬀerence ﬁeld satisﬁes
+∇· (C2 −C1) = 0,
+∇× (C2 −C1) = 0.
+(8.159)
+
+
+--- [PDF PAGE 418] ---
+418
+Chapter 8. Quantization of the Electromagnetic Field
+Because the curl of the diﬀerence vanishes, we can write it as the gradient of a scalar function,
+C2 −C1 = ∇h(r),
+(8.160)
+which, with the fact that the divergence vanishes, implies Laplace’s equation for h:
+∇2h(r) = 0.
+(8.161)
+Further, if C1 = C2 on the boundary (in our argument above, this was at arbitrarily large distances), then
+h(r) vanishes on the boundary. But solutions to Laplace’s equation have no maxima or minima, so h(r) = 0.
+To establish this formally, consider the divergence theorem
+Z
+S
+K · da =
+Z
+V
+d3r ∇· K.
+(8.162)
+Then letting K = h∇h, the surface integral becomes
+Z
+S
+K · da =
+Z
+S
+h(∇h) · da =
+Z
+S
+h(C2 −C1) · da = 0,
+(8.163)
+if we assume that the normal component of C1 and C2 are equal on the boundary. (We need not specify
+the equality of the transverse components.) This implies that the volume integral vanishes,
+Z
+V
+d3r ∇· K = 0,
+(8.164)
+so that we can use
+∇· (h∇h) = h∇· ∇h + (∇h)2
+(8.165)
+to write
+Z
+V
+d3r (∇h)2 = −
+Z
+V
+d3r h∇· ∇h
+= −
+Z
+V
+d3r h∇· (C2 −C1)
+= 0,
+(8.166)
+since the divergences of the ﬁelds are equal. Finally, we have
+Z
+V
+d3r (C2 −C1)2 = 0,
+(8.167)
+and since (C2 −C1)2 ≥0, the only way to satisfy this constraint is for C1 = C2. Thus, the Helmholtz
+decomposition (8.156) is unique.
+8.5.1.1
+Coulomb Gauge
+In the Coulomb gauge, the transverse and longitudinal components of the ﬁelds are easy to identify. The
+vector ﬁeld is completely transverse, since ∇· A = 0. The magnetic ﬁeld is similarly transverse, as funda-
+mentally ∇· B = 0. The electric ﬁeld has both components; the source-free part due to A is E⊥= −∂tA,
+which is clearly transverse. The part due to a source charge is E∥= −∇φ, which is clearly longitudinal.
+8.5.2
+Transverse and Longitudinal Delta Functions
+Just as we can use the Kronecker delta and the delta function as a projection operator for a component of
+the ﬁeld,
+Cα(r) =
+Z
+d3r′δαβδ3(r −r′) Cβ(r′)
+(8.168)
+
+
+--- [PDF PAGE 419] ---
+8.5 Transverse and Longitudinal Fields
+419
+(summation is implied here by repeated indices), we can also deﬁne projection operators for the transverse
+and longitudinal parts of the ﬁeld. The transverse delta function, deﬁned by
+C⊥
+α (r) =
+Z
+d3r′δ⊥
+αβ(r −r′) Cβ(r′),
+(deﬁning relation, transverse delta function)
+(8.169)
+projects out the transverse part of the ﬁeld, while the longitudinal delta function, deﬁned by
+C∥
+α(r) =
+Z
+d3r′δ∥
+αβ(r −r′) Cβ(r′),
+(deﬁning relation, longitudinal delta function)
+(8.170)
+projects out the longitudinal part of the ﬁeld.
+8.5.2.1
+Momentum Representation
+We will use the following normalization convention for the Fourier transform and inverse transform of the
+ﬁeld:
+˜C(k) =
+1
+(2π)3/2
+Z
+d3r C(r)e−ik·r
+C(r) =
+1
+(2π)3/2
+Z
+d3k ˜C(k)eik·r.
+(8.171)
+The vector identity
+˜C(k) = −1
+k2 k × [k × ˜C(k)] + 1
+k2 k[k · ˜C(k)]
+= ˜C⊥(k) + ˜C∥(k)
+(8.172)
+is the k-space version of Eq. (8.155). The transverse and longitudinal components are easy to identify here
+from the conditions
+k · ˜C⊥(k) = 0,
+k × ˜C∥(k) = 0,
+(8.173)
+which are the Fourier-space versions of Eqs. (8.150) and (8.151). Then we can compute the inverse transform
+of the longitudinal part:
+C∥(r) =
+1
+(2π)3/2
+Z
+d3k 1
+k2 k[k · ˜C(k)]eik·r
+=
+1
+(2π)3
+Z
+d3r′
+Z
+d3k 1
+k2 k[k · C(r′)]eik·(r−r′).
+(8.174)
+We can write this relation in components to ﬁnd
+C∥
+α(r) =
+Z
+d3r′
+1
+(2π)3
+Z
+d3k 1
+k2 kαkβCβ(r′)eik·(r−r′).
+(8.175)
+Comparing this to Eq. (8.170), we can write the longitudinal delta function as
+δ∥
+αβ(r) =
+1
+(2π)3
+Z
+d3k kαkβ
+k2 eik·r.
+(longitudinal delta function, momentum representation)
+(8.176)
+Eq. (8.149) implies that
+δαβδ3(r) = δ⊥
+αβ(r) + δ∥
+αβ(r),
+(8.177)
+
+
+--- [PDF PAGE 420] ---
+420
+Chapter 8. Quantization of the Electromagnetic Field
+so the transverse delta function simply becomes
+δ⊥
+αβ(r) =
+1
+(2π)3
+Z
+d3k
+
+δαβ −kαkβ
+k2
+
+eik·r,
+(transverse delta function, momentum representation)
+(8.178)
+where we used the representation
+δ3(r) =
+1
+(2π)3
+Z
+d3k eik·r
+(8.179)
+of the delta function in three dimensions.
+8.5.2.2
+Position Representation
+We can also evaluate the integrals above to obtain direct expressions for the transverse and longitudinal delta
+functions. Starting with Eq. (8.178), we note that the integral is not strictly convergent, so we will insert
+a convergence factor e−kλ, letting λ −→0 after the integration. This procedure is eﬀectively equivalent to
+assuming that the ﬁelds on which the projectors operate are reasonably smooth (i.e., bandwidth-limited).
+Then
+δ⊥
+αβ(r) =
+1
+(2π)3
+Z
+d3k
+
+δαβ −kαkβ
+k2
+
+eik·re−kλ
+=
+1
+(2π)3
+ −δαβ∇2 + ∂α∂β
+ Z
+d3k eik·r−kλ
+k2
+=
+1
+(2π)2
+ ∂α∂β −δαβ∇2 Z ∞
+0
+dk
+Z π
+0
+dθ sin θ eikr cos θ−kλ
+=
+1
+(2π)2
+ ∂α∂β −δαβ∇2 Z ∞
+0
+dk 2 sin kr
+kr
+e−kλ
+=
+1
+2π2
+ ∂α∂β −δαβ∇2 tan−1(r/λ)
+r
+.
+(8.180)
+Letting λ −→0, we ﬁnd
+δ⊥
+αβ(r) = 1
+4π
+ ∂α∂β −δαβ∇2 1
+r .
+(8.181)
+We can then use ∇2(1/r) = −4πδ3(r) and the relation
+∂α∂β
+1
+r
+
+= −∂α
+rβ
+r3 = −4π
+3 δαβδ3(r) −1
+r3 δαβ + 3rαrβ
+r5
+,
+(8.182)
+where the delta function arises since for α = β we eﬀectively have 1/3 of ∇2(1/r) (the other terms arise from
+straightforward diﬀerentiation). The result is
+δ⊥
+αβ(r) = 2
+3δαβδ3(r) −
+1
+4πr3
+
+δαβ −3rαrβ
+r2
+
+.
+(transverse delta function)
+(8.183)
+Using Eq. (8.177), we can also write the corresponding expression
+δ∥
+αβ(r) = 1
+3δαβδ3(r) +
+1
+4πr3
+
+δαβ −3rαrβ
+r2
+
+(longitudinal delta function)
+(8.184)
+for the longitudinal delta function.
+
+
+--- [PDF PAGE 421] ---
+8.6 Field Commutators
+421
+8.6
+Field Commutators
+In view of the bosonic commutator (8.60), the ﬁeld operators will not in general commute.12
+As these
+commutation relations are useful, we will spend some time exploring these. We start with the relations
+(8.56) for the quantum ﬁelds. We can then write, for example,
+[Aα(r, t), Aβ(r′, t′)] =
+X
+k,ζ
+ℏ
+2ωkǫ0
+fk,ζ,α(r)f ∗
+k,ζ,β(r′)e−iωk(t−t′) −c.c.
+= iℏ
+ǫ0
+X
+k,ζ
+1
+ωk
+Im
+h
+fk,ζ,α(r)f ∗
+k,ζ,β(r′)e−iωk(t−t′)i
+.
+(vector-potential commutator)
+(8.185)
+In this form, the commutator is not easy to interpret, but it is clear that the commutator depends on the
+boundary conditions that determine the mode functions fk,ζ(r).
+Other useful relations include
+[Eα(r, t), Eβ(r′, t′)] = iℏ
+ǫ0
+X
+k,ζ
+ωk Im
+h
+fk,ζ,α(r)f ∗
+k,ζ,β(r′)e−iωk(t−t′)i
+[Bα(r, t), Bβ(r′, t′)] = −iℏ
+ǫ0
+X
+k,ζ
+1
+ωk
+εαµνεβστ Im
+h
+(∂µfk,ζ,ν(r))
+ ∂′
+σf ∗
+k,ζ,τ(r′)
+
+e−iωk(t−t′)i
+[Aα(r, t), Eβ(r′, t′)] = −iℏ
+ǫ0
+X
+k,ζ
+Re
+h
+fk,ζ,α(r)f ∗
+k,ζ,β(r′)e−iωk(t−t′)i
+[Eα(r, t), Bβ(r′, t′)] = −iℏ
+ǫ0
+X
+k,ζ
+Re
+h
+fk,ζ,α(r)εβµν∂′
+µf ∗
+k,ζ,ν(r′)e−iωk(t−t′)i
+.
+(various ﬁeld commutators)
+(8.186)
+Again, the interpretation here is not transparent, so we will consider their speciﬁc form in free space.
+8.6.1
+Free-Space Commutators
+We will now use the free-space mode functions fk,ζ(r) = V −1/2ˆεk,ζeik·r of Section 8.4.2, to write out the
+commutators in the free-space case. Recall that they satisfy k · ˆεk,ζ = 0 (because ∇· E = 0).
+8.6.1.1
+Direction Cosines
+To evaluate the summations over the polarization index ζ in the above commutators, we will need to compute
+the sum
+X
+ζ
+(ˆεk,ζ · ˆrα) (ˆεk,ζ · ˆrβ) .
+(8.187)
+To evaluate this sum, recall the direction cosines for the vector r. This vector makes angles θα with the
+respective rα-axes. The direction cosines are deﬁned as γα = cos θα = r · ˆrα/r, and thus they satisfy
+X
+α
+γ 2
+α =
+X
+α
+r 2
+α
+r2 = 1.
+(8.188)
+More generally, if we have two orthonormal cartesian bases ˆrα and ˆr′
+α, then we can deﬁne direction cosines
+between the coordinate systems of γαβ := ˆrα · ˆr′
+β. Then it follows from the orthogonality of the basis vectors
+12For further reading, see Peter W. Milonni, The Quantum Vacuum (Academic Press, 1993), Section 2.8, p. 59; Leonard
+Mandel and Emil Wolf, Optical Coherence and Quantum Optics (Cambridge, 1995), Section 10.8, p. 500; and P. W. Milonni,
+“Casimir forces without the vacuum radiation ﬁeld,” Physical Review A, 25, 1315 (1982) (doi: 10.1103/PhysRevA.25.1315).
+
+
+--- [PDF PAGE 422] ---
+422
+Chapter 8. Quantization of the Electromagnetic Field
+that
+X
+µ
+γαµγβµ =
+X
+µ
+ ˆrα · ˆr′
+µ
+  ˆrβ · ˆr′
+µ
+
+= ˆrα · ˆrβ = δαβ,
+(8.189)
+which for the case α = β is equivalent to Eq. (8.188). Noting that ˆεk,ζ and ˆk form one orthonormal basis,
+with ˆrα forming another, we can apply the result (8.189) to obtain
+X
+ζ
+(ˆεk,ζ · ˆrα) (ˆεk,ζ · ˆrβ) = δαβ −kαkβ
+k2 ,
+(8.190)
+which will prove to be a very useful relation in mode-summation problems.
+8.6.1.2
+Evaluation
+From Eq. (8.185), we can write
+[Aα(r, t), Aβ(r′, t′)] =
+iℏ
+cǫ0V
+X
+k,ζ
+1
+k Im
+h
+eik·(r−r′)e−iωk(t−t′)i
+(ˆεk,ζ · ˆrα) (ˆεk,ζ · ˆrβ)
+= −iℏ
+cǫ0V
+X
+k
+1
+k eik·(r−r′) sin[ωk(t −t′)]
+
+δαβ −kαkβ
+k2
+
+,
+(8.191)
+where we used the fact that
+R
+d3k exp(ik · r) is real. In free space, we take the limit of large quantization
+volume (V −→∞), and the spacing between the modes becomes correspondingly small. In this limit, an
+integral of a function is equivalent to a sum weighted by the mode spacings. Thus we can write
+X
+k
+f(k) ∆kx ∆ky ∆kz −→
+Z ∞
+−∞
+dkx
+Z ∞
+−∞
+dky
+Z ∞
+−∞
+dkz f(k)
+(8.192)
+for an arbitrary function f(k). Since
+∆kx,y,z =
+2π
+V 1/3 ,
+(8.193)
+we can thus make the formal replacement
+X
+k
+−→
+V
+(2π)3
+Z ∞
+−∞
+dkx
+Z ∞
+−∞
+dky
+Z ∞
+−∞
+dkz.
+(8.194)
+Thus, we write
+[Aα(r, t), Aβ(r′, t′)] = −iℏ
+cǫ0
+1
+(2π)3
+Z
+d3k 1
+k eik·(r−r′) sin[ωk(t −t′)]
+
+δαβ −kαkβ
+k2
+
+(vector-potential commutator, free space)
+(8.195)
+for the vector-potential commutator.
+Similarly, for the electric ﬁeld we can write
+[Eα(r, t), Eβ(r′, t′)] = −iℏc
+ǫ0
+1
+(2π)3
+Z
+d3k keik·(r−r′) sin[ωk(t −t′)]
+
+δαβ −kαkβ
+k2
+
+.
+(8.196)
+
+
+--- [PDF PAGE 423] ---
+8.6 Field Commutators
+423
+We can simplify this commutator somewhat by introducing the singular D function:
+D(r, t) := −
+1
+(2π)3
+Z
+d3k 1
+k eik·r sin ωkt
+= −
+1
+(2π)2
+Z ∞
+0
+dk
+Z π
+0
+dθ sin θ keikr cos θ sin ωkt
+= −
+1
+(2π)2
+Z ∞
+0
+dk 2 sin kr
+r
+sin ωkt
+=
+1
+8π2r
+Z ∞
+0
+dk
+ eikr −e−ikr  eickt −e−ickt
+=
+1
+8π2r
+Z ∞
+−∞
+dk
+
+eik(r+ct) −eik(r−ct)
+=
+1
+4πr [δ(r + ct) −δ(r −ct)] .
+(8.197)
+Notice that D(r, t) vanishes away from the light cone r = ±ct. Then the commutator (8.196) becomes
+[Eα(r, t), Eβ(r′, t′)] = iℏc
+ǫ0
+δαβ
+c2 ∂t∂t′ −∂α∂′
+β
+
+D(r −r′, t −t′),
+(electric-ﬁeld commutator, free space)
+(8.198)
+where ∂′
+α := ∂/∂r′
+α. This and the two ﬁeld commutators that follow are the Jordan–Pauli commutators.13
+The interpretation of this commutator is the electric ﬁeld can be measured at two spacetime points, so long
+as they are not on the same light cone.14 More intuitively, making an electric-ﬁeld measurement at (r, t)
+disturbs the ﬁeld, and in vacuum the disturbance propagates occupies any spacetime point (r′, t′) on the
+“future” light cone |r′ −r| = c(t′ −t), causing measurement problems at any of those points. Similarly, any
+measurement event on the “past” light cone locus of points (r′, t′) satisfying |r′ −r| = c(t −t′) causes a
+disturbance that propagates to (r, t), disturbing a measurement there.
+A similar calculation shows that the magnetic ﬁeld has a commutator of almost the same form,
+[Bα(r, t), Bβ(r′, t′)] = iℏ
+ǫ0c
+δαβ
+c2 ∂t∂t′ −∂α∂β
+
+D(r −r′, t −t′),
+(magnetic-ﬁeld commutator, free space)
+(8.199)
+and so the same interpretation applies to the magnetic ﬁeld. The mixed commutator for the electric and
+magnetic ﬁelds is slightly diﬀerent. Using the same procedure as above, we can write
+[Eα(r, t), Bβ(r′, t′)] = −iℏ
+ǫ0
+1
+(2π)3
+X
+ζ
+Z
+d3k Re
+h
+εβµν (ˆεk,ζ · ˆrα) (ˆεk,ζ · ˆrν) (ikµ)eik·(r−r′)e−iωk(t−t′)i
+= ℏ
+ǫ0
+1
+(2π)3
+Z
+d3k Re
+
+εβµν
+
+δαν −kαkν
+k2
+
+kµeik·(r−r′)e−iωk(t−t′)
+
+= ℏ
+ǫ0
+1
+(2π)3
+Z
+d3k Re
+h
+εαβµkµeik·(r−r′)e−iωk(t−t′)i
+= ℏ
+ǫ0
+εαβµ
+1
+(2π)3
+Z
+d3k kµeik·(r−r′) cos [ωk(t −t′)] ,
+(8.200)
+13P. Jordan and W. Pauli, Jr., “Zur Quantenelektrodynamik ladungsfreier Felder,” Zeitschrift für Physik 47, 151 (1928) (doi:
+10.1007/BF02055793).
+14The seminal discussion of simultaneous measurability of the quantum electric and magnetic ﬁelds can be found in Niels
+Bohr and Léon Rosenfeld, “Zur Frage der Messbarkeit der elektromagnetischen Feldgrössen,” Mathematisk-Fysiske Meddelelser
+12 (1933); translation reprinted in Quantum Theory and Measurement, John Archibld Wheeler and Wojciech Hubert Zurek,
+Eds. (Princeton, 1983) p. 479.
+
+
+--- [PDF PAGE 424] ---
+424
+Chapter 8. Quantization of the Electromagnetic Field
+and thus
+[Eα(r, t), Bβ(r′, t′)] = −iℏ
+ǫ0
+εαβµ∂t∂µD(r −r′, t −t′).
+(electric-magnetic-ﬁeld commutator, free space)
+(8.201)
+(Note that this commutator vanishes when α = β.) Again, the same measurability comment applies here.
+Finally, we have the commutator between the conjugate ﬁelds A and E,
+[Aα(r, t), Eβ(r′, t′)] = −iℏ
+ǫ0
+1
+(2π)3
+X
+ζ
+Z
+d3k Re
+h
+(ˆεk,ζ · ˆrα) (ˆεk,ζ · ˆrβ) eik·(r−r′)e−iωk(t−t′)i
+,
+(8.202)
+so that
+[Aα(r, t), Eβ(r′, t′)] = −iℏ
+ǫ0
+1
+(2π)3
+Z
+d3k Re
+h
+eik·(r−r′)e−iωk(t−t′)i 
+δαβ −kαkβ
+k2
+
+.
+(potential–ﬁeld commutator)
+(8.203)
+This relation does not simplify as the ones for the E and B ﬁelds, a point that we will return to below.
+8.6.1.3
+Equal-Time Commutators in Free Space
+From Eq. (8.196), we can see that at equal times,
+[Eα(r, t), Eβ(r′, t)] = 0.
+(8.204)
+(equal times)
+Similarly, we can see that
+[Bα(r, t), Bβ(r′, t)] = 0
+[Aα(r, t), Aβ(r′, t)] = 0.
+(8.205)
+(equal times)
+Thus, the ﬁelds can be measured at two diﬀerent locations at the same time.
+However, for the mixed
+commutator for the electric and magnetic ﬁelds,
+[Eα(r, t), Bβ(r′, t)] = ℏ
+ǫ0
+εαβµ
+1
+(2π)3
+Z
+d3k kµeik·(r−r′)
+= −iℏ
+ǫ0
+εαβµ∂µδ3(r −r′).
+(8.206)
+(equal times)
+The electric and magnetic ﬁelds thus cannot be measured at the same location at equal times. For the
+electric ﬁeld and vector potential, we arrive at the important commutation relation
+[Aα(r, t), Eβ(r′, t)] = −iℏ
+ǫ0
+1
+(2π)3
+Z
+d3k eik·(r−r′)
+
+δαβ −kαkβ
+k2
+
+= −iℏ
+ǫ0
+δ⊥
+αβ(r −r′),
+(8.207)
+(equal times)
+which is nonzero even oﬀof the light cone. The vector potential is evidently not a local ﬁeld in the same
+sense as the electric and magnetic ﬁelds (we will see this again in the Aharonov–Bohm eﬀect in Section 9.4).
+Finally, it turns out that
+[Aα(r, t), Bβ(r′, t)] = 0,
+(8.208)
+(equal times)
+so that the potential is more “compatible” with the magnetic ﬁeld.
+
+
+--- [PDF PAGE 425] ---
+8.6 Field Commutators
+425
+8.6.2
+Half-Space Commutators
+As we noted above, the ﬁeld commutators depend on the boundary conditions through the form of the mode
+proﬁle functions fk,ζ(r). We can see this by considering the half-space mode functions of Section 8.4.3. Using
+the mode functions in the form of Eq. (8.73), and putting them into Eqs. (8.186), the mixed commutator for
+the vector potential and electric ﬁeld becomes
+[Aα(r, t), Eβ(r′, t′)] = −
+iℏ
+2ǫ0V
+X
+k,ζ
+Re
+
+(ˆεk,ζ · ˆrα) (ˆεk,ζ · ˆrβ) eik·(r−r′) +
+ ˆεk−,ζ · ˆrα
+  ˆεk−,ζ · ˆrβ
+
+eik−·(r−r′)
+−(ˆεk,ζ · ˆrα)
+ ˆεk−,ζ · ˆrβ
+
+eik·(r−r′−) −
+ ˆεk−,ζ · ˆrα
+
+(ˆεk,ζ · ˆrβ) eik·(r−−r′)
+
+×e−iωk(t−t′).
+(8.209)
+In the expression here r−:= xˆx+yˆy−zˆz, and r−−r′ = r−r′ −2zˆz. Carrying out the sum over polarizations
+as usual, using the result (8.190), while noting the appropriate sign changes when the reﬂected polarization
+vectors are involved,
+X
+ζ
+(ˆεk,ζ · ˆrα)
+ ˆεk−,ζ · ˆrβ
+
+= δ−
+αβ −
+kαk−
+β
+k2
+,
+(8.210)
+we can write
+[Aα(r, t), Eβ(r′, t′)] = −
+iℏ
+2ǫ0V
+X
+k
+Re
+" 
+δαβ −kαkβ
+k2
+
+eik·(r−r′) +
+ 
+δαβ −
+k−
+α k−
+β
+k2
+!
+eik−·(r−r′)
+−
+ 
+δ−
+αβ −
+kαk−
+β
+k2
+!
+eik·(r−r′−) −
+
+δ−
+αβ −k−
+α kβ
+k2
+
+eik·(r−−r′)
+#
+e−iωk(t−t′).
+(8.211)
+Here δ−
+αβ is the same as the usual Kronecker delta, except that δ−
+zz = −1. We can simplify this expression
+by considering the commutator only at equal times. Owing to the form of the wave vector in half-space, we
+can make the formal replacement
+X
+k
+−→V
+4π3
+Z
+d3k,
+(8.212)
+where the integration is over half of reciprocal space. We can then extend the integration over all space and
+add a factor of 1/2 to eliminate the real-part operator, with the result
+[Aα(r, t), Eβ(r′, t)] = −
+iℏ
+2(2π)3ǫ0
+Z
+d3k
+ 
+δαβ −kαkβ
+k2
+
+eik·(r−r′) +
+ 
+δαβ −
+k−
+α k−
+β
+k2
+!
+eik−·(r−r′)
+−
+ 
+δ−
+αβ −
+kαk−
+β
+k2
+!
+eik−·(r−−r′) −
+
+δ−
+αβ −k−
+α kβ
+k2
+
+eik·(r−−r′)
+
+.
+(8.213)
+If we deﬁne the “reﬂected” transverse delta function by
+δ⊤
+αβ(r) :=
+1
+2(2π)3
+Z
+d3k
+ 
+δ−
+αβ −
+kαk−
+β
+k2
+!
+eik−·r +
+1
+2(2π)3
+Z
+d3k
+
+δ−
+αβ −k−
+α kβ
+k2
+
+eik·r
+=
+1
+(2π)3
+Z
+d3k
+
+δ−
+αβ −k−
+α kβ
+k2
+
+eik·r,
+(8.214)
+this commutator simpliﬁes to
+[Aα(r, t), Eβ(r′, t)] = −iℏ
+ǫ0
+
+δ⊥
+αβ(r −r′) −δ⊤
+αβ(r−−r′)
+
+.
+(8.215)
+(equal times, half-space)
+
+
+--- [PDF PAGE 426] ---
+426
+Chapter 8. Quantization of the Electromagnetic Field
+Noting again that r−−r = r −r′ −2zˆz = ˆx(x −x′) + ˆy(y −y′) −ˆz(z + z′), we see that now the commutator
+contains contributions from two intervals: the ﬁrst is the direct separation r −r′, which is the same as in
+the free-space case, while the second is the separation including one bounce from the conducting surface
+(mirror). The second contribution also contains a ﬂipped orientation of the delta function, which accounts
+for the reversal of an image-charge distribution with respect to the source-charge distribution. This seems a
+physically reasonable modiﬁcation to the free-space commutator.
+Similarly, we can write the electric-ﬁeld commutator as
+[Eα(r, t), Eβ(r′, t′)] =
+iℏc
+2ǫ0V
+X
+k,ζ
+k Im
+
+(ˆεk,ζ · ˆrα) (ˆεk,ζ · ˆrβ) eik·(r−r′) +
+ ˆεk−,ζ · ˆrα
+  ˆεk−,ζ · ˆrβ
+
+eik−·(r−r′)
+−(ˆεk,ζ · ˆrα)
+ ˆεk−,ζ · ˆrβ
+
+eik·(r−r′−) −
+ ˆεk−,ζ · ˆrα
+
+(ˆεk,ζ · ˆrβ) e−ik·(r−r′−)
+
+×e−iωk(t−t′)
+= iℏc
+ǫ0
+1
+(2π)3
+Z
+d3k k
+" 
+δαβ −kαkβ
+k2
+
+eik·(r−r′) +
+ 
+δαβ −
+k−
+α k−
+β
+k2
+!
+eik−·(r−r′)
+−
+ 
+δ−
+αβ −
+kαk−
+β
+k2
+!
+eik·(r−r′−) −
+
+δ−
+αβ −k−
+α kβ
+k2
+
+eik·(r−−r′)
+#
+× sin[ωk(t −t′)].
+(8.216)
+Carrying out the same procedure as before, we can write this commutator in terms of the singular D function
+as
+[Eα(r, t), Eβ(r′, t′)] = iℏc
+ǫ0
+δαβ
+c2 ∂t∂t′ −∂α∂′
+β
+
+D(r −r′, t −t′) −iℏc
+ǫ0
+"
+δ−
+αβ
+c2 ∂t∂t′ −∂α∂′
+β
+#
+D(r−−r′, t −t′),
+(half-space)
+(8.217)
+where again ∂′
+α := ∂/∂r′
+α. Again, we see that we have the same form as before, but now the simultaneous
+measureability is excluded also by an additional term corresponding to the light cone that includes a bounce
+oﬀof the mirror.15 The second term has precisely the same form as before, except for sign diﬀerences in the
+z-related components. Recall that the orientation of a dipole image has similar sign modiﬁcations compared
+to the original.
+8.7
+Unconﬁned Mode Functions
+Recall from Section 8.4 that we quantized electromagnetic ﬁeld modes inside a quantization volume. In sit-
+uations without a cavity, such as in the Weisskopf–Wigner calculation for the rate of spontaneous emission
+in free space (Chapter 11), the quantization volume corresponds to a ﬁctitious cavity. Generally, the quanti-
+zation volume cancels in the relevant physical quantities for these calculations. For example, the free-space
+mode functions from Section 8.4.2 are
+fk,ζ(r) =
+1
+√
+V
+ˆεk,ζeik·r,
+(8.218)
+where again k takes on discrete values due to the periodic boundary conditions, and the mode functions are
+normalized according to
+Z
+V
+d3r fk,ζ(r) · f ∗
+k′,ζ′(r) = δ3
+k,k′δζ,ζ′.
+(8.219)
+15P. W. Milonni, “Casimir forces without the vacuum radiation ﬁeld,” Physical Review A 25, 1315 (1982) (doi: 10.1103/Phys-
+RevA.25.1315).
+
+
+--- [PDF PAGE 427] ---
+8.8 Hamiltonian Viewpoint of Electromagnetic Gauge Freedom
+427
+The sum over modes amounts to something of the form [c.f. Eq. (11.23)]
+X
+k
+−→
+V
+(2π)3
+Z
+d3k,
+(8.220)
+where the integration extends over all possible orientations of k. Generally, physical quantities involve an
+integrand quadratic in the mode function, and thus the factors of V cancel. The subsequent limit V −→∞
+for true free space is then trivial.
+Thus, for problems where no physical cavity is involved, it is convenient to deﬁne mode functions where
+the limit V −→∞is already taken. We can take the large-volume limit of Eq (8.219) by noting that in this
+limit the spacings between adjacent values of kx, ky, and kz become small (scaling as 2π/
+3√
+V ), and so we
+can make the replacement
+δ3
+k,k′ −→(∆k)3δ3(k −k′) = (2π)3
+V
+δ3(k −k′).
+(8.221)
+This is again so that the sum of the left-hand behaves as the integral over the right-hand side. Then we can
+write
+Z
+V
+d3r fk,ζ(r) · f ∗
+k′,ζ′(r) = (2π)3
+V
+δ3(k −k′)δζ,ζ′
+(8.222)
+in the large-volume limit. Then absorbing a factor of
+√
+V into the deﬁnition of the mode function by the
+rescaling
+fk,ζ(r) −→
+1
+√
+V
+fk,ζ(r),
+(8.223)
+the normalization for unbounded mode functions becomes
+Z
+d3r fk,ζ(r) · f ∗
+k′,ζ′(r) = (2π)3δ3(k −k′) δζ,ζ′.
+(8.224)
+The sum over modes, assuming a summand quadratic in the mode functions (as is usually the case), then is
+given by the correspondence
+X
+k
+−→
+1
+(2π)3
+Z
+d3k.
+(8.225)
+The free-space mode functions are then
+fk,ζ(r) = ˆεk,ζeik·r,
+(8.226)
+but now a continuous vector index k. In general, the mode functions for any situation (e.g., half-space) will
+be independent of V , and can be obtained by setting V −→1 in the expressions for the functions quantized
+in a ﬁnite volume.
+8.8
+Hamiltonian Viewpoint of Electromagnetic Gauge Freedom
+Finally, we will return to the Hamiltonian structure of the electromagnetic ﬁeld, and examine more closely the
+gauge freedom that we swept under the rug by choosing a particular gauge.16 We start with the Lagrangian
+for the mass-free electromagnetic ﬁeld, with sources, including both the vector potential A and the scalar
+potential φ:
+L = Lfree + Lsource
+Lfree = ǫ0
+2
+Z
+d3r
+
+(∇φ + ∂tA)2 −c2(∇× A)2
+Lsource = −
+Z
+d3r [ρφ −j · A] .
+(electromagnetic Lagrangian)
+(8.227)
+16This is essentially Dirac’s treatment of Hamiltonian dynamics with constraints, P. A. M. Dirac, “Generalized Hamiltonian
+dynamics,” Canadian Journal of Mathematics 2, 129 (1950) (doi: 10.4153/CJM-1950-012-1); but applied to the electromagnetic
+ﬁeld, as in P. A. M. Dirac, “The Hamiltonian form of ﬁeld dynamics,” Canadian Journal of Mathematics 3, 1 (1951) (doi:
+10.4153/CJM-1951-001-2). Here we treat the ﬁeld following a treatment by Tanmoy Bhattacharya (unpublished).
+
+
+--- [PDF PAGE 428] ---
+428
+Chapter 8. Quantization of the Electromagnetic Field
+Here, we have broken the Lagrangian into the free part and a source part that represents the coupling to the
+source ﬁelds ρ (charge) and j (current density). We will take this Lagrangian to be the fundamental starting
+point. However, we can also note that the form of the Lagrangian motivates the deﬁnitions
+E := −∇φ −∂tA
+B := ∇× A
+(8.228)
+(electromagnetic ﬁelds)
+for the electric and magnetic ﬁelds.
+Then in terms of these ﬁelds, the simple quadratic nature of the
+Lagrangian is more apparent:
+Lfree = ǫ0
+2
+Z
+d3r
+
+E2 −c2B2
+.
+(free electromagnetic Lagrangian)
+(8.229)
+We will also soon see that the electric ﬁeld is again essentially the momentum ﬁeld conjugate to the coordinate
+ﬁeld A. The minus sign in the deﬁnition of the electric ﬁeld simply makes the gradient of the potential agree
+with the usual mechanical potential, ˙p = −∇V (q).
+8.8.1
+Hamiltonian
+To obtain the Hamiltonian for the electromagnetic ﬁeld, we functionally diﬀerentiate the Lagrangian:
+Π0 := δL
+δ ˙φ = 0
+Π := δL
+δ ˙A = ǫ0(∇φ + ˙A) = −ǫ0E.
+(8.230)
+(conjugate momenta)
+The fact that the momentum Π0 conjugate to φ vanishes indicates some funniness, and will ultimately lead
+to constraints and the gauge freedom on the ﬁeld. Now the Hamiltonian is given by
+H =
+Z
+d3r
+
+Π0 ˙φ + Π · ˙A
+
+−L.
+(8.231)
+We can drop the vanishing Π0 piece, and simplifying, we can write the Hamiltonian as
+H = Hfree + Hsource
+Hfree =
+Z
+d3r
+Π2
+2ǫ0
+−Π · ∇φ + 1
+2ǫ0c2(∇× A)2
+
+Hsource =
+Z
+d3r [ρφ −j · A] .
+(electromagnetic Hamiltonian)
+(8.232)
+Note again that while φ appears here, the conjugate momentum does not. In fact, since we are constrained
+to Π0 = 0, the Hamiltonian is arbitrary up to a term proportional to Π0 anyway. Thus we should generalize
+the Hamiltonian so that
+H = Hfree + Hsource + Hgauge
+Hgauge = Π0g,
+(8.233)
+(electromagnetic Hamiltonian)
+where g(Π0, Π, φ, A; r, t) is an arbitrary function, and will represent part of the gauge freedom of the ﬁeld.
+
+
+--- [PDF PAGE 429] ---
+8.8 Hamiltonian Viewpoint of Electromagnetic Gauge Freedom
+429
+8.8.2
+Hamilton Equations and Gauge Freedom
+Now we can work out the dynamics of the ﬁeld in terms of Hamilton’s equations. First we start with the
+equation of motion for the scalar momentum:
+˙Π0 = −δH
+δφ = −∇· Π −ρ.
+(8.234)
+However, Π0 = 0, so the last expression here must vanish, leading to one of the Maxwell equations:
+∇· E = ρ
+ǫ0
+.
+(8.235)
+(Gauss’ Law)
+Note that there is no time derivative here: this is a constraint equation, not an evolution equation. We
+ostensibly started with an evolution equation, but constraining Π0 = 0 turned this into a constraint.
+Next, the evolution equation for the scalar potential is
+˙φ = δH
+δΠ0
+= g + Π0
+δg
+δΠ0
+= g.
+(8.236)
+The last equality follows by assuming the derivative of g to be ﬁnite—then the last term vanishes, since it
+includes a factor of Π0 = 0. The time derivative of φ is thus given by a completely arbitrary function, and so
+φ itself may be arbitrarily chosen. This is our ﬁrst gauge freedom. A common choice is to use this freedom
+to set φ = 0, which implies the choice g = 0. Note that we can already introduce a second gauge freedom,
+as we have the conserved quantity (∇· Π + ρ) = 0 from the constraint (Maxwell equation) above. Thus, we
+modify the gauge Hamiltonian according to
+Hgauge = Π0g + (∇· Π + ρ)h,
+(8.237)
+(gauge Hamiltonian)
+where h(Π0, Π, φ, A; r, t) is another arbitrary function. Note that introducing the h term changes nothing
+that we have done so far, since we have not yet diﬀerentiated with respect to Π.
+Working out the equation of motion for Π,
+˙Π = −δH
+δA = −ǫ0c2∇× ∇× A + j.
+(8.238)
+Converting to the usual ﬁelds, we ﬁnd the next Maxwell equation
+∇× B = 1
+c2 ˙E + µ0j,
+(8.239)
+(Ampère’s Law)
+noting that c2 = 1/µ0ǫ0. The other two Maxwell equations follow from the deﬁnition of the ﬁelds: ∇· B =
+∇× ∇· A = 0 is the magnetic-monopole law, and ∇× E = ∇× (−∇φ −∂tA) = −∂t∇× A = −∂tB is
+Faraday’s Law.
+The equation of motion for the vector potential A is
+˙A = −δH
+δΠ = Π
+ǫ0
+−∇φ −∇h.
+(8.240)
+The interpretation here is that ˙A is arbitrary up to a a gradient of a function, which has the same form as
+the arbitrariness in φ. If f is the antiderivative of h (i.e., ˙f = h), then in addition to the ﬁrst gauge freedom
+above,
+φ can be modiﬁed arbitrarily,
+(8.241)
+(ﬁrst gauge freedom)
+this second gauge freedom amounts to freedom to modify the vector potential under transformations of the
+form
+A −→A + ∇f.
+(8.242)
+(second gauge freedom)
+
+
+--- [PDF PAGE 430] ---
+430
+Chapter 8. Quantization of the Electromagnetic Field
+In starting with four coordinate ﬁelds (φ, A) and four momentum ﬁelds (Π0, Π), we eliminate two momenta
+via Π0 = 0 and ∇·Π = −ρ, and by ﬁnding that we can introduce two arbitrary ﬁelds, φ and f, we essentially
+eliminate two of the coordinate ﬁelds. Thus, the remaining independent canonical coordinates—two momenta
+and two conﬁguration coordinates—correspond to two independent degrees of freedom, corresponding to the
+two independent polarizations in the transverse ﬁelds. The longitudinal ﬁelds are counted separately, since
+we have implicitly introduced them via the source charge ρ.
+To connect this gauge freedom with the more usual treatment, we can solve (8.240) for the momentum
+to obtain
+Π = ǫ0( ˙A + ∇φ + ∇h).
+(8.243)
+This expression is the same as in Eq. (8.230), except for the presence of the gradient of h. In the Hamil-
+tonian formulation, this is not an inconsistency: after deriving Eq. (8.230) for the momentum ﬁeld and the
+Hamiltonian, we have modiﬁed the Hamiltonian by introducing Hgauge, and so in this case the momentum
+changes to reﬂect this. However, to compare more directly to the Lagrangian picture, we can require that the
+momentum ﬁeld not change. In this case, we should use the arbitrariness in the scalar potential to modify it
+to cancel the extra h term, which would mean setting φ −→φ −h, to correspond to ˙A −→˙A + ∇h. Thus,
+we have a combined gauge invariance under the combined transformation
+A −→A + ∇f
+φ −→φ −∂tf.
+(8.244)
+(Lagrangian gauge freedom)
+However, in the Hamiltonian picture, this link between the transformations is not explicitly enforced; however
+if φ is set to zero, then for example to model the eﬀects of a static charge, then we must still pick an
+appropriate form of A.
+8.8.3
+Continuity Constraint
+One last detail comes from again considering Eq. (8.234), where the right-hand-side expression ∇· Π + ρ
+vanishes, and is thus a constant of the motion. We can then diﬀerentiate it,
+∂t(∇· Π + ρ) = ∇· ˙Π + ˙ρ = ∇· j + ˙ρ,
+(8.245)
+where we have used Eq. (8.238) for ˙Π. This quantity vanishes, and we are left with
+∂tρ + ∇· j = 0,
+(8.246)
+(continuity constraint)
+which is the usual continuity condition for the source ﬁelds.
+8.9
+Quantization with Dielectric Media
+We have so far restricted quantization to free space, possibly with boundary conditions that modify the spatial
+mode functions. Here we will generalize ﬁeld quantization to handle dielectrics modeled by permittivities
+ǫ(r). We will not handle dispersion here, though, which causes considerably more complication for general
+quantization. We will handle dispersion only in the linear-response regime in Chapter 14, where we will not
+need to explicitly quantize the ﬁeld.
+8.9.1
+Fresnel Coefﬁcients: Modes of a Planar, Dielectric Interface
+As another example of unconﬁned mode functions in the sense of the last section, and as a starting point
+for ﬁeld quantization with dielectric media, we will consider the ﬁeld modes in the presence of an interface
+between two dielectric media. We will take Maxwell’s equations for the electromagnetic ﬁelds in a medium,
+
+
+--- [PDF PAGE 431] ---
+8.9 Quantization with Dielectric Media
+431
+but without sources, to be our starting point:
+∇· D = 0
+∇· B = 0
+∇× E = −∂tB
+∇× H = ∂tD.
+(8.247)
+(Maxwell’s equations)
+These equations are covered in more detail later (see Section 14.1, so we will use them without much
+discussion. Here, D is the electric ﬂux density or electric displacement, B is the magnetic ﬂux
+density, and E and H are the usual electric and magnetic ﬁelds, respectively. We will ignore magnetic
+eﬀects, so that
+B = µ0H,
+(8.248)
+and the electric ﬁelds are related by
+D = ǫE,
+(8.249)
+with ǫ = ǫ0(1 + χ), in terms of the susceptibility χ of the dielectric medium. Both ǫ(r) and χ(r) are
+functions of space for an inhomogeneous optical medium.
+Now we will decouple the equations to derive a wave equation for the electric ﬁeld. The curl of the
+third Maxwell equation is
+∇× (∇× E) = −∂t∇× B,
+(8.250)
+and with B = µ0H and the fourth Maxwell equation, we arrive at the wave equation
+∇× (∇× E) = −µ0ǫ∂2
+t E,
+(8.251)
+(electric-ﬁeld wave equation)
+after decoupling the electric displacement with D = ǫE. For a homogeneous medium of constant ǫ, this
+simpliﬁes by using the identity ∇× (∇× A) = ∇(∇· A) −∇2A to replace the iterated curl, where then the
+result simpliﬁes by using ∇(∇· E) = ∇(∇· D)/ǫ = 0 to obtain
+∇2E = µ0ǫ∂2
+t E.
+(electric-ﬁeld wave equation, homogeneous medium)
+(8.252)
+The homogeneous wave equation has plane-wave solutions of the form
+E(+)(r, t) = E0ei(k·r−ωt),
+(8.253)
+(plane-wave solution)
+provided
+ω
+k =
+1
+√µ0ǫ.
+(8.254)
+(dispersion relation/phase velocity)
+This is also the phase velocity of the wave, denoted c, which is commonly written in terms of the refractive
+index n :=
+p
+ǫ/ǫ0. The last Maxwell equation implies an accompanying magnetic ﬁeld of the same form,
+with the same phase, but orthogonal to E. More generally, the transverse nature of the plane wave solutions
+is apparent from the last two Maxwell equations, from which it follows that E, B, and k form a mutually
+orthogonal vector basis, provided the medium is homogeneous and isotropic. Further, E × B points in the
+direction of k.
+8.9.1.1
+Boundary Conditions
+To analyze the electric ﬁeld at the interface, we will need to consider the boundary conditions on the ﬁeld at
+the material discontinuity at the interface. Because the interface produces only a ﬁnite discontinuity in the
+
+
+--- [PDF PAGE 432] ---
+432
+Chapter 8. Quantization of the Electromagnetic Field
+wave equation, we will use this to enforce continuity conditions across the interface. Since we are considering
+the inhomogeneous part of space, we can write out Eq. (8.251) which for the monochromatic mode becomes
+∇(∇· E) −∇2E = −µ0ǫω2E,
+(8.255)
+It is convenient to separate this equation into normal and transverse components. The normal component is
+∂z(∇· E) −∇2Ez = −µ0ǫω2Ez,
+(8.256)
+or since Ez = 0
+∂z(∇· E) −∇2Ez = −µ0ǫω2Ez,
+(8.257)
+and canceling the z derivatives,
+∂z(∇T · E) −∇2
+TEz = −µ0ǫω2Ez,
+(8.258)
+where ∇2
+T := ∂2
+x + ∂2
+y is the transverse Laplacian. Examining the behavior of this equation in the z direction,
+since ǫ only makes a ﬁnite step, we can integrate this equation from z = −δ to δ, letting δ −→0. Only the
+ﬁrst term survives the limit, in which case ∇T·E(δ) = ∇T·E(−δ). Thus, the ﬁrst boundary condition is that
+∇T · E is continuous across the boundary. To obtain a second boundary condition, we return to Eq. (8.255),
+considering now the components parallel to the interface:
+∇T(∇· E) −∇2E∥= −µ0ǫω2E∥.
+(8.259)
+Separating out the z derivatives, we then have
+∇T(∂zEz) + ∇T(∇T · E∥) −∇2
+TE∥−∂2
+z E∥= −µ0ǫω2E∥.
+(8.260)
+Again, we consider this to be a diﬀerential equation in z, where the only z derivatives appear in the ﬁrst and
+fourth terms. Since the coeﬃcients of the equation are bounded, we can assume all the terms of this equation
+are also bounded in the neighborhood of the interface, which holds so long as the ﬁeld itself is bounded in
+the region near the boundary, which is a reasonable physical assumption in the absence of localized sources
+there. Then either ∂zEz is ﬁnitely discontinuous or it is continuous. In either case, we can integrate over a
+vanishingly small interval in z across the boundary, in which case we obtain
+∇T(δEz) −δ∂zE∥= 0,
+(8.261)
+where the δ symbols here indicate reference the change in the following quantity over the interface. This
+means that the change in the derivative of E∥is bounded, which means that E∥itself is continuous across
+the boundary, which is our second condition. Actually, this turns out to be equivalent to the ﬁrst condition,
+since ∇⊥will be equivalent to k∥at the interface, and we will show below that all parallel components of
+the wave vectors are the same at the boundary. Thus, we will allow the second condition to supersede the
+ﬁrst one, keeping the simpler requirement of continuity of E∥.
+To obtain the other boundary condition we will need, we can return to the wave equation (8.251),
+and integrate around a rectangular contour in a plane normal to the (local) interface that encompasses the
+boundary as shown below.
+d
+l
+c
+
+
+--- [PDF PAGE 433] ---
+8.9 Quantization with Dielectric Media
+433
+The width δ of the loop will contract to zero, while we assume the length ℓof the loop is short compared
+to any length scale of the interface (in the case of a nonplanar interface) or ﬁeld. Then integrating ∇× E
+around this contour, we can then use Stokes’ theorem and then Eq. (8.251) to ﬁnd
+I
+(∇× E) · dr =
+Z
+[∇× (∇× E)] · da = −µ0
+Z
+(ǫ∂2
+t E) · da,
+(8.262)
+where a is the area-normal vector, and the integrals run over the area enclosed by the contour. As δ −→0,
+the last integral vanishes, and only the segments of length ℓcontribute to the contour integral on the left-
+hand side, such that the contributions of the two segments cancel. Since this argument can be repeated
+in any plane normal to the interface it implies that the component of ∇× E parallel to the interface is
+continuous across the boundary. Thus, our second boundary condition is that (∇× E)∥is continuous across
+the interface.
+It is possible to derive another boundary condition, though it is one we will not use here. Computing
+the divergence of Eq. (8.251) for a monochromatic ﬁeld, we have
+∇· ǫE = 0.
+(8.263)
+This is a statement that according to the wave equation, ǫE must be a transverse ﬁeld, or that E must be
+“ǫ-transverse” in this sense. We note that the only term involving a z derivative is ∂zǫEz, so integrating
+this equation over a short interval across the interface in the z direction shows that ǫEz must be continuous
+across the boundary.
+In summary, we have
+E∥is continuous,
+(∇× E)∥is continuous
+(8.264)
+(boundary conditions)
+for the boundary conditions at the interface for the solution E of the vector wave equation. Note that in this
+form, the boundary conditions only refer to the electric ﬁeld itself, and is thus more “self-contained” than
+boundary conditions that are typically written for both E and H. (Though note that B satisﬁes the same
+boundary conditions, since it satisﬁes the same wave equation as does E.)
+8.9.1.2
+TE Modes
+Now we will consider the ﬁeld modes in the presence of a dielectric interface, where the dielectric covers
+z < 0 and z > 0 is vacuum. Since the permeability is constant in each region, the solutions are plane waves
+(or superpositions of plane waves) in each region. First, we will make the ansatz of a solution that consists of
+three parts: an incident plane wave and a reﬂected plane wave on the vacuum side, and a transmitted wave
+on the dielectric side. We will take all of the propagation vectors to lie in the same plane. The transverse
+electric ﬁeld also has two independent components, which we will treat separately. The two polarizations that
+respect the symmetry of the surface are TE (transverse electric, meaning that the electric ﬁeld is parallel to
+the interface) and TM (transverse magnetic, with the magnetic ﬁeld parallel to the interface) polarizations.
+First, we will consider TE polarization, and sketch our ansatz below.
+
+
+--- [PDF PAGE 434] ---
+434
+Chapter 8. Quantization of the Electromagnetic Field
+c
+z = 0
+qi
+qr
+qt
+E0i
+(+)
+H0i
+(+)
+E0r
+(+)
+H0r
+(+)
+E0t
+(+)
+H0t
+(+)
+Although we will refer only to the electric ﬁeld in the following, we have sketched in the proper relative orien-
+tations of the magnetic ﬁelds relative to the (electric-ﬁeld) polarization vectors. Writing out our assumptions
+mathematically, we have the monochromatic TE ﬁeld mode
+E(+)
+k,TE = E(+)
+0i ˆεk,TE
+
+eik·rΘ(z) + rTEeikr·rΘ(z) + tTEeikt·rΘ(−z)
+
+,
+(8.265)
+where k, kr, and kt are the incident, reﬂected, and transmitted wave vectors, E0i, E0r, and E0t are the
+respective ﬁeld amplitudes, and we have deﬁned rTE := E0r/E0i and tTE := E0t/E0i as the ﬁeld reﬂection
+and transmission coeﬃcients, respectively. A common time dependence of exp(−iωt) is implied for all the
+terms. But while ω is the same on both sides of the boundary, in view of the dispersion relation (8.254), k
+should be viewed as a function of ǫ (k ∝√ǫ ∝n).
+The ﬁrst boundary condition (8.264), continuity of the surface-parallel component E∥, gives simply for
+the mode (8.265)
+eik∥·r∥+ rTEeikr∥·r∥= tTEeikt∥·r∥,
+(8.266)
+since the polarizations are all already transverse. Here, the notation r⊥refers to only the transverse part of
+the vector (i.e., only the x and y components, since z = 0 here). The only way for the phases to match at
+every point on the interfaces is for the transverse parts of all the wave vectors themselves to be separately
+equal,
+k∥= kr∥= kt∥.
+(8.267)
+The ﬁrst condition here leads to
+kr = k−,
+(8.268)
+where k−= kxˆx + kyˆy −kzˆz, since we assumed the incident and reﬂected waves to propagate toward and
+away from the interface, respectively. This in turn leads to the usual reﬂection law θi = θr. The other
+equality in the phase condition,
+k∥= kt∥,
+(8.269)
+can be rewritten as
+ki sin θi = kt sin θt,
+(8.270)
+or more familiarly as Snell’s law,
+ni sin θi = nt sin θt,
+(8.271)
+if we write the relation in terms of the refractive index. The ﬁrst boundary condition (8.266) then becomes
+1 + rTE = tTE.
+(8.272)
+The second of the boundary conditions (8.264), i.e., enforcing the continuity of (∇× E)∥, becomes
+(k × ˆεk,TE)∥+ (kr × ˆεk,TE)∥rTE = (kt × ˆεk,TE)∥tTE,
+(8.273)
+
+
+--- [PDF PAGE 435] ---
+8.9 Quantization with Dielectric Media
+435
+or working out the cross products,
+kz(1 −rTE) = kt,ztTE.
+(8.274)
+Eqs. (8.272) and (8.274) have the solutions
+rTE = kz −kt,z
+kz + kt,z
+,
+tTE =
+2kz
+kz + kt,z
+.
+(8.275)
+(TE Fresnel coeﬃcients)
+Another useful representation of these coeﬃcients comes from noting that kz = k cos θi and
+kt,z = kt cos θt
+= k
+p
+1 + χ
+p
+1 −sin2 θt
+= k
+p
+1 + χ
+s
+1 −
+1
+(1 + χ) sin2 θi
+= k
+q
+1 + χ −sin2 θi
+= k
+p
+χ + cos2 θi,
+(8.276)
+so that
+rTE = ξ −
+p
+χ + ξ2
+ξ +
+p
+χ + ξ2 ,
+tTE =
+2ξ
+ξ +
+p
+χ + ξ2 ,
+(8.277)
+(TE Fresnel coeﬃcients)
+where ξ = cos θi. Still another form comes from writing out the angles more explicitly, and using ki = n1k0
+and kt = n2k0, where k0 is the vacuum wave number, and n1 and n2 are the refractive indices on the left-
+and right-and sides of the interface, respectively, so that
+rTE = n1 cos θi −n2 cos θt
+n1 cos θi + n2 cos θt
+,
+tTE =
+2n1 cos θi
+n1 cos θi + n2 cos θt
+.
+(TE Fresnel coeﬃcients)
+(8.278)
+(While we are nominally assuming a vacuum on one side of the interface, the k-vector treatment is actually
+more general than this.) Fixing these coeﬃcients also ﬁxes the form of the mode ansatz (8.265). We can
+then deﬁne a normalized mode function
+fk,TE = ˆεk,TE
+
+eik·rΘ(z) + rTEeikr·rΘ(z) + tTEeikt·rΘ(−z)
+
+.
+(normalized mode function)
+(8.279)
+To work out the normalization of this mode function, ﬁrst we write out
+Z
+d3r ǫ(r)
+ǫ0
+f ∗
+k,TE(r) · fk′,TE(r)
+=
+Z
+d3r
+
+ei(k′−k)·rΘ(z) + |rTE|2ei(k′
+r−kr)·rΘ(z) +
+h
+rTEei(k′−kr)·r + r∗
+TEei(k−k′
+r)·ri
+Θ(z)
++ ǫ
+ǫ0
+|tTE|2ei(k′
+t−kt)·rΘ(−z)
+
+,
+(8.280)
+assuming the two waves are incident from the vacuum side. If we consider the real part of this equation, the
+conjugate terms are equivalent to the same terms already present, but with Θ(z) −→Θ(−z). Thus, we can
+
+
+--- [PDF PAGE 436] ---
+436
+Chapter 8. Quantization of the Electromagnetic Field
+carry out the integrals to obtain δ functions, with the result
+2Re
+Z
+d3r ǫ(r)
+ǫ0
+f ∗
+k,TE(r) · fk′,TE(r)
+= (2π)3δ3(k′ −k) + |rTE|2(2π)3δ3(k′
+r −kr) + (2π)3 
+rTEδ3(k′ −kr) + r∗
+TEδ3(k −k′
+r)
+
++ ǫ
+ǫ0
+|tTE|2(2π)3δ3(k′
+t −kt)
+= (2π)3δ3(k′ −k) + |rTE|2(2π)3δ3(k′
+r −kr) + ǫ
+ǫ0
+|tTE|2(2π)3δ3(k′
+t −kt),
+(8.281)
+where we have removed the δ functions that are always zero due to the relative orientations of incident and
+reﬂected waves, under the assumption that both modes are incident from the same direction. To simplify
+this expression further, we should write the wave vectors in the last term in terms of the incident wave
+vector. This procedure is slightly involved, and goes as follows.17 First, recalling that
+k 2
+t = ǫ
+ǫ0
+k2
+(8.282)
+and from Snell’s law,
+kt∥= k∥,
+(8.283)
+then we will now relate the z components of the incident and transmitted wave vectors. The incident version
+satisﬁes
+k 2
+z = k2 −k2
+∥,
+(8.284)
+while the transmitted version satisﬁes
+k 2
+t,z = k 2
+t −kt
+2
+∥= ǫ
+ǫ0
+k2 −k2
+∥.
+(8.285)
+Rearranging and dividing these last two equations gives
+k 2
+t,z + k2
+∥
+k 2
+z + k2
+∥
+= ǫ
+ǫ0
+.
+(8.286)
+If we instead introduce a subtraction with these same two relations in terms of k′ before division, we obtain
+(k′ 2
+t,z −k 2
+t,z) + (k′2
+∥−k2
+∥)
+(k′ 2
+z −k 2
+z ) + (k′2
+∥−k2
+∥)
+= ǫ
+ǫ0
+.
+(8.287)
+Then using this relation, we have the relation
+δ3(k′
+t −kt) = δ2(k′
+t∥−kt∥) δ(k′
+t,z −kt,z)
+= 2|kt,z|δ2(k′
+t∥−kt∥) δ[(k′
+t,z −kt,z)(k′
+t,z + kt,z)]
+= 2|kt,z|δ2(k′
+t∥−kt∥) δ(k′ 2
+t,z −k 2
+t,z)
+= 2ǫ0
+ǫ |kt,z|δ2(k′
+t∥−kt∥) δ(k′ 2
+z −k 2
+z )
+= ǫ0
+ǫ
+
+kt,z
+kz
+ δ2(k′
+t∥−kt∥) δ(k′
+z −kz)
+= ǫ0
+ǫ
+
+kt,z
+kz
+ δ2(k′
+∥−k∥) δ(k′
+z −kz)
+= ǫ0
+ǫ
+kt,z
+kz
+δ3(k′ −k),
+(8.288)
+17C. K. Carniglia and L. Mandel, “Quantization of Evanescent Electromagnetic Waves,” Physical Review D 3, 280 (1971)
+(doi: 10.1103/PhysRevD.3.280).
+
+
+--- [PDF PAGE 437] ---
+8.9 Quantization with Dielectric Media
+437
+where in the last step we noted that kt,z and kz have the same sign by construction. Eq. (8.281) then
+becomes
+2Re
+Z
+d3r ǫ(r)
+ǫ0
+f ∗
+k,TE(r) · fk′,TE(r) = (2π)3δ3(k′ −k) + |rTE|2(2π)3δ3(k′
+r −kr) + kt,z
+kz
+|tTE|2(2π)3δ3(k′ −k).
+(8.289)
+To simplify this even further, we can multiply Eq. (8.272) with Eq. (8.274) to give
+1 = r 2
+TE + kt,z
+kz
+t 2
+TE =: RTE + TTE.
+(8.290)
+(reﬂectance and transmittance)
+The interpretation here regarding complex-valued Fresnel coeﬃcients is a bit subtle. Brieﬂy, rTE is real unless
+its modulus is unity. In the former case, tTE is real. In the latter case, the transmitted wave is evanescent
+(decaying with z), TTE is deﬁned to vanish, and the tTE wave is normalizable, so it does not contribute to the
+orthonormality relation. which we can interpret as conservation of energy: R and T here are the reﬂection
+and transmission coeﬃcients of the intensity, respectively called the reﬂectance and transmittance. In
+this case, Eq. (8.289) reduces to
+Re
+Z
+d3r ǫ(r)
+ǫ0
+f ∗
+k,TE(r) · fk′,TE(r) = (2π)3δ3(k′ −k).
+(8.291)
+Repeating the above argument for the imaginary part is simple: while the real part gave integrals over
+cosines leading to δ functions, the imaginary part gives corresponding integrals over sines, which simply
+vanish. Therefore, our orthonormality relation is
+Z
+d3r ǫ(r)
+ǫ0
+f ∗
+k,TE(r) · fk′,TE(r) = (2π)3δ3(k −k′).
+(8.292)
+(orthonormality relation)
+Note that for ǫ = ǫ0, this reduces to the relation we expect for free-space mode functions. Technically, we
+need to verify this relation in a couple more situations. First, we should consider the case where both waves
+are incident from the dielectric side. This goes through in the same way as we have shown. (Though note
+that evanescent waves are possible in this case, in which case kt becomes complex.) Also, we should verify
+the case where one wave is incident from each side. In this case, Eq. (8.280) becomes
+Z
+d3r ǫ(r)
+ǫ0
+f ∗
+k,TE(r) · fk′,TE(r)
+=
+Z
+d3r
+
+tTEei(k′
+t−k)·rΘ(z) + r∗
+TEtTEei(k′
+t−kr)·rΘ(z)
++ ǫ
+ǫ0
+t∗
+TEei(k′−kt)·rΘ(−z) + ǫ
+ǫ0
+rTEt∗
+TEei(k′
+r−kt)·rΘ(−z)
+
+= (2π)3
+2
+
+tTEδ3(k′
+t −k) + r∗
+TEtTEδ3(k′
+t −kr) + ǫ
+ǫ0
+t∗
+TEδ3(k′ −kt) + ǫ
+ǫ0
+rTEt∗
+TEδ3(k′
+r −kt)
+
+= (2π)3
+2
+
+r∗
+TEtTEδ3(k′
+t −kr) + ǫ
+ǫ0
+rTEt∗
+TEδ3(k′
+r −kt)
+
+,
+(8.293)
+where we have assumed k to be incident from the vacuum side, and k′ to be incident from the dielectric side.
+We have also dropped the interaction terms between incident and transmitted waves that always vanish. Now
+we must also be careful with the interpretation of the reﬂection and transmitted coeﬃcients. The conjugated
+coeﬃcients are incident from the vacuum side, whereas the normal ones are incident from the dielectric side.
+From Eq. (8.275), this means in particular that r∗
+TE = −rTE and t∗
+TE = (kt,z/kz)tTE. Then the remaining two
+terms here cancel by applying Eq. (8.288) to the second δ function. Thus, oppositely-propagating modes are
+always orthogonal.
+
+
+--- [PDF PAGE 438] ---
+438
+Chapter 8. Quantization of the Electromagnetic Field
+8.9.1.3
+TM Modes
+The other (TM) polarization follows in essentially the same wave as for the TE polarization. We will again
+sketch our ansatz and sign convention for the ﬁelds below, again recalling that the dielectric covers the region
+z < 0.
+c
+z = 0
+qi
+qr
+qt
+E0i
+(+)
+H0i
+(+)
+H0r
+(+)
+E0r
+(+)
+E0t
+(+)
+H0t
+(+)
+Again, we will refer only to the electric ﬁeld in the following, but we have sketched in the proper relative
+orientations of the magnetic ﬁelds relative to the (electric-ﬁeld) polarization vectors. Mathematically, we
+have the monochromatic TM ﬁeld mode
+E(+)
+k,TM = E(+)
+0i
+h
+(ˆεk,TE × ˆk) eik·rΘ(z) + (ˆεk,TE × ˆkr) rTMeikr·rΘ(z) + (ˆεk,TE × ˆkt) tTMeikt·rΘ(−z)
+i
+.
+(8.294)
+Clearly, this mode is orthogonal to any TM mode. Applying the ﬁrst of the boundary conditions (8.264)
+again implies the phase conditions (8.267)-(8.271). For the vector part of the mode, continuity of E∥implies
+(ˆk × ˆεk,TE)∥+ (ˆkr × ˆεk,TE)∥rTM = (ˆkt × ˆεk,TE)∥tTM,
+(8.295)
+[Note the similarity to Eq. (8.273) here.] Working out the cross products, we have
+kz
+k (1 + rTM) = kt,z
+kt
+tTM.
+(8.296)
+The second boundary condition, continuity of (∇× E)∥gives
+[k × (ˆk × ˆεk,TE)]∥+ [kr × (ˆkr × ˆεk,TE)]∥rTM = [kt × (ˆkt × ˆεk,TE)]∥tTM,
+(8.297)
+so that working out the cross products and dividing through by k gives
+1 −rTM = kt
+k tTM.
+(8.298)
+Eqs. (8.296) and (8.298) have the solutions
+rTM = k2kt,z −k 2
+t kz
+k2kt,z + k 2
+t kz
+,
+tTM =
+2kktkz
+k2kt,z + k 2
+t kz
+.
+(8.299)
+(TM Fresnel coeﬃcients)
+which is the general form for a dielectric–dielectric interface, or using kt/k = √ǫ for a vacuum-dielectric
+interface,
+rTM = kt,z −ǫkz
+kt,z −ǫkz
+,
+tTM =
+2√ǫkz
+kt,z + ǫkz
+.
+(8.300)
+(TM Fresnel coeﬃcients)
+
+
+--- [PDF PAGE 439] ---
+8.9 Quantization with Dielectric Media
+439
+We can also write this in terms of ξ = cos θi using Eq. (8.276) as
+rTM =
+p
+χ + ξ2 −(1 + χ)ξ
+p
+χ + ξ2 + (1 + χ)ξ
+,
+tTM =
+2√1 + χξ
+p
+χ + ξ2 + (1 + χ)ξ
+.
+(TM Fresnel coeﬃcients)
+(8.301)
+Additionally, we can write
+rTM = n1 cos θt −n2 cos θi
+n1 cos θt + n2 cos θi
+,
+tTM =
+2n1 cos θi
+n1 cos θt + n2 cos θi
+(TM Fresnel coeﬃcients)
+(8.302)
+for a dielectric–dielectric interface with refractive indices n1 and n2 on the incident and transmitted side,
+respectively.
+Now if we multiply together Eqs. (8.296) and (8.298), we obtain
+1 = r 2
+TM + kt,z
+kz
+t 2
+TM =: RTM + TTM,
+(8.303)
+(reﬂectance and transmittance)
+where we used that kt is real so long as tTM̸ = 0. This is equivalent to the TE result (8.290), and thus the
+reﬂectance and transmittance for intensities has the same deﬁnition in terms of the respective reﬂection and
+transmission coeﬃcients as for TE polarization. Then deﬁning the mode function
+fk,TM = (ˆεk,TE × ˆk) eik·rΘ(z) + (ˆεk,TE × ˆk−) rTMeikr·rΘ(z) + (ˆεk,TE × ˆkt) tTMeikt·rΘ(−z),
+(normalized mode function)
+(8.304)
+and noting that the phase behavior is the same as for the TE modes, we see that the orthonormality argument
+for the TE case goes through here as well. Furthermore, by construction the TE modes are orthogonal to
+the TM modes, so we have the general orthonormality relation
+Z
+d3r ǫ(r)
+ǫ0
+f ∗
+k,ζ(r) · fk′,ζ′(r) = (2π)3δζζ′δ3(k −k′),
+(8.305)
+(orthonormality relation)
+where ζ is either TE or TM.
+8.9.2
+Quantum Fields at a Planar Dielectric Interface
+With the mode functions in hand, we can establish the form for the quantized ﬁelds, just as we did in free
+space. The derivation proceeds mostly in the same way as before, but with a few modiﬁcations.18
+8.9.2.1
+Hamiltonian Structure
+The free-space Lagrangian (8.28) had the form
+L = 1
+2
+Z
+d3r
+
+ǫ0E2 −1
+µ0
+B2
+
+(8.306)
+in terms of the electromagnetic ﬁelds, and has the obvious generalization
+L = 1
+2
+Z
+d3r
+
+ǫ(r)E2 −1
+µ0
+B2
+
+(dielectric electromagnetic Lagrangian)
+(8.307)
+18Here we are following the lucid treatment of Roy J. Glauber and M. Lewenstein, “Quantum optics of dielectric media,”
+Physical Review A 43, 467 (1991), Eq. (2.16a) (doi: 10.1103/PhysRevA.43.467).
+
+
+--- [PDF PAGE 440] ---
+440
+Chapter 8. Quantization of the Electromagnetic Field
+in the presence of a dielectric. Again taking A to be the generalized coordinate, the conjugate momentum
+is
+Π :=
+δL
+δ(∂tA) = ǫ(r)∂tA = −ǫ(r)E = −D.
+(8.308)
+(conjugate momentum to A)
+This leads to the Hamiltonian
+H =
+Z
+d3r
+ Π2
+2ǫ(r) +
+1
+2µ0
+(∇× A)2
+
+= 1
+2
+Z
+d3r
+
+ǫ(r)E2 + 1
+µ0
+B2
+
+,
+(dielectric electromagnetic Hamiltonian)
+(8.309)
+Here, the Hamilton equation ∂tΠ = −δH/δA leads to the last Maxwell equation (8.247). In terms of the
+vector potential, this gives the wave equation
+∇× (∇× A) + ǫ(r)
+ǫ0c2 ∂2
+t A = 0.
+(8.310)
+(dielectric wave equation)
+The ﬁrst Maxwell equation (∇·D = 0) follows most naturally from the generalized Coulomb-gauge condition
+∇· [ǫ(r)A] = 0,
+(8.311)
+(generalized Coulomb gauge)
+although the Maxwell equation is gauge-invariant. More fundamentally, this transverse-ﬁeld condition arises
+in the form
+∇· Π = −∇· D = 0
+(8.312)
+(dielectric wave equation)
+by introducing the scalar potential φ, and considering its Hamilton equation, as in Eq. (8.234). The second
+Maxwell equation follows as before from the deﬁnition B = ∇× A from Eqs. (8.2), and the third equation
+follows as before from diﬀerentiating this deﬁnition and the deﬁnition E = −∂tA.
+8.9.2.2
+Mode Functions
+As before, we can separate variables in the wave equation by assuming a harmonic time dependence
+A(r, t) = α(t)f(r) + c.c.
+= α(0)e−iωtf(r) + c.c.,
+(8.313)
+such that the mode functions satisfy the wave equation (8.310) in the form
+∇× ∇× f(r) = ǫ(r)
+ǫ0c2 ω2f(r),
+(8.314)
+(generalized Helmholtz equation)
+and the mode functions are constrained by Eq. (8.312) such that
+∇· [ǫ(r)f(r)] = 0.
+(8.315)
+(mode-function transverse constraint)
+We will assume the mode functions to be normalized such that
+Z
+d3r ǫ(r)
+ǫ0
+|f(r)|2 = 1.
+(8.316)
+This is consistent with the orthonormality relation (8.305) for a planar dielectric interface. In the multimode
+case, note that if we choose
+f(r) =
+1
+p
+ǫ(r)
+g(r),
+(8.317)
+
+
+--- [PDF PAGE 441] ---
+8.9 Quantization with Dielectric Media
+441
+the wave equation (8.314) becomes
+1
+p
+ǫ(r)
+∇× ∇×
+1
+p
+ǫ(r)
+g(r) = ω2
+ǫ0c2 g(r),
+(8.318)
+in which case g(r) is an eigenfunction of a Hermitian operator. Then we can assume the full set of solutions
+gk,ζ(r) to be orthonormal,
+Z
+d3r gk,ζ(r) g∗
+k′,ζ′(r) = δζζ′δ3
+kk′,
+(8.319)
+in which case we have the orthonormality relation
+Z
+d3r ǫ(r)
+ǫ0
+fk,ζ(r) f ∗
+k′,ζ′(r) = δζζ′δ3
+kk′,
+(orthonormality of mode functions)
+(8.320)
+which again is consistent with the special case (8.305) when the k sum is compared to an integral.
+8.9.2.3
+Quantized Fields
+In the more general separation of variables, we can write the (classical) multimode ﬁeld as
+A(r, t) =
+1
+√ǫ0
+X
+k,ζ
+qk,ζ(t) fk,ζ(r),
+(8.321)
+where the qk,ζ(t) = qk,ζ(0) e−iωkt express the time dependence and weight of each mode in the sum. The
+second term in the Hamiltonian (8.309) then reduces to
+1
+2µ0
+Z
+d3r (∇× A)2 =
+1
+2µ0
+Z
+d3r A · ∇× ∇× A
+=
+1
+2µ0ǫ0
+X
+k,ζ
+X
+k′,ζ′
+qk,ζq∗
+k′,ζ′
+Z
+d3r fk,ζ · ∇× ∇× f ∗
+k′,ζ′
+=
+1
+2µ0ǫ0
+X
+k,ζ
+X
+k′,ζ′
+qk,ζq∗
+k′,ζ′
+Z
+d3r
+ǫ
+ǫ0c2 ω2
+k′fk,ζf ∗
+k′,ζ′
+= 1
+2
+X
+k,ζ
+X
+k′,ζ′
+ω2
+k′qk,ζq∗
+k′,ζ′
+Z
+d3r ǫ
+ǫ0
+fk,ζf ∗
+k′,ζ′
+= 1
+2ω2
+kq 2
+k,ζ,
+(8.322)
+where we used Eqs. (8.314) and (8.320). Similarly, we can write the conjugate ﬁeld as a superposition of
+mode functions,
+Π(r, t) = ǫ(r)
+√ǫ0
+X
+k,ζ
+pk,ζ(t) fk,ζ(r),
+(8.323)
+where the pk,ζ(t) = pk,ζ(0) e−iωkt similarly express the time dependence of the mode components, and the
+ǫ(r) here is necessary to satisfy the constraint (8.312). The ﬁrst term in the Hamiltonian (8.309) then reduces
+to
+Z
+d3r Π2
+2ǫ(r) = 1
+2
+X
+k,ζ
+X
+k′,ζ′
+pk,ζp∗
+k′,ζ′
+Z
+d3r ǫ
+ǫ0
+fk,ζf ∗
+k′,ζ′
+= 1
+2p 2
+k,ζ.
+(8.324)
+Thus, the total electromagnetic Hamiltonian becomes
+H =
+X
+k,ζ
+ 
+p 2
+k,ζ
+2
++ 1
+2ω2
+kq 2
+k,ζ
+!
+,
+(8.325)
+
+
+--- [PDF PAGE 442] ---
+442
+Chapter 8. Quantization of the Electromagnetic Field
+which has the form of a set of uncoupled (complex) harmonic oscillators of unit mass and frequencies ωk.
+Then quantization of the ﬁeld amounts to promoting the canonical normal coordinates to operators, with
+the usual relations (for unit mass):
+qk,ζ =
+r
+ℏ
+2ωk
+
+ak,ζ + a†
+k,ζ
+
+pk,ζ =
+r
+ℏωk
+2
+ 
+ak,ζ −a†
+k,ζ
+i
+!
+.
+(8.326)
+With these operator forms, the conjugate ﬁelds (8.321) and (8.323) become
+A(r, t) =
+X
+k,ζ
+r
+ℏ
+2ωkǫ0
+fk,ζ(r)
+
+ak,ζ + a†
+k,ζ
+
+Π(r, t) = −iǫ(r)
+X
+k,ζ
+r
+ℏωk
+2ǫ0
+fk,ζ(r)
+
+ak,ζ −a†
+k,ζ
+
+,
+(8.327)
+Since the ﬁelds are real, but the mode functions in general are not, any complex mode must be accompanied
+by its complex conjugate as another mode. Thus, by rearranging terms among the modes, we can alternately
+write our ﬁelds as
+A(r, t) =
+X
+k,ζ
+i
+r
+ℏ
+2ωkǫ0
+fk,ζ(r) ak,ζ + H.c.
+Π(r, t) = ǫ(r)
+X
+k,ζ
+r
+ℏωk
+2ǫ0
+fk,ζ(r) ak,ζ + H.c.
+(8.328)
+We have also shifted our phase convention by letting ak,ζ −→iak,ζ. With these changes, the A ﬁeld has
+the same form as in free space, Eq. (8.61), and the momentum ﬁeld is consistent with the electric ﬁeld from
+before via Eq. (8.308). Thus, the quantized ﬁelds in the presence of an inhomogeneous dielectric, have the
+same form as before,
+A(r, t) =
+X
+k,ζ
+i
+r
+ℏ
+2ωkǫ0
+fk,ζ(r) ak,ζ(t) + H.c.
+E(r, t) =
+X
+k,ζ
+−
+r
+ℏωk
+2ǫ0
+fk,ζ(r) ak,ζ(t) + H.c.
+B(r, t) =
+X
+k,ζ
+i
+r
+ℏ
+2ωkǫ0
+[∇× fk,ζ(r)] ak,ζ(t) + H.c.,
+(quantized ﬁelds, with dielectric)
+(8.329)
+except that the mode functions are modiﬁed by the presence of dielectric, as we saw in the dielectric-interface
+example of Section 8.9.1.
+8.9.3
+Transverse and Longitudinal Fields: Dielectric
+In the free-space case, it was useful to introduce the concept of transverse and longitudinal ﬁelds, for example,
+to represent commutators of the quantum ﬁelds. It is still useful to do this with an inhomogeneous dielectric,
+but the deﬁnitions must be modiﬁed somewhat.
+8.9.3.1
+Scalar Green Function
+First, a small digression to recall a tool we will need to generalize the notation for the transverse and
+longitudinal projection operators.
+From the Maxwell equation ∇· E = ρ/ǫ0 and the potential relation
+
+
+--- [PDF PAGE 443] ---
+8.9 Quantization with Dielectric Media
+443
+E = −∂tA −∇φ = −∇φ for a static ﬁeld, we have the Poisson equation
+∇2φ(r) = −ρ(r)
+ǫ0
+.
+(8.330)
+For a point charge q at r0,
+ρ(r) = qδ3(r −r0),
+(8.331)
+the well-known potential in free space is
+φ(r) =
+q
+4πǫ0
+Z
+d3r′
+1
+|r −r0|.
+(8.332)
+The scalar Green function G0(r, r′) is the solution to the Poisson equation (8.330) when the charge density
+ρ(r)/ǫ0 is replaced by a unit point charge at r′:
+∇2G0(r, r′) = −δ(r −r′).
+(scalar Green function, deﬁning equation)
+(8.333)
+By comparing this expression to the solution (8.332), we can identify the free-space scalar Green function
+G0(r, r′) =
+1
+4π|r −r′|.
+(8.334)
+(scalar Green function, free space)
+Multiplying through by ρ(r′) and integrating in Eq. (8.333), and then comparing to Eq. (8.330) shows that
+the solution for a general charge density is
+φ(r) = 1
+ǫ0
+Z
+d3r′ G0(r, r′) ρ(r′).
+(solution in terms of Green function)
+(8.335)
+Note in particular that we recover the solution (8.332) in the case of a point charge (8.331).
+8.9.3.2
+Transverse and Longitudinal Fields: Free Space
+Recall [Section 8.5] that according to the Helmholtz theorem, any vector ﬁeld can be decomposed into
+transverse and longitudinal parts,
+C(r) = C⊥(r) + C∥(r),
+(8.336)
+where ∇· C⊥(r) = 0 and ∇× C∥(r) = 0. As an alternate way to construct these components, consider that
+according to these properties,
+∇· C(r) = ∇· C∥(r),
+(8.337)
+since the transverse part vanishes under the divergence operator. We can formally invert this equation as
+C∥(r) = ∇−1∇· C(r),
+(8.338)
+(longitudinal projection operator)
+where the vector integral operator ∇−1 is deﬁned such that this reproduces Eq. (8.337) under the divergence
+operator. Hence, we see that ∇−1∇is a representation of the longitudinal projection operator. To give
+meaning to the ∇−1 operator, note that we can similarly rewrite Eq. (8.333) as
+∇−1δ(r −r′) = −∇G0(r, r′).
+(8.339)
+If we multiply through by a scalar ﬁeld f(r′) and integrate with respect to r′,
+∇−1f(r) = −∇
+Z
+d3r′ G0(r, r′) f(r′),
+(8.340)
+(integral representation of ∇−1)
+
+
+--- [PDF PAGE 444] ---
+444
+Chapter 8. Quantization of the Electromagnetic Field
+which serves to explicitly deﬁne the action of ∇−1. Now suppose instead that we multiply through Eq. (8.339)
+by ∇· C(r′), and then integrate over r′:
+∇−1[∇· C(r)] = −
+Z
+d3r′ [∇G0(r, r′)][∇′ · C(r′)] = −∇
+Z
+d3r′ G0(r, r′)∇′ · C(r′).
+(8.341)
+Using Eq. (8.338) on the left-hand side and Eq. (8.334) on the right-hand side, we obtain
+C∥(r) = −∇
+Z
+d3r′ ∇′ · C(r′)
+4π|r −r′| .
+(8.342)
+This is the integral representation of the longitudinal ﬁeld that we derived before in Eq. (8.156).
+Because we have the decomposition (8.336), we can then write the transverse ﬁeld as
+C⊥(r) = C(r) −∇−1∇· C(r),
+(8.343)
+or
+C⊥(r) =
+ 1 −∇−1∇
+
+· C(r),
+(8.344)
+(transverse projection operator)
+where here the “1“ is a dyadic identity operator. Now since we have the deﬁning relations [Eqs. (8.169) and
+(8.170)]
+C⊥
+α (r) =
+Z
+d3r′δ⊥
+αβ(r −r′) Cβ(r′)
+C∥
+α(r) =
+Z
+d3r′δ∥
+αβ(r −r′) Cβ(r′),
+(8.345)
+for the transverse and longitudinal δ functions, we can put Eq. (8.341) into index notation to obtain
+C∥
+α(r) = −∂α
+Z
+d3r′ G0(r, r′)∂′
+βCβ(r′)
+=
+Z
+d3r′ [∂α∂′
+βG0(r, r′)]Cβ(r′)
+(8.346)
+and compare the result to the deﬁning relation to yield
+δ∥
+αβ(r −r′) = ∂α∂′
+βG0(r, r′).
+(8.347)
+(longitudinal δ function)
+The derivatives can then be expanded to give the longitudinal δ function in the position representation [cf.
+Eqs. (8.182) and (8.184). Similarly, for the transverse projector, we have
+δ⊥
+αβ(r −r′) = δαβδ(r −r′) −∂α∂′
+βG0(r, r′)
+(8.348)
+(transverse δ function)
+in terms of the free-space scalar Green function.
+8.9.3.3
+Scalar Green Function: Dielectric Case
+In the case of an inhomogeneous dielectric ǫ(r), we have the Maxwell equation ∇· D = ∇· ǫE = ρ, which
+leads to the generalization
+(∇· ǫ∇)φ(r) = −ρ(r)
+(8.349)
+of the Poisson equation. In analogy with the free-space case, we can then deﬁne the inhomogeneous scalar
+Green function by replacing the charge with a δ function:
+(∇· ǫ∇)G(r, r′) = −ǫ0δ(r −r′),
+(scalar Green function, deﬁning equation)
+(8.350)
+where we have maintained the same dimensions as in the free-space case in this replacement. For simple
+dielectric geometries, the solution can be evaluated for example by the method of images. However, this
+equation cannot be solved analytically for arbitrary ǫ(r). In any case, the solution for a general charge
+distribution is still given by Eq. (8.335).
+
+
+--- [PDF PAGE 445] ---
+8.9 Quantization with Dielectric Media
+445
+8.9.3.4
+Dielectric Transverse and Longitudinal Fields: Green-Function Form
+Even in the presence of an inhomogeneous dielectric ǫ(r), we can decompose a ﬁeld into transverse and
+longitudinal parts as in Section 8.9.3.2, since in general the ﬁeld has nothing to do with the dielectric.
+However, there is also another sense in which we can decompose ﬁelds when an inhomogeneous measure ǫ(r)
+is available. For example, in the absence of charge, Maxwell’s equations state that ∇·D = 0, so that D = D⊥
+is purely transverse. But in this case, E = D/ǫ is not purely transverse. Then what is the decomposition
+of E that gives rise to the transverse and longitudinal parts of D? Another example is in the choice of a
+generalized Coulomb gauge ∇· ǫA = 0. In this case, ∇· A̸ = 0 in general. Then what is the decomposition
+of A into components, such that one of them vanishes in the sense of ∇· ǫA = 0?
+Sticking to the gauge example, suppose that we make the (unique) decomposition
+A(r) = Aǫ⊥(r) + Aǫ∥(r),
+(8.351)
+(ǫ-Helmholtz decomposition)
+such that ∇· ǫAǫ⊥= 0 and ∇× ǫAǫ∥= 0. Our goal here is to ﬁnd the projection operators corresponding
+to these “ǫ-transverse” and “ǫ-longitudinal” components. We can begin by noting that to make this de-
+composition, we can simply decompose ǫA in the usual way, so that our constraints are clearly satisﬁed by
+choosing
+Aǫ⊥= ǫ−1[ǫA]⊥,
+Aǫ∥= ǫ−1[ǫA]∥.
+(8.352)
+Taking the longitudinal case ﬁrst, we can use Eq. (8.338) to obtain
+Aǫ∥(r) = ǫ−1∇−1∇· [ǫA(r)]
+= −ǫ−1∇
+Z
+d3r′ G0(r, r′) ∇′ · [ǫA(r′)],
+(8.353)
+where we used Eq. (8.340) for ∇−1. Now multiply through by ǫ(r) and compute the divergence. Note that
+we lose no information in doing so, since the vector ﬁelds are longitudinal on both sides of the equality:
+∇· [ǫAǫ∥(r)] = −∇2
+Z
+d3r′ G0(r, r′) ∇′ · [ǫA(r′)].
+(8.354)
+Then we can combine Eqs. (8.333) and (8.350) to obtain
+ǫ0∇2G0(r, r′) = ∇· ǫ∇G(r, r′),
+(8.355)
+so that
+∇· [ǫAǫ∥(r)] = −ǫ−1
+0 ∇· ǫ∇
+Z
+d3r′ G(r, r′) ∇′ · [ǫA(r′)].
+(8.356)
+Undoing the overall divergence operator (as we justiﬁed above), and dividing through by ǫ(r) gives
+Aǫ∥(r) = −ǫ−1
+0 ∇
+Z
+d3r′ G(r, r′) ∇′ · [ǫA(r′)].
+(8.357)
+Writing this out in components,
+Aǫ∥
+α (r) = −ǫ−1
+0 ∂α
+Z
+d3r′ G(r, r′) ∂′
+β[ǫAβ(r′)]
+= ǫ−1
+0
+Z
+d3r′ ǫ(r′) [∂α∂′
+βG(r, r′)] Aβ(r′)
+(8.358)
+Therefore, we can deﬁne the ǫ-longitudinal projection
+Aǫ∥
+α (r) =
+Z
+d3r′ ǫ(r′)
+ǫ0
+δǫ∥(r, r′) Aβ(r′),
+(8.359)
+(ǫ-longitudinal projection)
+
+
+--- [PDF PAGE 446] ---
+446
+Chapter 8. Quantization of the Electromagnetic Field
+where
+δǫ∥
+αβ(r, r′) := ∂α∂′
+βG(r, r′).
+(8.360)
+(ǫ-longitudinal δ function)
+Note that this projector is not symmetric, δǫ∥(r, r′)̸ = δǫ∥(r′, r), nor is it “relocatable” in the sense δǫ∥(r, r′)̸ =
+δǫ∥(r −r′). Note also that the projection and the δ function reduce to their free-space counterparts when
+ǫ −→ǫ0.
+Similarly, the ǫ-transverse projector is given by subtracting the ǫ-longitudinal projector from the iden-
+tity,
+δǫ⊥
+αβ(r, r′) := ǫ0
+ǫ(r)δαβδ3(r −r′) −∂α∂′
+βG(r, r′).
+(8.361)
+(ǫ-transverse δ function)
+including the correct measure on the identity such that in the projection integral, we have19
+Aǫ⊥
+α (r) =
+Z
+d3r′ ǫ(r′)
+ǫ0
+δǫ⊥
+αβ(r, r′) Aβ(r′).
+(8.362)
+(ǫ-transverse projection)
+We may verify the proper action of the ǫ-transverse projector simply as
+Z
+d3r ǫ(r′)
+ǫ0
+δǫ⊥
+αβ(r, r′) Aβ(r′) =
+Z
+d3r′ ǫ(r′)
+ǫ0
+ ǫ0
+ǫ(r)δαβδ3(r −r′) −∂α∂′
+βG(r, r′)
+
+Aβ(r′)
+= Aα(r) −Aǫ∥
+α (r)
+= Aǫ⊥
+α (r),
+(8.363)
+using the ǫ-decomposition (8.351).
+8.9.3.5
+Completeness
+The other route to representing the projection operators20 is to recall that the functions g(r) are eigenfunc-
+tions of a Hermitian operator in Eq. (8.318). We can then choose a set of orthonormal functions via (8.319),
+and in doing so, we can sum over elements of the form gk,ζ,α(r) g∗
+k,ζ,β to represent the identity operator.
+Normally, for a set of complete, vector-valued functions on R3, the identity operator would be δαβδ3(r −r′).
+However, the functions gk,ζ(r) satisfy the constraint ∇· [√ǫg(r)] = 0, and so these elements only form an
+identity on this restricted subspace. Transforming back to the f(r) functions, we can therefore write the
+identity as
+δǫ⊥
+αβ(r −r′) =
+X
+k,ζ
+fk,ζ,α(r) f ∗
+k,ζ,β(r′),
+(8.364)
+(completeness relation)
+which is now an identity on the space of functions satisfying ∇· [ǫf(r)] = 0, which is exactly how we deﬁned
+this projection operator, via the decomposition (8.351).
+19For an in-depth discussion of the projector in for a half-space dielectric, see Robert Zietal, Quantum Electrodynamics Near
+Material Boundaries, Ph.D. thesis, University of Sussex (2010), Chapter 4.
+20Roy J. Glauber and M. Lewenstein, op. cit.
+
+
+--- [PDF PAGE 447] ---
+8.10 Exercises
+447
+8.10
+Exercises
+Problem 8.1
+Geometric optics, or ray optics, can be formulated in terms of the action principle (Fermat’s principle):
+δ
+Z
+n(x, y, z) ds = 0,
+(8.365)
+where ds2 = dx2 + dy2 + dz2 and n(x, y, z) is the index-of-refraction proﬁle that models the optical
+system.
+Take the coordinate z to be the “time” variable and the coordinate y to be the position
+coordinate. Let’s simplify things and consider only the two-dimensional case, so x is an ignorable
+coordinate, and note that z is also ignorable in the sense of being completely determined by x, y, and
+s.
+(a) Draw an analogy to classical mechanics, and write down the ray-optics Lagrangian. Then show
+that the conjugate momentum p for the generalized coordinate y is n dy/ds. Finally, write down the
+ray-optics Hamiltonian, which you should write in terms of the canonical coordinates p and y, but not
+y′.
+(b) Make the paraxial approximation (small p, small y), and assume that the refractive index may be
+written as a small variation on a large baseline, n = n0 + δn, where δn/n0 ≪1. Keep only lowest-
+order terms in p, y, and δn (dropping higher-order cross-terms in these variables), and show that the
+Hamiltonian takes the form of a classical particle Hamiltonian, with eﬀective mass n0 and potential
+−δy.
+Problem 8.2
+The usual Euler–Lagrange equation,
+∂L
+∂q −d
+dt
+∂L
+∂˙q = 0,
+(8.366)
+applies to Lagrangians of the form L(q, ˙q; t).
+(a) Generalize the Euler–Lagrange equation to handle Lagrangians of the form L(q, ˙q, ¨q, ˙˙˙q; t). Indicate
+any conditions you impose on the endpoints of the variation.
+(b) One might hope to write down a Lagrangian for the Abraham–Lorentz force (F ∝˙˙˙x) by considering
+Lagrangians of the form
+L = 1
+2m ˙q2 −V (q) + βq˙˙˙q.
+(8.367)
+Use your result from part (a) to write down the equation of motion for this Lagrangian.
+Problem 8.3
+Consider a thin string of linear mass density µ, stretched under tension T0 nearly along the x-axis
+between positions x1 and x2. Consider only small (i.e., linear) vibrations of this string, so that the
+wave function y(x, t) is always much smaller than the string’s length.
+(a) Derive the following Lagrangian for the string:
+L(y, yt, yx) = 1
+2
+Z x2
+x1
+
+µy 2
+t −T0y 2
+x
+
+dx.
+(8.368)
+To do this, take a small segment of string of length dℓ, and compute its kinetic energy, integrating the
+result to get the total kinetic energy. Then compute the potential energy by computing the length of
+the string, and then considering what this means in terms of the energy. Assume that both y and yx
+are small, and ignore any longitudinal motion of the segment.
+(b) Noting that the Lagrangian has the form
+L(y, yt, yx) =
+Z x2
+x1
+f(y, yt, yx) dx,
+(8.369)
+
+
+--- [PDF PAGE 448] ---
+448
+Chapter 8. Quantization of the Electromagnetic Field
+derive a suitably generalized Euler–Lagrange equation for the action principle δS = 0 in terms of the
+integrand f. Then use your result to derive the wave equation for the string.
+Problem 8.4
+Compute the functional derivative of
+S =
+Z
+d3r
+Z
+dt
+
+iℏφ∗φt −ℏ2
+2m∇φ∗∇φ −φ∗V (x, t)φ
+
+,
+(8.370)
+with respect to the ﬁelds φ∗(r, t) and φ(r, t), ignoring surface terms. What are the equations of motion
+obtained from the action principles δS/δφ = 0 and δS/δφ∗= 0? What is the canonically conjugate
+momentum ﬁeld to φ? To φ∗?
+Problem 8.5
+In each of the following, you may ignore surface terms.
+(a) Compute the functional derivative of
+S =
+Z
+dt f(t) f (201)(t),
+(8.371)
+where f (n)(t) is the nth derivative of f(t).
+(b) Compute the functional derivative of
+S =
+Z
+dt f (199)(t) f (201)(t).
+(8.372)
+Problem 8.6
+Consider the functional
+F[a, b] =
+Z 1
+−1
+dx f(a, b),
+(8.373)
+where
+f(a, b) =
+
+
+
+0
+if a = b = 0
+ab2
+a2 + b2
+otherwise
+(8.374)
+for functions a(x) and b(x). Calculate the variation δF[a = 0, b = 0; δa, δb]. What is the pathology of
+this functional?21
+Problem 8.7
+(a) Show that δ⊥
+αβ(r) = δ⊥
+βα(r).
+(b) Show that δ⊥
+αβ(−r) = δ⊥
+αβ(r).
+(c) Show that ∂αδ⊥
+αβ(r) = ∂βδ⊥
+αβ(r) = 0.
+Problem 8.8
+The electric ﬁeld due to an oscillating dipole at frequency ω = ck has the somewhat messy form
+E(+)(r, ω) =
+1
+4πǫ0
+
+[3(ˆε · ˆr)ˆr −ˆε]
+ 1
+r3 −i k
+r2
+
+−[(ˆε · ˆr)ˆr −ˆε] k2
+r
+
+d(+)(ω)eikr,
+(8.375)
+where ˆr is a unit vector in the r direction, and ˆε is a unit vector marking the dipole orientation. (The
+plus superscripts here indicate an implied time dependence of e−iωt.)
+21This problem stolen from P. J. Morrison, “Hamiltonian description of the ideal ﬂuid,” Reviews of Modern Physics 70, 467
+(1998) (doi: 10.1103/RevModPhys.70.467).
+
+
+--- [PDF PAGE 449] ---
+8.10 Exercises
+449
+A naïve guess for the radiation ﬁeld is to adapt the scalar spherical wave eikr/r, tacking on the
+orientation and magnitude of the dipole moment to make a vector ﬁeld (we can also tack on a factor
+of 4πǫ0 for good measure):
+E(+)
+guess(r, ω) =
+1
+4πǫ0
+d(+)(ω)eikr
+r .
+(8.376)
+Obviously this is wrong. However, show that the correct dipole ﬁeld arises by using the transverse
+projector (k2δαβ + ∂α∂β). That is, show that
+E(+)
+α
+= (k2δαβ + ∂α∂β)E(+)
+guess,β.
+(8.377)
+Note that we associate this operator with transverse projection by examining the transverse delta
+function:
+δ⊥
+αβ(r) =
+1
+(2π)3
+Z
+d3k
+
+δαβ −kαkβ
+k2
+
+eik·r =
+1
+(2π)3
+Z
+d3k 1
+k2
+ k2δαβ + ∂α∂β
+
+eik·r.
+(8.378)
+Thus, up to a factor of 1/k2 the transverse delta function is a Fourier transform of the projection
+operator (k2δαβ + ∂α∂β).
+Problem 8.9
+Following the steps in the notes, show that the transverse and longitudinal delta functions,
+δ⊥
+αβ(r) =
+1
+(2π)3
+Z
+d3k
+
+δαβ −kαkβ
+k2
+
+eik·r
+δ∥
+αβ(r) =
+1
+(2π)3
+Z
+d3k kαkβ
+k2 eik·r,
+(8.379)
+can be expressed as
+δ⊥
+αβ(r) = 2
+3δαβδ3(r) −
+1
+4πr3
+
+δαβ −3rαrβ
+r2
+
+δ∥
+αβ(r) = 1
+3δαβδ3(r) +
+1
+4πr3
+
+δαβ −3rαrβ
+r2
+
+(8.380)
+in the position representation.
+Problem 8.10
+Starting with the general relation
+[Aα(r, t), Eβ(r′, t′)] = −iℏ
+ǫ0
+X
+k,ζ
+Re
+h
+fk,ζ,α(r)f ∗
+k,ζ,β(r′)e−iωk(t−t′)i
+,
+(8.381)
+follow the notes and derive the following commutator in half space:
+[Aα(r, t), Eβ(r′, t)] = −iℏ
+ǫ0
+
+δ⊥
+αβ(r −r′) −δ⊤
+αβ(r−−r′)
+
+.
+(8.382)
+Again, the interpretation is that the vector potential and electric ﬁeld are “connected” at two spacetime
+points if they lie on the same light cone with respect to paths that are either direct or have one bounce
+oﬀthe mirror.
+Problem 8.11
+Show by using the momentum-space representation of the transverse delta function that
+Z
+d3r δ⊥
+αβ(r −r′)δ⊥
+βγ(r) = δ⊥
+αγ(r′).
+(8.383)
+
+
+--- [PDF PAGE 450] ---
+450
+Chapter 8. Quantization of the Electromagnetic Field
+Problem 8.12
+The quantum coherence functions g(n)(τ) are deﬁned in terms of the quantum ﬁelds in the same way
+we deﬁned them for the classical counterparts, except that the classical time average is replaced by an
+expectation value with respect to the state of the ﬁeld.
+(a) Derive expressions for g(1)(τ) and g(2)(τ) for a single mode of the electromagnetic ﬁeld.
+(b) Evaluate your expressions from part (a) for a ﬁeld in a number state (Fock state) |n⟩. Show that
+the ﬁrst-order coherence can be interpreted classically, but that this state is nonclassical at the second
+order of coherence.
+Problem 8.13
+Consider the squeezed vacuum state
+|ζ⟩= S(ζ)|0⟩,
+(8.384)
+of the harmonic oscillator (or a single ﬁeld mode), where |0⟩is the vacuum state, and S(ζ) is the
+squeezing operator22
+S(ζ) := exp
+1
+2
+ ζ∗a2 −ζa†2
+.
+(8.385)
+Note that the squeezing operator reduces to the identity for ζ = 0. Like the vacuum state, the squeezed
+vacuum is a minimum-uncertainty Gaussian state, but with a diﬀerent set of variances (the vacuum
+state is literally stretched or “squeezed” into a diﬀerent Gaussian, keeping the uncertainty product
+constant in some basis).
+Compute the initial value of the second-order correlation function
+g(2)(0) =
+
+a†a†aa
+
+⟨a†a⟩2 ,
+(8.386)
+analogous to the one we studied to ﬁnd antibunching in the resonance ﬂuorescence in the two-level
+atom. From this result, what can you conclude about the classicality of the squeezed vacuum? Is there
+anything physically funny about your solution in the limit ζ −→0?
+You may use without proof the transformation rules
+S†(ζ)aS(ζ) = a cosh r −a†eiθ sinh r
+S†(ζ)a†S(ζ) = a† cosh r −ae−iθ sinh r
+(8.387)
+for the ladder operators, where ζ = reiθ.
+Problem 8.14
+Given the solution ψ(r) to the scalar Helmholtz equation
+(∇2 + k2)ψ = 0,
+(8.388)
+show that the vector ﬁelds
+L = ∇ψ,
+M = ∇× (rψ),
+N = 1
+k ∇× M
+(8.389)
+satisfy the vector Helmholtz equation
+(∇2 + k2)f = 0.
+(8.390)
+22See David Stoler, “Equivalence Classes of Minimum Uncertainty Packets,” Physical Review D 1, 3217 (1970) (doi:
+10.1103/PhysRevD.1.3217); Carlton M. Caves, “Quantum-mechanical noise in an interferometer,” Physical Review D 23, 1693
+(1981) (doi: 10.1103/PhysRevD.23.1693).
+
+
+--- [PDF PAGE 451] ---
+8.10 Exercises
+451
+Problem 8.15
+In this problem you will work out the normalization factors for the spherical-cavity modes.
+(a) Noting that the ordinary Bessel function Jn(x) satisﬁes Bessel’s equation
+1
+x∂x [xJ′
+n(x)] +
+
+1 −n2
+x2
+
+Jn(x) = 0,
+(8.391)
+show that
+Z R
+0
+dr rJ2
+n(kr) = R2
+2
+
+[J′
+n(kR)]2 −Jn(kR)J′′
+n(kR) −1
+kRJn(kR)J′
+n(kR)
+
+.
+(8.392)
+Do this by multiplying Bessel’s equation by rJn(k′r), then switching k′ ←→k and subtracting the
+resulting equations. Then integrate by parts and let k′ −→k, being careful to keep the lowest-order
+nonvanishing terms in k′ −k.
+(b) Use the result of part (a) to show that the normalization integral from Eq. (8.98) or (8.113) is
+N −2
+nl
+=
+Z R
+0
+dr r2 j 2
+l (knlr) = R3
+2 [j′
+l(knlR)]2 = R3
+2 j 2
+l+1(knlR),
+(8.393)
+for modes subject to the radial boundary condition (8.112)
+jl(knlR) = 0,
+(8.394)
+as is appropriate for a perfectly conducting spherical cavity for scalar or TE vector waves.
+(c) Show that the same normalization integral, subject to the radial boundary condition (8.120)
+∂r
+
+r jl(knlr)
+
+r=R = 0,
+(8.395)
+as is appropriate for a perfectly conducting spherical cavity for TM vector waves, becomes
+N −2
+nl
+=
+Z R
+0
+dr r2 j 2
+l (knlr) = R3
+2
+
+1 −l(l + 1)
+k 2
+nlR2
+
+j 2
+l (kR).
+(8.396)
+To start, it will help to use Bessel’s equation again to eliminate the J′′
+n(x) in the result from part (a).
+Problem 8.16
+Work out the Hamiltonian structure of the massive electromagnetic ﬁeld (Proca ﬁeld), paralleling the
+massless treatment of Section 8.8. Use as your Lagrangian
+L = Lfree + Lsource + Lmass
+Lfree = ǫ0
+2
+Z
+d3r
+
+(∇φ + ∂tA)2 −c2(∇× A)2
+Lsource = −
+Z
+d3r [ρφ −j · A]
+Lmass = −ǫ0
+2
+m2c4
+ℏ2
+Z
+d3r
+
+A2 −φ2
+c2
+
+,
+(8.397)
+where Lfree and Lsource are deﬁned as before, and notice that the particle mass m enters with the
+proper dimensions as the Compton length ℏ/mc. In your treatment you should cover the following:
+(a) Derive the canonical momenta and the Hamiltonian.
+(b) Write down Hamilton’s equations and the generalized Maxwell equations, treating the explicitly
+any gauge freedom for this ﬁeld theory that arises from the structure of the Hamiltonian.
+
+
+--- [PDF PAGE 452] ---
+452
+Chapter 8. Quantization of the Electromagnetic Field
+(c) Show that charge is only conserved in the Lorenz gauge, and thus that this ﬁeld theory is not truly
+gauge-invariant.
+(d) Write down the wave equations for the potentials in the Lorenz gauge.
+(e) Analyze a longitudinal solution A = ˆzα exp[i(kz −ωt)], φ = β exp[i(kz −ωt)], where α and β
+are real amplitudes. Derive the dispersion relation between ω and k. By considering (A, φ) to be the
+components of a four-dimensional vector, show that in the limit m −→0 limit, the longitudinal ﬁeld
+becomes orthogonal to the source four-vector (you should work out the form of the source ﬁeld). Thus,
+in this limit, the longitudinal ﬁeld decouples from any sources, leaving only the two transverse ﬁelds
+in massless electromagnetism.
+(f) Work out the scalar potential for a static point charge q localized at r = 0. Hint: start by showing
+that away from r = 0 that a solution of the form rφ = C exp(−µr) satisﬁes the wave equation.

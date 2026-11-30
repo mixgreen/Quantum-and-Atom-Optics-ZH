@@ -1,0 +1,810 @@
+
+--- [PDF PAGE 675] ---
+Chapter 16
+Photodetection
+In Chapter 2, we considered the coherence of classical light, and, for example, what this meant for the classical
+Hanbury-Brown–Twiss experiment. We will now reconsider this experiment using the quantum description
+of the ﬁelds, and examine the most dramatic departures from the classical-ﬁeld predictions, which occur for
+ﬁelds with one or two photons.
+16.1
+Counting Photons
+Let’s start by developing a bit of formalism to handle detectors interacting with the quantum electromagnetic
+ﬁeld.1 Recall that the quantized electric ﬁeld has the form [Eq. (8.61)]
+E(r, t) = −
+X
+k,ζ
+r
+ℏωk
+2ǫ0
+fk,ζ(r)ak,ζ(t) + H.c.,
+(16.1)
+or identifying the two terms with E(+) and E(−), we can isolate the annihilation component of the ﬁeld:
+E(+)(r, t) = −
+X
+k,ζ
+r
+ℏωk
+2ǫ0
+fk,ζ(r)ak,ζ(t).
+(16.2)
+We may regard a photodetection event, as a transition in the state of the ﬁeld, |i⟩−→|f⟩, where |i⟩is the
+initial state of the ﬁeld before the detection event, and |f⟩is the ﬁnal state of the system afterward, where
+one photon in mode (k, ζ) was removed from the ﬁeld at time t. The transition amplitude for this process
+is proportional to
+⟨f|U(t + 0+, t −0+)|i⟩∝⟨f|ak,ζ(t)|i⟩.
+(16.3)
+Including the spatial proﬁle of the ﬁeld,
+⟨f|U(t + 0+, t −0+)|i⟩∝⟨f|ˆεζ · E(+)
+k,ζ (r, t)|i⟩,
+(16.4)
+where the ﬁeld here is the single, relevant term in the mode sum (16.2), and ˆεζ is the unit polarization vector
+of the mode at the location of the detector. Of course, we can include the entire ﬁeld,
+⟨f|U(t + 0+, t −0+)|i⟩∝⟨f|ˆε · E(+)(r, t)|i⟩,
+(16.5)
+since in view of the deﬁnition of |f⟩only one of the ﬁeld annihilation operators contributes to the matrix
+element.
+We have also dropped the subscript on the polarization vector, so that ˆε represents the ﬁeld
+polarization sensed by the detector. Now the probability for detecting a photon is given by summing the
+1Here we are following Roy J. Glauber, “The Quantum Theory of Optical Coherence,” Physical Review 130, 2529 (1963)
+(doi: 10.1103/PhysRev.130.2529).
+
+
+--- [PDF PAGE 676] ---
+676
+Chapter 16. Photodetection
+squares of the amplitudes (each amplitude corresponds to a ﬁnal state where a photon is lost from a particular
+mode; each mode is orthogonal and thus each ﬁnal state is distinguishable):
+P(t) ∝
+X
+f
+|⟨f|ˆε · E(+)(r, t)|i⟩|2
+=
+X
+f
+⟨i|ˆε∗· E(−)|f⟩⟨f|ˆε · E(+)|i⟩
+= ⟨i|ˆε∗· E(−)ˆε · E(+)|i⟩
+(16.6)
+The initial state |i⟩is arbitrary, and we can think of the expectation value even for a mixed state by
+performing an ensemble average over initial states. We can also carry out a sum over polarizations, so that
+P(t) ∝
+D
+E(−)
+α
+(r, t)E(+)
+α
+(r, t)
+E
+,
+(16.7)
+(photodetection probability)
+with an implied sum over α.
+This expression for the photodetection probability motivates the deﬁnition of a ﬁeld correlation func-
+tion, the degree of ﬁrst-order coherence:
+G(1)(r1, t1, r2, t2) :=
+D
+E(−)
+α
+(r1, t1)E(+)
+α
+(r2, t2)
+E
+,
+(degree of ﬁrst-order coherence)
+(16.8)
+which is the quantum analog of the classical ﬁeld correlation function, which we saw in normalized form in
+Eq. (2.23), which gives the fringe visibility in an interference experiment. Note the particular ordering of
+the ﬁeld operators in the correlation function and the detection probability, which is of the general form
+
+a†a
+
+.
+(16.9)
+This ordering is called normal ordering, which refers to having all annihilation operators to the right of
+all creation operators. This particular ordering is important, as in the vacuum state, the expectation value
+⟨0|a†a|0⟩= 0 gives a zero detection probability or zero correlation, both of which are appropriate for the
+vacuum. The other ordering here would correspond to detection of photons from the vacuum, which is
+physically nonsensical.
+Similarly, the joint probability amplitude to detect one photon at (r, t) and (r′, t′) is
+⟨f|U(t + 0+, t −0+)|i⟩∝⟨f|ˆεζ · E(+)
+k,ζ (r′, t′) ˆεζ · E(+)
+k,ζ (r, t)|i⟩.
+(16.10)
+To compute the detection probability, we square this, sum over all ﬁnal states, and consider any polarization
+as before, with the result
+P(t) ∝
+D
+E(−)
+α
+(r, t)E(−)
+α
+(r′, t′)E(+)
+α
+(r′, t′)E(+)
+α
+(r, t)
+E
+,
+(joint photodetection probability)
+(16.11)
+again with an implied sum over α. This joint detection probability motivates the deﬁnition of a higher-order
+correlation function, the degree of second-order coherence:
+G(2)(r1, t1, r2, t2) :=
+D
+E(−)
+α
+(r1, t1)E(−)
+α
+(r2, t2)E(+)
+α
+(r2, t2)E(+)
+α
+(r1, t1)
+E
+.
+(degree of second-order coherence)
+(16.12)
+This is the quantum analog of the classical intensity correlation function, e.g., ⟨I(t)I(t + τ)⟩, which we saw
+in normalized form in Eq. (2.68). Note that these joint expectation values are still in normal form with the
+general form
+D
+a†
+1a†
+2a2a1
+E
+, so that either joint expectation value vanishes unless there are at least two photons
+around somewhere to be detected. We are also ignoring some subtleties regarding the two ﬁeld annihilation
+operators; recall that E(+)
+α
+(r1, t1) and E(+)
+α
+(r2, t2) commute only if the two respective spacetime points lie
+on the same light cone. In practice this does not matter, since for example the two detectors will monitor
+diﬀerent outputs of a beam splitter, such that they cannot inﬂuence each other.
+
+
+--- [PDF PAGE 677] ---
+16.2 Beam Splitters
+677
+16.2
+Beam Splitters
+For our purposes, a beam splitter is an optical element that transforms two input modes or “beams” into two
+output modes. We have treated the beam splitter before in Section 12.1.2, but as it is central to our discussion
+here, we will review the setup with a slightly diﬀerent notation. Labeling the ﬁeld at the ﬁrst and second
+inputs as E(+)
+1
+and E(+)
+2
+, respectively, the transformation properties are characterized by ﬁeld reﬂection and
+transmission coeﬃcients r and t, representing reﬂection and transmission of E(+)
+1
+, and coeﬃcients r′ and t′,
+representing reﬂection and transmission of E(+)
+2
+, as shown here.
+E1
+(+)
+tE1
+(+)
+rE1
+(+)
+E2
+(+)
+roo'E2
+(+)
+too'E2
+(+)
+Assuming the beam splitter is lossless, it must induce a unitary transformation on the two input modes,
+which we can represent by the matrix
+U =
+
+t
+r′
+r
+t′
+
+,
+(16.13)
+in the sense that the output modes are related to the input modes by this operator:
+ Eout,1
+Eout,2
+
+= U
+ E1
+E2
+
+.
+(16.14)
+However, the fact that U is unitary constrains its form; in fact the general form for a 2 × 2 unitary matrix is
+U =
+
+t
+−r∗
+r
+t∗
+
+,
+(16.15)
+from which we conclude that
+|r|2 + |t|2 = 1,
+(16.16)
+which expresses the lossless property of the beam splitter, and
+r′ = −r∗,
+t′ = t∗,
+(16.17)
+so that the reﬂection and transmission coeﬃcients from either direction only diﬀer by phases (which we have
+somewhat arbitrarily ﬁxed here).
+If we consider only monochromatic ﬁelds, with inputs and outputs at the same frequency, then from
+Eq. (16.2) we see that the ﬁelds E(+) diﬀers from a lowering operator a only by a constant factor, which is
+the same for every mode here. Quantum mechanically, then, we may write Eq. (16.14) in terms of operators
+as
+ b1
+b2
+
+= U
+ a1
+a2
+
+=
+ t
+−r∗
+r
+t∗
+  a1
+a2
+
+,
+(16.18)
+(beam splitter transformation)
+where a1,2 are the annihilation operators for the input modes, and b1,2 are the annihilation operators for the
+output modes.
+16.3
+Collision of One Photon and a Beam Splitter
+Consider a single photon incident on a beam splitter, where we monitor each output of the beam splitter
+with a detector.
+
+
+--- [PDF PAGE 678] ---
+678
+Chapter 16. Photodetection
+detector 1
+detector 2
+To the extent that it makes sense to do so, we will consider the input and output ﬁelds to be monochromatic
+as in Eq. (16.18). If we begin with a single photon in input 1, then the initial state is
+|1, 0⟩= a†
+1|0, 0⟩,
+(16.19)
+where the states |n, m⟩are joint Fock states for the two inputs. If we solve Eq. (16.18) for the input operators
+in terms of the output operators, we have
+
+a1
+a2
+
+= U †
+
+b1
+b2
+
+=
+
+t∗
+r∗
+−r
+t
+ 
+b1
+b2
+
+,
+(16.20)
+so that
+a1 = t∗b1 + r∗b2,
+(16.21)
+or
+a†
+1 = tb†
+1 + rb†
+2.
+(16.22)
+To ﬁnd the output state after the beam splitter, we can use this relation to eliminate the input-ﬁeld operator
+in Eq. (16.19)
+|ψ⟩out =
+
+tb†
+1 + rb†
+2
+
+|0, 0⟩= t|1, 0⟩+ r|0, 1⟩.
+(output state for single-photon input)
+(16.23)
+The output state is thus an entangled state, with a superposition of having a single photon in each mode.
+The result is now fairly obvious, but from Eq. (16.11), the joint photodetection probability is
+P(t) ∝
+D
+b†
+1b†
+2b2b1
+E
+= 0,
+(16.24)
+which of course vanishes for the output state (16.23), since there is only one photon. Experimentally, it is
+diﬃcult to prepare an input state of exactly a single photon. In practice, a highly attenuated classical ﬁeld
+(coherent state) is used, which has the form |0⟩+ ε|1⟩, where ε ≪1. If this ﬁeld is an output of a nonlinear
+crystal, where correlated pairs of photons are generated from a laser ﬁeld via parametric downconversion,
+then the detection of a photon in the other output can be used to “herald” the presence of a single photon
+in the beam-splitter setup. Thus measurement is used to convert the coherent state into a one-photon state.
+The real situation is more complicated due to “accidental” coincidences (since there is a small probability
+of having two photon pairs present simultaneously), ﬁnite detection times, and “dark counts,” or spurious
+photodetection events due to thermal ﬂuctuations in the detectors. However, this can be done, and is one
+of the simplest demonstrations of the manifestly quantum-mechanical nature of the electromagnetic ﬁeld:2
+a classical ﬁeld can be divided arbitrarily, so a classical Hanbury-Brown–Twiss experiment always gives a
+signal for arbitrarily weak ﬁelds. In terms of the normalized degree of second-order coherence, the quantum
+version of this experiment violates the inequality (2.72), since g(2) can be much smaller than unity.
+2P. Grangier , G. Roger and A. Aspect, “Experimental Evidence for a Photon Anticorrelation Eﬀect on a Beam Splitter: A
+New Light on Single-Photon Interferences,” Europhysics Letters 1, 173 (1986) (doi: 10.1209/0295-5075/1/4/004); J. J. Thorn,
+M. S. Neel, V. W. Donato, G. S. Bergreen, R. E. Davies, and M. Beck, “Observing the quantum behavior of light in an
+undergraduate laboratory,” American Journal of Physics 72, 1210 (2004) (doi: 10.1119/1.1737397).
+
+
+--- [PDF PAGE 679] ---
+16.4 Two-Photon Interference
+679
+16.4
+Two-Photon Interference
+16.4.1
+Simple Theory
+Suppose we now treat the case of two incident photons on a beam splitter. Again treating the ﬁelds as
+monochromatic (and identical), we can model a photodetection experiment with this particular input. There
+are two general cases we can consider. The ﬁrst is when both photons are incident in the same input—here,
+input 1.
+detector 1
+detector 2
+Then the input state is
+|2, 0⟩= (a†
+1)2
+√
+2 |0, 0⟩,
+(16.25)
+and again using Eq. (16.22) to eliminate the input operator, we ﬁnd the output state
+|ψ⟩out =
+
+tb†
+1 + rb†
+2
+2
+√
+2
+|0, 0⟩.
+(16.26)
+We can write this out to obtain
+|ψ⟩out = t2|2, 0⟩+
+√
+2rt|1, 1⟩+ r2|0, 2⟩.
+(16.27)
+This is not too surprising. Identifying the probabilities for two photon transmitted, one photon transmitted
+and zero photons transmitted as |t|4, 2|rt|2, and |r|4, respectively, this is just the classical transmission prob-
+ability of two independent particles according to the binomial distribution, where the “success probability”
+for a single particle is |t|2.
+The other case, where one photon is incident in each input, is quite diﬀerent, however.
+detector 1
+detector 2
+Here, the input state is
+|1, 1⟩= a†
+1a†
+2|0, 0⟩.
+(16.28)
+We can again use Eq. (16.22) to eliminate a†
+1, and to eliminate a†
+2, we can use Eq. (16.20) to write
+a†
+2 = −r∗b†
+1 + t∗b†
+2.
+(16.29)
+Thus, the output state is
+|ψ⟩out =
+
+tb†
+1 + rb†
+2
+ 
+−r∗b†
+1 + t∗b†
+2
+
+|0, 0⟩.
+(16.30)
+
+
+--- [PDF PAGE 680] ---
+680
+Chapter 16. Photodetection
+Multiplying all this out,
+|ψ⟩out = −r∗t|2, 0⟩+
+ |t|2 −|r|2
+|1, 1⟩+ rt∗|0, 2⟩
+(output state, for one photon in each input)
+(16.31)
+The diﬀerence here is that the |1, 1⟩term exhibits destructive interference. The classical probabilities for
+two photons in output 1 is |rt|2, which is the same as the probability for two photons in output 2; the
+remaining probability for one photon in each direction is 1 −2|rt|2 = |r|4 + |t|4. In both the classical and
+quantum case, the probability for coincidence detection—corresponding to one photon in each output—is
+minimized for an equal beam splitter with |r| = |t| = 1/
+√
+2. In this case, the classical probability is 1/2,
+while the quantum probability is zero. This is thus a quantum interference eﬀect between the two photons,
+which rules out the photons leaving the beam splitter in diﬀerent outputs.
+This tendency of the photons to “stick” together is a nice demonstration of the bosonic nature of the quantum
+electromagnetic ﬁeld. Had the photons been fermions, the requirement of antisymmetry of the state would
+have actually produced the opposite prediction: coincidences would happen with unit probabilities, since the
+outcome must always have one photon in each output. The classical prediction is somewhere in between. In
+this sense, the bosonic case can be regarded as constructive interference for the two non-coincidence outcomes,
+increasing the probability of ﬁnding the photons to be together; this is consistent with our discussion of the
+exchange interaction in Section 4.4.4.1. This eﬀect is known as the Hong–Ou–Mandel eﬀect, after the
+ﬁrst experimental demonstration.3
+16.4.2
+Coherence Effects
+Though the Hong–Ou–Mandel eﬀect is due to interference, it turns out that it does not sensitively depend
+on the relative phase of the two input photons. That is, varying the relative phase by π does not necessarily
+cause a large change in the interference eﬀect, as it would in an interferometer. To see this, we must relax
+the monochromatic idealization of the input light. 4
+16.4.2.1
+Quantum Beam
+Recall again from Eq. (16.2) that the annihilation part of the electromagnetic ﬁeld has the form
+E(+)(r, t) = −
+X
+k,ζ
+r
+ℏωk
+2ǫ0
+fk,ζ(r)ak,ζ(t).
+(16.32)
+If we consider the light to be in the form of a “beam,” as in the output of a laser, then we should regard
+the wave vector k to point along a particular direction, say the x-direction. Thus, ky = kz = 0 and we have
+only a one-dimensional set of modes. Recall that in calculations with th e three-dimensional ﬁeld, in the
+continuum limit we made the replacement
+X
+k
+−→
+V
+(2π)3
+Z
+all space
+d3k,
+(16.33)
+3C. K. Hong, Z. Y. Ou, and L. Mandel, “Measurement of subpicosecond time intervals between two photons by interference,”
+Physical Review Letters 59, 2044 (1987) (doi: 10.1103/PhysRevLett.59.2044).
+4Here, we are following H. Fearn and R. Loudon, “Theory of two-photon interference,” Journal of the Optical Society of
+America B 6, 917 (1989) (doi: 10.1364/JOSAB.6.000917).
+
+
+--- [PDF PAGE 681] ---
+16.4 Two-Photon Interference
+681
+since the spacing between modes in any direction in k-space was 2π/L, where L3 = V . Then the quantization
+volume V canceled the corresponding factor from the squared mode functions |fk,ζ|2 ∝1/V for the free-sapce
+modes
+fk,ζ(r) = ˆεk,ζ
+eik·r
+√
+V
+.
+(16.34)
+In the one-dimensional case, we will similarly have
+X
+kx≥0
+−→L
+2π
+Z ∞
+0
+dk,
+(16.35)
+taking the beam to point along the positive x-axis. For calculations second order in the ﬁeld, we can modify
+the ﬁeld by changing the sum to an integral, tacking on the square root of the discretization factor L/2π,
+and assume a particular polarization along ˆε:
+E(+)(r, t) = −ˆε
+Z ∞
+0
+dω
+r
+ℏω
+4πǫ0cA a(ω) ei(kx−ωt).
+(16.36)
+(quantized beam)
+Here, we have changed the integration variable to ω = ωk = ck, deﬁned the mode area A = V/L, and written
+out explicitly the time dependence of the mode annihilation operator. Recall that in the continuum limit, we
+have [a(ω), a†(ω′)] = δ(ω −ω′). If a beam is narrowband, the excitations represented by a(ω) will be tightly
+localized near some “laser frequency” ωL. Since the factor of √ω should vary slowly over this spectrum, we
+can replace it by its value at the laser frequency, so that
+E(+)(r, t) = −ˆε
+r
+ℏω
+4πǫ0cA
+Z ∞
+0
+dω a(ω) ei(kx−ωt).
+(quantized, quasi-monochromatic beam)
+(16.37)
+We thus have essentially a Fourier transform of the monochromatic mode operators a(ω).
+16.4.2.2
+Pulse-Annihilation Operators
+Again, the above expression (16.37) shows that the time-dependent electric-ﬁeld operator for a quasi-
+monochromatic beam appears as a one-dimensional Fourier transform of the ﬁeld operators a(ω). We can
+take this as a motivation to deﬁne the creation operator
+A†(α) :=
+Z ∞
+0
+dω α(ω) a†(ω),
+(creation operator, pulsed excitation)
+(16.38)
+where α(ω) represents the spectrum of the excitation, which is normalized according to
+Z ∞
+0
+dω |α(ω)|2 = 1.
+(16.39)
+Since we are assuming a quasi-monochromatic beam, whose spectral width is much smaller than ωL (as in a
+laser ﬁeld), we can extend the lower limit of the integral, so that
+Z ∞
+−∞
+dω |α(ω)|2 ≈1.
+(16.40)
+Thus, this creation operator creates a photon similar to a†(ω) in the sense that A†(α)|0⟩represents a
+normalized, one-photon state, but in a superposition of diﬀerent frequencies. Thus, emulating the form of
+the ﬁeld operator (16.37), we can deﬁne a temporal envelope
+α(t) :=
+1
+√
+2π
+Z ∞
+−∞
+dω α(ω) e−iωt,
+(16.41)
+(pulse envelope)
+
+
+--- [PDF PAGE 682] ---
+682
+Chapter 16. Photodetection
+and it is not hard to show by direct substitution that
+Z ∞
+−∞
+dt |α(t)|2 = 1,
+(16.42)
+so that the envelope function created by A†(α) is also normalized.
+16.4.2.3
+Detection
+We can now also replace the full ﬁeld (16.37) with the normalized, time-dependent annihilation operator
+a(t) :=
+1
+√
+2π
+Z ∞
+−∞
+dω a(ω) e−iωt,
+(16.43)
+(pulse-annihilation operator)
+within the same narrowband approximation.
+This is proportional to the full ﬁeld except that we have
+dropped the dependence on the spatial coordinate x, since for propagation in vacuum it can be absorbed
+into the temporal phase factor. We need not assume any particular frequency dependence for the annihilation
+operator, and in fact we will need this operator for detection. For a wide-bandwidth detector, this operator
+corresponds to annihilating a photon at the particular time t. (A ﬁnite detector bandwidth corresponds to
+some uncertainty in the time of annihilation.) Then we can use this operator in place of the full ﬁeld in
+Eq. (16.7) for the detection probability, and integrate over the detection time interval T to ﬁnd the total
+(average) number of detected photons:
+⟨N⟩=
+Z T
+0
+dt
+
+a†(t) a(t)
+
+.
+(16.44)
+(mean number of detected photons)
+We have replaced the proportionality by an equality here; this expression is scaled properly, as we can see
+by considering the state of n excitations |n⟩, assuming a suﬃciently long detection time T (and assuming
+the excitations are created after t = 0).
+Similarly, based on Eq. (16.11), we can write down the mean
+cross-correlation for the photocounts for two detectors:
+⟨N1N2⟩=
+Z T
+0
+dt
+Z T
+0
+dt′ D
+a†
+1(t) a†
+2(t′) a2(t′) a1(t)
+E
+.
+(joint detection average)
+(16.45)
+This expression is normalized properly as in the average number of detected photons, and for the two-
+photon input states, that we will consider below, corresponds to the joint detection probability over the
+(long) detection time.
+16.4.2.4
+Interference of Coherence
+Now back to the problem of two-photon interference. The input mode, now with two (possibly diﬀerent)
+quasi-monochromatic photons, is
+|1, 1⟩= A†
+1(α1)A†
+2(α2)|0, 0⟩,
+(16.46)
+where the subscripts A†
+β label the mode on which the creation operator acts. This expression generalizes
+the monochromatic expression (16.28). The same beam-splitter-transformation relations (16.22) and (16.29)
+hold here (assuming the action of the beam splitter is frequency-independent and nondispersive), so that
+A†
+1(α1) = tB†
+1(α1) + rB†
+2(α1)
+A†
+2(α2) = −r∗B†
+1(α2) + t∗B†
+2(α2).
+(16.47)
+We have thus connected the input operators A†
+β to the output operators B†
+β, which are deﬁned in exactly
+the same way. We can obtain the output mode by using these relations in the input state (16.46):
+|ψ⟩out =
+h
+−r∗tB†
+1(α1)B†
+1(α2) + |t|2B†
+1(α1)B†
+2(α2) −|r|2B†
+2(α1)B†
+1(α2) + rt∗B†
+2(α1)B†
+2(α2)
+i
+|0, 0⟩.
+(16.48)
+
+
+--- [PDF PAGE 683] ---
+16.4 Two-Photon Interference
+683
+Only the middle two terms correspond to one output photon in each mode, and thus these will give the only
+contribution to ⟨N1N2⟩.
+To compute the detector cross-correlation (16.45), we can simply consider the post-detection state,
+b2(t′) b1(t)|ψ⟩out = b2(t′) b1(t)
+h
+|t|2B†
+1(α1)B†
+2(α2) −|r|2B†
+2(α1)B†
+1(α2)
+i
+|0, 0⟩,
+(16.49)
+where again we need only the middle two terms of Eq. (16.48). In this state, we have parts that refer to
+either mode; for example, the part of this state that refers to wave packet 1 in mode 1 is
+b1(t)B†
+1(α1)|0⟩=
+1
+√
+2π
+Z
+dω
+Z
+dω′ b(ω) e−iωt α1(ω′) b†(ω′)|0⟩
+=
+1
+√
+2π
+Z
+dω
+Z
+dω′ δ(ω −ω′) α1(ω′) e−iωt |0⟩
+=
+1
+√
+2π
+Z
+dω α1(ω) e−iωt |0⟩
+= α1(t)|0⟩,
+(16.50)
+where in the ﬁrst step we used Eq. (16.43) for b1(t) and Eq. (16.38) for B†
+1(α1); in the second step we used
+the commutation relation b(ω)b†(ω′)|0⟩= [b(ω), b†(ω′)]|0⟩= δ(ω −ω′)|0⟩; and we used Eq. (16.41) for the
+pulse envelope α(t). The other parts of Eq. (16.49) follow from this result simply by relabeling the arbitrary
+indices, and ﬁnally we may use the norm of the resulting post-detection state to write
+⟨N1N2⟩=
+Z T
+0
+dt
+Z T
+0
+dt′ D
+b†
+1(t) b†
+2(t′) b2(t′) b1(t)
+E
+=
+Z T
+0
+dt
+Z T
+0
+dt′ |t|2α1(t)α2(t′) −|r|2α2(t)α1(t′)
+
+2
+.
+(16.51)
+Multiplying out the square, we obtain the squares of each of the terms in the absolute value, which have time
+dependence of the form |α1(t)|2|α2(t′)|2; due to the normalization of these pulse proﬁles, the integrals give
+|t|4 and |4|4 for these two terms. The remaining two cross terms give −|r|2|t|2α1(t)α∗
+2(t)α∗
+1(t′)α2(t′) + c.c.,
+which when integrated, combine to give
+−2|r|2|t|2
+
+Z
+dt α∗
+2(t)α1(t)
+
+2
+.
+(16.52)
+Combining terms, we ﬁnally ﬁnd
+⟨N1N2⟩= |r|4 + |t|4 −2|r|2|t|2
+
+Z
+dt α∗
+2(t)α1(t)
+
+2
+,
+(two-photon cross-correlation)
+(16.53)
+where the overall result is automatically positive, since the modulus of the integral at at most unity, since
+the pulse proﬁles are normalized.
+The last term in the cross correlation is the overlap integral of the two input pulses. For identical,
+perfectly overlapping pulses, the integral reduces to unity, and thus
+⟨N1N2⟩= |r|4 + |t|4 −2|r|2|t|2 =
+ |r|2 −|t|22 ,
+(16.54)
+which recovers the simple result (16.31) from the monochromatic theory. If the pulses are widely separated,
+then the overlap integral vanishes, and we recover the classical expectation
+⟨N1N2⟩= |r|4 + |t|4,
+(16.55)
+as is appropriate for distinguishable pulses. Finally, if the two input pulses are identical, but one is delayed
+by time τ with respect to the other, then α2(t) = α1(t −τ), and
+⟨N1N2⟩= |r|4 + |t|4 −2|r|2|t|2
+
+Z
+dt α∗(t)α(t + τ)
+
+2
+,
+(16.56)
+
+
+--- [PDF PAGE 684] ---
+684
+Chapter 16. Photodetection
+and thus the interference term reduces to the degree of ﬁrst-order coherence (normalized autocorrelation
+function) for the input pulse. While this modulates the fringe visibility in an interferometer, it represents
+the entire interference in the Hong–Ou–Mandel experiment. Thus as a function of the time delay of one
+of the pulses, the coincidence probability exhibits a “dip,” konwn as the Hong–Ou–Mandel dip, whose
+proﬁle is the pulse-ﬁeld autocorrelation function (something like the convolution of the pulse with itself).
+This is illustrated below for the case of a symmetric beam splitter and a Gaussian pulse envelope.
+t
+0
+ ·N1N2‚
+0
+0.5
+The width of the dip is of the order of the coherence length, which can be very long for narrow-line lasers,
+or much shorter for pulsed lasers.
+
+
+--- [PDF PAGE 685] ---
+Part III
+Stochastic Trajectories in Quantum
+Mechanics
+
+
+--- [PDF PAGE 686] ---

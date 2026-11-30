@@ -1,0 +1,873 @@
+\chapter{原子与量子化光场的相互作用}
+
+到目前为止，我们一直用标准的电偶极相互作用 $H_{\mathrm{AF}} = -\vb{d}\cdot\vb{E}$ 来描述原子与光场的耦合。但别忘了，这只是长波近似下的结果，严格来说只适用于近乎静止的原子。本章我们来追问一个更根本的问题：描述原子–光场相互作用的基本哈密顿量到底是什么？答案其实颇为微妙，历史上也曾引发过不少争议与混淆。
+
+\section{洛伦兹力}
+
+电荷为 $q = -e$ 的电子在电磁场中受到的经典力由洛伦兹力定律（Lorentz force law）给出：
+\begin{equation}
+\vb{F} = -e(\vb{E} + \vb{v}\times\vb{B}).
+\end{equation}
+如果改用矢势 $\vb{A}$ 和标势 $\phi$ 来写，它就变成
+\begin{equation}
+\vb{F} = e\bigl[\nabla\phi + \partial_t\vb{A} - \vb{v}\times(\nabla\times\vb{A})\bigr].
+\end{equation}
+代入矢量恒等式
+\begin{equation}
+\nabla(\vb{v}\cdot\vb{A}) = \vb{v}\times(\nabla\times\vb{A}) + (\vb{v}\cdot\nabla)\vb{A},
+\end{equation}
+得到
+\begin{equation}
+\vb{F} = e\bigl[\nabla\phi + \partial_t\vb{A} + (\vb{v}\cdot\nabla)\vb{A} - \nabla(\vb{v}\cdot\vb{A})\bigr].
+\end{equation}
+注意到其中
+\begin{equation}
+\frac{\dd\vb{A}(\vb{r},t)}{\dd t} = \partial_t\vb{A} + \frac{\partial\vb{A}}{\partial x_\alpha}\frac{\dd x_\alpha}{\dd t} = \partial_t\vb{A} + (\vb{v}\cdot\nabla)\vb{A}
+\end{equation}
+正是对流导数（convective derivative），洛伦兹力定律于是改写为
+\begin{equation}
+\vb{F} = e\left[\nabla\phi + \frac{\dd\vb{A}}{\dd t} - \nabla(\vb{v}\cdot\vb{A})\right],
+\end{equation}
+当然还有牛顿第二定律 $\vb{F} = m\ddot{\vb{r}}$。
+
+\subsection{拉格朗日量}
+
+这一力定律可以由如下洛伦兹力拉格朗日量（Lorentz-force Lagrangian）导出：
+\begin{equation}
+L = \frac{1}{2}m\dot{\vb{r}}^2 - e\dot{\vb{r}}\cdot\vb{A}(\vb{r}) + e\phi(\vb{r}).
+\end{equation}
+要验证这一点，只需代进欧拉–拉格朗日方程
+\begin{equation}
+\frac{\partial L}{\partial\vb{r}} - \frac{\dd}{\dd t}\frac{\partial L}{\partial\dot{\vb{r}}} = 0,
+\end{equation}
+立刻算出
+\begin{equation}
+-e\nabla(\dot{\vb{r}}\cdot\vb{A}) + e\nabla\phi - \frac{\dd}{\dd t}(m\dot{\vb{r}} - e\vb{A}) = 0.
+\end{equation}
+不难看出（见习题 9.2），它正好还原了上面的洛伦兹力；也可以把方程整理为
+\begin{equation}
+\frac{\dd}{\dd t}(m\dot{\vb{r}} - e\vb{A}) = e\nabla\bigl[\phi - (\vb{v}\cdot\vb{A})\bigr],
+\end{equation}
+说明 $m\dot{\vb{r}} - e\vb{A}$ 扮演动量的角色，而 $-e[\phi - (\vb{v}\cdot\vb{A})]$ 扮演（速度相关的）势能角色。
+
+\subsection{哈密顿量}
+
+再看哈密顿量，这一点会更清楚。由于势能依赖速度，正则动量里多出了矢势项：
+\begin{equation}
+\vb{p} = \frac{\partial L}{\partial\dot{\vb{r}}} = m\dot{\vb{r}} - e\vb{A} = \vb{p}_{\mathrm{kinetic}} - e\vb{A},
+\end{equation}
+这里 $\vb{p}_{\mathrm{kinetic}} := m\dot{\vb{r}}$ 是通常的机械动量（动能动量）。由 $\dot{\vb{r}} = (\vb{p} + e\vb{A})/m$ 做勒让德变换 $H = \vb{p}\cdot\dot{\vb{r}} - L$，便得到洛伦兹力哈密顿量（Lorentz-force Hamiltonian）：
+\begin{equation}
+H = \frac{(\vb{p} + e\vb{A})^2}{2m} - e\phi.
+\end{equation}
+现在，磁场（$\nabla\times\vb{A}$）和横向电场（$-\partial_t\vb{A}$）的相互作用全都收进了动能项，而纵向电场（来自 $\phi$）则留在势能项里。
+
+\section{量子化与最小耦合}
+
+由电荷 $q_\alpha$、质量 $m_\alpha$ 的粒子系与电磁场构成的完整系统，总哈密顿量为
+\begin{equation}
+H = \sum_\alpha \frac{\bigl[\vb{p}_\alpha - q_\alpha\vb{A}(\vb{r}_\alpha)\bigr]^2}{2m_\alpha} + \frac{\varepsilon_0}{2}\int \dd^3 r \left(\vb{E}^2 + c^2\vb{B}^2\right).
+\end{equation}
+这里显式写出了电磁场哈密顿量，却没出现标势 $\phi$——因为从某种意义上说，$\phi$ 已经包含在电场能量里了。按亥姆霍兹定理（Helmholtz theorem），电场可拆成横向分量和纵向分量：
+\begin{equation}
+\vb{E} = \vb{E}^\perp + \vb{E}^\parallel,
+\end{equation}
+满足 $\nabla\cdot\vb{E}^\perp = 0$ 和 $\nabla\times\vb{E}^\parallel = 0$。在库仑规范（Coulomb gauge）下，这正是 $\vb{E}^\perp = -\partial_t\vb{A}$ 和 $\vb{E}^\parallel = -\nabla\phi$。利用两者的正交性
+\begin{equation}
+\int \dd^3 r\, \vb{E}^\perp\cdot\vb{E}^\parallel = 0,
+\end{equation}
+把电场能量改写为（舍去无穷远表面项）
+\begin{align}
+\int \dd^3 r\,\vb{E}^2
+&= \int \dd^3 r \left({\vb{E}^\perp}^2 + {\vb{E}^\parallel}^2\right)
+= \int \dd^3 r\,{\vb{E}^\perp}^2 + \int \dd^3 r\,(\nabla\phi)^2 \nonumber\\
+&= \int \dd^3 r\,{\vb{E}^\perp}^2 - \int \dd^3 r\,\phi\nabla^2\phi
+= \int \dd^3 r\,{\vb{E}^\perp}^2 + \frac{1}{\varepsilon_0}\int \dd^3 r\,\rho\phi,
+\end{align}
+其中 $\rho$ 是源电荷密度。
+
+设源电荷就是这些局域点粒子：
+\begin{equation}
+\rho = \sum_{\alpha=1}^N q_\alpha \delta^3(\vb{r} - \vb{r}_\alpha),
+\end{equation}
+对应的标势为
+\begin{equation}
+\phi(\vb{r},t) = \int \dd^3 r'\,\frac{\rho(\vb{r}',t)}{4\pi\varepsilon_0|\vb{r} - \vb{r}'|}.
+\end{equation}
+算出电场能量最后一项（略去无穷大自能项）：
+\begin{equation}
+\int \dd^3 r\,\rho\phi = \int \dd^3 r \int \dd^3 r'\,\frac{\rho(\vb{r},t)\rho(\vb{r}',t)}{4\pi\varepsilon_0|\vb{r} - \vb{r}'|} = 2\sum_{\alpha > \beta} \frac{q_\alpha q_\beta}{4\pi\varepsilon_0|\vb{r}_\alpha - \vb{r}_\beta|},
+\end{equation}
+总哈密顿量于是变为
+\begin{equation}
+H = \sum_\alpha \frac{\bigl[\vb{p}_\alpha - q_\alpha\vb{A}(\vb{r}_\alpha)\bigr]^2}{2m_\alpha} + \frac{1}{4\pi\varepsilon_0}\sum_{\alpha > \beta}\frac{q_\alpha q_\beta}{|\vb{r}_\alpha - \vb{r}_\beta|} + \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right).
+\end{equation}
+清楚了：纵向电场 $\vb{E}^\parallel$ 不过就是带电粒子之间的瞬时库仑相互作用！
+
+现在假定除一个粒子外其余粒子全部固定，而那个可动粒子是电荷为 $q = -e$ 的电子（这适用于单电子原子，或由单一价电子主导光场相互作用的原子）。哈密顿量简化为
+\begin{equation}
+H = \frac{\bigl[\vb{p}_e + e\vb{A}(\vb{r}_e)\bigr]^2}{2m_e} - e\phi(\vb{r}_e) + \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right),
+\end{equation}
+其中 $\vb{p}_e$ 和 $\vb{r}_e$ 为电子的正则坐标。其余粒子产生的势能 $-e\phi(\vb{r}_e)$ 正是原子束缚势 $V(\vb{r}_e)$。这也说明，量子化电磁场时我们只需量子化横向场——纵向场早已归进原子的束缚势里了；至于磁场，因不存在磁单极子，它天然就是横向的。
+
+因此，构造原子–光场耦合量子哈密顿量的步骤非常干脆：先写出未耦合极限下的量子哈密顿量
+\begin{equation}
+H = \frac{\vb{p}_e^2}{2m_e} + V(\vb{r}_e) + \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right),
+\end{equation}
+再作\textbf{最小耦合替换}（minimal-coupling replacement）$\vb{p}_e \longrightarrow \vb{p}_e + e\vb{A}$，便得到量子电动力学中描述原子–光场耦合的\textbf{最小耦合哈密顿量}（minimal-coupling Hamiltonian）：
+\begin{equation}
+H = \frac{\bigl[\vb{p}_e + e\vb{A}(\vb{r}_e)\bigr]^2}{2m_e} + V(\vb{r}_e) + \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right).
+\end{equation}
+
+\section{电偶极相互作用}
+
+下面我们从最小耦合哈密顿量出发，把熟悉的电偶极相互作用哈密顿量推导出来。先展开动能项：
+\begin{equation}
+\frac{\bigl[\vb{p}_e + e\vb{A}(\vb{r}_e)\bigr]^2}{2m_e} = \frac{\vb{p}_e^2}{2m_e} + \frac{e}{m_e}\vb{A}\cdot\vb{p}_e + \frac{e^2}{2m_e}\vb{A}^2.
+\end{equation}
+因为 $\vb{p}_e = -\ii\hbar\nabla_e$ 而 $\vb{A} = \vb{A}(\vb{r}_e)$，一般而言 $\vb{p}_e$ 与 $\vb{A}$ 不对易；但在库仑规范 $\nabla\cdot\vb{A} = 0$ 下，它们恰好对易。作电偶极近似（electric-dipole approximation），也就是长波近似（long-wavelength approximation）：假设 $\vb{A}$ 在原子尺度内几乎不变，直接取原子核处（$\vb{r}_{\mathrm{nuc}} = 0$）的值 $\vb{A}(0)$。此时最小耦合哈密顿量变为
+\begin{equation}
+H = \frac{\vb{p}_e^2}{2m_e} + V(\vb{r}_e) + \frac{e}{m_e}\vb{p}_e\cdot\vb{A}(0) + \frac{e^2}{2m_e}\vb{A}^2(0) + \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right).
+\end{equation}
+与未耦合哈密顿量一比，长波近似下用矢势表示的相互作用哈密顿量就是
+\begin{equation}
+H_{\mathrm{AF}} = \frac{e}{m_e}\vb{p}_e\cdot\vb{A}(0) + \frac{e^2}{2m_e}\vb{A}^2(0).
+\end{equation}
+其中 $\vb{p}_e\cdot\vb{A}$ 项起着类似 $\vb{d}\cdot\vb{E}$ 的作用（下文会仔细比较），而 $\vb{A}^2$ 项与原子能级无关，多数问题里可以直接丢掉。
+
+\subsection{Power–Zienau 变换}
+
+上面的相互作用还穿着矢势 $\vb{A}$ 的外衣，怎么把它变成常见的电场形式？办法是做一次（长波近似下的）幺正 \textbf{Power–Zienau 变换}：
+\begin{equation}
+U = \ee^{\ii e\vb{r}_e\cdot\vb{A}(0)/\hbar}.
+\end{equation}
+这个幺正变换本质上就是一次规范变换，变换前后的表象通常称为不同的“规范”。新哈密顿量为
+\begin{equation}
+\tilde{H} = U H U^\dagger.
+\end{equation}
+借助算符展开恒等式
+\begin{equation}
+\ee^A B \ee^{-A} = B + [A,B] + \frac{1}{2!}[A,[A,B]] + \cdots,
+\end{equation}
+算出新动量算符：
+\begin{equation}
+\tilde{\vb{p}}_e = U\vb{p}_e U^\dagger = \vb{p}_e + \left[\frac{\ii e\vb{r}_e\cdot\vb{A}(0)}{\hbar}, \vb{p}_e\right] = \vb{p}_e - e\vb{A}(0).
+\end{equation}
+于是动能项在变换后竟简洁地还原为未变换的动量平方（在 Power–Zienau 变换下，$\vb{p}_e$ 同时兼任正则动量与机械动量）：
+\begin{equation}
+U(\vb{p}_e + e\vb{A})^2 U^\dagger = \vb{p}_e^2.
+\end{equation}
+再看电场分量的变换，利用第 8 章自由空间中矢势与电场的对易关系，有
+\begin{align}
+\tilde{E}_\beta^\perp(\vb{r}) &= U(\vb{r}_e) E_\beta^\perp(\vb{r}) U^\dagger(\vb{r}_e) \nonumber\\
+&= E_\beta^\perp(\vb{r}) + \left[\frac{\ii e\vb{r}_e\cdot\vb{A}(0)}{\hbar}, E_\beta^\perp(\vb{r})\right] \nonumber\\
+&= E_\beta^\perp(\vb{r}) + \frac{e}{\varepsilon_0} r_{e,\alpha} \delta_{\alpha\beta}^\perp(\vb{r}).
+\end{align}
+因此电场能量变换为
+\begin{align}
+U(\vb{r}_e)\left(\int \dd^3 r \bigl[\vb{E}^\perp(\vb{r})\bigr]^2\right) U^\dagger(\vb{r}_e)
+&= \int \dd^3 r \bigl[U(\vb{r}_e)\vb{E}^\perp(\vb{r})U^\dagger(\vb{r}_e)\bigr]^2 \nonumber\\
+&= \int \dd^3 r \bigl[\vb{E}^\perp(\vb{r})\bigr]^2 + \frac{2e}{\varepsilon_0}\vb{r}_e\cdot\vb{E}^\perp(0) + \frac{1}{\varepsilon_0^2}\int \dd^3 r \bigl[\vb{P}^\perp(\vb{r})\bigr]^2,
+\end{align}
+这里引入了原子的电极化强度（atomic polarization density）
+\begin{equation}
+\vb{P}(\vb{r}) := -e\vb{r}_e\delta^3(\vb{r}),
+\end{equation}
+以及它的横向分量（将 $\delta$ 函数换为横向 $\delta$ 函数）：
+\begin{equation}
+P_\beta^\perp(\vb{r}) := -e r_{e,\alpha}\delta_{\alpha\beta}^\perp(\vb{r}).
+\end{equation}
+拼在一起，变换后的完整哈密顿量用旧坐标 $\vb{p}_e$ 和 $\vb{E}(\vb{r})$ 写出来就是
+\begin{equation}
+\tilde{H} = \frac{\vb{p}_e^2}{2m_e} + V(\vb{r}_e) + e\vb{r}_e\cdot\vb{E}^\perp + \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right) + \frac{1}{2\varepsilon_0}\int \dd^3 r \bigl[\vb{P}^\perp(\vb{r})\bigr]^2.
+\end{equation}
+减去未耦合部分，得到电偶极相互作用哈密顿量：
+\begin{equation}
+\tilde{H}_{\mathrm{AF}} = e\vb{r}_e\cdot\vb{E}^\perp(0) + \frac{1}{2\varepsilon_0}\int \dd^3 r \bigl[\vb{P}^\perp(\vb{r})\bigr]^2 = -\vb{d}\cdot\vb{E}^\perp(0) + \frac{1}{2\varepsilon_0}\int \dd^3 r \bigl[\vb{P}^\perp(\vb{r})\bigr]^2,
+\end{equation}
+其中电偶极矩 $\vb{d} = -e\vb{r}_e$，原子位于 $\vb{r} = 0$。第二项是（发散的）偶极自能，平时通常略去，但在某些精密计算（例如 Lamb 移位）中却不可或缺。至此，我们在长波近似下完美重现了熟悉的电偶极哈密顿量：
+\begin{equation}
+\tilde{H}_{\mathrm{AF}} \approx -\vb{d}\cdot\vb{E}^\perp.
+\end{equation}
+
+\subsubsection{电位移矢量}
+
+回头再看一眼变换后的电场：
+\begin{equation}
+\tilde{E}_\alpha^\perp(\vb{r}) = E_\alpha^\perp(\vb{r}) + \frac{e}{\varepsilon_0} r_{e,\beta}\delta_{\beta\alpha}^\perp(\vb{r}) = E_\alpha^\perp(\vb{r}) - \frac{1}{\varepsilon_0} P_\alpha^\perp(\vb{r}),
+\end{equation}
+整理得
+\begin{equation}
+\varepsilon_0\vb{E}^\perp(\vb{r}) = \varepsilon_0\tilde{\vb{E}}^\perp(\vb{r}) + \vb{P}^\perp(\vb{r}) = \tilde{\vb{D}}^\perp(\vb{r}).
+\end{equation}
+这很有意思：原规范（“$A$ 规范”）里的 $\varepsilon_0\vb{E}^\perp$，到了新规范（“$E$ 规范”）里其实就是电位移矢量（electric displacement）$\tilde{\vb{D}}^\perp$！当然，极化密度高度局域在原子处，只要远离原点，它和 $\varepsilon_0\tilde{\vb{E}}^\perp$ 就毫无区别。
+
+\subsubsection{主动观点与被动观点}
+
+上面把电偶极哈密顿量看作对 $H$ 施加幺正变换，这属于“主动”观点（active viewpoint）。也可以换用“被动”观点（passive viewpoint）——保持哈密顿量不变，只通过
+\begin{equation}
+U' = \ee^{-\ii e\vb{r}_e\cdot\vb{A}/\hbar}
+\end{equation}
+做坐标变换，得到新坐标：
+\begin{align}
+\vb{p}_e' &= U'\vb{p}_e U'^\dagger = \vb{p}_e + e\vb{A}, & \vb{A}' &= \vb{A}, \nonumber\\
+\vb{r}_e' &= \vb{r}_e, & \vb{B}' &= \vb{B}, \nonumber\\
+{\vb{E}'}^\perp &= \vb{E}^\perp + \frac{1}{\varepsilon_0}\vb{P}^\perp.
+\end{align}
+用新坐标改写原来的哈密顿量：
+\begin{align}
+H &= \frac{\bigl[\vb{p}_e + e\vb{A}(\vb{r}_e)\bigr]^2}{2m_e} + V(\vb{r}_e) + \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right) \nonumber\\
+&= \frac{{\vb{p}_e'}^2}{2m_e} + V(\vb{r}_e') + e\vb{r}_e'\cdot{\vb{E}'}^\perp + \frac{\varepsilon_0}{2}\int \dd^3 r \left({{\vb{E}'}^\perp}^2 + c^2{\vb{B}'}^2\right) + \frac{1}{2\varepsilon_0}\int \dd^3 r \bigl[\vb{P}^\perp(\vb{r})\bigr]^2.
+\end{align}
+形式与主动观点如出一辙，只是变量换成了带撇的新坐标。注意 $\varepsilon_0\vb{E}'$ 正是旧变量下的电位移矢量。不管主动还是被动，与原子直接耦合的物理量严格来说都是电位移矢量，虽然大家习惯上仍把它叫做电场（在原子外面两者本就一样）。
+
+\subsubsection{Göppert–Mayer 变换}
+
+早在 Power–Zienau 变换之前，Göppert–Mayer 就提出过等价的经典正则变换。在经典力学中，给拉格朗日量 $L(q,\dot{q};t)$ 加上一个全时间导数 $\frac{\dd}{\dd t} S(q,t)$ 不会改变运动方程，却会诱导出一个正则变换。取生成函数 $S(\vb{r}_e,t) = e\vb{r}_e\cdot\vb{A}$，原拉格朗日量
+\begin{equation}
+L = \frac{1}{2}m_e\dot{\vb{r}}_e^2 - e\dot{\vb{r}}_e\cdot\vb{A}(\vb{r}_e) + e\phi(\vb{r}_e)
+\end{equation}
+变为
+\begin{align}
+\tilde{L} &= L + \frac{\dd}{\dd t}(e\vb{r}_e\cdot\vb{A}) \nonumber\\
+&= L + e\dot{\vb{r}}_e\cdot\vb{A} + e\vb{r}_e\cdot\dot{\vb{A}} \nonumber\\
+&= \frac{1}{2}m_e\dot{\vb{r}}_e^2 + e\phi(\vb{r}_e) - e\vb{r}_e\cdot\vb{E}^\perp.
+\end{align}
+这一步干净地消掉了 $\vb{p}_e\cdot\vb{A}$ 项，换出了 $\vb{r}_e\cdot\vb{E}$ 项，在经典层面完成了从 $H$ 到 $\tilde{H}$ 的过渡。
+
+\subsection{$\vb{p}\cdot\vb{A}$ 与 $\vb{r}\cdot\vb{E}$ 的比较}
+
+长波近似下，取决于规范选择，我们手里有两个相互作用哈密顿量。在 $E$ 规范下是
+\begin{equation}
+H_{\mathrm{AF}}^{(E)} = e\vb{r}_e\cdot\vb{E} + \frac{1}{2\varepsilon_0}\int \dd^3 r \bigl[\vb{P}^\perp(\vb{r})\bigr]^2 \approx e\vb{r}_e\cdot\vb{E}
+\end{equation}
+（略去自能项）；在 $A$ 规范下则是
+\begin{equation}
+H_{\mathrm{AF}}^{(A)} = \frac{e}{m_e}\vb{p}_e\cdot\vb{A} + \frac{e^2}{2m_e}\vb{A}^2 \approx \frac{e}{m_e}\vb{p}_e\cdot\vb{A}
+\end{equation}
+（略去 $\vb{A}^2$ 项）。把它们放在一起，本质上是在比较 $\vb{p}_e\cdot\vb{A}$ 和 $m_e\vb{r}_e\cdot\vb{E}$。乍看之下，既然 $\vb{p}_e = m_e\partial_t\vb{r}_e$、$\vb{E}^\perp = -\partial_t\vb{A}$，两者似乎只是把时间导数从一个因子挪到另一个因子上。可一算矩阵元，却会吓一跳——它们并不相等！
+
+我们来算算看。利用对易子
+\begin{equation}
+[\vb{r}_e, H_{\mathrm{A}}] = \frac{\ii\hbar\vb{p}_e}{m_e}
+\end{equation}
+（其中 $H_{\mathrm{A}} = \vb{p}_e^2/(2m_e) + V(\vb{r}_e)$），把动量算符写成
+\begin{equation}
+\vb{p}_e = -\frac{\ii m_e}{\hbar}[\vb{r}_e, H_{\mathrm{A}}].
+\end{equation}
+在 $H_{\mathrm{A}}$ 本征基 $\{\ket{j}\}$ 中取矩阵元，得
+\begin{equation}
+\bra{j}\vb{p}_e\ket{j'} = -\frac{\ii m_e}{\hbar}\bra{j}[\vb{r}_e, H_{\mathrm{A}}]\ket{j'} = \ii m_e\omega_{jj'}\bra{j}\vb{r}_e\ket{j'},
+\end{equation}
+其中跃迁频率定义为
+\begin{equation}
+\omega_{jj'} := \frac{E_j - E_{j'}}{\hbar}.
+\end{equation}
+对频率为 $\omega$ 的单色场，$|\vb{E}| = \omega|\vb{A}|$，于是两个相互作用矩阵元之比竟是
+\begin{equation}
+\left|\frac{\bra{j}H_{\mathrm{AF}}^{(E)}\ket{j'}}{\bra{j}H_{\mathrm{AF}}^{(A)}\ket{j'}}\right| = \left|\frac{m_e\bra{j}\vb{r}_e\cdot\vb{E}\ket{j'}}{\bra{j}\vb{p}_e\cdot\vb{A}\ket{j'}}\right| = \frac{\omega}{|\omega_{jj'}|}.
+\end{equation}
+矩阵元竟然不相等！难道物理预言还会随规范而变？
+
+这个问题曾引起过长期争论，澄清起来也颇有讲究。一种常见回答是：第二个哈密顿量由第一个经幺正变换得来，要得到相同结果，量子态也必须跟着做同样的幺正变换，这样矩阵元自然相等。话虽没错，却没回答实际计算中的困惑：给你一对实实在在的原子能量本征态，到底该用哪个哈密顿量算矩阵元？换成被动观点（用新变量表达旧态）也逃不开这个问题，因为同样得算新变量在旧态上的作用。
+
+真正的出路在于：\textbf{物理可观测量必须是规范不变的}，不管用哪个哈密顿量都该算出同样的结果。有人认为“$E$ 规范里正则动量等于机械动量，因此通常的能量本征态天然对应 $E$ 规范”，但这种说法很牵强——在 $A$ 规范下无外场时机械动量也等于正则动量，而且纵向束缚场早已放进背景势里了。更合理的态度是：\textbf{只要问的是真正有物理意义的问题，能量本征态在两种规范下都可以放心使用。}
+
+那矩阵元不相等又怎么解释？分两种情况看：
+\begin{enumerate}
+  \item 两个稳定态之间的跃迁矩阵元，只有对能量守恒的过程才有物理意义（至少对不含时哈密顿量如此）。能量守恒迫使 $\omega = \omega_0$，此时矩阵元之比恰好等于 $1$！用哈密顿量算自发辐射速率就是这种情况。
+  \item 当 $\omega \neq \omega_0$ 时（如均匀展宽线型或非弹性散射），单个矩阵元只是某个整体能量守恒的多光子过程中的“中间一跳”。真正物理的，是对所有中间态求和后的组合——这个总和才是规范不变的。后面讲 Casimir–Polder 效应和 Lamb 移位时，我们会亲眼看到这一点。
+\end{enumerate}
+
+一句话：单个矩阵元可以因规范而异，但物理上有意义的态求和一定是规范不变的。某一种规范下级数可能收敛更快、算起来更省力，但最终的物理答案绝不会变。
+
+如果对所有中间态求和并严格对应物理可观测量后，两种规范算出来还是不一样，那多半是因为之前随手扔掉的自能项（$\vb{P}^{\perp 2}$ 项或 $\vb{A}^2$ 项）不能省——比如第 13.12 节算 Lamb 移位时，就必须把它们请回来，才能保住规范不变性。
+
+\section{为何需要矢势？}
+
+在电磁场量子化和原子–场耦合中，矢势 $\vb{A}$ 始终占据中心位置。可为什么非得是矢势，而不是更直观的电场和磁场？毕竟矢势还带着规范自由度，显得有点“虚无缥缈”。
+
+在物理学里，\textbf{局域相互作用}（local interaction）是直觉的基石。经典电动力学中，我们原则上可以彻底抛弃电场和磁场，把它写成电荷之间的直接超距作用。但代价极其高昂：两个运动电荷之间的力不再是有心力，牛顿第三定律看起来直接失效，非得把动量分一部分给电磁场才能挽救动量守恒；又比如，你晃动一个静止电荷，另一个电荷要过 $r/c$ 才动，可若第一个电荷匀速运动，第二个电荷受到的力却指向它的\textbf{瞬时位置}而非推迟位置！引入电磁场正是为了消灭这种反直觉的非局域性：一个电荷产生场，场局域传播过去再推另一个电荷。
+
+到了量子力学，为了保住同样的局域性，我们不得不在基本方程里请出矢势。最有名的例子就是\textbf{阿哈罗诺夫–玻姆效应}（Aharonov–Bohm effect）：一束带电粒子分束后从一根通电螺线管两侧绕过，再合束干涉。
+
+设理想螺线管半径为 $R$，沿 $z$ 轴放置，单位长度匝数为 $N$，电流为 $I$。螺线管内外的磁场为
+\begin{equation}
+\vb{B} = \begin{cases}
+\mu_0 N I \vu{z}, & r < R, \\
+0, & r > R,
+\end{cases}
+\end{equation}
+管外磁场严格为零；但矢势却是
+\begin{equation}
+\vb{A} = \begin{cases}
+\dfrac{\mu_0 N I}{2} r\,\vu{\phi}, & r < R, \\[8pt]
+\dfrac{\mu_0 N I}{2} \dfrac{R^2}{r}\,\vu{\phi}, & r > R,
+\end{cases}
+\end{equation}
+管外矢势并不为零！
+
+来看包含最小耦合的薛定谔方程：
+\begin{equation}
+\ii\hbar\partial_t\psi = \frac{1}{2m}\left(\frac{\hbar}{\ii}\nabla - q\vb{A}\right)^2\psi.
+\end{equation}
+做如下规范变换：把波函数乘以相位因子
+\begin{equation}
+\psi \longrightarrow \psi\,\ee^{-\ii q\chi(\vb{r})/\hbar}
+\end{equation}
+（$\chi(\vb{r})$ 为任意函数），则
+\begin{equation}
+\nabla\psi \longrightarrow \left(\nabla\psi - \frac{\ii q\nabla\chi(\vb{r})}{\hbar}\psi\right)\ee^{-\ii q\chi(\vb{r})/\hbar},
+\end{equation}
+只要同时令
+\begin{equation}
+\vb{A} \longrightarrow \vb{A} - \nabla\chi(\vb{r}),
+\end{equation}
+薛定谔方程就形式不变。在螺线管外，$\vb{B} = \nabla\times\vb{A} = 0$，因此可以取
+\begin{equation}
+\chi(\vb{r}) = \int_{\vb{r}_0}^{\vb{r}} \vb{A}\cdot\dd\vb{s},
+\end{equation}
+使得 $\vb{A} = \nabla\chi$，把矢势从方程里彻底消掉，化为自由粒子方程。换句话说，波函数
+\begin{equation}
+\psi = \psi_0 \exp\left(\frac{\ii q}{\hbar}\int_{\vb{r}_0}^{\vb{r}} \vb{A}\cdot\dd\vb{s}\right)
+\end{equation}
+中的 $\psi_0$ 满足自由粒子薛定谔方程。粒子沿路径运动时积累的相移就是
+\begin{equation}
+\phi = \frac{q}{\hbar}\int_{\vb{r}_0}^{\vb{r}} \vb{A}\cdot\dd\vb{s}.
+\end{equation}
+在干涉仪里，两臂的相位差写成闭合回路积分，再用斯托克斯定理，即得
+\begin{equation}
+\Delta\phi = \frac{q}{\hbar}\oint \vb{A}\cdot\dd\vb{s} = \frac{q}{\hbar}\int (\nabla\times\vb{A})\cdot\dd\vb{a} = \frac{q}{\hbar}\int \vb{B}\cdot\dd\vb{a} = \frac{q}{\hbar}\Phi_B,
+\end{equation}
+其中 $\Phi_B$ 为回路包围的磁通量。对电子（$q = -e$），这一\textbf{阿哈罗诺夫–玻姆相位}（Aharonov–Bohm phase）为
+\begin{equation}
+\Delta\phi = -\frac{e}{\hbar}\Phi_B = -2\pi\frac{\Phi_B}{\Phi_0},
+\end{equation}
+其中磁通量子（磁通基本单位）为
+\begin{equation}
+\Phi_0 = \frac{h}{e} \approx 4.14\times 10^{-15}\,\mathrm{Wb}
+\end{equation}
+（$1\,\mathrm{Wb} = 1\,\mathrm{T\cdot m^2} = 1\,\mathrm{V\cdot s}$）。
+
+核心启示就在这里：哪怕粒子全程都走在 $\vb{B} = 0$ 的区域，干涉条纹依然会随管内磁通量发生移动！虽说最终结果可以用“包围的磁通量”来表述，但若想坚持粒子与场之间的局域相互作用，矢势就不再只是数学辅助工具，而具有实实在在的物理地位——因为量子粒子与磁场之间的相互作用本质上是非局域的。
+
+\section{多极相互作用}
+
+为了超越长波近似下的电偶极哈密顿量，现在我们不作长波近似，直接施行一般的 Power–Zienau 变换，导出原子与电磁场相互作用的一般表达式，再做多极展开。
+
+\subsection{原子极化场}
+
+先采用重原子核近似（$m_{\mathrm{nuc}} \gg m_e$），让电子约化质量等于电子质量，并把原子核固定在原点 $\vb{r}_{\mathrm{nuc}} = 0$。对这个由核电荷 $+e$（在原点）与电子 $-e$（在 $\vb{r}_e$）组成的原子，把极化场写成线积分形式：
+\begin{equation}
+\vb{P}(\vb{r}) = -e\vb{r}_e \int_0^1 \dd s\,\delta^3(\vb{r} - s\vb{r}_e).
+\end{equation}
+来检验一下它是否满足极化场与电荷密度 $\rho$ 的关系 $\nabla\cdot\vb{P} = -\rho$（横向极化部分无散，这其实只约束了纵向极化部分 $\nabla\cdot\vb{P}^\parallel = -\rho$）：
+\begin{align}
+\nabla\cdot\vb{P} &= -e\vb{r}_e\cdot\nabla \int_0^1 \dd s\,\delta^3(\vb{r} - s\vb{r}_e)
+= e \int_0^1 \dd s\,\frac{\partial}{\partial s}\delta^3(\vb{r} - s\vb{r}_e) \nonumber\\
+&= e\delta^3(\vb{r} - \vb{r}_e) - e\delta^3(\vb{r}) = -\rho,
+\end{align}
+这正好对应点电荷密度
+\begin{equation}
+\rho = e\delta^3(\vb{r}) - e\delta^3(\vb{r} - \vb{r}_e).
+\end{equation}
+注意，虽然式子里有 $\delta$ 函数，但 $\vb{r}_e$ 是量子算符，照样服从不确定性关系与量子涨落，我们并未把电子当成经典点粒子。
+
+这个极化场表达式也有很直观的物理图像：把连接原子核与电子的直线想象成一串首尾相接的微小偶极子链。链条中间相邻偶极子的正负电荷两两抵消，唯独两端裸露出来——恰好就是原子的核电荷与电子电荷。当然，连接两者的路径并不唯一（毕竟只约束了 $\vb{P}$ 的散度而未约束旋度），但直线是最简单的选择。
+
+\subsection{原子磁化场}
+
+同样地，电荷分布运动会产生原子磁性，可以用磁化场（magnetization field，即单位体积磁偶极矩）来刻画。对 $\nabla\cdot\vb{P} = -\rho$ 求时间偏导，得
+\begin{equation}
+\nabla\cdot\partial_t\vb{P} = -\partial_t\rho.
+\end{equation}
+对照连续性方程 $\nabla\cdot\vb{j} = -\partial_t\rho$，可知 $\vb{j} - \partial_t\vb{P}$ 无散：
+\begin{equation}
+\nabla\cdot(\vb{j} - \partial_t\vb{P}) = 0.
+\end{equation}
+任何无散矢量场都能写成另一个矢量场的旋度。想起磁化强度 $\vb{M}$ 的旋度就是束缚电流密度 $\vb{j}_m = \nabla\times\vb{M}$，很自然地把 $\vb{j} - \partial_t\vb{P}$ 解释为原子磁化强度的旋度：
+\begin{equation}
+\vb{j} - \partial_t\vb{P} = \nabla\times\vb{M} = \nabla\times\vb{M}^\perp
+\end{equation}
+（纵向磁化部分不贡献旋度）。
+
+取原子电流密度为 $\vb{j} = -e\dot{\vb{r}}_e\delta^3(\vb{r} - \vb{r}_e)$，并算出
+\begin{equation}
+\partial_t\vb{P}(\vb{r}) = -e\dot{\vb{r}}_e \int_0^1 \dd s\,\delta^3(\vb{r} - s\vb{r}_e) - e\vb{r}_e\,\dot{\vb{r}}_e\cdot\int_0^1 \dd s\,\nabla_e\delta^3(\vb{r} - s\vb{r}_e),
+\end{equation}
+不难验证下面的原子磁化密度恰好满足上述约束：
+\begin{equation}
+\vb{M}(\vb{r}) = -e\vb{r}_e\times\dot{\vb{r}}_e \int_0^1 \dd s\, s\,\delta^3(\vb{r} - s\vb{r}_e).
+\end{equation}
+具体验证只需套用矢量三重积公式 $\vb{A}\times(\vb{B}\times\vb{C}) = \vb{B}(\vb{A}\cdot\vb{C}) - \vb{C}(\vb{A}\cdot\vb{B})$：
+\begin{align}
+\nabla\times\vb{M}(\vb{r}) &= e(\vb{r}_e\times\dot{\vb{r}}_e)\times\int_0^1 \dd s\,s\,\nabla\delta^3(\vb{r} - s\vb{r}_e) \nonumber\\
+&= -e\dot{\vb{r}}_e\,\vb{r}_e\cdot\int_0^1 \dd s\,s\,\nabla\delta^3(\vb{r} - s\vb{r}_e) - e\vb{r}_e\,\dot{\vb{r}}_e\cdot\int_0^1 \dd s\,s\,\nabla\delta^3(\vb{r} - s\vb{r}_e) \nonumber\\
+&= e\dot{\vb{r}}_e \int_0^1 \dd s\,s\,\frac{\partial}{\partial s}\delta^3(\vb{r} - s\vb{r}_e) + e\vb{r}_e\,\dot{\vb{r}}_e\cdot\int_0^1 \dd s\,\nabla_e\delta^3(\vb{r} - s\vb{r}_e) \nonumber\\
+&= -e\dot{\vb{r}}_e\delta^3(\vb{r} - \vb{r}_e) + e\dot{\vb{r}}_e\int_0^1 \dd s\,\delta^3(\vb{r} - s\vb{r}_e) + e\vb{r}_e\,\dot{\vb{r}}_e\cdot\int_0^1 \dd s\,\nabla_e\delta^3(\vb{r} - s\vb{r}_e) \nonumber\\
+&= \vb{j}(\vb{r}) - \partial_t\vb{P}(\vb{r}).
+\end{align}
+同样，这一选择虽不唯一，却是满足 $\vb{j} - \partial_t\vb{P} = \nabla\times\vb{M}^\perp$ 的最简形式。
+
+\subsection{Power–Zienau 变换}
+
+一般的 Power–Zienau 变换由幺正算符
+\begin{equation}
+U = \exp\left(-\frac{\ii}{\hbar}\int \dd^3 r\,\vb{P}(\vb{r})\cdot\vb{A}(\vb{r})\right)
+\end{equation}
+给出。在偶极近似下，只保留 $\vb{P}(\vb{r})$ 多极展开的第一项，它立即退化为前面用过的长波近似算符：
+\begin{equation}
+U = \exp\left(-\frac{\ii}{\hbar}\int \dd^3 r\,\vb{P}(\vb{r})\cdot\vb{A}(\vb{r})\right) \approx \exp\left(\frac{\ii e}{\hbar}\vb{r}_e\cdot\vb{A}(0)\right).
+\end{equation}
+电子位置 $\vb{r}_e$ 与矢势 $\vb{A}$（以及磁场 $\vb{B}$）在该变换下保持不变，因此只需变换电场和电子正则动量，就能把最小耦合哈密顿量
+\begin{equation}
+H = \frac{\bigl[\vb{p}_e + e\vb{A}(\vb{r}_e)\bigr]^2}{2m_e} + V(\vb{r}_e) + \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right)
+\end{equation}
+改写成用电场和磁场表示的多极相互作用。
+
+\subsubsection{电场的变换}
+
+利用算符展开恒等式和第 8 章自由空间中矢势与电场的约旦–泡利对易关系
+\begin{equation}
+\bigl[A_\alpha(\vb{r},t), E_\beta(\vb{r}',t)\bigr] = -\frac{\ii\hbar}{\varepsilon_0}\delta_{\alpha\beta}^\perp(\vb{r} - \vb{r}'),
+\end{equation}
+电场算符变换为
+\begin{align}
+\tilde{E}_\beta^\perp(\vb{r}) &= U(\vb{r}_e) E_\beta^\perp(\vb{r}) U^\dagger(\vb{r}_e) \nonumber\\
+&= E_\beta^\perp(\vb{r}) + \left[-\frac{\ii}{\hbar}\int \dd^3 r'\,\vb{P}(\vb{r}')\cdot\vb{A}(\vb{r}'), E_\beta^\perp(\vb{r})\right] \nonumber\\
+&= E_\beta^\perp(\vb{r}) - \frac{\ii}{\hbar}\int \dd^3 r'\,P_\alpha(\vb{r}')\bigl[A_\alpha(\vb{r}'), E_\beta^\perp(\vb{r})\bigr] \nonumber\\
+&= E_\beta^\perp(\vb{r}) - \frac{1}{\varepsilon_0}\int \dd^3 r'\,P_\alpha(\vb{r}')\delta_{\alpha\beta}^\perp(\vb{r}' - \vb{r}),
+\end{align}
+即
+\begin{equation}
+\tilde{E}_\beta^\perp(\vb{r}) = E_\beta^\perp(\vb{r}) - \frac{1}{\varepsilon_0} P_\beta^\perp(\vb{r}).
+\end{equation}
+和前面一样，变换后的电场对应未变换的电位移矢量。于是，哈密顿量中的电场能量部分变为
+\begin{align}
+U(\vb{r}_e)\left(\frac{\varepsilon_0}{2}\int \dd^3 r \bigl[\vb{E}^\perp(\vb{r})\bigr]^2\right) U^\dagger(\vb{r}_e)
+&= \frac{\varepsilon_0}{2}\int \dd^3 r \bigl[U(\vb{r}_e)\vb{E}^\perp(\vb{r})U^\dagger(\vb{r}_e)\bigr]^2 \nonumber\\
+&= \frac{\varepsilon_0}{2}\int \dd^3 r \left[\vb{E}^\perp(\vb{r}) - \frac{1}{\varepsilon_0}\vb{P}^\perp(\vb{r})\right]^2 \nonumber\\
+&= \frac{\varepsilon_0}{2}\int \dd^3 r \bigl[\vb{E}^\perp(\vb{r})\bigr]^2 - \int \dd^3 r\,\vb{P}^\perp(\vb{r})\cdot\vb{E}^\perp(\vb{r}) + \frac{1}{2\varepsilon_0}\int \dd^3 r \bigl[\vb{P}^\perp(\vb{r})\bigr]^2.
+\end{align}
+三项分别是变换后场的能量、原子（通过极化密度）与电场的相互作用，以及极化场自身的偶极自能。
+
+\subsubsection{电子正则动量的变换}
+
+接着变换电子动量。利用对任意函数 $f$ 成立的 $[\vb{p}_e, f(\vb{r}_e)] = -\ii\hbar\nabla_e f(\vb{r}_e)$，有
+\begin{align}
+\tilde{\vb{p}}_e &= U(\vb{r}_e)\vb{p}_e U^\dagger(\vb{r}_e)
+= \vb{p}_e + \left[-\frac{\ii}{\hbar}\int \dd^3 r\,\vb{P}(\vb{r})\cdot\vb{A}(\vb{r}), \vb{p}_e\right] \nonumber\\
+&= \vb{p}_e + \int \dd^3 r\,\nabla_e\bigl[\vb{P}(\vb{r})\cdot\vb{A}(\vb{r})\bigr] \nonumber\\
+&= \vb{p}_e - e\int \dd^3 r\,\nabla_e\left[\vb{r}_e\cdot\vb{A}(\vb{r})\int_0^1 \dd s\,\delta^3(\vb{r} - s\vb{r}_e)\right] \nonumber\\
+&= \vb{p}_e - e\int \dd^3 r\,\vb{A}(\vb{r})\int_0^1 \dd s\,\delta^3(\vb{r} - s\vb{r}_e) - e\int \dd^3 r\,\vb{r}_e\cdot\vb{A}(\vb{r})\int_0^1 \dd s\,\nabla_e\delta^3(\vb{r} - s\vb{r}_e).
+\end{align}
+最后一步用到了 $\vb{A}$ 与 $\vb{r}_e$ 无关时 $\nabla_e(\vb{r}_e\cdot\vb{A}) = \vb{A}$。其中第二项直接积分得
+\begin{equation}
+-e\int \dd^3 r\,\vb{A}(\vb{r})\int_0^1 \dd s\,\delta^3(\vb{r} - s\vb{r}_e) = -e\int_0^1 \dd s\,\vb{A}(s\vb{r}_e),
+\end{equation}
+第三项整理如下：
+\begin{align}
+-e\int \dd^3 r\,\vb{r}_e\cdot\vb{A}(\vb{r})\int_0^1 \dd s\,\nabla_e\delta^3(\vb{r} - s\vb{r}_e)
+&= e\int \dd^3 r\,\vb{r}_e\cdot\vb{A}(\vb{r})\int_0^1 \dd s\,s\,\nabla\delta^3(\vb{r} - s\vb{r}_e) \nonumber\\
+&= -e\int \dd^3 r\,\nabla\bigl[\vb{r}_e\cdot\vb{A}(\vb{r})\bigr]\int_0^1 \dd s\,s\,\delta^3(\vb{r} - s\vb{r}_e) \nonumber\\
+&= -e\int \dd^3 r\,\bigl\{\vb{r}_e\times[\nabla\times\vb{A}(\vb{r})] + (\vb{r}_e\cdot\nabla)\vb{A}(\vb{r})\bigr\}\int_0^1 \dd s\,s\,\delta^3(\vb{r} - s\vb{r}_e) \nonumber\\
+&= -e\int \dd^3 r\,\vb{r}_e\times[\nabla\times\vb{A}(\vb{r})]\int_0^1 \dd s\,s\,\delta^3(\vb{r} - s\vb{r}_e) - e\int_0^1 \dd s\,s\,(\vb{r}_e\cdot\nabla)\vb{A}(s\vb{r}_e) \nonumber\\
+&= -e\int \dd^3 r\,\vb{r}_e\times[\nabla\times\vb{A}(\vb{r})]\int_0^1 \dd s\,s\,\delta^3(\vb{r} - s\vb{r}_e) - e\int_0^1 \dd s\,s\,\frac{\partial}{\partial s}\vb{A}(s\vb{r}_e) \nonumber\\
+&= -e\int \dd^3 r\,\vb{r}_e\times[\nabla\times\vb{A}(\vb{r})]\int_0^1 \dd s\,s\,\delta^3(\vb{r} - s\vb{r}_e) - e\vb{A}(\vb{r}_e) + e\int_0^1 \dd s\,\vb{A}(s\vb{r}_e).
+\end{align}
+合并各项，得
+\begin{align}
+\tilde{\vb{p}}_e &= \vb{p}_e - e\vb{A}(\vb{r}_e) - e\int \dd^3 r\,\vb{r}_e\times[\nabla\times\vb{A}(\vb{r})]\int_0^1 \dd s\,s\,\delta^3(\vb{r} - s\vb{r}_e) \nonumber\\
+&= \vb{p}_e - e\vb{A}(\vb{r}_e) - e\vb{r}_e\times\int_0^1 \dd s\,s\,[\nabla\times\vb{A}(s\vb{r}_e)],
+\end{align}
+即
+\begin{equation}
+\tilde{\vb{p}}_e = \vb{p}_e - e\vb{A}(\vb{r}_e) - e\vb{r}_e\times\int_0^1 \dd s\,s\,\vb{B}(s\vb{r}_e).
+\end{equation}
+因此，最小耦合哈密顿量中的原子动能部分变换为
+\begin{equation}
+U(\vb{r}_e)\frac{\bigl[\vb{p}_e + e\vb{A}(\vb{r}_e)\bigr]^2}{2m_e} U^\dagger(\vb{r}_e) = \frac{1}{2m_e}\left[\vb{p}_e - e\vb{r}_e\times\int_0^1 \dd s\,s\,\vb{B}(s\vb{r}_e)\right]^2,
+\end{equation}
+这一项正负责描述原子与磁场的耦合。
+
+\subsubsection{多极哈密顿量}
+
+把上面两步的结果合起来，最小耦合哈密顿量便成了\textbf{多极哈密顿量}（multipole Hamiltonian）：
+\begin{align}
+\tilde{H} &= U(\vb{r}_e) H U^\dagger(\vb{r}_e) \nonumber\\
+&= \frac{1}{2m_e}\left[\vb{p}_e - e\vb{r}_e\times\int_0^1 \dd s\,s\,\vb{B}(s\vb{r}_e)\right]^2 + V(\vb{r}_e) \nonumber\\
+&\quad + \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right) - \int \dd^3 r\,\vb{P}^\perp(\vb{r})\cdot\vb{E}^\perp(\vb{r}) + \frac{1}{2\varepsilon_0}\int \dd^3 r \bigl[\vb{P}^\perp(\vb{r})\bigr]^2.
+\end{align}
+再次提醒，式中的正则变量仍是旧正则变量（用新变量改写旧哈密顿量也会得到一模一样的形式）。由这个形式可知（见习题 9.3），对应的经典正则动量为
+\begin{equation}
+\vb{p}_e = m_e\dot{\vb{r}}_e + e\vb{r}_e\times\int_0^1 \dd s\,s\,\vb{B}(s\vb{r}_e),
+\end{equation}
+它和机械动量只差一个正比于局域磁场的项。用海森堡方程来看也很直观：
+\begin{equation}
+\dot{\vb{r}}_e = -\frac{\ii}{\hbar}[\tilde{H}, \vb{r}_e] = \frac{1}{m_e}\left[\vb{p}_e - e\vb{r}_e\times\int_0^1 \dd s\,s\,\vb{B}(s\vb{r}_e)\right],
+\end{equation}
+正好给出以正则动量表示的速度算符。
+
+把动能项展开，按物理角色把 $\tilde{H}$ 拆成四块：
+\begin{equation}
+\tilde{H} = H_{\mathrm{A}} + H_{\mathrm{F}} + H_{\mathrm{AE}} + H_{\mathrm{AM}}.
+\end{equation}
+孤立原子哈密顿量和自由场哈密顿量依然是老面孔：
+\begin{equation}
+H_{\mathrm{A}} = \frac{\vb{p}_e^2}{2m_e} + V(\vb{r}_e), \qquad
+H_{\mathrm{F}} = \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right)
+\end{equation}
+（纵向电场已归入库仑束缚势 $V(\vb{r}_e)$）。原子与电场的相互作用哈密顿量为
+\begin{equation}
+H_{\mathrm{AE}} = -\int \dd^3 r\,\vb{P}^\perp(\vb{r})\cdot\vb{E}^\perp(\vb{r}) + \frac{1}{2\varepsilon_0}\int \dd^3 r \bigl[\vb{P}^\perp(\vb{r})\bigr]^2,
+\end{equation}
+分别对应原子极化与横电场的耦合，以及极化场自身的电自能。（库仑束缚势其实也能用 $\vb{P}^\parallel(\vb{r})$ 写成类似形式并与横向自能合并，但这里我们习惯把两者分开。）
+
+至于原子与磁场的耦合，形式要复杂一些：
+\begin{align}
+H_{\mathrm{AM}} &= -\frac{e}{2m_e}\left\{\vb{p}_e\cdot\left[\vb{r}_e\times\int_0^1 \dd s\,s\,\vb{B}(s\vb{r}_e)\right] + \left[\vb{r}_e\times\int_0^1 \dd s\,s\,\vb{B}(s\vb{r}_e)\right]\cdot\vb{p}_e\right\} \nonumber\\
+&\quad + \frac{e^2}{2m_e}\left[\vb{r}_e\times\int_0^1 \dd s\,s\,\vb{B}(s\vb{r}_e)\right]^2.
+\end{align}
+利用 $\vb{A}\cdot(\vb{B}\times\vb{C}) = \vb{B}\cdot(\vb{C}\times\vb{A})$ 并小心保持算符顺序（注意 $\vb{r}_e\times\vb{p}_e = -\vb{p}_e\times\vb{r}_e$），把第一项对称化：
+\begin{align}
+H_{\mathrm{AM}} &= \frac{e}{2m_e}\int_0^1 \dd s\,s\,\bigl[(\vb{r}_e\times\vb{p}_e)\cdot\vb{B}(s\vb{r}_e) + \vb{B}(s\vb{r}_e)\cdot(\vb{r}_e\times\vb{p}_e)\bigr] \nonumber\\
+&\quad + \frac{e^2}{2m_e}\left[\vb{r}_e\times\int_0^1 \dd s\,s\,\vb{B}(s\vb{r}_e)\right]^2.
+\end{align}
+进一步写成与电相互作用平行的形式：
+\begin{equation}
+H_{\mathrm{AM}} = -\frac{1}{2}\int \dd^3 r \bigl[\vb{M}^\leftarrow(\vb{r})\cdot\vb{B}(\vb{r}) + \vb{B}(\vb{r})\cdot\vb{M}^\rightarrow(\vb{r})\bigr] + \frac{e^2}{2m_e}\left[\vb{r}_e\times\int_0^1 \dd s\,s\,\vb{B}(s\vb{r}_e)\right]^2,
+\end{equation}
+其中两个量子原子磁化强度算符分别为
+\begin{align}
+\vb{M}^\leftarrow(\vb{r}) &= -e\left(\frac{\vb{r}_e\times\vb{p}_e}{m_e}\right)\int_0^1 \dd s\,s\,\delta^3(\vb{r} - s\vb{r}_e), \nonumber\\
+\vb{M}^\rightarrow(\vb{r}) &= -e\int_0^1 \dd s\,s\,\delta^3(\vb{r} - s\vb{r}_e)\left(\frac{\vb{r}_e\times\vb{p}_e}{m_e}\right).
+\end{align}
+如果把 $\vb{p}_e$ 换成 $m_e\dot{\vb{r}}_e$，两者都退化为前面的经典磁化强度
+\begin{equation}
+\vb{M}(\vb{r}) = -e\vb{r}_e\times\dot{\vb{r}}_e \int_0^1 \dd s\,s\,\delta^3(\vb{r} - s\vb{r}_e).
+\end{equation}
+不过正如刚才指出的，$\vb{p}_e$ 并不是机械动量，因此磁场耦合到的物理量只是接近（但不完全等同于）经典角动量；而且由于涉及原子动量（角动量）与位置函数 $\vb{B}(s\vb{r}_e)$ 的乘积，对称化排序不可马虎。
+
+最后一项与磁场呈二次关系，即原子在磁场中的\textbf{抗磁能}（diamagnetic energy）。
+
+\subsection{电多极展开}
+
+现在把电场相互作用展开成多极矩。自能项原则上也能展开，但通常略去，这里只展开原子–场耦合项：
+\begin{equation}
+H_{\mathrm{AE}} = -\int \dd^3 r\,\vb{P}^\perp(\vb{r})\cdot\vb{E}^\perp(\vb{r}).
+\end{equation}
+假设场在原子尺度 $\vb{r}_e$ 上变化缓慢，先把 $\delta$ 函数按 $s$ 泰勒展开：
+\begin{align}
+\delta^3(\vb{r} - s\vb{r}_e) &= \delta^3(\vb{r}) - s\bigl[\vb{r}_e\cdot\nabla\delta^3(\vb{r} - s\vb{r}_e)\bigr]_{s=0} + \frac{s^2}{2}\bigl[(\vb{r}_e\cdot\nabla)^2\delta^3(\vb{r} - s\vb{r}_e)\bigr]_{s=0} + \cdots \nonumber\\
+&= \delta^3(\vb{r}) - s(\vb{r}_e\cdot\nabla)\delta^3(\vb{r}) + \frac{s^2}{2}(\vb{r}_e\cdot\nabla)^2\delta^3(\vb{r}) + \cdots.
+\end{align}
+这个写法看似古怪，其实完全合理——乘上任意检验函数 $f(\vb{r})$ 积分，得到的就是 $f(\vb{r} - s\vb{r}_e)$ 在 $s = 0$ 处的普通泰勒级数。于是极化场展开为
+\begin{equation}
+\vb{P}(\vb{r}) = -e\vb{r}_e\delta^3(\vb{r}) + \frac{1}{2}e\vb{r}_e(\vb{r}_e\cdot\nabla)\delta^3(\vb{r}) - \frac{1}{6}e\vb{r}_e(\vb{r}_e\cdot\nabla)^2\delta^3(\vb{r}) + \cdots,
+\end{equation}
+代入得相互作用哈密顿量：
+\begin{equation}
+H_{\mathrm{AE}} = e\vb{r}_e\cdot\vb{E}^\perp(0) - \frac{e}{2}(\vb{r}_e\cdot\nabla)\vb{r}_e\cdot\vb{E}^\perp(0) + \frac{e}{6}(\vb{r}_e\cdot\nabla)^2\vb{r}_e\cdot\vb{E}^\perp(0) + \cdots
+\end{equation}
+（梯度算符作用在电场上）。改用多极矩与指标求和记法，即为
+\begin{equation}
+H_{\mathrm{AE}} = -d_\alpha E_\alpha^\perp(0) + Q_{\alpha\beta}\partial_\alpha E_\beta^\perp(0) - O_{\alpha\beta\gamma}\partial_\alpha\partial_\beta E_\gamma^\perp(0) + \cdots.
+\end{equation}
+其中\textbf{电偶极矩}（electric dipole moment）一如预期：
+\begin{equation}
+d_\alpha := -e r_{e,\alpha}.
+\end{equation}
+\textbf{电四极矩}（electric quadrupole moment）定义为
+\begin{equation}
+Q_{\alpha\beta} := -\frac{1}{2}e\left(r_{e,\alpha} r_{e,\beta} - \frac{r_e^2}{3}\delta_{\alpha\beta}\right).
+\end{equation}
+第一项直接来自展开式，减掉的克罗内克 $\delta$ 项是为了让张量无迹（$Q_{\alpha\alpha} = 0$）——这不影响哈密顿量，因为 $\nabla\cdot\vb{E}^\perp = \partial_\alpha E_\alpha^\perp = 0$，迹项 $\delta_{\alpha\beta}\partial_\alpha E_\beta^\perp$ 恒为零。这恰好就是对称张量 $(-e r_{e,\alpha} r_{e,\beta}/2)$ 的不可约 2 阶部分。同理，\textbf{电八极矩}（electric octupole moment）定义为
+\begin{equation}
+O_{\alpha\beta\gamma} := -\frac{1}{6}e\left[r_{e,\alpha} r_{e,\beta} r_{e,\gamma} - \frac{r_e^2}{5}(r_{e,\alpha}\delta_{\beta\gamma} + r_{e,\beta}\delta_{\gamma\alpha} + r_{e,\gamma}\delta_{\alpha\beta})\right],
+\end{equation}
+对应对称张量 $(-e r_{e,\alpha} r_{e,\beta} r_{e,\gamma}/6)$ 的不可约 3 阶部分。由于 $\nabla\cdot\vb{E}^\perp = 0$，前两个迹 $O_{\alpha\beta\alpha} = O_{\beta\alpha\alpha} = 0$ 自动消失。对纵向场，剩余的迹 $O_{\alpha\alpha\beta}$ 在 $\partial_\alpha\partial_\beta\partial_\gamma\phi$ 中也会因对称性消掉；但对横向场，一般而言 $\partial_\alpha\partial_\alpha E_\gamma^\perp(0) \neq 0$。不过对于单色场（如共振驱动窄线宽八极跃迁），亥姆霍兹方程给出 $\partial_\alpha\partial_\alpha E_\gamma^\perp(0) = -k^2 E_\gamma^\perp(0)$，于是迹项化为 $-O_{\alpha\alpha\beta}\partial_\alpha\partial_\alpha E_\beta^\perp(0) = -e(k^2 r_e^2/6) r_{e,\beta} E_\beta^\perp(0)$——它与电偶极相互作用同形，因此我们把它从八极矩中剥离，并入电偶极算符修正 $d_\alpha = -e(1 + k^2 r_e^2/6) r_{e,\alpha}$（这一修正仅为 $10^{-6}$ 量级）。
+
+因为每次多阶展开都多出一个 $\vb{r}_e$ 和一个空间导数，电四极相互作用比电偶极弱大约一个因子 $k r_e$（$k = \omega/c$ 为光学波数）。对光学跃迁而言，$k r_e \ll 1$：比如 $^{87}\mathrm{Rb}$ 的 $\mathrm{D}_2$ 线（$\lambda = 780\,\mathrm{nm}$，$r_e \sim 2a_0$，$a_0$ 为玻尔半径），$k r_e \sim 0.0051$。电八极项则还要再弱一个因子 $k r_e$——即便如此，实验中也已经成功驱动了电八极跃迁。
+
+\subsection{磁多极展开}
+
+把磁场按 $\vb{r}_e$ 展开到最低阶，磁相互作用哈密顿量变成
+\begin{equation}
+H_{\mathrm{AM}} = \frac{e}{2m_e}(\vb{r}_e\times\vb{p}_e)\cdot\vb{B}(0) + \frac{e^2}{8m_e}\bigl[\vb{r}_e\times\vb{B}(0)\bigr]^2.
+\end{equation}
+定义\textbf{磁偶极矩}（magnetic dipole moment）
+\begin{equation}
+\vb{m} := -\frac{e}{2m_e}(\vb{r}_e\times\vb{p}_e),
+\end{equation}
+在磁偶极近似下即为
+\begin{equation}
+H_{\mathrm{AM}} = -\vb{m}\cdot\vb{B}(0) + \frac{1}{8m_e}\bigl[\vb{d}\times\vb{B}(0)\bigr]^2.
+\end{equation}
+第一项是常见的磁偶极–磁场耦合，第二项抗磁能则表现为电偶极矩与磁场的耦合。
+
+比较一下量级：因为 $B \sim E/c$ 且 $p_e \sim m_e c k r_e$，磁偶极相互作用量级为 $e r_e (k r_e) E$，与电四极相互作用相当。而抗磁项正比于 $r_e^2$ 且不含波数 $k$，其量级为 $e^2 r_e^2 E^2/(m_e c^2)$。要让它追上磁偶极项，场强得达到 $e\lambda E \sim m_e c^2$——此时磁偶极能量本身已是 $\sim (k r_e) m_e c^2$，属于极端的相对论强场了。所以只要场强不太夸张，抗磁项相对于磁偶极项都可以放心忽略。
+
+\section{质心伦琴相互作用}
+
+前面一直假定原子核死死钉在 $\vb{r} = 0$，忽略了原子的质心运动。一旦让原子动起来，就会冒出额外的多极项。在许多问题里（比如精确计算运动原子自发辐射光子的角分布），一致地计入质心运动至关重要。
+
+\subsection{极化场}
+
+为了把质心运动纳入 Power–Zienau 变换，将原子极化场推广到任意点电荷系，并相对某个“原子位置” $\vb{r}_{\mathrm{A}}$（马上取为质心位置）定义：
+\begin{equation}
+\vb{P}(\vb{r}) = \sum_\alpha q_\alpha (\vb{r}_\alpha - \vb{r}_{\mathrm{A}}) \int_0^1 \dd s\,\delta^3\bigl[\vb{r} - \vb{r}_{\mathrm{A}} - s(\vb{r}_\alpha - \vb{r}_{\mathrm{A}})\bigr],
+\end{equation}
+$q_\alpha$、$\vb{r}_\alpha$ 分别为第 $\alpha$ 个粒子的电荷与位置。我们将用由它构造的幺正算符
+\begin{equation}
+U = \exp\left(-\frac{\ii}{\hbar}\int \dd^3 r\,\vb{P}(\vb{r})\cdot\vb{A}(\vb{r})\right)
+\end{equation}
+来变换多粒子最小耦合哈密顿量：
+\begin{equation}
+H = \sum_\alpha \frac{\bigl[\vb{p}_\alpha - q_\alpha\vb{A}(\vb{r}_\alpha)\bigr]^2}{2m_\alpha} + V(\vb{r}_\alpha) + \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right),
+\end{equation}
+其中 $m_\alpha$ 是第 $\alpha$ 个粒子的质量。
+
+\subsection{质心坐标}
+
+按标准方式引入质心坐标。原子总质量、质心位置与质心动量分别为
+\begin{equation}
+m_{\mathrm{A}} := \sum_\alpha m_\alpha, \qquad
+\vb{r}_{\mathrm{A}} := \frac{1}{m_{\mathrm{A}}}\sum_\alpha m_\alpha \vb{r}_\alpha, \qquad \vb{p}_{\mathrm{A}} := \sum_\alpha \vb{p}_\alpha.
+\end{equation}
+相对坐标与相对动量为
+\begin{equation}
+\bar{\vb{r}}_\alpha := \vb{r}_\alpha - \vb{r}_{\mathrm{A}}, \qquad \bar{\vb{p}}_\alpha := \vb{p}_\alpha - \frac{m_\alpha}{m_{\mathrm{A}}}\vb{p}_{\mathrm{A}},
+\end{equation}
+它们满足约束
+\begin{equation}
+\sum_\alpha m_\alpha \bar{\vb{r}}_\alpha = 0, \qquad \sum_\alpha \bar{\vb{p}}_\alpha = 0.
+\end{equation}
+由于库仑束缚势只依赖内力，有 $V(\vb{r}_\alpha) \equiv V(\bar{\vb{r}}_\alpha)$。
+
+利用标准正则对易关系 $[r_{\alpha j}, p_{\beta k}] = \ii\hbar\delta_{\alpha\beta}\delta_{jk}$，容易算出相对位置与质心动量对易，质心位置与相对动量也对易：
+\begin{equation}
+[\bar{r}_{\alpha j}, p_{\mathrm{A}k}] = \left[r_{\alpha j} - \frac{1}{m_{\mathrm{A}}}\sum_\gamma m_\gamma r_{\gamma j}, \sum_\beta p_{\beta k}\right] = \ii\hbar\delta_{jk} - \sum_\alpha \frac{m_\alpha}{m_{\mathrm{A}}}\ii\hbar\delta_{jk} = 0,
+\end{equation}
+\begin{equation}
+[r_{\mathrm{A}j}, \bar{p}_{\alpha k}] = 0.
+\end{equation}
+因此质心坐标是独立于相对坐标的自由度（相对坐标受约束，独立维数相应减少），且自身满足正则对易关系：
+\begin{equation}
+[r_{\mathrm{A}j}, p_{\mathrm{A}k}] = \left[\frac{1}{m_{\mathrm{A}}}\sum_\alpha m_\alpha r_{\alpha j}, \sum_\beta p_{\beta k}\right] = \frac{1}{m_{\mathrm{A}}}\sum_{\alpha,\beta} m_\alpha [r_{\alpha j}, p_{\beta k}] = \ii\hbar\delta_{jk}.
+\end{equation}
+有趣的是，相对坐标之间并不构成正则共轭对：
+\begin{equation}
+[\bar{r}_{\alpha j}, \bar{p}_{\beta k}] = [r_{\alpha j}, p_{\beta k}] - \frac{m_\alpha}{m_{\mathrm{A}}}[r_{\mathrm{A}j}, p_{\mathrm{A}k}] = \ii\hbar\delta_{jk}\left(\delta_{\alpha\beta} - \frac{m_\alpha}{m_{\mathrm{A}}}\right).
+\end{equation}
+
+用质心坐标重写极化场：
+\begin{equation}
+\vb{P}(\vb{r}) = \sum_\alpha q_\alpha \bar{\vb{r}}_\alpha \int_0^1 \dd s\,\delta^3(\vb{r} - \vb{r}_{\mathrm{A}} - s\bar{\vb{r}}_\alpha).
+\end{equation}
+因为相对位置和质心位置同时出现，Power–Zienau 变换既会改变相对动量，也会改变质心动量。最小耦合哈密顿量在质心坐标下写为
+\begin{equation}
+H = \sum_\alpha \frac{1}{2m_\alpha}\left[\frac{m_\alpha}{m_{\mathrm{A}}}\vb{p}_{\mathrm{A}} + \bar{\vb{p}}_\alpha - q_\alpha\vb{A}(\vb{r}_\alpha)\right]^2 + V(\bar{\vb{r}}_\alpha) + \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right),
+\end{equation}
+部分展开后即可把质心与相对部分拆开（并多出质心动量与矢势的交叉项）：
+\begin{align}
+H &= \frac{\vb{p}_{\mathrm{A}}^2}{2m_{\mathrm{A}}} + \sum_\alpha \frac{1}{2m_\alpha}\bigl[\bar{\vb{p}}_\alpha - q_\alpha\vb{A}(\vb{r}_\alpha)\bigr]^2 - \sum_\alpha \frac{q_\alpha}{2m_{\mathrm{A}}}\bigl[\vb{p}_{\mathrm{A}}\cdot\vb{A}(\vb{r}_\alpha) + \vb{A}(\vb{r}_\alpha)\cdot\vb{p}_{\mathrm{A}}\bigr] \nonumber\\
+&\quad + V(\bar{\vb{r}}_\alpha) + \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right).
+\end{align}
+
+\subsection{变换：电偶极近似}
+
+实施 Power–Zienau 变换时，电场的变换形式照旧：
+\begin{equation}
+U E_\beta^\perp(\vb{r}) U^\dagger = E_\beta^\perp(\vb{r}) - \frac{1}{\varepsilon_0} P_\beta^\perp(\vb{r}),
+\end{equation}
+相对动量的变换也与前面类似：
+\begin{equation}
+U \bar{\vb{p}}_\alpha U^\dagger = \bar{\vb{p}}_\alpha + q_\alpha\vb{A}(\vb{r}_\alpha) + q_\alpha\bar{\vb{r}}_\alpha\times\int_0^1 \dd s\,s\,\vb{B}(\vb{r}_{\mathrm{A}} + s\bar{\vb{r}}_\alpha).
+\end{equation}
+质心动量的变换结果为（见习题 9.5）
+\begin{equation}
+U \vb{p}_{\mathrm{A}} U^\dagger = \vb{p}_{\mathrm{A}} - q_{\mathrm{A}}\vb{A}(\vb{r}_{\mathrm{A}}) + \sum_\alpha q_\alpha\vb{A}(\vb{r}_\alpha) + \sum_\alpha q_\alpha\bar{\vb{r}}_\alpha\times\int_0^1 \dd s\,\vb{B}(\vb{r}_{\mathrm{A}} + s\bar{\vb{r}}_\alpha),
+\end{equation}
+其中 $q_{\mathrm{A}} := \sum_\alpha q_\alpha$ 为原子总电荷（中性原子时为零）。
+
+完整变换相当冗长，我们先在电偶极近似（忽略场在原子尺度上的变化）下看清主干。此时动量变换简化为
+\begin{equation}
+U \bar{\vb{p}}_\alpha U^\dagger = \bar{\vb{p}}_\alpha + q_\alpha\vb{A}(\vb{r}_{\mathrm{A}}) + \frac{q_\alpha}{2}\bar{\vb{r}}_\alpha\times\vb{B}(\vb{r}_{\mathrm{A}}),
+\end{equation}
+\begin{equation}
+U \vb{p}_{\mathrm{A}} U^\dagger = \vb{p}_{\mathrm{A}} + \sum_\alpha q_\alpha\bar{\vb{r}}_\alpha\times\vb{B}(\vb{r}_{\mathrm{A}}) = \vb{p}_{\mathrm{A}} + \vb{d}\times\vb{B}(\vb{r}_{\mathrm{A}}),
+\end{equation}
+其中电偶极算符 $\vb{d} := \sum_\alpha q_\alpha\bar{\vb{r}}_\alpha$。
+
+在哈密顿量里也作替换 $\vb{A}(\vb{r}_\alpha) \longrightarrow \vb{A}(\vb{r}_{\mathrm{A}})$，并取中性原子 $q_{\mathrm{A}} = 0$（从而 $\vb{p}_{\mathrm{A}}\cdot\vb{A}(\vb{r}_{\mathrm{A}})$ 项消失），得
+\begin{equation}
+H = \frac{\vb{p}_{\mathrm{A}}^2}{2m_{\mathrm{A}}} + \sum_\alpha \frac{1}{2m_\alpha}\bigl[\bar{\vb{p}}_\alpha - q_\alpha\vb{A}(\vb{r}_{\mathrm{A}})\bigr]^2 + V(\bar{\vb{r}}_\alpha) + \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right).
+\end{equation}
+质心动量与相对动量各自独立变换：
+\begin{align}
+U \frac{\vb{p}_{\mathrm{A}}^2}{2m_{\mathrm{A}}} U^\dagger &= \frac{1}{2m_{\mathrm{A}}}\bigl[\vb{p}_{\mathrm{A}} + \vb{d}\times\vb{B}(\vb{r}_{\mathrm{A}})\bigr]^2 \nonumber\\
+&= \frac{\vb{p}_{\mathrm{A}}^2}{2m_{\mathrm{A}}} + \frac{1}{2m_{\mathrm{A}}}\Bigl\{\vb{p}_{\mathrm{A}}\cdot\bigl[\vb{d}\times\vb{B}(\vb{r}_{\mathrm{A}})\bigr] + \bigl[\vb{d}\times\vb{B}(\vb{r}_{\mathrm{A}})\bigr]\cdot\vb{p}_{\mathrm{A}}\Bigr\} + \frac{1}{2m_{\mathrm{A}}}\bigl[\vb{d}\times\vb{B}(\vb{r}_{\mathrm{A}})\bigr]^2,
+\end{align}
+\begin{align}
+U\left(\sum_\alpha \frac{1}{2m_\alpha}\bigl[\bar{\vb{p}}_\alpha - q_\alpha\vb{A}(\vb{r}_\alpha)\bigr]^2\right) U^\dagger
+&= \sum_\alpha \frac{1}{2m_\alpha}\left[\bar{\vb{p}}_\alpha + \frac{q_\alpha}{2}\bar{\vb{r}}_\alpha\times\vb{B}(\vb{r}_{\mathrm{A}})\right]^2 \nonumber\\
+&= \sum_\alpha \frac{\bar{\vb{p}}_\alpha^2}{2m_\alpha} - \vb{m}\cdot\vb{B}(\vb{r}_{\mathrm{A}}) + \sum_\alpha \frac{q_\alpha^2}{8m_\alpha}\bigl[\bar{\vb{r}}_\alpha\times\vb{B}(\vb{r}_{\mathrm{A}})\bigr]^2,
+\end{align}
+其中磁偶极矩 $\vb{m} := \sum_\alpha \frac{q_\alpha}{2m_\alpha}(\bar{\vb{r}}_\alpha\times\bar{\vb{p}}_\alpha)$。相对运动中的磁偶极项与抗磁项、以及质心动能中的二次偶极抗磁项都属于高阶小量，在电偶极近似下予以略去。
+
+保留剩余项，变换后的完整哈密顿量写为
+\begin{equation}
+\tilde{H} = H_{\mathrm{A}} + H_{\mathrm{F}} + H_{\mathrm{AE}} + H_{\mathrm{R}},
+\end{equation}
+其中
+\begin{align}
+H_{\mathrm{A}} &= \frac{\vb{p}_{\mathrm{A}}^2}{2m_{\mathrm{A}}} + \sum_\alpha \frac{\bar{\vb{p}}_\alpha^2}{2m_\alpha} + V(\bar{\vb{r}}_\alpha), \nonumber\\
+H_{\mathrm{F}} &= \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right), \nonumber\\
+H_{\mathrm{AE}} &= -\vb{d}\cdot\vb{E}^\perp(\vb{r}_{\mathrm{A}}) + \frac{1}{2\varepsilon_0}\int \dd^3 r \bigl[\vb{P}^\perp(\vb{r})\bigr]^2
+\end{align}
+（偶极近似下 $\vb{P}(\vb{r}) = \vb{d}\,\delta^3(\vb{r} - \vb{r}_{\mathrm{A}})$）。而新多出来的交叉项，就是著名的\textbf{伦琴相互作用}（Röntgen interaction）：
+\begin{equation}
+H_{\mathrm{R}} = \frac{1}{2m_{\mathrm{A}}}\Bigl\{\vb{p}_{\mathrm{A}}\cdot\bigl[\vb{d}\times\vb{B}(\vb{r}_{\mathrm{A}})\bigr] + \bigl[\vb{d}\times\vb{B}(\vb{r}_{\mathrm{A}})\bigr]\cdot\vb{p}_{\mathrm{A}}\Bigr\}.
+\end{equation}
+它的物理意义很直观：在洛伦兹变换下，运动的原子在自身参考系里会“看到”磁场变成一个等效电场 $\dot{\vb{r}}\times\vb{B}$，伦琴相互作用正是电偶极矩与这个等效电场的耦合能！（电荷的内部运动同样会产生这种耦合——只要在 $\vb{d}$ 的求和内部把 $m_{\mathrm{A}}, \vb{p}_{\mathrm{A}}$ 换成 $m_\alpha, \bar{\vb{p}}_\alpha$，伦琴哈密顿量立刻变回磁偶极哈密顿量。）
+
+也就是说，哪怕在电偶极近似下，只要原子在运动，为了和最小耦合哈密顿量自洽，就必须保留伦琴相互作用。例如在光压问题里，平面行波沿传播方向推动原子，而如果原子本身在运动，伦琴相互作用还会沿着光场的\textbf{偏振方向}产生一个微小光压分量（前提是偶极矩不平行于偏振——对共振 $S$ 基态这是不可能的）。尽管伦琴相互作用通常很弱，但没有它，运动原子的辐射理论就不自洽。
+
+\subsection{完整变换}
+
+如果不作电偶极近似、又计入质心运动，最一般的多极哈密顿量会长什么样？虽然写出来有点吓人，但我们完全可以一步步推出来。
+
+\subsubsection{实施一般变换}
+
+只需对质心坐标下最小耦合哈密顿量的动能部分做 Power–Zienau 变换（场的变换与前文完全相同）：
+\begin{equation}
+H_{\mathrm{kin}} = \frac{\vb{p}_{\mathrm{A}}^2}{2m_{\mathrm{A}}} + \sum_\alpha \frac{1}{2m_\alpha}\bigl[\bar{\vb{p}}_\alpha - q_\alpha\vb{A}(\vb{r}_\alpha)\bigr]^2 - \sum_\alpha \frac{q_\alpha}{2m_{\mathrm{A}}}\bigl[\vb{p}_{\mathrm{A}}\cdot\vb{A}(\vb{r}_\alpha) + \vb{A}(\vb{r}_\alpha)\cdot\vb{p}_{\mathrm{A}}\bigr].
+\end{equation}
+套用第 9.5.3.3 节的做法，相对动量部分直接变为
+\begin{align}
+U\left(\sum_\alpha \frac{1}{2m_\alpha}\bigl[\bar{\vb{p}}_\alpha - q_\alpha\vb{A}(\vb{r}_\alpha)\bigr]^2\right) U^\dagger
+&= \sum_\alpha \frac{\bar{\vb{p}}_\alpha^2}{2m_\alpha} - \frac{1}{2}\int \dd^3 r \bigl[\vb{M}^\leftarrow(\vb{r})\cdot\vb{B}(\vb{r}) + \vb{B}(\vb{r})\cdot\vb{M}^\rightarrow(\vb{r})\bigr] \nonumber\\
+&\quad + \sum_\alpha \frac{q_\alpha^2}{2m_\alpha}\left[\bar{\vb{r}}_\alpha\times\int_0^1 \dd s\,s\,\vb{B}(\vb{r}_{\mathrm{A}} + s\bar{\vb{r}}_\alpha)\right]^2,
+\end{align}
+其中两个含质心坐标的量子磁化强度算符为
+\begin{align}
+\vb{M}^\leftarrow(\vb{r}) &= \sum_\alpha q_\alpha\left(\frac{\bar{\vb{r}}_\alpha\times\bar{\vb{p}}_\alpha}{m_\alpha}\right)\int_0^1 \dd s\,s\,\delta^3(\vb{r} - \vb{r}_{\mathrm{A}} - s\bar{\vb{r}}_\alpha), \nonumber\\
+\vb{M}^\rightarrow(\vb{r}) &= \sum_\alpha q_\alpha\int_0^1 \dd s\,s\,\delta^3(\vb{r} - \vb{r}_{\mathrm{A}} - s\bar{\vb{r}}_\alpha)\left(\frac{\bar{\vb{r}}_\alpha\times\bar{\vb{p}}_\alpha}{m_\alpha}\right).
+\end{align}
+
+质心动量部分稍微绕一点。质心动能变换为
+\begin{equation}
+U \frac{\vb{p}_{\mathrm{A}}^2}{2m_{\mathrm{A}}} U^\dagger = \frac{1}{2m_{\mathrm{A}}}\left[\vb{p}_{\mathrm{A}} - q_{\mathrm{A}}\vb{A}(\vb{r}_{\mathrm{A}}) + \sum_\alpha q_\alpha\vb{A}(\vb{r}_\alpha) + \sum_\alpha q_\alpha\bar{\vb{r}}_\alpha\times\int_0^1 \dd s\,\vb{B}(\vb{r}_{\mathrm{A}} + s\bar{\vb{r}}_\alpha)\right]^2.
+\end{equation}
+先别急着硬展开，先变换交叉项：
+\begin{align}
+U\left(-\sum_\alpha \frac{q_\alpha}{2m_{\mathrm{A}}}\bigl[\vb{p}_{\mathrm{A}}\cdot\vb{A}(\vb{r}_\alpha) + \vb{A}(\vb{r}_\alpha)\cdot\vb{p}_{\mathrm{A}}\bigr]\right) U^\dagger
+&= -\frac{1}{2m_{\mathrm{A}}}\sum_\alpha q_\alpha\bigl[\vb{p}_{\mathrm{A}}\cdot\vb{A}(\vb{r}_\alpha) + \vb{A}(\vb{r}_\alpha)\cdot\vb{p}_{\mathrm{A}}\bigr] \nonumber\\
+&\quad + \sum_\alpha \frac{q_{\mathrm{A}} q_\alpha}{m_{\mathrm{A}}}\vb{A}(\vb{r}_{\mathrm{A}})\cdot\vb{A}(\vb{r}_\alpha) - \frac{1}{m_{\mathrm{A}}}\left[\sum_\alpha q_\alpha\vb{A}(\vb{r}_\alpha)\right]^2 \nonumber\\
+&\quad - \frac{1}{m_{\mathrm{A}}}\sum_\alpha q_\alpha\vb{A}(\vb{r}_\alpha)\cdot\sum_\beta q_\beta\bar{\vb{r}}_\beta\times\int_0^1 \dd s\,\vb{B}(\vb{r}_{\mathrm{A}} + s\bar{\vb{r}}_\beta).
+\end{align}
+这四项刚好把质心动能展开式里带 $\sum_\alpha q_\alpha\vb{A}(\vb{r}_\alpha)$ 的四项全部消掉！合并质心部分并代回极化场，得
+\begin{align}
+&U\left(\frac{\vb{p}_{\mathrm{A}}^2}{2m_{\mathrm{A}}} - \sum_\alpha \frac{q_\alpha}{2m_{\mathrm{A}}}\bigl[\vb{p}_{\mathrm{A}}\cdot\vb{A}(\vb{r}_\alpha) + \vb{A}(\vb{r}_\alpha)\cdot\vb{p}_{\mathrm{A}}\bigr]\right) U^\dagger \nonumber\\
+&\quad = \frac{\vb{p}_{\mathrm{A}}^2}{2m_{\mathrm{A}}} - \frac{q_{\mathrm{A}}}{m_{\mathrm{A}}}\vb{p}_{\mathrm{A}}\cdot\vb{A}(\vb{r}_{\mathrm{A}}) + \frac{q_{\mathrm{A}}^2}{2m_{\mathrm{A}}}\vb{A}^2(\vb{r}_{\mathrm{A}}) \nonumber\\
+&\qquad + \frac{1}{2m_{\mathrm{A}}}\int \dd^3 r \Bigl\{\vb{p}_{\mathrm{A}}\cdot\bigl[\vb{P}(\vb{r})\times\vb{B}(\vb{r})\bigr] + \bigl[\vb{P}(\vb{r})\times\vb{B}(\vb{r})\bigr]\cdot\vb{p}_{\mathrm{A}}\Bigr\} \nonumber\\
+&\qquad - \frac{q_{\mathrm{A}}}{m_{\mathrm{A}}}\vb{A}(\vb{r}_{\mathrm{A}})\cdot\int \dd^3 r\,\vb{P}(\vb{r})\times\vb{B}(\vb{r}) + \frac{1}{2m_{\mathrm{A}}}\left[\int \dd^3 r\,\vb{P}(\vb{r})\times\vb{B}(\vb{r})\right]^2.
+\end{align}
+
+\subsubsection{最终结果}
+
+把全部结果汇总，就得到了包含质心运动的\textbf{一般多极哈密顿量}（general multipole Hamiltonian）：
+\begin{equation}
+\tilde{H} = H_{\mathrm{A}} + H_{\mathrm{F}} + H_{\mathrm{AE}} + H_{\mathrm{AM}} + H_{\mathrm{R}}.
+\end{equation}
+各部分分别为：
+\begin{align}
+H_{\mathrm{A}} &= \frac{\vb{p}_{\mathrm{A}}^2}{2m_{\mathrm{A}}} + \sum_\alpha \frac{\bar{\vb{p}}_\alpha^2}{2m_\alpha} + V(\bar{\vb{r}}_\alpha), \nonumber\\
+H_{\mathrm{F}} &= \frac{\varepsilon_0}{2}\int \dd^3 r \left({\vb{E}^\perp}^2 + c^2\vb{B}^2\right), \nonumber\\
+H_{\mathrm{AE}} &= -\int \dd^3 r\,\vb{P}^\perp(\vb{r})\cdot\vb{E}^\perp(\vb{r}) + \frac{1}{2\varepsilon_0}\int \dd^3 r \bigl[\vb{P}^\perp(\vb{r})\bigr]^2, \nonumber\\
+H_{\mathrm{AM}} &= -\frac{1}{2}\int \dd^3 r \bigl[\vb{M}^\leftarrow(\vb{r})\cdot\vb{B}(\vb{r}) + \vb{B}(\vb{r})\cdot\vb{M}^\rightarrow(\vb{r})\bigr] + \sum_\alpha \frac{q_\alpha^2}{2m_\alpha}\left[\bar{\vb{r}}_\alpha\times\int_0^1 \dd s\,s\,\vb{B}(\vb{r}_{\mathrm{A}} + s\bar{\vb{r}}_\alpha)\right]^2,
+\end{align}
+以及把质心运动与电磁场耦合起来的\textbf{广义伦琴相互作用}：
+\begin{align}
+H_{\mathrm{R}} &= -\frac{q_{\mathrm{A}}}{m_{\mathrm{A}}}\vb{p}_{\mathrm{A}}\cdot\vb{A}(\vb{r}_{\mathrm{A}}) + \frac{q_{\mathrm{A}}^2}{2m_{\mathrm{A}}}\vb{A}^2(\vb{r}_{\mathrm{A}}) \nonumber\\
+&\quad + \frac{1}{2m_{\mathrm{A}}}\int \dd^3 r \Bigl\{\vb{p}_{\mathrm{A}}\cdot\bigl[\vb{P}(\vb{r})\times\vb{B}(\vb{r})\bigr] + \bigl[\vb{P}(\vb{r})\times\vb{B}(\vb{r})\bigr]\cdot\vb{p}_{\mathrm{A}}\Bigr\} \nonumber\\
+&\quad - \frac{q_{\mathrm{A}}}{m_{\mathrm{A}}}\vb{A}(\vb{r}_{\mathrm{A}})\cdot\int \dd^3 r\,\vb{P}(\vb{r})\times\vb{B}(\vb{r}) + \frac{1}{2m_{\mathrm{A}}}\left[\int \dd^3 r\,\vb{P}(\vb{r})\times\vb{B}(\vb{r})\right]^2.
+\end{align}
+在前面的电偶极近似中，我们略去了 $H_{\mathrm{R}}$ 除第三项外的所有项。对于中性原子（$q_{\mathrm{A}} = 0$），所有正比于 $q_{\mathrm{A}}$ 的项自动消失；而当原子带净电荷时，前两项显然就是原子净电荷与矢势的最小耦合相互作用。
+
+\section{习题}
+
+\begin{enumerate}[label=\textbf{习题 9.\arabic*}, leftmargin=*]
+  \item 证明在分析最小耦合哈密顿量时所用的正交关系
+  \begin{equation*}
+  \int \dd^3 r\,\vb{E}^\perp\cdot\vb{E}^\parallel = 0.
+  \end{equation*}
+
+  \item 考虑电荷为 $q$ 的粒子在由标势 $\phi$ 与矢势 $\vb{A}$ 表示的电磁场
+  \begin{equation*}
+  \vb{E} = -\nabla\phi - \frac{\partial\vb{A}}{\partial t}, \qquad \vb{B} = \nabla\times\vb{A}
+  \end{equation*}
+  中的拉格朗日量
+  \begin{equation*}
+  L = \frac{1}{2}m\dot{\vb{r}}^2 + q\dot{\vb{r}}\cdot\vb{A}(\vb{r}) - q\phi(\vb{r}).
+  \end{equation*}
+  证明由该拉格朗日量给出的欧拉–拉格朗日方程等价于包含洛伦兹力的牛顿第二定律。
+
+  \item 证明形如
+  \begin{equation*}
+  H = \frac{\bigl[\vb{p} + \vb{a}(\vb{q})\bigr]^2}{2m} + V(\vb{q})
+  \end{equation*}
+  的经典哈密顿量，通过与拉格朗日量
+  \begin{equation*}
+  L = \frac{1}{2}m\dot{\vb{q}}^2 - \dot{\vb{q}}\cdot\vb{a}(\vb{q}) - V(\vb{q})
+  \end{equation*}
+  的对应关系，其正则动量由
+  \begin{equation*}
+  \vb{p} = m\dot{\vb{q}} - \vb{a}(\vb{q})
+  \end{equation*}
+  给出。
+
+  \item 考虑重原子核近似下的单电子原子。在不作长波近似的条件下，完整推导原子与电场的耦合
+  \begin{equation*}
+  H_{\mathrm{AE}} = -\int \dd^3 r\,\vb{P}^\perp(\vb{r})\cdot\vb{E}^\perp(\vb{r}) + \frac{1}{2\varepsilon_0}\int \dd^3 r \bigl[\vb{P}^\perp(\vb{r})\bigr]^2
+  \end{equation*}
+  以及原子与磁场的耦合
+  \begin{equation*}
+  H_{\mathrm{AM}} = -\frac{1}{2}\int \dd^3 r \bigl[\vb{M}^\leftarrow(\vb{r})\cdot\vb{B}(\vb{r}) + \vb{B}(\vb{r})\cdot\vb{M}^\rightarrow(\vb{r})\bigr] + \frac{e^2}{2m_e}\left[\vb{r}_e\times\int_0^1 \dd s\,s\,\vb{B}(s\vb{r}_e)\right]^2.
+  \end{equation*}
+  同时推导原子极化场 $\vb{P}(\vb{r})$ 与（经典）磁化密度 $\vb{M}(\vb{r})$，并特别关注它们的物理解释。这些结果将电偶极相互作用哈密顿量推广至包含所有多极阶数（但仍忽略原子质心运动及多电子效应）。
+
+  \item 使用变换算符
+  \begin{equation*}
+  U = \exp\left(-\frac{\ii}{\hbar}\int \dd^3 r\,\vb{P}(\vb{r})\cdot\vb{A}(\vb{r})\right)
+  \end{equation*}
+  及极化场
+  \begin{equation*}
+  \vb{P}(\vb{r}) = \sum_\alpha q_\alpha\bar{\vb{r}}_\alpha \int_0^1 \dd s\,\delta^3(\vb{r} - \vb{r}_{\mathrm{A}} - s\bar{\vb{r}}_\alpha),
+  \end{equation*}
+  对质心动量 $\vb{p}_{\mathrm{A}}$ 实施 Power–Zienau 变换，导出结果
+  \begin{equation*}
+  U\vb{p}_{\mathrm{A}} U^\dagger = \vb{p}_{\mathrm{A}} - q_{\mathrm{A}}\vb{A}(\vb{r}_{\mathrm{A}}) + \sum_\alpha q_\alpha\vb{A}(\vb{r}_\alpha) + \sum_\alpha q_\alpha\bar{\vb{r}}_\alpha\times\int_0^1 \dd s\,\vb{B}(\vb{r}_{\mathrm{A}} + s\bar{\vb{r}}_\alpha),
+  \end{equation*}
+  其中 $q_{\mathrm{A}}$ 为原子总电荷。
+
+  \item 考虑原子中的一个电偶极禁戒跃迁 $\ket{a} \longrightarrow \ket{b}$（即 $\bra{a}\vb{d}\ket{b} = 0$）。
+  \begin{enumerate}[(a)]
+    \item 假设该跃迁可通过电四极相互作用由单色平面波驱动，证明电四极相互作用与电偶极相互作用具有相同形式，其等效电偶极矩为 $d_{\mathrm{eff},\alpha} = -\ii k_\beta Q_{\alpha\beta}$（其中 $\vb{k}$ 为平面波波矢）。因此，该跃迁将以等效电四极 Rabi 频率
+    \begin{equation*}
+    \Omega_Q = \frac{k_\alpha \bra{a}Q_{\alpha\beta}\ket{b} (E_0)_\beta}{\hbar}
+    \end{equation*}
+    （相差一个可吸收到光场中的任意整体相位）被激发，与电偶极 Rabi 频率 $\Omega = -\bra{a}d_\alpha\ket{b}(E_0)_\alpha/\hbar$ 相类比。
+    \item 假设平面波沿 $x$ 方向传播、沿 $z$ 方向偏振，给出相关等效电偶极矩分量的显式表达式，并用电偶极矩阵元乘积之和（即涉及辅助态 $\ket{c}$ 的形如 $\bra{a}d_x\ket{c}$ 的矩阵元）来表示。
+  \end{enumerate}
+
+  \item 逐步验证对于电荷密度为
+  \begin{equation*}
+  \rho = e\delta^3(\vb{r}) - e\delta^3(\vb{r} - \vb{r}_e)
+  \end{equation*}
+  的原子，极化密度
+  \begin{equation*}
+  \vb{P}(\vb{r}) = -e\vb{r}_e \int_0^1 \dd s\,\delta^3(\vb{r} - s\vb{r}_e)
+  \end{equation*}
+  满足约束条件 $\nabla\cdot\vb{P}^\parallel = -\rho$。
+\end{enumerate}

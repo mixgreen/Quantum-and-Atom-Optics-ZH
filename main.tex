@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper,UTF8,openany]{ctexbook}
+
+% ==================== 宏包加载 ====================
+\usepackage{amsmath,amssymb,amsfonts,bm}
+\newcommand{\mathscr}[1]{\mathcal{#1}}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{left=2.6cm, right=2.6cm, top=2.8cm, bottom=2.8cm}
+\usepackage[shortlabels]{enumitem}
+\setlength{\headheight}{14pt}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage[colorlinks=true, linkcolor=blue!70!black, citecolor=green!60!black, urlcolor=blue!80!black]{hyperref}
+
+% ==================== 浮动体与代码设置 ====================
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.75}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  texcl=true
+}
+
+% ==================== 数学与物理符号定义 ====================
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\langle#2|}
+\newcommand{\expval}[1]{\langle#1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\vb}[1]{\mathbf{#1}}
+\newcommand{\vu}[1]{\hat{\mathbf{#1}}}
+\newcommand{\op}[1]{\hat{#1}}
+
+% ==================== 页眉页脚设置 ====================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[RE]{\leftmark}
+\fancyhead[LO]{\rightmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ==================== 书籍元数据 ====================
+\title{\Huge\textbf{量子与原子光学}\\[0.5em]
+\normalsize\textit{Quantum and Atom Optics}}
+\author{\textbf{原著：} Daniel A. Steck（俄勒冈大学物理系）\\[0.5em]
+\textbf{中文翻译：} AI 学术翻译与排版}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\frontmatter
+\tableofcontents
+
+\mainmatter
+
+\part[经典与半经典光–物质相互作用]{经典与半经典光–物质相互作用\\Classical and Semiclassical Light–Matter Interactions}
+\include{chapters/chapter01}
+\include{chapters/chapter02}
+\include{chapters/chapter03}
+\include{chapters/chapter04}
+\include{chapters/chapter05}
+\include{chapters/chapter06}
+\include{chapters/chapter07}
+
+\part[量子光–物质相互作用]{量子光–物质相互作用\\Quantum Light–Matter Interactions}
+\include{chapters/chapter08}
+\include{chapters/chapter09}
+\include{chapters/chapter10}
+\include{chapters/chapter11}
+\include{chapters/chapter12}
+\include{chapters/chapter13}
+\include{chapters/chapter14}
+\include{chapters/chapter15}
+\include{chapters/chapter16}
+
+\part[量子力学中的随机轨迹]{量子力学中的随机轨迹\\Stochastic Trajectories in Quantum Mechanics}
+\include{chapters/chapter17}
+\include{chapters/chapter18}
+\include{chapters/chapter19}
+\include{chapters/chapter20}
+\include{chapters/chapter21}
+\include{chapters/chapter22}
+
+\part[量子光学数值方法]{量子光学数值方法\\Numerical Methods in Quantum Optics}
+\include{chapters/chapter23}
+\include{chapters/chapter24}
+\include{chapters/chapter25}
+\include{chapters/chapter26}
+\include{chapters/chapter27}
+
+\end{document}

@@ -1,0 +1,925 @@
+\chapter{经典原子–光场相互作用}
+\label{ch:classical-atom-field}
+
+本章用经典模型来描述光与原子的相互作用。别小看这个模型——从原子蒸气的折射率、金属的电导率，到激光冷却与囚禁，一系列物理现象都能用它来处理。
+
+我们把原子建模为一个经典谐振子，也就是一个通过线性回复力（弹簧）束缚在原子核上的电子：
+\begin{equation}
+  m\ddot{x} + m\omega_0^2 x = 0.
+\end{equation}
+这里，$x$ 代表电子的平均位置（量子力学中电子并非局域化的），$\omega_0$ 是谐振势的共振频率。该方程写在质心坐标系下，这样就不用考虑原子核的运动；其中的 $m$ 是电子约化质量：
+\begin{equation}
+  m = \frac{m_e m_n}{m_e + m_n},
+\end{equation}
+$m_e$ 和 $m_n$ 分别为电子和原子核的质量。通常 $m_e \ll m_n$，因此
+\begin{equation}
+  m \approx m_e \left(1 - \frac{m_e}{m_n}\right),
+\end{equation}
+一般直接取 $m \approx m_e$ 就足够准确了。
+
+原子明明是量子系统，为什么还要费劲做经典计算？因为很多现象用经典模型就能算对，而且这些结果后来都能被量子理论严格证明。道理很简单：只要原子处于弱激发状态，任意束缚势都可以一阶近似为谐振势，经典模型自然好使。至于光场，只要光子数足够多，把量子电磁场作经典处理也是很好的近似——电磁场本质上是一组谐振子，并没有很强的“非经典性”。而“弱激发”意味着原子与光场的耦合在某种意义上很弱，这一点我们将在第~\ref{sec:oscillator-strength} 节讨论原子吸收截面时看到。当然，经典模型无法预言饱和效应；哪怕在弱光极限下，要让结果在定量上严格正确，后面也还需要做些小修补。
+
+\section{极化率}
+\label{sec:polarizability}
+
+先考虑原子与单色光场的相互作用：
+\begin{equation}
+  \vb{E}^{(+)}(t) = \hat{\bm{\varepsilon}} E_0^{(+)} \ee^{-\ii\omega t},
+  \label{eq:ch1-monochromatic-field}
+\end{equation}
+其中 $\hat{\bm{\varepsilon}}$ 是单位偏振矢量。这里采用了光场的复数表示，把光场拆成正频和负频两部分：
+\begin{align}
+  \vb{E}(\vb{r}, t) &= \vb{E}(\vb{r}) \cos(\omega t + \phi) \nonumber\\
+  &= \frac{\vb{E}(\vb{r})\ee^{-\ii\phi}}{2}\ee^{-\ii\omega t} + \frac{\vb{E}(\vb{r})\ee^{\ii\phi}}{2}\ee^{\ii\omega t} \nonumber\\
+  &=: \vb{E}^{(+)}(\vb{r})\ee^{-\ii\omega t} + \vb{E}^{(-)}(\vb{r})\ee^{\ii\omega t}.
+\end{align}
+请注意我们的符号约定：$\vb{E}^{(\pm)}$ 与 $\ee^{\mp\ii\omega t}$ 相配，因为按惯例 $\ee^{-\ii\omega t}$ 对应正频率 $\omega$，而 $\ee^{\ii\omega t} = \ee^{-\ii(-\omega)t}$ 对应负频率 $(-\omega)$。物理光场正是这两部分之和。为保证光场是实数，正频和负频分量必须互为复共轭，因此光场总可以写成 $\vb{E}^{(+)}$ 加上它的复共轭：
+\begin{equation}
+  \vb{E}(\vb{r}, t) = \vb{E}^{(+)}(\vb{r})\ee^{-\ii\omega t} + \text{c.c.} = 2\RePart\!\left\{\vb{E}^{(+)}(\vb{r})\ee^{-\ii\omega t}\right\}.
+\end{equation}
+所有受光场驱动的物理量（比如接下来的电子位移）都可以沿用这一记法。计算时只保留其中一半会省事得多；只要运算都是线性的，最后把复共轭补回来即可。在经典理论中，这种分解只是为了计算方便；但到了光场量子化章节我们会看到，它其实有更深刻的物理含义——这两个分量将分别对应光子的产生算符和湮灭算符。
+
+写出式~\eqref{eq:ch1-monochromatic-field} 时，我们已经用了\textbf{偶极近似}（dipole approximation）：假设原子尺度远小于光波长，电子只感受到原子核处的电场，于是光场的空间变化和传播方向都可以忽略。光场作用在电子上的力为
+\begin{equation}
+  \vb{F}^{(+)} = -e\vb{E}^{(+)},
+\end{equation}
+其中 $e$ 是元电荷，电子电荷为 $-e$。
+
+于是，电子的运动方程为
+\begin{equation}
+  m\ddot{\vb{x}}^{(+)} + m\omega_0^2 \vb{x}^{(+)} = -\hat{\bm{\varepsilon}} e E_0^{(+)} \ee^{-\ii\omega t}.
+  \label{eq:ch1-eom-undamped}
+\end{equation}
+这里只关心电子沿电场方向的运动，忽略光场以外因素引起的运动——等下引入阻尼谐振子模型时，就会明白这样做的合理性。
+
+设稳态解具有与光场相同的时间依赖：
+\begin{equation}
+  \vb{x}^{(+)}(t) = \hat{\bm{\varepsilon}} x_0^{(+)} \ee^{-\ii\omega t}.
+\end{equation}
+代入式~\eqref{eq:ch1-eom-undamped}，有
+\begin{equation}
+  -m\omega^2 x_0^{(+)} + m\omega_0^2 x_0^{(+)} = -e E_0^{(+)},
+\end{equation}
+解得
+\begin{equation}
+  x_0^{(+)} = \frac{e E_0^{(+)}/m}{\omega^2 - \omega_0^2}.
+  \label{eq:ch1-x0-undamped}
+\end{equation}
+同样地，电子位移也分解为正频和负频分量：$\vb{x}(t) = \vb{x}^{(+)}(t) + \vb{x}^{(-)}(t)$。
+
+原子的电偶极矩为
+\begin{equation}
+  \vb{d}^{(+)} = -e\vb{x}^{(+)},
+  \label{eq:ch1-dipole-moment}
+\end{equation}
+其中 $\vb{x} = \hat{\bm{\varepsilon}} x$。平衡时电子位移为零，偶极矩完全由外场诱导产生，因此可以定义\textbf{极化率}（polarizability）$\alpha$ 来衡量外场诱导偶极矩的能力：
+\begin{equation}
+  \vb{d}^{(+)} = \alpha(\omega)\vb{E}^{(+)} \qquad (\text{极化率定义}).
+\end{equation}
+联立式~\eqref{eq:ch1-x0-undamped} 与~\eqref{eq:ch1-dipole-moment}，得到经典极化率：
+\begin{equation}
+  \alpha(\omega) = \frac{e^2/m}{\omega_0^2 - \omega^2} \qquad (\text{经典极化率}).
+  \label{eq:ch1-alpha-undamped}
+\end{equation}
+极化率完整刻画了原子对光场的响应。注意这是频域里的响应函数，我们实际上已经隐式地对外加光场做了傅里叶变换。
+
+\subsection{与电介质的联系}
+
+电极化强度 $\vb{P}$ 是单位体积内的电偶极矩。对数密度为 $N$ 的原子蒸气，有
+\begin{equation}
+  \vb{P}^{(+)} = N\vb{d}^{(+)} = N\alpha(\omega)\vb{E}^{(+)} = \hat{\bm{\varepsilon}}\,\frac{Ne^2/m}{\omega_0^2 - \omega^2} E_0^{(+)} \ee^{-\ii\omega t}.
+\end{equation}
+该式适用于原子间相互作用可忽略的稀薄介质；在稠密介质中，偶极子之间的关联会使其偏离这一结果。由定义关系 $\vb{P} = \varepsilon_0 \chi \vb{E}$，写出蒸气的\textbf{电极化率}（susceptibility）：
+\begin{equation}
+  \chi(\omega) = \frac{Ne^2/m\varepsilon_0}{\omega_0^2 - \omega^2} \qquad (\text{经典电极化率}).
+  \label{eq:ch1-chi-undamped}
+\end{equation}
+若以极化率 $\alpha$ 作为基本的微观量，蒸气的电极化率可写为
+\begin{equation}
+  \chi(\omega) = \frac{N}{\varepsilon_0}\alpha(\omega) \qquad (\text{电极化率与极化率关系}).
+  \label{eq:ch1-chi-alpha}
+\end{equation}
+
+\section{阻尼：Lorentz 模型}
+\label{sec:lorentz-model}
+
+更贴近实际的原子模型是阻尼谐振子，称为原子的 \textbf{Lorentz 模型}，运动方程为
+\begin{equation}
+  m\ddot{\vb{x}}^{(+)} + m\gamma\dot{\vb{x}}^{(+)} + m\omega_0^2 \vb{x}^{(+)} = -\hat{\bm{\varepsilon}} e E_0^{(+)} \ee^{-\ii\omega t} \qquad (\text{Lorentz 模型}).
+  \label{eq:ch1-lorentz-model}
+\end{equation}
+其中的阻尼（“摩擦”）项用来模拟加速电荷的辐射反作用（自发辐射的经典对应）以及原子间的碰撞。量子力学计算表明，对孤立原子而言，阻尼率正好等于爱因斯坦 $A$ 系数（自发辐射速率）：$\gamma = A_{21}$。
+
+同样设解为 $\vb{x}^{(+)}(t) = \hat{\bm{\varepsilon}} x_0^{(+)} \ee^{-\ii\omega t}$，代入解得
+\begin{equation}
+  x_0^{(+)} = \frac{e E_0^{(+)}/m}{\omega^2 - \omega_0^2 + \ii\gamma\omega}.
+\end{equation}
+此时位移为复数，意味着电子响应相对外加光场存在相位滞后，相角为
+\begin{equation}
+  \delta = \tan^{-1}\!\left(\frac{\gamma\omega}{\omega_0^2 - \omega^2}\right).
+  \label{eq:ch1-phase-lag}
+\end{equation}
+当 $\omega \ll \omega_0$ 时滞后趋于 $0$，当 $\omega \gg \omega_0$ 时趋于 $\pi$，严格共振处则刚好滞后 $\pi/2$。相应的极化率和电极化率变为
+\begin{equation}
+  \alpha(\omega) = \frac{e^2/m}{\omega_0^2 - \omega^2 - \ii\gamma\omega} \qquad (\text{含阻尼极化率}),
+\end{equation}
+\begin{equation}
+  \chi(\omega) = \frac{Ne^2/m\varepsilon_0}{\omega_0^2 - \omega^2 - \ii\gamma\omega} \qquad (\text{含阻尼电极化率}).
+\end{equation}
+再次提醒：$\alpha$ 和 $\chi$ 是针对正频旋转场通过 $\vb{d}^{(+)} = \alpha(\omega)\vb{E}^{(+)}$ 与 $\vb{P}^{(+)} = \varepsilon_0 \chi \vb{E}^{(+)}$ 定义的复数量，取物理实部时务必注意它们的复共轭关系。
+
+如果 $\chi$ 很小（如稀薄蒸气），复折射率为
+\begin{align}
+  \tilde{n}(\omega) = \sqrt{1 + \chi(\omega)} &\approx 1 + \frac{\chi(\omega)}{2} \nonumber\\
+  &= 1 + \frac{Ne^2}{2m\varepsilon_0}\frac{\omega_0^2 - \omega^2}{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2} + \ii\,\frac{Ne^2}{2m\varepsilon_0}\frac{\gamma\omega}{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}.
+  \label{eq:ch1-complex-index}
+\end{align}
+复折射率的实部与虚部物理意义截然不同。平面波按如下相位因子传播：
+\begin{equation}
+  E(z) = E_0 \exp(\ii k z) = E_0 \exp(\ii \tilde{n} k_0 z) = E_0 \exp\!\left(\ii \RePart[\tilde{n}] k_0 z\right) \exp\!\left(-\ImPart[\tilde{n}] k_0 z\right),
+\end{equation}
+其中 $k$ 是介质波数，$k_0$ 是真空波数。由此可定义\textbf{相位折射率} $n(\omega)$ 与\textbf{吸收系数} $a(\omega)$：
+\begin{align}
+  n(\omega) &:= \RePart[\tilde{n}(\omega)], \nonumber\\
+  a(\omega) &:= 2k_0 \ImPart[\tilde{n}(\omega)] \qquad (\text{相位折射率与吸收系数}).
+\end{align}
+可见 $n(\omega)$ 决定传播波的相移，而 $a(\omega)$ 决定吸收导致的衰减；$a(\omega)$ 定义中的因子 $2$ 和 $k_0$ 正是为了让光强满足
+\begin{equation}
+  \frac{\dd I}{\dd z} = -a I \implies I(z) = I_0 \ee^{-az}.
+\end{equation}
+直接读出相位折射率（实部）和（光强）吸收系数：
+\begin{equation}
+  n(\omega) \approx 1 + \frac{Ne^2}{2m\varepsilon_0}\frac{\omega_0^2 - \omega^2}{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2} \qquad (\text{经典折射率}),
+\end{equation}
+\begin{equation}
+  a(\omega) \approx \frac{Ne^2\omega^2}{m\varepsilon_0 c}\frac{\gamma}{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2} \qquad (\text{经典吸收系数}).
+  \label{eq:ch1-absorption-coeff}
+\end{equation}
+
+显著吸收只发生在近共振区域（$|\omega - \omega_0| \ll \omega_0$），此时
+\begin{equation}
+  \omega_0^2 - \omega^2 = (\omega_0 - \omega)(\omega_0 + \omega) \approx 2\omega(\omega_0 - \omega),
+\end{equation}
+这其实等价于量子光学中的\textbf{旋波近似}（RWA）。在此近似下，相位折射率和吸收系数简化为
+\begin{align}
+  n(\omega) &\approx 1 + \frac{Ne^2}{2m\varepsilon_0}\frac{(\omega_0 - \omega)/2\omega}{(\omega_0 - \omega)^2 + (\gamma/2)^2}, \nonumber\\
+  a(\omega) &\approx \frac{Ne^2}{m\varepsilon_0 c \gamma}\frac{(\gamma/2)^2}{(\omega_0 - \omega)^2 + (\gamma/2)^2} \qquad (\text{Lorentz 吸收线型}).
+\end{align}
+这就是著名的 \textbf{Lorentz 吸收线型}（Lorentz 模型也因此得名）：其 FWHM 为 $\gamma$，共振峰值吸收系数为 $a_0 = a(\omega_0) = Ne^2/(m\varepsilon_0 c \gamma)$。在同一近似下还有
+\begin{equation}
+  n - 1 = \frac{2(\omega_0 - \omega)}{\gamma}\left[\frac{Ne^2}{2m\varepsilon_0 \gamma \omega}\frac{(\gamma/2)^2}{(\omega_0 - \omega)^2 + (\gamma/2)^2}\right] = \frac{2(\omega_0 - \omega)}{\gamma}\ImPart[\tilde{n}(\omega)],
+\end{equation}
+这与 Kramers–Kronig 关系（见第 14.1.4.2 节）一致：在共振频率 $\omega_0$ 附近，$n - 1$ 呈奇对称的色散轮廓，而吸收线型 $\ImPart[\tilde{n}(\omega)]$ 呈偶对称的 Lorentz 峰。
+
+真实原子通常不止一个电子或一条跃迁，对各振子求和后，极化率和电极化率变为
+\begin{align}
+  \alpha(\omega) &= \sum_j \frac{e^2}{m}\frac{f_{0j}}{\omega_{j0}^2 - \omega^2 - \ii\gamma_j\omega}, \nonumber\\
+  \chi(\omega) &= \sum_j \frac{Ne^2}{m\varepsilon_0}\frac{f_{0j}}{\omega_{j0}^2 - \omega^2 - \ii\gamma_j\omega} \qquad (\text{修正后的响应函数}).
+  \label{eq:ch1-corrected-response}
+\end{align}
+这里的 $f_{0j}$ 称为\textbf{吸收振子强度}（absorption oscillator strength），相当于每个“等效电子”的权重，也可以理解成电子表现为各可能谐振子的概率。按正确的量子力学解释，求和中的每一项对应从基态 $0$ 到激发态 $j$ 的跃迁。振子强度必须通过量子计算得到，它是让经典公式在定量上准确的关键修补。下面我们仔细看看这个因子。
+
+\subsection{振子强度}
+\label{sec:oscillator-strength}
+
+对稀薄气体而言，吸收系数正比于电极化率，也就正比于振子强度，而吸收截面 $\sigma$ 又由 $a(\omega_0) = \sigma(\omega_0) N = \sigma_0 N$ 定义。利用式~\eqref{eq:ch1-absorption-coeff}，可得经典共振吸收截面：
+\begin{equation}
+  \sigma_{\text{classical}}(\omega_0) = \left.\frac{e^2\omega^2}{m\varepsilon_0 c}\frac{\gamma}{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}\right|_{\omega=\omega_0} = \frac{e^2}{m\varepsilon_0 c \gamma} \qquad (\text{经典吸收截面}).
+\end{equation}
+这个经典数值并不准确；对于跃迁到能级 $j$ 的过程，量子力学给出的正确吸收截面为（见第 3 章式 (3.21)）
+\begin{equation}
+  \sigma_{0j} = \sigma_j(\omega_0) = \frac{\lambda_{j0}^2}{2\pi} = \frac{2\pi c^2}{\omega_{j0}^2} \qquad (\text{量子吸收截面}).
+\end{equation}
+注意，该式已经包含对原子取向的平均（因而带有一个因子 $1/3$），这对大多数情况都适用。于是，吸收振子强度就定义为修正经典截面的“修补因子”：
+\begin{equation}
+  f_{0j} := \frac{\sigma_{0j}}{\sigma_{0,\text{classical}}} = \frac{2\pi\varepsilon_0 m c^3 \gamma_j}{e^2 \omega_{j0}^2} \qquad (\text{振子强度}).
+  \label{eq:ch1-oscillator-strength}
+\end{equation}
+相应地，截面可写成
+\begin{equation}
+  \sigma_{0j} = f_{0j}\frac{e^2}{m\varepsilon_0 c \gamma_j},
+  \label{eq:ch1-cross-section-f}
+\end{equation}
+这在后文中很常用。在更一般的文献定义中，吸收振子强度还会计入能级简并度\footnote{Alan Corney, \textit{Atomic and Laser Spectroscopy} (Oxford, 1987).}：
+\begin{equation}
+  f_{0j} = \frac{2\pi\varepsilon_0 m c^3 \gamma_j}{e^2 \omega_{j0}^2}\frac{g_j}{g_0},
+\end{equation}
+其中 $g_\alpha$ 是能级 $\alpha$ 的简并度（具有能量 $E_\alpha$ 的量子态数目）；发射振子强度则把简并度之比倒过来。
+
+另外，在高频极限下，式~\eqref{eq:ch1-corrected-response} 中的电极化率趋于
+\begin{equation}
+  \chi(\omega) \longrightarrow -\frac{Ne^2}{m\varepsilon_0 \omega^2}\sum_j f_{0j}.
+\end{equation}
+在高频驱动下，电子位移极小，回复力和阻尼力都无足轻重，此时原子应退化为自由电子等离子体（无阻尼导体），对应式~\eqref{eq:ch1-chi-undamped} 中 $\omega_0 \to 0$ 的极限：
+\begin{equation}
+  \chi(\omega) = -\frac{Ne^2}{m\varepsilon_0 \omega^2}.
+\end{equation}
+两式一比，立刻得到振子强度的 \textbf{Thomas–Reiche–Kuhn 求和规则}：
+\begin{equation}
+  \sum_j f_{0j} = 1 \qquad (\text{Thomas–Reiche–Kuhn 求和规则}).
+\end{equation}
+因为 $f_{0j} > 0$，所以必有 $f_{0j} < 1$。物理上这很好理解：经典吸收截面代表总吸收截面的上限，而这一总量被分配到了从基态出发的所有可能跃迁上。注意，该求和还包含向连续态（电离态）的跃迁，因此单靠束缚态跃迁数据很难直接验证这条求和规则\footnote{参见 Peter W. Milonni and Joseph H. Eberly, \textit{Lasers} (Wiley, 1988), p.~239.}。
+
+\section{偶极辐射}
+\label{sec:dipole-radiation}
+
+振荡电偶极子产生的电场和磁场为\footnote{参见 John David Jackson, \textit{Classical Electrodynamics}, 3rd ed. (Wiley, 1999), p.~411 或 Peter W. Milonni and Joseph H. Eberly, \textit{Lasers} (Wiley, 1988), p.~44.}
+\begin{align}
+  \vb{E}^{(+)}(\vb{r}, t) &= \frac{1}{4\pi\varepsilon_0}\left[3(\hat{\bm{\varepsilon}}\cdot\vu{r})\vu{r} - \hat{\bm{\varepsilon}}\right]\left[\frac{d^{(+)}(t_r)}{r^3} + \frac{\dot{d}^{(+)}(t_r)}{cr^2}\right] + \frac{1}{4\pi\varepsilon_0}\left[(\hat{\bm{\varepsilon}}\cdot\vu{r})\vu{r} - \hat{\bm{\varepsilon}}\right]\frac{\ddot{d}^{(+)}(t_r)}{c^2 r}, \nonumber\\
+  \vb{H}^{(+)}(\vb{r}, t) &= \frac{c}{4\pi}(\hat{\bm{\varepsilon}}\times\vu{r})\left[\frac{\dot{d}^{(+)}(t_r)}{cr^2} + \frac{\ddot{d}^{(+)}(t_r)}{c^2 r}\right] \qquad (\text{偶极辐射场}),
+  \label{eq:ch1-dipole-fields}
+\end{align}
+其中 $t_r = t - r/c$ 是推迟时间，$\hat{\bm{\varepsilon}}$ 是外加光场的偏振单位矢量（亦即偶极矩的取向单位矢量）。只有按 $1/r$ 衰减的项才会将能量输运至无穷远（即对应辐射场），因此略去其余近场项，得到
+\begin{align}
+  \vb{E}^{(+)}(\vb{r}, t) &\approx \frac{1}{4\pi\varepsilon_0 c^2}\left[(\hat{\bm{\varepsilon}}\cdot\vu{r})\vu{r} - \hat{\bm{\varepsilon}}\right]\frac{\ddot{d}^{(+)}(t_r)}{r}, \nonumber\\
+  \vb{H}^{(+)}(\vb{r}, t) &\approx \frac{1}{4\pi c}(\hat{\bm{\varepsilon}}\times\vu{r})\frac{\ddot{d}^{(+)}(t_r)}{r}.
+  \label{eq:ch1-radiation-fields}
+\end{align}
+能量输运由 Poynting 矢量描述，其时间平均值可写为
+\begin{align}
+  \expval{\vb{S}} &= \vb{E}^{(+)} \times \vb{H}^{(-)} + \text{c.c.} \nonumber\\
+  &= \frac{1}{16\pi^2\varepsilon_0 c^3}\frac{|\ddot{d}^{(+)}|^2}{r^2}\left[(\hat{\bm{\varepsilon}}\cdot\vu{r})\vu{r} - \hat{\bm{\varepsilon}}\right] \times (\hat{\bm{\varepsilon}}^*\times\vu{r}) + \text{c.c.} \nonumber\\
+  &= \frac{\vu{r}}{16\pi^2\varepsilon_0 c^3}\frac{|\ddot{d}^{(+)}|^2}{r^2}\left(1 - |\vu{r}\cdot\hat{\bm{\varepsilon}}|^2\right) + \text{c.c.},
+\end{align}
+这里用到了角分布恒等式
+\begin{equation}
+  \left[(\hat{\bm{\varepsilon}}\cdot\vu{r})\vu{r} - \hat{\bm{\varepsilon}}\right] \times (\hat{\bm{\varepsilon}}^*\times\vu{r}) = \left(1 - |\vu{r}\cdot\hat{\bm{\varepsilon}}|^2\right)\vu{r}.
+\end{equation}
+
+偏振矢量主要有两种基本情形：线偏振与圆偏振。
+\begin{enumerate}
+  \item \textbf{线偏振}（$\hat{\bm{\varepsilon}} = \vu{z}$）：$1 - |\vu{r}\cdot\hat{\bm{\varepsilon}}|^2 = \sin^2\theta$，这是振荡偶极子典型的“甜甜圈形”辐射图样。
+  \item \textbf{圆偏振}（$\hat{\bm{\varepsilon}} = \hat{\bm{\varepsilon}}_\pm := \mp(\vu{x} \pm \ii\vu{y})/\sqrt{2}$）：$1 - |\vu{r}\cdot\hat{\bm{\varepsilon}}|^2 = (1 + \cos^2\theta)/2$，这是旋转偶极子的“花生形”辐射图样。
+\end{enumerate}
+这里 $\theta$ 是极角（与 $z$ 轴的夹角），$\phi$ 是方位角；任意偏振都可以表示为这三个基矢的叠加。把线偏振和圆偏振的二维辐射图样绕 $z$ 轴旋转一周，就得到对应的三维辐射分布。
+
+偶极辐射场本身也是偏振的。由式~\eqref{eq:ch1-radiation-fields} 可见，其偏振矢量正比于 $(\hat{\bm{\varepsilon}}\cdot\vu{r})\vu{r} - \hat{\bm{\varepsilon}}$：对线偏振（$\hat{\bm{\varepsilon}} = \vu{z}$）为 $\sin\theta\,\hat{\bm{\theta}}$，对圆偏振（$\hat{\bm{\varepsilon}} = \hat{\bm{\varepsilon}}_\pm$）则正比于 $(\cos\theta\,\hat{\bm{\theta}} \mp \ii\hat{\bm{\phi}})\ee^{\mp\ii\phi}/\sqrt{2}$。
+
+下面定义\textbf{角分布函数}：
+\begin{equation}
+  f_{\hat{\bm{\varepsilon}}}(\theta, \phi) := \frac{3}{8\pi}\left(1 - |\vu{r}\cdot\hat{\bm{\varepsilon}}|^2\right) \qquad (\text{辐射角分布}).
+\end{equation}
+对线偏振和圆偏振，它分别取如下形式：
+\begin{align}
+  f_{\vu{z}}(\theta, \phi) &= \frac{3}{8\pi}\sin^2\theta, \nonumber\\
+  f_{\pm}(\theta, \phi) &= \frac{3}{16\pi}\left(1 + \cos^2\theta\right).
+\end{align}
+这个函数天然归一化，在量子力学中正好代表光子发射的概率分布：
+\begin{equation}
+  \int f_{\hat{\bm{\varepsilon}}}(\theta, \phi)\,\dd\Omega = 1,
+\end{equation}
+其中 $\dd\Omega = \sin\theta\,\dd\theta\,\dd\phi$ 为立体角元。
+
+借此可把 Poynting 矢量改写为
+\begin{equation}
+  \expval{\vb{S}} = \frac{\vu{r}}{3\pi\varepsilon_0 c^3}\frac{|\ddot{d}^{(+)}|^2}{r^2} f_{\hat{\bm{\varepsilon}}}(\theta, \phi).
+\end{equation}
+单位立体角内的辐射功率为
+\begin{equation}
+  \frac{\dd P_{\text{rad}}}{\dd\Omega} = r^2 \expval{\vb{S}}\cdot\vu{r} = \frac{|\ddot{d}^{(+)}|^2}{3\pi\varepsilon_0 c^3} f_{\hat{\bm{\varepsilon}}}(\theta, \phi),
+\end{equation}
+对全立体角积分，总辐射功率为
+\begin{equation}
+  P_{\text{rad}} = \int \dd\Omega\,\frac{\dd P_{\text{rad}}}{\dd\Omega} = \frac{|\ddot{d}^{(+)}|^2}{3\pi\varepsilon_0 c^3} = \frac{e^2 |\ddot{x}^{(+)}|^2}{3\pi\varepsilon_0 c^3}.
+  \label{eq:ch1-total-radiated-power}
+\end{equation}
+当然，入射光强隐含在电子加速度 $\ddot{x}$ 里。
+
+\subsection{阻尼系数}
+
+现在把辐射功率与 Lorentz 模型~\eqref{eq:ch1-lorentz-model} 中的阻尼项联系起来\footnote{此推导遵循 Alan Corney, \textit{Atomic and Laser Spectroscopy} (Oxford, 1987), p.~230.}。式~\eqref{eq:ch1-total-radiated-power} 给出的是时间平均功率（因为用了复数表示）；若换回实位移表示，只需作替换
+\begin{equation}
+  |\ddot{x}^{(+)}|^2 \longrightarrow \frac{\expval{\ddot{x}^2}}{2},
+\end{equation}
+其中尖括号表示时间平均。辐射反作用力所做的平均功必须与辐射到电磁场中的能量相平衡：
+\begin{align}
+  \int_{x_0}^{x} \vb{F}_{\text{rr}}\cdot\dd\vb{x}' = \int_{t_0}^{t} F_{\text{rr}} \dot{x}(t')\,\dd t' &= -\frac{e^2}{6\pi\varepsilon_0 c^3}\int_{t_0}^{t} (\ddot{x})^2\,\dd t' \nonumber\\
+  &= -\frac{e^2}{6\pi\varepsilon_0 c^3}\left[\dot{x}\ddot{x}\Big|_{t_0}^{t} - \int_{t_0}^{t} \dot{x}\dddot{x}\,\dd t'\right].
+\end{align}
+这里 $F_{\text{rr}}$ 表示辐射反作用力（radiation-reaction force）。取 $t - t_0$ 为光周期的整数倍（或令 $t - t_0$ 足够大），边界项便消失，由此得到
+\begin{equation}
+  F_{\text{rr}} = \frac{e^2}{6\pi\varepsilon_0 c^3}\dddot{x}.
+\end{equation}
+这就是辐射反作用的 \textbf{Abraham–Lorentz 模型}，它本身存在非物理的失控解问题\footnote{参见 David J. Griffiths, \textit{Introduction to Electrodynamics}, 4th ed. (Prentice-Hall, 2013), p.~489，以及 John David Jackson, \textit{Classical Electrodynamics}, 3rd ed. (Wiley, 1999), Chapter 16, p.~748.}。好在回到复数表示并利用位移的简谐性质，可以在近共振条件下作近似来避开它：
+\begin{equation}
+  F_{\text{rr}}^{(+)} = \frac{e^2}{6\pi\varepsilon_0 c^3}\dddot{x}^{(+)} \approx -\frac{e^2 \omega_0^2}{6\pi\varepsilon_0 c^3}\dot{x}^{(+)}.
+\end{equation}
+定义经典阻尼率
+\begin{equation}
+  \gamma = \frac{e^2 \omega_0^2}{6\pi m\varepsilon_0 c^3} \qquad (\text{经典阻尼率}),
+  \label{eq:ch1-classical-damping}
+\end{equation}
+就刚好恢复了谐振子方程中的阻尼项：
+\begin{equation}
+  F_{\text{rr}}^{(+)} = -m\gamma\dot{x}^{(+)}.
+\end{equation}
+注意，这里的振子高度欠阻尼：式~\eqref{eq:ch1-classical-damping} 可改写为 $\gamma/\omega_0 = (4\pi/3)r_e/\lambda$，其中 $r_e \approx 2.8\times 10^{-15}\text{ m}$ 是经典电子半径，$\lambda$ 是光波长。比如氢原子最低谱线波长为 $122\text{ nm}$，对应 $\gamma/\omega_0 \sim 10^{-7}$；对真实量子跃迁，引入振子强度后比值略小，量级约为 $10^{-8}$。
+
+经典自发辐射速率到此求得，但还不够精确。同样用 $e^2/m \to (e^2/m)f_{0j}$ 修补一下，得
+\begin{equation}
+  \gamma_j = \frac{e^2 \omega_{0j}^2 f_{0j}}{6\pi m\varepsilon_0 c^3} \qquad (\text{量子阻尼率}).
+  \label{eq:ch1-quantum-damping}
+\end{equation}
+若取 $\sigma_{0j} = 3\lambda_{j0}^2/(2\pi)$（不对偶极取向作平均），该式与式~\eqref{eq:ch1-oscillator-strength} 完全一致。至于吸收截面与取向平均的细微之处，留待后续用角动量代数来严格处理。
+
+\section{原子光学：光对原子的力学效应}
+\label{sec:atom-optics}
+
+下面简要介绍\textbf{原子光学}（atom optics），即物质波（德布罗意波）的光学。这里仅凭经典的 Lorentz 模型，就能研究如何用激光冷却和囚禁原子——从某种意义上说，这属于“几何原子光学”。
+
+光作用在原子上的力学效应大致分两类\footnote{严格来说，将光力分解为这两种力仅适用于标量原子（即无取向的原子）。这对我们此处假设的极化率形式是成立的；但对于具有非零矢量或张量极化率的原子（如第 7 章式 (7.471) 所示），还会出现与偏振梯度相关的其它力。参见 G. Nienhuis, P. van der Straten, and S.-Q. Shang, \textit{Physical Review A} \textbf{44}, 462 (1991).}：第一类是\textbf{偶极力}（dipole force），源于诱导偶极子在电场中的势能，与 $\alpha(\omega)$ 的实部相关（见式~\eqref{eq:ch1-dipole-potential}）；第二类是\textbf{光压}（radiation pressure，又称散射力），源于光子的吸收与再散射，与 $\alpha(\omega)$ 的虚部相关（见式~\eqref{eq:ch1-rsc-im-alpha}）。
+
+\subsection{偶极力}
+
+由于偶极矩是由外场诱导产生的（$\vb{d} = \alpha\vb{E}$），诱导偶极子的势能为
+\begin{equation}
+  V_{\text{dipole}} = -\frac{\vb{d}\cdot\vb{E}}{2} = -\frac{dE}{2}.
+\end{equation}
+比永久偶极子势能多出来的因子 $1/2$，正来自“诱导”过程的积分：
+\begin{equation}
+  V_{\text{dipole}} = -\int_0^E d\,\dd E = -\int_0^E \alpha E\,\dd E = -\frac{1}{2}\alpha E^2.
+\end{equation}
+把 $\vb{d}$ 和 $\vb{E}$ 拆成正负频分量：
+\begin{equation}
+  V_{\text{dipole}} = -\frac{1}{2}\left(\vb{d}^{(+)} + \vb{d}^{(-)}\right)\cdot\left(\vb{E}^{(+)} + \vb{E}^{(-)}\right).
+\end{equation}
+回顾 $\vb{d}^{(\pm)} \sim \ee^{\mp\ii\omega t}$、$\vb{E}^{(\pm)} \sim \ee^{\mp\ii\omega t}$，其中形如 $\vb{d}^{(\pm)}\cdot\vb{E}^{(\pm)} \sim \ee^{\mp\ii 2\omega t}$ 的项以两倍光频剧烈振荡，原子在力学上根本来不及响应，时间平均后为零（与定义光强时的时间平均一致）；真正起作用的是不随时间振荡的交叉项 $\vb{d}^{(\pm)}\cdot\vb{E}^{(\mp)} \sim 1$。因此
+\begin{align}
+  V_{\text{dipole}} &= -\frac{1}{2}\vb{d}^{(+)}\cdot\vb{E}^{(-)} - \frac{1}{2}\vb{d}^{(-)}\cdot\vb{E}^{(+)} \nonumber\\
+  &= -\frac{1}{2}\left[\alpha(\omega)\vb{E}^{(+)}\right]\cdot\vb{E}^{(-)} - \frac{1}{2}\left[\alpha^*(\omega)\vb{E}^{(-)}\right]\cdot\vb{E}^{(+)} \nonumber\\
+  &= -\RePart[\alpha(\omega)]\,|\vb{E}^{(+)}|^2 \nonumber\\
+  &= -\frac{\eta_0}{2}\RePart[\alpha(\omega)]\,I(\vb{r}),
+\end{align}
+即用光强表示为
+\begin{equation}
+  V_{\text{dipole}} = -\frac{\eta_0}{2}\RePart[\alpha(\omega)]\,I(\vb{r}) \qquad (\text{偶极势}).
+  \label{eq:ch1-dipole-potential}
+\end{equation}
+这里 $\eta_0$ 是真空波阻抗：
+\begin{equation}
+  \eta_0 := \sqrt{\frac{\mu_0}{\varepsilon_0}} = \mu_0 c = \frac{1}{\varepsilon_0 c} \approx 377\,\Omega \qquad (\text{真空波阻抗}),
+\end{equation}
+且电场包络 $\vb{E}^{(+)}(\vb{r})$ 随位置缓慢变化。真空中光强与实场振幅 $E_0$、复场振幅 $E_0^{(+)}$ 的关系为
+\begin{equation}
+  I = \frac{|E_0|^2}{2\eta_0} = \frac{2|E_0^{(+)}|^2}{\eta_0} \qquad (\text{光强与场振幅关系}).
+\end{equation}
+代入极化率的显式表达式，偶极势成为
+\begin{equation}
+  V_{\text{dipole}} = -\frac{e^2}{2m\varepsilon_0 c}\frac{\omega_0^2 - \omega^2}{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}\,I(\vb{r}).
+  \label{eq:ch1-dipole-potential-explicit}
+\end{equation}
+
+由此可见，原子感受到一个正比于 $I(\vb{r})$ 与 $(n - 1)$ 的空间势场。这种势能移动（即 \textbf{AC Stark 频移}）正是光束穿过原子蒸气时发生相移（由 $n - 1$ 引起）在原子这一侧的对应效应，两者同根同源。
+
+相应的偶极力为势能的负梯度：
+\begin{equation}
+  \vb{F}_{\text{dipole}} = -\nabla V_{\text{dipole}} \propto \nabla I(\vb{r}).
+\end{equation}
+可见偶极力响应的是光强梯度。把偶极子想象成一对靠得很近的异号电荷：只有两电荷感受到的电场不同，才会产生净力；在理想偶极极限下，这就要求电场必须存在空间梯度。
+
+偶极势的正负号完全取决于光场相对原子共振的\textbf{失谐}（detuning）$\Delta := \omega - \omega_0$。用 $\Delta$ 改写偶极势：
+\begin{equation}
+  V_{\text{dipole}} = \frac{e^2}{2m\varepsilon_0 c}\frac{(\omega_0 + \omega)\Delta}{\left[(\omega_0 + \omega)\Delta\right]^2 + \gamma^2\omega^2}\,I(\vb{r}).
+\end{equation}
+除分子中的 $\Delta$ 外，其余因子全为正值。因此，\textbf{蓝失谐}（$\Delta > 0$，$\omega > \omega_0$）时 $V_{\text{dipole}} > 0$，\textbf{红失谐}（$\Delta < 0$，$\omega < \omega_0$）时 $V_{\text{dipole}} < 0$。换句话说，空间中的一个亮点（比如紧聚焦的高斯光束），在蓝失谐时会排斥原子（势垒），在红失谐时会吸引原子（势阱）。
+
+这种符号规律也能从相位滞后~\eqref{eq:ch1-phase-lag} 来理解：低频时（$\Delta < 0$）偶极子滞后电场的相角小于 $\pi/2$，高频时（$\Delta > 0$）滞后介于 $\pi/2$ 与 $\pi$ 之间。因为 $V_{\text{dipole}} \propto -\vb{d}\cdot\vb{E}$，$\Delta < 0$ 时 $\vb{d}$ 与 $\vb{E}$ 大体同向，$\Delta > 0$ 时大体反向，于是 $\Delta \gtrless 0$ 直接对应 $V_{\text{dipole}} \gtrless 0$。
+
+\subsubsection{偶极势的标准形式}
+
+把偶极势改写成标准形式，就会发现它和量子计算结果完全一致（至少在弱光极限下）。首先引入振子强度并对所有跃迁求和，修补经典结果~\eqref{eq:ch1-dipole-potential-explicit}：
+\begin{equation}
+  V_{\text{dipole}} = -\sum_j \frac{e^2 f_{0j}}{2m\varepsilon_0 c}\frac{\omega_{j0}^2 - \omega^2}{(\omega_{j0}^2 - \omega^2)^2 + \gamma_j^2\omega^2}\,I(\vb{r}) \qquad (\text{修正后的偶极势}).
+  \label{eq:ch1-dipole-potential-corrected}
+\end{equation}
+接下来定义原子的\textbf{饱和光强}（saturation intensity）。第 3 章讨论速率方程时会看到，定义一个特征光强尺度非常自然：
+\begin{equation}
+  I_{\text{sat}} := \frac{\hbar\omega_0 \gamma}{2\sigma_0} \qquad (\text{饱和光强}),
+\end{equation}
+其中阻尼率 $\gamma$ 对应爱因斯坦 $A$ 系数。简单来说，只要驱动光强足够弱（$I \ll I_{\text{sat}}$），或者相对任意共振的失谐足够大（$|\omega - \omega_{j0}| \gg \gamma_j$），经典模型就和量子预言相符。取最大共振吸收截面 $\sigma_0 = 3\lambda^2/(2\pi)$（不对偶极取向作平均），$^{133}\text{Cs}$ 的 $\text{D}_2$ 线（$852\text{ nm}$）饱和光强为 $I_{\text{sat}} = 1.10\text{ mW/cm}^2$，$^{87}\text{Rb}$ 的 $\text{D}_2$ 线（$780\text{ nm}$）则为 $1.67\text{ mW/cm}^2$。利用式~\eqref{eq:ch1-cross-section-f}，也可以用振子强度写出饱和光强：
+\begin{equation}
+  I_{\text{sat},j} = \frac{\hbar\omega_{0j} m\varepsilon_0 c \gamma_j^2}{2e^2 f_{0j}}.
+  \label{eq:ch1-isat-f}
+\end{equation}
+虽然上面两个数值经常被直接引用，但饱和光强实际上取决于具体偏振与跃迁情况。更稳妥（也更繁琐）的做法是用量子角动量理论直接算吸收截面，再反推饱和光强\footnote{Daniel A. Steck, ``Cesium D Line Data,'' 2003. 在线地址：\url{http://steck.us/alkalidata}。}。
+
+把式~\eqref{eq:ch1-isat-f} 代入~\eqref{eq:ch1-dipole-potential-corrected}，得到
+\begin{equation}
+  V_{\text{dipole}} = -\sum_j \frac{\hbar\omega_{j0}\gamma_j^2}{4}\frac{\omega_{j0}^2 - \omega^2}{(\omega_{j0}^2 - \omega^2)^2 + \gamma_j^2\omega^2}\frac{I(\vb{r})}{I_{\text{sat},j}} \qquad (\text{量子偶极势，弱光强}).
+\end{equation}
+只要光强够弱，这个公式对任意频率都成立。若激光远离所有共振（对一切 $j$ 均有 $|\omega_{j0} - \omega| \gg \gamma_j$），上式进一步化简为
+\begin{align}
+  V_{\text{dipole}} &= \sum_j \frac{\hbar\omega_{j0}\gamma_j^2}{4}\frac{1}{\omega^2 - \omega_{j0}^2}\frac{I(\vb{r})}{I_{\text{sat},j}} \nonumber\\
+  &= \sum_j \frac{\hbar\gamma_j^2}{8}\left(\frac{1}{\omega - \omega_{j0}} - \frac{1}{\omega + \omega_{j0}}\right)\frac{I(\vb{r})}{I_{\text{sat},j}} \qquad (\text{远失谐}).
+  \label{eq:ch1-dipole-far-off}
+\end{align}
+括号里的第一项正比于失谐倒数，代表常规的 Stark 频移；第二项则可看作负频率处共振引起的微弱附加 Stark 频移。这种次级频移始终为负（类似红失谐），是 Bloch–Siegert 频移（见第 5.9 节）的一部分，也与 Lamb 移位（见第 13.12 节）及 Casimir–Polder 效应（见第 13–14 章）密切相关。另外，令 $\omega = 0$ 时两项贡献相等的负能量移位，正好恢复直流 Stark 频移（在相差一个普适因子意义下即直流极化率）。
+
+如果某一条共振占主导（激光虽远失谐，但比其他能级更靠近这一条），就可以用 RWA 略去括号里的第二项，得到极其常用的单共振远失谐公式：
+\begin{equation}
+  V_{\text{dipole}} = \frac{\hbar\gamma^2}{8\Delta}\frac{I(\vb{r})}{I_{\text{sat}}} \qquad (\text{单主导共振远失谐}),
+  \label{eq:ch1-dipole-single-res}
+\end{equation}
+其中 $\Delta = \omega - \omega_0$。注意，若用线偏振远失谐光产生该势场，恰当的共振截面是取向平均后的 $\sigma_0 = \lambda_0^2/(2\pi)$，因此代入数值时需把前面给出的饱和光强乘以 $3$。
+
+实验上常把一束红失谐高斯激光紧聚焦，利用偶极力构筑原子的\textbf{偶极阱}（dipole trap）或\textbf{远失谐光阱}（FORT）\footnote{Steven L. Rolston et al., ``Trapping atoms with optical potentials,'' \textit{Proceedings of SPIE} \textbf{1726}, 205 (1992).}\textsuperscript{,}\footnote{原子被偶极力势阱囚禁的首次实验观测见 Steven Chu, J. E. Bjorkholm, A. Ashkin, and A. Cable, ``Experimental Observation of Optically Trapped Atoms,'' \textit{Physical Review Letters} \textbf{57}, 314 (1986).}。举个具体例子：用一束功率 $10\text{ W}$、波长 $1090\text{ nm}$（远长于 $^{87}\text{Rb}$ 的 $780\text{ nm}$ 和 $794\text{ nm}$ 主共振）的激光，将束腰（$1/\ee^2$ 半径）聚焦到 $31\,\mu\text{m}$（对应的瑞利长度即焦深为 $2.8\text{ mm}$），就能囚禁约 $10^5$ 个 $^{87}\text{Rb}$ 原子。观测时通常用一束短促的共振探测光照射原子云，再用 CCD 相机拍下原子投下的阴影，这就是吸收成像。
+
+不过，这里立刻冒出一个实际问题：这种光阱能稳定囚禁多久？原子在散射光子的过程中会不断被加热，迟早会从势阱里“沸腾”逃逸。要回答这个问题，就得仔细算一算 Lorentz 原子的辐射。
+
+\subsubsection{光子散射率}
+
+为了求得动量传递速率，先来算光子散射率。利用 $\vb{d}^{(+)} = \alpha(\omega)\vb{E}_0^{(+)}\ee^{-\ii\omega t}$，可以把式~\eqref{eq:ch1-total-radiated-power} 中的总辐射功率用极化率写出来：
+\begin{equation}
+  P_{\text{rad}} = \frac{\omega^4 |\alpha(\omega)|^2}{6\pi\varepsilon_0^2 c^4}\,I \qquad (\text{总辐射功率}).
+  \label{eq:ch1-prad-alpha}
+\end{equation}
+顺便一提，由关系 $P_{\text{rad}} = \sigma I$ 可以直接读出 Rayleigh 散射截面：
+\begin{equation}
+  \sigma_{\text{Rayleigh}} = \frac{\omega^4 |\alpha(\omega)|^2}{6\pi\varepsilon_0^2 c^4} \qquad (\text{Rayleigh 散射截面}).
+\end{equation}
+忽略极化率带来的微小修正，它整体按 $\omega^4$ 标度——蓝光比红光更容易被大气散射，这正是天空呈蓝色、日落呈红色的经典解释。
+
+把式~\eqref{eq:ch1-corrected-response} 中的极化率代入~\eqref{eq:ch1-prad-alpha}，得
+\begin{equation}
+  P_{\text{rad}} = \frac{e^4 \omega^4}{6\pi m^2 \varepsilon_0^2 c^4}\left|\sum_j \frac{f_{0j}}{\omega_{j0}^2 - \omega^2 - \ii\gamma_j\omega}\right|^2 I.
+\end{equation}
+再用式~\eqref{eq:ch1-quantum-damping} 消去振子强度：
+\begin{align}
+  P_{\text{rad}} &= 6\pi c^2 \left|\sum_j \frac{\omega^2}{\omega_{j0}^2}\frac{\gamma_j}{\omega_{j0}^2 - \omega^2 - \ii\gamma_j\omega}\right|^2 I \nonumber\\
+  &= \frac{\hbar}{2}\left|\sum_j \frac{\omega^2}{\sqrt{\omega_{j0}}}\frac{\gamma_j^{3/2}}{\omega_{j0}^2 - \omega^2 - \ii\gamma_j\omega}\sqrt{\frac{I}{I_{\text{sat},j}}}\right|^2,
+\end{align}
+这里取了 $\sigma_{0j} = 3\lambda_0^2/(2\pi)$，对应饱和光强
+\begin{equation}
+  I_{\text{sat},j} = \frac{\hbar\omega_{j0}\gamma_j}{2\sigma_{0j}} = \frac{\hbar\omega_{j0}^3 \gamma_j}{12\pi c^2}.
+\end{equation}
+（若改用取向平均截面 $\sigma_{0j} = \lambda_0^2/(2\pi)$，则 $I_{\text{sat},j} = \hbar\omega_{j0}^3\gamma_j/(4\pi c^2)$，上式作相应归一化即可。）光子散射率 $R_{\text{sc}}$ 就是总辐射功率除以单个光子能量 $\hbar\omega$：
+\begin{equation}
+  R_{\text{sc}} = \frac{P_{\text{rad}}}{\hbar\omega} = \left|\sum_j \frac{\omega^{3/2}}{\sqrt{2\omega_{j0}}}\frac{\gamma_j^{3/2}}{\omega_{j0}^2 - \omega^2 - \ii\gamma_j\omega}\sqrt{\frac{I}{I_{\text{sat},j}}}\right|^2 \qquad (\text{光子散射率}).
+  \label{eq:ch1-rsc-general}
+\end{equation}
+在单条共振附近，忽略其他共振的贡献，上式大幅简化为
+\begin{equation}
+  R_{\text{sc}} \approx \frac{\omega^3}{2\omega_0}\frac{\gamma^3}{|\omega_0^2 - \omega^2 - \ii\gamma\omega|^2}\frac{I}{I_{\text{sat}}} = \frac{\omega^3}{2\omega_0}\frac{\gamma^3}{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}\frac{I}{I_{\text{sat}}}.
+  \label{eq:ch1-rsc-single}
+\end{equation}
+把式~\eqref{eq:ch1-corrected-response} 也限制到单共振情形，便得到
+\begin{equation}
+  R_{\text{sc}} = \frac{\eta_0}{\hbar}\frac{\omega^2}{\omega_0^2}\ImPart[\alpha]\,I(\vb{r}) \qquad (\text{单主导共振}).
+  \label{eq:ch1-rsc-im-alpha}
+\end{equation}
+这说明散射率（以及接下来的光压）直接与极化率的吸收部分（虚部）挂钩——不过，表面上看这种等价性似乎只在单共振附近才成立。
+
+\subsubsection{光学定理}
+
+其实并非如此：散射率在一般情况下照样可以用极化率虚部来表示，刚才的矛盾出在多跃迁 Lorentz 模型本身有缺陷。为看清这一点，从电极化率关系式~\eqref{eq:ch1-chi-alpha} $\chi(\omega) = (N/\varepsilon_0)\alpha(\omega)$ 出发。对稀薄蒸气，复折射率~\eqref{eq:ch1-complex-index} 为
+\begin{equation}
+  \tilde{n}(\omega) \approx 1 + \frac{\chi(\omega)}{2} = 1 + \frac{N}{2\varepsilon_0}\alpha(\omega),
+\end{equation}
+相应的吸收系数为
+\begin{equation}
+  a(\omega) = \frac{2\omega}{c}\ImPart[\tilde{n}(\omega)] = \frac{N\omega}{\varepsilon_0 c}\ImPart[\alpha(\omega)].
+\end{equation}
+原子蒸气从入射单色场吸收的功率可写成 $P_{\text{abs}}(\omega) = \sigma(\omega)I(\omega)$，结合 $a(\omega) = \sigma(\omega)N$，单个原子的吸收功率为
+\begin{equation}
+  P_{\text{abs}}(\omega) = \frac{a(\omega)I(\omega)}{N} = \frac{\omega}{\varepsilon_0 c}\ImPart[\alpha(\omega)]\,I(\omega).
+\end{equation}
+由能量守恒，式~\eqref{eq:ch1-prad-alpha} 的辐射功率必须等于这里的吸收功率。令两者相等，即得\textbf{光学定理}（optical theorem）：
+\begin{equation}
+  \ImPart[\alpha(\omega)] = \frac{1}{4\pi\varepsilon_0}\frac{2\omega^3}{3c^3}|\alpha(\omega)|^2 \qquad (\text{光学定理}).
+\end{equation}
+当然，这一能量守恒只适用于稳态（因为忽略了原子内部暂存的能量），但写出频域极化率本身就已经隐含了稳态假设。因此，式~\eqref{eq:ch1-rsc-im-alpha} 的结论其实具有普适性——对一般频率应写作 $R_{\text{sc}} = (\eta_0/\hbar)\ImPart[\alpha]I(\vb{r})$，近共振时回到式~\eqref{eq:ch1-rsc-im-alpha}——它凸显了一个普遍规律：极化率的虚部总是代表吸收、损耗或散射（第 14.1.4.1 节还会看到，广义响应函数的虚部同样如此）。
+
+回过头来看，多跃迁（多“电子”）Lorentz 极化率其实并不满足光学定理\footnote{关于量子力学极化率及其与光学定理相容性的讨论，参见 Paul R. Berman, Robert W. Boyd, and Peter W. Milonni, ``Polarizability and the optical theorem for a two-level atom with radiative broadening,'' \textit{Physical Review A} \textbf{74}, 053816 (2006).}。对比式~\eqref{eq:ch1-rsc-general} 与 $\ImPart[\alpha(\omega)]$ 就很清楚：式~\eqref{eq:ch1-rsc-general} 是先把各跃迁的辐射场振幅相加再取模平方，因此包含不同共振之间的干涉交叉项；而 $\ImPart[\alpha(\omega)]$ 只是各单共振吸收项的简单相加，没有交叉项。可见 $\alpha(\omega)$ 的虚部漏掉了跃迁间的辐射干涉。不过，原子的光学共振间隔通常远大于线宽，两者的差别微乎其微，实际应用中 Lorentz 极化率~\eqref{eq:ch1-corrected-response} 已经足够精确。
+
+\subsubsection{标度律}
+
+在远离主导共振（$|\Delta| \gg \gamma$）、但仍比其他共振更靠近它的区域，我们有
+\begin{equation}
+  R_{\text{sc}} \approx \frac{\gamma^3}{8\Delta^2}\frac{I}{I_{\text{sat}}} = \frac{\gamma}{\hbar\Delta}V_{\text{dipole}} \qquad (\text{单主导共振远失谐}),
+  \label{eq:ch1-rsc-scaling}
+\end{equation}
+最后一个等号用到了偶极势公式~\eqref{eq:ch1-dipole-single-res}。这条标度律是用好偶极力的关键。
+
+散射率~\eqref{eq:ch1-rsc-scaling} 和偶极势~\eqref{eq:ch1-dipole-single-res} 在光学偶极阱设计中处于核心地位。因为光子发射方向随机，散射率直接代表对原子的加热；好在散射率与偶极势随失谐的标度律并不相同：
+\begin{equation}
+  R_{\text{sc}} \propto \frac{I}{\Delta^2}, \qquad V_{\text{dipole}} \propto \frac{I}{\Delta} \qquad (\text{单主导共振远失谐}).
+\end{equation}
+这两条标度律背后的物理图像非常巧妙：由 $R_{\text{sc}}$ 的标度可知，原子辐射场的振幅正比于 $\sqrt{I}/\Delta$；而偶极势正比于相位折射率 $n - 1$，在微观上，折射率正是原子辐射场与前向入射场（振幅为 $\sqrt{I}$）干涉从而改变相速度的结果。因此 $n - 1$ 与偶极势必然按 $(\sqrt{I}/\Delta)\sqrt{I} = I/\Delta$ 标度。
+
+这个差异非常有用：给定目标势阱深度，只要把失谐 $\Delta$ 调大，就能按 $1/\Delta^2$ 大幅压低散射加热率；势深不够的部分，再靠提高光强 $I$ 补回来。利用这一原理，可以做出加热极低、寿命长达数分钟的光学偶极阱。例如，已有实验用 $\text{CO}_2$ 激光实现过 $\text{Cs}$ 原子的偶极阱\footnote{H. Engler, T. Weber, M. Mudrich, R. Grimm, and M. Weidemüller, ``Very long storage times and evaporative cooling of cesium atoms in a quasielectrostatic dipole trap,'' \textit{Physical Review A} \textbf{62}, 031402 (2000).}：束腰 $110\,\mu\text{m}$、功率 $25\text{ W}$ 就能产生 $120\,\mu\text{K}$ 深的势阱，足以囚禁预冷后的原子。由于波长（$10.6\,\mu\text{m}$）远大于共振波长（$852\text{ nm}$），尽管光强远高于饱和光强（$1\text{ mW/cm}^2$），激光场已几乎等效于静电场（此时单共振标度律也不再适用）。
+
+最后提醒一句：在单共振标度律适用的线偏振远失谐偶极阱中，计算偶极力和散射率时必须采用同一套饱和光强数值。
+
+\subsection{光压}
+
+再来看光子吸收与再发射带来的力。每个光子携带动量 $\hbar\vb{k}$，乘以光子散射率~\eqref{eq:ch1-rsc-single} 就是动量传递速率，即\textbf{光压}（散射力）：
+\begin{equation}
+  \vb{F}_{\text{rad}} = \hbar\vb{k} R_{\text{sc}}.
+\end{equation}
+虽然这里借用了“光子”的语言（后面算加热率时会方便很多），但整个式子本质上仍是经典的——经典电磁场的动量与被吸收的功率直接相关：$F = \dd p/\dd t = P_{\text{abs}}/c = \sigma I/c$。
+
+为了对动量尺度有个直观感受，不妨算一下\textbf{反冲速度}（recoil velocity）$v_r$，也就是原子吸收一个光子（动量 $\hbar k$）获得的速度：
+\begin{equation}
+  v_r = \frac{\hbar k}{m_A}.
+\end{equation}
+对 $852\text{ nm}$ 的 $^{133}\text{Cs}$ 原子，$v_r = 3.5\text{ mm/s}$；对 $780\text{ nm}$ 的 $^{87}\text{Rb}$ 原子，$v_r = 5.9\text{ mm/s}$。这比室温下原子的热运动速度小了好几个数量级。
+
+在单共振附近，将式~\eqref{eq:ch1-rsc-single} 的散射率简化为
+\begin{equation}
+  R_{\text{sc}} = \frac{(\gamma/2)^3}{\Delta^2 + (\gamma/2)^2}\frac{I}{I_{\text{sat}}},
+\end{equation}
+于是光压写为
+\begin{equation}
+  \vb{F}_{\text{rad}} = \frac{\hbar\vb{k}_0 (\gamma/2)^3}{\Delta^2 + (\gamma/2)^2}\frac{I}{I_{\text{sat}}} \qquad (\text{光压}).
+  \label{eq:ch1-radiation-pressure}
+\end{equation}
+同样，不同偏振和失谐（是否分辨出超精细结构）对应的饱和光强差异很大，套用公式时需格外留心。
+
+\subsection{激光冷却：optical molasses}
+
+现在看看如何用光压给原子降温。最简单的构型是让以速度 $v$ 运动的原子迎面和背后同时受到两束全同激光的照射。由式~\eqref{eq:ch1-radiation-pressure}，两束光施加的净光压为
+\begin{equation}
+  F_{\text{rad}} = \hbar k \left(\frac{\gamma}{2}\right)^3 \left[\frac{1}{\Delta_1^2 + (\gamma/2)^2} - \frac{1}{\Delta_2^2 + (\gamma/2)^2}\right]\frac{I}{I_{\text{sat}}},
+\end{equation}
+其中 $\Delta_{1,2}$ 是原子在自身参考系中看到的两束光的有效失谐。\textbf{多普勒冷却}（Doppler cooling）的妙处在于把激光调到红失谐（低于原子共振频率）：原子迎着哪束光跑，那束光就因多普勒效应而蓝移、更接近共振，散射更强，从而把原子“推慢”。
+
+设激光 1 与原子同向、激光 2 与原子逆向，则激光 1 多普勒红移 $-kv$，激光 2 多普勒蓝移 $+kv$：
+\begin{equation}
+  \Delta_1 = \Delta - kv, \qquad \Delta_2 = \Delta + kv,
+\end{equation}
+其中 $\Delta = \omega - \omega_0$ 为实验室系失谐。净光压于是变为
+\begin{equation}
+  F_{\text{rad}} = \hbar k \left(\frac{\gamma}{2}\right)^3 \left[\frac{1}{(\Delta - kv)^2 + (\gamma/2)^2} - \frac{1}{(\Delta + kv)^2 + (\gamma/2)^2}\right]\frac{I}{I_{\text{sat}}}.
+\end{equation}
+作为速度的函数，它是两个 Lorentz 峰之差，两峰中心分别位于 $v = \pm|\Delta|/k$。
+
+当速度很小时（$v \ll \max(|\Delta|, \gamma)/k$），作一阶展开得到黏滞阻尼（“摩擦”）力：
+\begin{equation}
+  F_{\text{rad}} = \frac{\hbar k^2 \gamma^3}{2}\frac{\Delta}{\left[\Delta^2 + (\gamma/2)^2\right]^2}\frac{I}{I_{\text{sat}}}\,v \qquad (\text{optical molasses，小 } v).
+  \label{eq:ch1-optical-molasses}
+\end{equation}
+当 $\Delta < 0$ 时该力与速度反向，使原子处于强过阻尼状态，仿佛陷在黏稠的糖浆里一样，这种光场构型因此得名 \textbf{optical molasses}\footnote{Steven Chu, J. E. Bjorkholm, A. Ashkin, and A. Cable, ``Experimental Observation of Optically Trapped Atoms,'' \textit{Physical Review Letters} \textbf{57}, 314 (1986).}。最大阻尼系数出现在 $\Delta = -\gamma/(2\sqrt{3})$，不过出于下文很快会看到的原因，实际冷却的最优失谐并不是这个值。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch01_molasses.png}
+  \caption{一维 optical molasses 中的光压随原子速度的变化曲线（红失谐 $\Delta < 0$）：总光压为两束相向传播激光的 Lorentz 散射力之差，在零速度附近表现为线性黏滞阻尼力。}
+  \label{fig:ch1-molasses}
+\end{figure}
+
+光压显著起作用的速度区间称为\textbf{速度俘获范围}。取 $\Delta \sim -\gamma/2$，俘获范围量级为
+\begin{equation}
+  \pm\frac{|\Delta|}{k} \sim \pm\frac{\gamma}{2k} = \pm\frac{\gamma\lambda}{4\pi} \qquad (\text{俘获速度范围}).
+\end{equation}
+对 $^{133}\text{Cs}$（$\gamma = 32.8\times 10^6\text{ s}^{-1}, \lambda_0 = 852\text{ nm}$）和 $^{87}\text{Rb}$（$\gamma = 38.1\times 10^6\text{ s}^{-1}, \lambda_0 = 780\text{ nm}$），这一范围都只有大约 $\pm 2\text{ m/s}$。也就是说，optical molasses 只能冷却本身就跑得较慢的原子。传统上，往原子阱装载前需要先将热原子束减速到俘获速度以下；当然，也可以直接从室温蒸气中“捞取”速度足够慢的那一小部分尾部分布原子。
+
+\subsubsection{多普勒冷却极限}
+
+把三组上述一维对射光沿三个坐标轴正交叠加，就实现了三维激光冷却。小速度下的光压力矢量为
+\begin{equation}
+  \vb{F}_{\text{rad}} = \frac{\hbar k^2 \gamma^3}{2}\frac{\Delta}{\left[\Delta^2 + (\gamma/2)^2\right]^2}\frac{I}{I_{\text{sat}}}\,\vb{v},
+\end{equation}
+其中 $I$ 仍指单束光强。
+
+按上面的平均力公式，原子的速度似乎会一路衰减到零。但别忘了，平均冷却力之外还有随机涨落，涨落会给冷却设定一个温度下限——这就是\textbf{多普勒极限}（Doppler limit）。
+
+考察均方速度（速度方差）的演化：
+\begin{equation}
+  \frac{\dd}{\dd t}\expval{\vb{v}^2} = 2\expval{\vb{v}\cdot\frac{\dd\vb{v}}{\dd t}} = \frac{2}{m_A}\expval{\vb{v}\cdot\frac{\dd\vb{p}}{\dd t}} = \frac{2}{m_A}\expval{\vb{v}\cdot\vb{F}_{\text{rad}}},
+\end{equation}
+其中 $m_A$ 是原子质量，尖括号表示系综平均。代入小速度平均力~\eqref{eq:ch1-optical-molasses}，得
+\begin{equation}
+  \frac{\dd}{\dd t}\expval{\vb{v}^2} = \frac{\hbar k^2 \gamma^3}{m_A}\frac{\Delta}{\left[\Delta^2 + (\gamma/2)^2\right]^2}\frac{I}{I_{\text{sat}}}\expval{\vb{v}^2}.
+  \label{eq:ch1-v2-damping}
+\end{equation}
+单看这一项，当 $\Delta < 0$ 时 $\expval{\vb{v}^2}$ 确实指数衰减至零。
+
+现在以启发式方法加入力的涨落（涨落本质上是量子效应，但阻尼与涨落之间存在普适的涨落–耗散关系，参见习题 5.26 和第 14.3.8.1 节）。每次从六束光中散射一个光子，都包含一次吸收和一次发射：吸收带来大小为 $\hbar k$、方向随机沿六束光之一的动量“踢动”；自发辐射光子方向也随机（假设各偏振等概率），带来第二次大小为 $\hbar k$ 的随机踢动。因此，一次散射事件相当于在速度空间里走了两步步长为 $\hbar k/m_A$ 的随机游走。
+
+共有六束激光，故总散射率为
+\begin{equation}
+  R_{\text{sc}} = \frac{(\gamma/2)^3}{\Delta^2 + (\gamma/2)^2}\frac{6I}{I_{\text{sat}}}.
+\end{equation}
+回顾随机游走的性质（第 17.1 节）：每走一步，方差 $\expval{\vb{v}^2}$ 都会增加一个固定量。无论吸收还是发射，单步的动量增量都落在半径为 $\hbar k/m_A$ 的球壳上且具有反演对称性，所以每走一步，$\expval{\vb{v}^2}$ 增加 $(\hbar k/m_A)^2$；每次散射走两步，加热速率就是
+\begin{equation}
+  2 R_{\text{sc}} \left(\frac{\hbar k}{m_A}\right)^2.
+\end{equation}
+把这个加热项加进式~\eqref{eq:ch1-v2-damping}：
+\begin{equation}
+  \frac{\dd}{\dd t}\expval{\vb{v}^2} = \frac{\hbar k^2 \gamma^3}{m_A}\frac{\Delta}{\left[\Delta^2 + (\gamma/2)^2\right]^2}\frac{I}{I_{\text{sat}}}\expval{\vb{v}^2} + \frac{3\gamma^3}{2}\frac{1}{\Delta^2 + (\gamma/2)^2}\frac{I}{I_{\text{sat}}}\left(\frac{\hbar k}{m_A}\right)^2.
+\end{equation}
+稳态时冷却与加热平衡，令右侧为零，解得
+\begin{equation}
+  \expval{\vb{v}^2} = \frac{3\hbar\gamma}{4m_A}\frac{1 + (2\Delta/\gamma)^2}{-2\Delta/\gamma}.
+\end{equation}
+利用能量均分定理 $\frac{1}{2}m_A \expval{\vb{v}^2} = \frac{3}{2}k_{\text{B}} T$（$k_{\text{B}}$ 为玻尔兹曼常数）换算成温度：
+\begin{equation}
+  k_{\text{B}} T = \frac{\hbar\gamma}{4}\frac{1 + (2\Delta/\gamma)^2}{-2\Delta/\gamma}.
+\end{equation}
+当 $\Delta = -\gamma/2$ 时，温度取最小值，即\textbf{多普勒温度} $T_{\text{D}}$：
+\begin{equation}
+  k_{\text{B}} T_{\text{D}} = \frac{\hbar\gamma}{2} \qquad (\text{多普勒极限}).
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch01_doppler_limit.png}
+  \caption{多普勒冷却平衡温度随失谐 $\Delta/\gamma$ 的变化关系，在 $\Delta = -\gamma/2$ 处达到最低温度 $k_{\text{B}}T_{\text{D}} = \hbar\gamma/2$。}
+  \label{fig:ch1-doppler-limit}
+\end{figure}
+这就是多普勒冷却的理论最低温：对 $852\text{ nm}$ 的 $^{133}\text{Cs}$ 为 $125\,\mu\text{K}$，对 $780\text{ nm}$ 的 $^{87}\text{Rb}$ 为 $146\,\mu\text{K}$。不妨拿它和\textbf{反冲温度} $T_r$（对应原子具有单光子反冲动量 $\hbar k$ 的能量尺度，即一维均方根动量为 $\hbar k$）作个对比：
+\begin{equation}
+  k_{\text{B}} T_r = \frac{(\hbar k)^2}{m_A} \qquad (\text{反冲温度}).
+\end{equation}
+对 $^{133}\text{Cs}$，$T_r = 198\text{ nK}$（故 $T_{\text{D}} = 631\,T_r$）；对 $^{87}\text{Rb}$，$T_r = 362\text{ nK}$（故 $T_{\text{D}} = 403\,T_r$）。此时原子的一维均方根速度为
+\begin{equation}
+  v_{\text{rms}} = \sqrt{\frac{T_{\text{D}}}{T_r}}\left(\frac{\hbar k}{m_A}\right),
+\end{equation}
+$^{133}\text{Cs}$ 约为 $8.8\text{ cm/s}$，$^{87}\text{Rb}$ 约为 $12\text{ cm/s}$，比室温热速度慢了约三个数量级。
+
+有趣的是，实验上在碱金属蒸气中往往能测到远低于多普勒极限的温度。这种“亚多普勒”（sub-Doppler）冷却机制源于碱金属原子基态的简并磁子能级结构\footnote{最早报道亚多普勒温度的实验见 P. D. Lett et al., ``Optical molasses,'' \textit{J. Opt. Soc. Am. B} \textbf{6}, 2084 (1989)；经典理论分析见 J. Dalibard and C. Cohen-Tannoudji, ``Laser cooling below the Doppler limit by polarization gradients: simple theoretical models,'' \textit{J. Opt. Soc. Am. B} \textbf{6}, 2023 (1989).}。用几乎相同的实验装置，$^{133}\text{Cs}$ 就能被直接冷却到约 $2.5\,\mu\text{K}$\footnote{C. Salomon, J. Dalibard, W. D. Phillips, A. Clairon, and S. Guellati, ``Laser Cooling of Cesium Atoms below $3\,\mu\text{K}$,'' \textit{Europhysics Letters} \textbf{12}, 683 (1990).}。
+
+\subsubsection{磁光阱}
+
+optical molasses 能把原子减速、使其像陷在黏稠介质里一样，却无法提供空间回复力来把原子束缚在固定位置。只要在三维 optical molasses 上叠加一对反向通电线圈（“反亥姆霍兹”构型）产生的梯度磁场，就构成了\textbf{磁光阱}（MOT）。
+
+该磁场在阱中心为零，为原子聚集定义了空间中心。暂不细究 MOT 的全部细节，其核心思路与多普勒冷却如出一辙：只需让各束激光带上匹配的圆偏振，以选择性地驱动相应的磁子能级跃迁；磁场引起的随位置变化的 \textbf{Zeeman 频移}，会保证原子无论向哪个方向偏离中心，迎面而来的那束激光都会更接近共振，从而把原子推回阱心\footnote{Jean Dalibard 提出了 MOT 的构想，首次实验演示见 E. L. Raab, M. Prentiss, Alex Cable, Steven Chu, and D. E. Pritchard, ``Trapping of Neutral Sodium Atoms with Radiation Pressure,'' \textit{Physical Review Letters} \textbf{59}, 2631 (1987).}。
+
+\section{协同辐射}
+\label{sec:cooperative-radiation}
+
+本章最后讨论“协同效应”（cooperative effects）——一个原子的辐射受到周围其他原子或边界影响的现象。下面两个例子既是后续量子理论的原型，也正好用来看看经典模型究竟能走多远。
+
+\subsection{原子–反射镜相互作用}
+
+先看理想导电平面（反射镜）对辐射偶极子的影响\footnote{例如参见 H. Morawitz, ``Self-Coupling of a Two-Level System by a Mirror,'' \textit{Physical Review} \textbf{187}, 1792 (1969).}。这正是 \textbf{cavity QED} 和 \textbf{Casimir–Polder 效应}的经典原型，后面的章节还会深入分析。
+
+设偶极子距反射镜 $z$ 远。导体边界条件产生的反射场，等价于位于 $-z$ 处的镜像偶极子所产生的场：镜像偶极子平行于镜面的分量反向，垂直于镜面的分量保持同向。
+
+以频率 $\omega$ 振荡的偶极子，其电场振幅为
+\begin{equation}
+  \vb{E}^{(+)}(\vb{r}, \omega) = \frac{1}{4\pi\varepsilon_0}\left[3(\hat{\bm{\varepsilon}}\cdot\vu{r})\vu{r} - \hat{\bm{\varepsilon}}\right]\left(\frac{1}{r^3} - \ii\frac{k}{r^2}\right)d^{(+)}(\omega)\ee^{\ii kr} - \frac{1}{4\pi\varepsilon_0}\left[(\hat{\bm{\varepsilon}}\cdot\vu{r})\vu{r} - \hat{\bm{\varepsilon}}\right]\frac{k^2}{r}d^{(+)}(\omega)\ee^{\ii kr} \qquad (\text{单色偶极场}),
+\end{equation}
+其中 $\omega = ck$。我们需要镜像在原子位置处产生的场，因此取 $r = 2z$、$\vu{r} = \vu{z}$，并将偶极子拆成平行与垂直镜面两部分来算：对平行分量，
+\begin{equation}
+  \left[3(\hat{\bm{\varepsilon}}_\parallel\cdot\vu{r})\vu{r} - \hat{\bm{\varepsilon}}_\parallel\right] = -\hat{\bm{\varepsilon}}_\parallel, \qquad
+  \left[(\hat{\bm{\varepsilon}}_\parallel\cdot\vu{r})\vu{r} - \hat{\bm{\varepsilon}}_\parallel\right] = -\hat{\bm{\varepsilon}}_\parallel;
+\end{equation}
+对垂直分量，
+\begin{equation}
+  \left[3(\hat{\bm{\varepsilon}}_\perp\cdot\vu{r})\vu{r} - \hat{\bm{\varepsilon}}_\perp\right] = 2\hat{\bm{\varepsilon}}_\perp = 2\vu{z}, \qquad
+  \left[(\hat{\bm{\varepsilon}}_\perp\cdot\vu{r})\vu{r} - \hat{\bm{\varepsilon}}_\perp\right] = 0.
+\end{equation}
+再把源偶极子替换为镜像偶极子（即 $\hat{\bm{\varepsilon}}_\parallel \to -\hat{\bm{\varepsilon}}_\parallel$、$\hat{\bm{\varepsilon}}_\perp \to \hat{\bm{\varepsilon}}_\perp$），反射镜在原子处产生的电场便是
+\begin{align}
+  \vb{E}_{\text{mirror}}^{(+)}(z, \omega) &= \frac{k^3}{4\pi\varepsilon_0}\left[\frac{1}{(2kz)^3} - \ii\frac{1}{(2kz)^2}\right]\left[2\vb{d}_\perp^{(+)}(\omega) + \vb{d}_\parallel^{(+)}(\omega)\right]\ee^{\ii 2kz} - \frac{k^3}{4\pi\varepsilon_0}\frac{1}{2kz}\vb{d}_\parallel^{(+)}(\omega)\ee^{\ii 2kz} \nonumber\\
+  &= -\frac{3}{2}\gamma\frac{k^3}{k_0^2}\frac{mc}{e}\left\{\left(\frac{1}{z'^3} - \ii\frac{1}{z'^2}\right)\left[2\vb{x}_\perp^{(+)}(\omega) + \vb{x}_\parallel^{(+)}(\omega)\right] - \frac{1}{z'}\vb{x}_\parallel^{(+)}(\omega)\right\}\ee^{\ii z'},
+  \label{eq:ch1-mirror-field}
+\end{align}
+这里用到了 $\vb{d} = -e\vb{x}$、$k_0 = \omega_0/c$、无量纲距离 $z' := 2kz$ 以及经典阻尼率公式~\eqref{eq:ch1-classical-damping}。
+
+把这个反射场作为驱动项代回 Lorentz 模型~\eqref{eq:ch1-lorentz-model}（不加外场，因为我们只关心原子如何衰减）：
+\begin{equation}
+  \ddot{\vb{x}}^{(+)} + \gamma\dot{\vb{x}}^{(+)} + \omega_0^2 \vb{x}^{(+)} = -\frac{e}{m}\vb{E}_{\text{mirror}}^{(+)}(z, \omega)\ee^{-\ii\omega t}.
+\end{equation}
+设解为 $\vb{x}^{(+)}(t) = \hat{\bm{\varepsilon}} x_0^{(+)} \ee^{-\ii\omega t}$，代入得
+\begin{equation}
+  \omega_0^2 - \omega^2 = \ii\omega\gamma - \frac{e\hat{\bm{\varepsilon}}\cdot\vb{E}_{\text{mirror}}^{(+)}(z, \omega_0)}{m x_0^{(+)}}.
+\end{equation}
+在微扰很小（$|\omega - \omega_0| \ll \omega_0$）的条件下，利用 $\omega_0^2 - \omega^2 \approx 2\omega_0(\omega_0 - \omega)$ 并将单独出现的 $\omega$ 替换为 $\omega_0$，解出复频率：
+\begin{equation}
+  \omega = \omega_0 - \ii\frac{\gamma}{2} + \frac{e\hat{\bm{\varepsilon}}\cdot\vb{E}_{\text{mirror}}^{(+)}(z, \omega_0)}{2m\omega_0 x_0^{(+)}}.
+\end{equation}
+复频率的实部代表实际振荡频率，虚部代表阻尼，因此反射镜诱导的频移 $\delta\omega_0$ 和阻尼移位 $\delta\gamma$ 满足
+\begin{equation}
+  \omega = (\omega_0 + \delta\omega_0) - \ii\frac{\gamma + \delta\gamma}{2},
+\end{equation}
+即
+\begin{equation}
+  \delta\omega_0 = \RePart\!\left[\frac{e\hat{\bm{\varepsilon}}\cdot\vb{E}_{\text{mirror}}^{(+)}(z, \omega_0)}{2m\omega_0 x_0^{(+)}}\right], \qquad
+  \delta\gamma = -\ImPart\!\left[\frac{e\hat{\bm{\varepsilon}}\cdot\vb{E}_{\text{mirror}}^{(+)}(z, \omega_0)}{m\omega_0 x_0^{(+)}}\right].
+\end{equation}
+
+分别计算垂直和平行分量，对垂直于镜面的偶极子有
+\begin{equation}
+  \delta\omega_{0\perp} = -\frac{3}{2}\gamma\left(\frac{\sin z'}{z'^2} + \frac{\cos z'}{z'^3}\right), \qquad
+  \delta\gamma_\perp = -3\gamma\left(\frac{\cos z'}{z'^2} - \frac{\sin z'}{z'^3}\right) \qquad (\text{偶极–反射镜频移与阻尼移位}),
+  \label{eq:ch1-mirror-perp}
+\end{equation}
+对平行于镜面的偶极子则有
+\begin{equation}
+  \delta\omega_{0\parallel} = \frac{3}{4}\gamma\left[\left(\frac{1}{z'} - \frac{1}{z'^3}\right)\cos z' - \frac{\sin z'}{z'^2}\right], \qquad
+  \delta\gamma_\parallel = -\frac{3}{2}\gamma\left[\left(\frac{1}{z'} - \frac{1}{z'^3}\right)\sin z' + \frac{\cos z'}{z'^2}\right] \qquad (\text{偶极–反射镜频移与阻尼移位}).
+  \label{eq:ch1-mirror-para}
+\end{equation}
+注意在近共振近似下，这里 $z' = 2k_0 z$。
+
+这里的频率移位（对应量子原子的跃迁频移）可以理解为原子受自身辐射场反射作用产生的 AC Stark 频移；注意只有平行分量含有 $1/z'$ 辐射项。在近场区，频移迅速增大直至偶极近似失效；而衰减率则始终有限，不会发散。具体而言，当 $z \to 0$ 时，平行偶极子与镜像反相，辐射相消干涉，衰减率趋于零；垂直偶极子与镜像同相，辐射相长干涉，衰减率增至自由空间值的两倍——这相当于一种超辐射（superradiance）现象。
+
+为方便与后面的量子结果对照，可以把式~\eqref{eq:ch1-mirror-perp} 和~\eqref{eq:ch1-mirror-para} 合并成紧凑形式。利用
+\begin{align}
+  \frac{1}{2}\delta\omega_{0\perp} - \delta\omega_{0\parallel} &= -\frac{3}{4}\gamma\frac{\cos z'}{z'}, \nonumber\\
+  \frac{1}{2}\delta\omega_{0\perp} + \delta\omega_{0\parallel} &= \frac{3}{4}\gamma\left[\left(\frac{1}{z'} - \frac{2}{z'^3}\right)\cos z' - \frac{2\sin z'}{z'^2}\right] = -\frac{3}{4}\gamma\,\partial_{z'}^2\frac{\cos z'}{z'},
+\end{align}
+总频移可写为
+\begin{equation}
+  \delta\omega_0 = \frac{3}{4}\gamma\left[\left(\hat{\varepsilon}_\parallel^2/2 - \hat{\varepsilon}_\perp^2\right) - \left(\hat{\varepsilon}_\parallel^2/2 + \hat{\varepsilon}_\perp^2\right)\partial_{z'}^2\right]\frac{\cos z'}{z'} \qquad (\text{跃迁频移}).
+  \label{eq:ch1-mirror-dw-compact}
+\end{equation}
+同理，由
+\begin{align}
+  \frac{1}{2}\delta\gamma_\perp - \delta\gamma_\parallel &= \frac{3}{2}\gamma\frac{\sin z'}{z'}, \nonumber\\
+  \frac{1}{2}\delta\gamma_\perp + \delta\gamma_\parallel &= -\frac{3}{2}\gamma\left[\left(\frac{1}{z'} - \frac{2}{z'^3}\right)\sin z' + \frac{2\cos z'}{z'^2}\right] = \frac{3}{2}\gamma\,\partial_{z'}^2\frac{\sin z'}{z'},
+\end{align}
+总阻尼率移位为
+\begin{equation}
+  \delta\gamma = -\frac{3}{2}\gamma\left[\left(\hat{\varepsilon}_\parallel^2/2 - \hat{\varepsilon}_\perp^2\right) - \left(\hat{\varepsilon}_\parallel^2/2 + \hat{\varepsilon}_\perp^2\right)\partial_{z'}^2\right]\frac{\sin z'}{z'} \qquad (\text{阻尼率移位}).
+  \label{eq:ch1-mirror-dg-compact}
+\end{equation}
+这些偏振组合的物理含义很清楚：若偶极子三个分量被各向同性激发，$\hat{\varepsilon}_\parallel^2/2 - \hat{\varepsilon}_\perp^2 \propto (\hat{x}^2 + \hat{y}^2)/2 - \hat{z}^2 = 0$，而 $\hat{\varepsilon}_\parallel^2/2 + \hat{\varepsilon}_\perp^2 \propto (\hat{x}^2 + \hat{y}^2)/2 + \hat{z}^2 = 2$。因此前者代表激发的各向异性部分，后者代表各向同性部分（相对于平行与垂直方向）。在经典图像下，式~\eqref{eq:ch1-mirror-dw-compact} 和~\eqref{eq:ch1-mirror-dg-compact} 看起来有点古怪，因为不同方向上的不同频移会让偶极矢量进动；但到了第 14 章把偏振组合解释为量子偶极矩阵元后，一切就顺理成章了。各分量的紧凑表达式也可直接写出：
+\begin{align}
+  \delta\omega_{0\parallel} &= \frac{3}{8}\gamma\left(1 - \partial_{z'}^2\right)\frac{\cos z'}{z'}, &
+  \delta\omega_{0\perp} &= -\frac{3}{4}\gamma\left(1 + \partial_{z'}^2\right)\frac{\cos z'}{z'}, \nonumber\\
+  \delta\gamma_\parallel &= -\frac{3}{4}\gamma\left(1 - \partial_{z'}^2\right)\frac{\sin z'}{z'}, &
+  \delta\gamma_\perp &= \frac{3}{2}\gamma\left(1 + \partial_{z'}^2\right)\frac{\sin z'}{z'}.
+\end{align}
+
+\subsection{双原子辐射}
+
+与原子–反射镜类似的，是两个耦合原子的辐射问题（量子版本见习题 6.7）。设两原子相距 $\vb{r} = r\vu{z}$。同样把偶极子分解为垂直和平行于 $z = 0$ 平面的分量——由辐射场的偏振性质可知，一个偶极子的平行分量只耦合另一个偶极子的平行分量，垂直分量亦然。偶极子 1 在偶极子 2 处产生的场与式~\eqref{eq:ch1-mirror-field} 非常相似，只是没有了 $\hat{\bm{\varepsilon}}_\parallel$ 的反向，且距离换成 $r$：
+\begin{equation}
+  \vb{E}_{\text{dipole 1}}^{(+)}(z, \omega) = -\frac{3}{2}\gamma\frac{m\omega_0}{e}\left\{\left[\frac{1}{(k_0 r)^3} - \ii\frac{1}{(k_0 r)^2}\right]\left[2\tilde{\vb{x}}_\perp^{(+)}(t) + \tilde{\vb{x}}_\parallel^{(+)}(t)\right] - \frac{1}{k_0 r}\tilde{\vb{x}}_\parallel^{(+)}(t)\right\}\ee^{\ii k_0 r}.
+\end{equation}
+这里假设两偶极子近似以共同共振频率 $\omega_0$ 振荡，从而作慢变包络分解
+\begin{equation}
+  \vb{x}_{\perp,\parallel}^{(+)}(t) = \tilde{\vb{x}}_{\perp,\parallel}^{(+)}(t)\ee^{-\ii\omega_0 t},
+  \label{eq:ch1-slow-envelope}
+\end{equation}
+其中缓变振幅满足 $|\partial_t \tilde{\vb{x}}_{\perp,\parallel}^{(+)}(t)| \ll |\omega_0 \tilde{\vb{x}}_{\perp,\parallel}^{(+)}(t)|$，于是导数近似为
+\begin{equation}
+  \dot{\vb{x}}^{(+)} \approx -\ii\omega_0 \tilde{\vb{x}}^{(+)}\ee^{-\ii\omega_0 t}, \qquad
+  \ddot{\vb{x}}^{(+)} + \omega_0^2 \vb{x}^{(+)} \approx -\ii 2\omega_0 \dot{\tilde{\vb{x}}}^{(+)}\ee^{-\ii\omega_0 t}.
+\end{equation}
+
+代回 Lorentz 模型~\eqref{eq:ch1-lorentz-model}，得到偶极子 2 响应偶极子 1 的运动方程：
+\begin{align}
+  \dot{\tilde{z}}_2^{(+)} + \frac{\gamma}{2}\tilde{z}_2^{(+)} &= -\ii\frac{3}{2}\gamma\left[\frac{1}{(k_0 r)^3} - \ii\frac{1}{(k_0 r)^2}\right]\ee^{\ii k_0 r}\tilde{z}_1^{(+)} =: -\ii\Omega_z(r)\tilde{z}_1^{(+)}, \nonumber\\
+  \dot{\tilde{x}}_2^{(+)} + \frac{\gamma}{2}\tilde{x}_2^{(+)} &= -\ii\frac{3}{2}\gamma\left[\frac{1}{(k_0 r)^3} - \ii\frac{1}{(k_0 r)^2} - \frac{1}{k_0 r}\right]\ee^{\ii k_0 r}\tilde{x}_1^{(+)} =: -\ii\Omega_x(r)\tilde{x}_1^{(+)}.
+  \label{eq:ch1-two-atom-eom2}
+\end{align}
+这里 $z$ 为垂直分量，$x, y$ 为平行分量（$\tilde{y}_2^{(+)}$ 与 $\tilde{x}_2^{(+)}$ 形式完全相同）。对称地，偶极子 1 满足
+\begin{equation}
+  \dot{\tilde{z}}_1^{(+)} + \frac{\gamma}{2}\tilde{z}_1^{(+)} = -\ii\Omega_z(r)\tilde{z}_2^{(+)}, \qquad
+  \dot{\tilde{x}}_1^{(+)} + \frac{\gamma}{2}\tilde{x}_1^{(+)} = -\ii\Omega_x(r)\tilde{x}_2^{(+)}.
+\end{equation}
+每个位移分量都构成一对对称的耦合方程\footnote{注意这里忽略了两偶极子间电磁波传播的时间延迟（即忽略两原子间的“信号传递”效应）。这相当于在 $\gamma^{-1}$ 时间尺度上粗粒化，只要 $r \ll c/\gamma$ 即有效。对碱金属原子，$\gamma^{-1} \sim 30\text{ ns}$，因此只要 $r \ll 10\text{ m}$ 该近似就很好。参见 P. W. Milonni and P. L. Knight, ``Retardation in coupled dipole–oscillator systems,'' \textit{American Journal of Physics} \textbf{44}, 741 (1976).}。
+
+统一记作
+\begin{equation}
+  \dot{\alpha} + \frac{\gamma}{2}\alpha = -\ii\Omega\beta, \qquad
+  \dot{\beta} + \frac{\gamma}{2}\beta = -\ii\Omega\alpha.
+\end{equation}
+两边取拉普拉斯变换求解：
+\begin{equation}
+  (s + \gamma/2)\mathcal{L}[\alpha] - \alpha_0 = -\ii\Omega\mathcal{L}[\beta], \qquad
+  (s + \gamma/2)\mathcal{L}[\beta] - \beta_0 = -\ii\Omega\mathcal{L}[\alpha],
+\end{equation}
+解耦得
+\begin{equation}
+  \mathcal{L}[\alpha] = \frac{(s + \gamma/2)\alpha_0}{(s + \gamma/2)^2 + \Omega^2} - \ii\frac{\Omega\beta_0}{(s + \gamma/2)^2 + \Omega^2}.
+\end{equation}
+作拉普拉斯逆变换，得到以初值 $\alpha_0, \beta_0$ 表示的时域解：
+\begin{align}
+  \alpha(t) &= \alpha_0 \ee^{-\gamma t/2}\cos\Omega t - \ii\beta_0 \ee^{-\gamma t/2}\sin\Omega t \nonumber\\
+  &= \frac{\alpha_0 - \beta_0}{2}\ee^{-(\gamma/2 - \ii\Omega)t} + \frac{\alpha_0 + \beta_0}{2}\ee^{-(\gamma/2 + \ii\Omega)t},
+\end{align}
+其中第一项是反对称（反相）分量，第二项是对称（同相）分量。
+
+结合~\eqref{eq:ch1-slow-envelope}，指数上复频率的实部和虚部仍分别给出频移与阻尼移位：
+\begin{equation}
+  \delta\omega_{0\pm} = \pm\RePart[\Omega], \qquad \delta\gamma_\pm = \mp 2\ImPart[\Omega],
+\end{equation}
+下标 $+$ 代表同相，$ -$ 代表反相。代入式~\eqref{eq:ch1-two-atom-eom2}，垂直分量为
+\begin{align}
+  \delta\omega_{0z\pm} &= \mp\frac{3}{2}\gamma\left[\frac{\sin k_0 r}{(k_0 r)^2} + \frac{\cos k_0 r}{(k_0 r)^3}\right] = \mp\frac{3}{4}\gamma\left(1 + \partial_{r'}^2\right)\frac{\cos r'}{r'}, \nonumber\\
+  \delta\gamma_{z\pm} &= \mp 3\gamma\left[\frac{\cos k_0 r}{(k_0 r)^2} - \frac{\sin k_0 r}{(k_0 r)^3}\right] = \pm\frac{3}{2}\gamma\left(1 + \partial_{r'}^2\right)\frac{\sin r'}{r'},
+\end{align}
+平行分量为
+\begin{align}
+  \delta\omega_{0x\pm} &= \mp\frac{3}{4}\gamma\left\{\left[\frac{1}{k_0 r} - \frac{1}{(k_0 r)^3}\right]\cos k_0 r - \frac{\sin k_0 r}{(k_0 r)^2}\right\} = \mp\frac{3}{8}\gamma\left(1 - \partial_{r'}^2\right)\frac{\cos r'}{r'}, \nonumber\\
+  \delta\gamma_{x\pm} &= \pm\frac{3}{2}\gamma\left\{\left[\frac{1}{k_0 r} - \frac{1}{(k_0 r)^3}\right]\sin k_0 r + \frac{\cos k_0 r}{(k_0 r)^2}\right\} = \pm\frac{3}{4}\gamma\left(1 - \partial_{r'}^2\right)\frac{\sin r'}{r'},
+\end{align}
+其中 $r' := k_0 r$，$y$ 分量与 $x$ 分量完全相同。把这几式与原子–反射镜的结果~\eqref{eq:ch1-mirror-perp}、\eqref{eq:ch1-mirror-para} 对比就会发现：垂直分量的 $+$ 解正好对应原子–反射镜情形，平行分量的 $-$ 解也正好对应原子–反射镜情形——这与镜像偶极子各分量的正负号关系分毫不差。
+
+从能移来看，近距离时同相偶极子在垂直（$z\text{–}z$）取向下相互吸引，在平行（$x\text{–}x$）取向下相互排斥，和静电偶极子的直觉完全一致。从衰减率来看，无论哪种取向，同相时都表现为超辐射（衰减变快），反相时都表现为亚辐射（subradiance，衰减变慢），源于辐射场的相长与相消干涉。
+
+同样可以把所有分量与相位合并写成无坐标形式：
+\begin{align}
+  \delta\omega &= -\frac{3}{8}\gamma\left\{\left[3(\hat{\bm{\varepsilon}}_1\cdot\vu{r})(\hat{\bm{\varepsilon}}_2\cdot\vu{r}) - \hat{\bm{\varepsilon}}_1\cdot\hat{\bm{\varepsilon}}_2\right]\left(1 + \partial_{r'}^2\right) - \left[(\hat{\bm{\varepsilon}}_1\cdot\vu{r})(\hat{\bm{\varepsilon}}_2\cdot\vu{r}) - \hat{\bm{\varepsilon}}_1\cdot\hat{\bm{\varepsilon}}_2\right]\left(1 - \partial_{r'}^2\right)\right\}\frac{\cos r'}{r'}, \nonumber\\
+  \delta\gamma &= \frac{3}{4}\gamma\left\{\left[3(\hat{\bm{\varepsilon}}_1\cdot\vu{r})(\hat{\bm{\varepsilon}}_2\cdot\vu{r}) - \hat{\bm{\varepsilon}}_1\cdot\hat{\bm{\varepsilon}}_2\right]\left(1 + \partial_{r'}^2\right) - \left[(\hat{\bm{\varepsilon}}_1\cdot\vu{r})(\hat{\bm{\varepsilon}}_2\cdot\vu{r}) - \hat{\bm{\varepsilon}}_1\cdot\hat{\bm{\varepsilon}}_2\right]\left(1 - \partial_{r'}^2\right)\right\}\frac{\sin r'}{r'} \nonumber\\
+  &\qquad (\text{双原子共振与阻尼率移位}).
+\end{align}
+在远场（辐射区）只保留 $1/r'$ 主导项，上式简化为
+\begin{align}
+  \delta\omega &= \frac{3}{4}\gamma\left[(\hat{\bm{\varepsilon}}_1\cdot\vu{r})(\hat{\bm{\varepsilon}}_2\cdot\vu{r}) - \hat{\bm{\varepsilon}}_1\cdot\hat{\bm{\varepsilon}}_2\right]\frac{\cos r'}{r'}, \nonumber\\
+  \delta\gamma &= -\frac{3}{2}\gamma\left[(\hat{\bm{\varepsilon}}_1\cdot\vu{r})(\hat{\bm{\varepsilon}}_2\cdot\vu{r}) - \hat{\bm{\varepsilon}}_1\cdot\hat{\bm{\varepsilon}}_2\right]\frac{\sin r'}{r'}.
+\end{align}
+
+\section{习题}
+\label{sec:ch1-exercises}
+
+\begin{enumerate}[label=\textbf{习题 1.\arabic*}, leftmargin=*, align=left]
+
+\item 按以下步骤估算室温下铷（$^{87}\text{Rb}$）原子在 $780\text{ nm}$ 处 $\text{D}_2$ 共振线上的吸收系数。
+\begin{enumerate}[(a)]
+  \item 写出沿抽运光束方向的一维原子速度分布，并求均方根速度。已知多普勒频移为 $\Delta\omega = k_0 v$（$v$ 为逆着光束方向的速度分量），求对应的频率半高全宽 $\Delta\omega_{\text{D}}$（多普勒展宽）。
+  \item 写出计入多普勒展宽后的吸收系数表达式。这涉及 (a) 中的频率分布与自然线型的卷积，但这里只需算单个频率处的值；注意到 $1/\gamma = 26.2\text{ ns}$，说明 $\gamma \ll \Delta\omega_{\text{D}}$ 以简化计算。
+  \item 利用上述 $\gamma$ 和 $\lambda_0$ 的数值计算该跃迁的吸收振子强度 $f_{\text{D}_2}$。注意这是 $J = 1/2 \to J' = 3/2$ 跃迁，简并度之比为 $g'/g = 2$（撇号表示激发态）。
+  \item 计算吸收系数的数值。假设室温下 $\text{Rb}$ 蒸气压为 $3\times 10^{-7}\text{ torr}$，$^{87}\text{Rb}$ 丰度约为 $28\%$（其余为 $^{85}\text{Rb}$）。
+  \item 实际上 (d) 中的结果并不准确，因为它假设多普勒展宽远大于超精细能级分裂。这对激发态（有效跨度约 $400\text{ MHz}$）也只是勉强成立，而基态双能级分裂高达 $6.8\text{ GHz}$，室温下完全可分辨。估算在什么温度范围内上述近似才真正有效？
+\end{enumerate}
+
+\item 一个原子的辐射经半径为 $a$、焦距为 $f$ 的透镜准直，由平面反射镜反射后，再经同一透镜重新成像回到原子上。与直接的原子–反射镜相互作用一样，这种远处反射镜也会引起随镜面位移呈正弦变化的能级移位，从而产生自相互作用势阱\footnote{这种远处反射镜对原子的力学效应已在囚禁 $\text{Ba}$ 离子实验中观测到，参见 Pavel Bushev et al., ``Forces between a Single Atom and Its Distant Mirror Image,'' \textit{Physical Review Letters} \textbf{92}, 223602 (2004).}。
+\begin{enumerate}[(a)]
+  \item 定性解释为什么势能的符号会随反射镜距离变化，并预言变化周期。
+  \item 用经典原子模型给出焦点附近势阱深度（最大能量移位）的表达式。为简化计算，假设原子球对称辐射，且透镜足够小使得孔径上光强均匀。可利用如下衍射结论：曲率半径为 $f$ 的会聚球面波在半径为 $a$ 的孔径上具有均匀光强 $I_{\text{aperture}}$ 时，焦点处的最大光强为\footnote{参见 Max Born and Emil Wolf, \textit{Principles of Optics}, 7th (expanded) ed. (Cambridge, 1999), Eq.~(22), p.~489.}
+  \begin{equation}
+    I_0 = \frac{\pi^2 a^4}{\lambda^2 f^2} I_{\text{aperture}}.
+  \end{equation}
+  \item 取 $^{87}\text{Rb}$ 的参数，并设透镜数值孔径为 $0.4$，计算 (b) 中势阱深度的数值（以温度表示）。
+\end{enumerate}
+
+\item 计算位于两块间距为 $L$ 的平行反射镜之间、距较近镜面为 $a$ 处的 Lorentz 原子的频移与衰减率移位。假设偶极子垂直于镜面，画出 $a = L/2$ 时的结果曲线。（提示：需要多少个镜像偶极子？答案不是两个。）
+
+\item 考虑数密度为 $N$ 的原子蒸气，原子由 Lorentz 极化率 $\alpha(\omega) = (e^2/m)/(\omega_0^2 - \omega^2 - \ii\gamma\omega)$ 描述。令 $\omega_0 \to 0$，用此模型探讨自由电子气（等离子体或金属）的光学性质。（金属中存在此处未计入的密度关联效应。）
+\begin{enumerate}[(a)]
+  \item 先忽略阻尼（$\gamma \to 0$），证明自由电子气的复折射率为
+  \begin{equation}
+    \tilde{n}(\omega) = \sqrt{1 - \left(\frac{\omega_{\text{p}}}{\omega}\right)^2},
+  \end{equation}
+  其中 $\omega_{\text{p}} := \sqrt{Ne^2/(m\varepsilon_0)}$ 为等离子体频率（折射率的等离子体模型）。
+  \item 在电子气与真空的界面处，正入射单色光的 Fresnel 光强反射系数为
+  \begin{equation}
+    R(\omega) = \left|\frac{1 - \tilde{n}(\omega)}{1 + \tilde{n}(\omega)}\right|^2.
+  \end{equation}
+  由等离子体模型，分别求 $\omega < \omega_{\text{p}}$ 和 $\omega \gg \omega_{\text{p}}$ 时的 $R(\omega)$。若等离子体频率位于紫外波段，这对金属镜在红外与深紫外波段的反射率有何意义？
+  \item 重新引入阻尼（辐射反作用、电子碰撞等），证明复折射率变为
+  \begin{equation}
+    \tilde{n}(\omega) = \sqrt{1 - \frac{\omega_{\text{p}}^2}{\omega^2 + \ii\gamma\omega}},
+  \end{equation}
+  即折射率的 Drude–Lorentz 模型。
+  \item 考察低频极限，从反射率的角度解释为何 Drude–Lorentz 模型比等离子体模型更合理，并证明它在高频下退化为等离子体模型。
+  \item 光场诱导的电流密度为 $\vb{j} = -Ne\dot{\vb{x}}$。由 $\vb{j} = \sigma\vb{E}$ 定义电导率，证明在 Drude–Lorentz 模型下有
+  \begin{equation}
+    \sigma(\omega) = \frac{\sigma_0}{1 - \ii\omega/\gamma},
+  \end{equation}
+  并求出直流电导率 $\sigma_0$ 的表达式。
+\end{enumerate}
+
+\item 我们用 Lorentz 模型描述了原子对光场的线性响应；若在束缚势中加入非谐项，还可描述非线性光学介质。本题则探讨自由电子气中的非线性响应。
+\begin{enumerate}[(a)]
+  \item 前面只考虑了电场力 $\vb{F} = -e\vb{E}$，但完整的洛伦兹力还包含磁场项：$\vb{F} = -e\vb{E} - e\vb{v}\times\vb{B}$。在极高光强下，磁场相互作用会带来非线性响应。忽略阻尼时，自由电子运动方程为
+  \begin{equation}
+    m\dot{\vb{v}} = -e\vb{E} - e\vb{v}\times\vb{B}.
+  \end{equation}
+  设电子受线偏振单色平面波 $\vb{E}^{(+)}(\vb{r}, t) = \hat{\bm{\varepsilon}} E_0^{(+)} \ee^{\ii(\vb{k}\cdot\vb{r} - \omega t)}$ 驱动，由麦克斯韦方程组有 $\vb{B} = \vu{k}\times\vb{E}/c$。作傅里叶级数试探解：
+  \begin{equation}
+    \vb{v}^{(+)}(t) = \sum_{j=1}^{\infty} \hat{\bm{\varepsilon}}_{(j)} v_{(j)}^{(+)}(j\omega)\ee^{-\ii j\omega t}.
+  \end{equation}
+  忽略磁场项代入方程，求 $\vb{v}^{(+)}(t)$ 的零阶微扰解。
+  \item 将零阶解代回右侧并计入磁场耦合项，求下一阶解及频率 $2\omega$ 处的诱导偶极矩（即二次谐波产生）。在哪个方向上没有二次谐波辐射？（提示：电子轨迹呈“8 字形”。）
+  \item 估算二次谐波偶极矩与基频偶极矩可比拟时所需的光强。
+  \item 现在不考虑磁场，而考虑相对论效应：
+  \begin{equation}
+    \dot{\vb{p}} = \frac{\dd}{\dd t}(\gamma m\vb{v}) = \frac{\dd}{\dd t}\!\left(\frac{m\vb{v}}{\sqrt{1 - v^2/c^2}}\right) = -e\vb{E},
+  \end{equation}
+  其中 $\gamma$ 为相对论因子，驱动场同前。证明此时二次谐波消失。
+  \item 求频率 $3\omega$ 处相对论偶极矩的微扰表达式。
+  \item 估算三次谐波相对论偶极矩与基频偶极矩可比拟所需的光强。
+\end{enumerate}
+
+\item 前面看到原子蒸气极化率的实部引起色散、虚部引起吸收；本题探讨电磁场反过来如何响应介质极化强度 $\vb{P}(\vb{r}, t)$。
+\begin{enumerate}[(a)]
+  \item 利用无源电介质中的麦克斯韦方程组
+  \begin{equation}
+    \nabla\cdot\vb{D} = 0, \qquad \nabla\cdot\vb{B} = 0, \qquad \nabla\times\vb{E} = -\partial_t\vb{B}, \qquad \nabla\times\vb{H} = \partial_t\vb{D},
+  \end{equation}
+  以及 $\vb{B} = \mu_0\vb{H}$、$\vb{D} = \varepsilon_0\vb{E} + \vb{P}$，推导极化驱动的波动方程
+  \begin{equation}
+    \nabla^2\vb{E} - \frac{1}{c^2}\partial_t^2\vb{E} = \frac{1}{\varepsilon_0 c^2}\partial_t^2\vb{P},
+  \end{equation}
+  可假设极化场横向（$\nabla\cdot\vb{P} = 0$）。
+  \item 设场与极化强度具有如下形式：
+  \begin{equation}
+    \vb{E}(\vb{r}, t) = \hat{\bm{\varepsilon}}\frac{E_0}{2}\ee^{\ii(kz - \omega t + \phi)} + \text{c.c.}, \qquad
+    \vb{P}(\vb{r}, t) = \hat{\bm{\varepsilon}} P_0^{(+)}\ee^{\ii(kz - \omega t + \phi)} + \text{c.c.},
+  \end{equation}
+  其中 $\phi(z, t)$ 为缓变相位，$E_0(z, t)$ 为缓变（实）振幅，$P_0^{(+)}(t)$ 为缓变（复）极化振幅（所谓“缓变”指 $|\partial_t E_0| \ll \omega E_0$、$|\partial_z E_0| \ll k E_0$，$\phi$ 与 $|P_0^{(+)}|$ 类似）。代入波动方程，采用缓变振幅与相位近似（舍去 $E_0, \phi$ 的二阶导数及 $(\partial_t E_0)(\partial_t \phi)$ 等二阶项，舍去 $P_0^{(+)}$ 的全部导数，并利用 $-k^2 E_0 + (\omega^2/c^2)E_0 \approx 0$），推导如下方程：
+  \begin{equation}
+    \partial_z E_0 + \frac{1}{c}\partial_t E_0 = -\frac{k}{\varepsilon_0}\ImPart\!\left[P_0^{(+)}\right], \qquad
+    E_0\left(\partial_z\phi + \frac{1}{c}\partial_t\phi\right) = \frac{k}{\varepsilon_0}\RePart\!\left[P_0^{(+)}\right].
+  \end{equation}
+  同样可以看到，$\ImPart[P_0^{(+)}]$ 引起吸收或增益，$\RePart[P_0^{(+)}]$ 引起相移；这两个方程在激光物理中处理增益介质时极为重要。
+\end{enumerate}
+
+\end{enumerate}

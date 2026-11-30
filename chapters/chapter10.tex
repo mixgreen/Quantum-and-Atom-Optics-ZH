@@ -1,0 +1,251 @@
+\chapter{cavity QED 与 Jaynes–Cummings 模型}
+\label{ch:cavity_qed}
+
+现在考虑光–原子相互作用中最简单的全量子模型：一个二能级原子与单个电磁场模式相互作用。正如后面将看到的，这一模型适用于“好腔”（good-cavity）极限下的原子–腔场系统。
+
+\section{单模腔场}
+\label{sec:single_cavity_mode}
+
+二能级原子与单模光场的无耦合哈密顿量为
+\begin{equation}
+  H_{\mathrm{A}} + H_{\mathrm{F}} = \hbar\omega_0 \ketbra{e}{e} + \hbar\omega \left( a^\dagger a + \frac{1}{2} \right),
+\end{equation}
+其中基态能量取为零，$\omega_0$ 是原子跃迁频率，$\omega$ 是该场模对应的腔共振频率。电偶极近似下，原子–场相互作用哈密顿量为
+\begin{equation}
+  H_{\mathrm{AF}} = -\vb{d} \cdot \vb{E},
+\end{equation}
+其中原子偶极算符为
+\begin{equation}
+  \vb{d} = \bra{g}\vb{d}\ket{e} \left( \ketbra{g}{e} + \ketbra{e}{g} \right) =: \vb{d}_{ge} \left( \sigma + \sigma^\dagger \right).
+\end{equation}
+其中 $\sigma := \ketbra{g}{e}$ 是原子下降算符，$\vb{d}_{ge} := \bra{g}\vb{d}\ket{e}$ 是跃迁偶极矩阵元。由第 8 章可知，腔场在海森堡绘景下的电场模式为
+\begin{equation}
+  \vb{E}(\vb{r}, t) = -\sqrt{\frac{\hbar\omega}{2\varepsilon_0}} \left[ \vb{f}(\vb{r})\, a(t) + \vb{f}^*(\vb{r})\, a^\dagger(t) \right],
+\end{equation}
+其中 $\vb{f}(\vb{r})$ 为归一化的空间模函数，$a$ 为该模式的湮灭算符。因此，相互作用哈密顿量变为
+\begin{equation}
+  H_{\mathrm{AF}} = -\sqrt{\frac{\hbar\omega}{2\varepsilon_0}} \left( \sigma + \sigma^\dagger \right) \vb{d}_{ge} \cdot \left[ \vb{f}(\vb{r})\, a + \vb{f}^*(\vb{r})\, a^\dagger \right].
+\end{equation}
+定义原子–场耦合能量
+\begin{equation}
+  \hbar g(\vb{r}) := -\sqrt{\frac{\hbar\omega}{2\varepsilon_0}}\, \vb{d}_{ge} \cdot \vb{f}(\vb{r})
+  \qquad\text{（cavity QED 耦合常数）}
+\end{equation}
+其中 $g$ 称为 \textbf{cavity QED 耦合常数}，$2g$ 称为\textbf{单光子 Rabi 频率}（原因见下文）。于是相互作用哈密顿量可写为
+\begin{equation}
+  H_{\mathrm{AF}} = \hbar \left( \sigma + \sigma^\dagger \right) \left[ g(\vb{r})\, a + g^*(\vb{r})\, a^\dagger \right].
+\end{equation}
+在给定位置 $\vb{r}$ 处，我们总可以通过选择原子偶极矩的相位，让 $g$ 取正实数。此时相互作用哈密顿量简化为
+\begin{equation}
+  H_{\mathrm{AF}} = \hbar g \left( \sigma + \sigma^\dagger \right) \left( a + a^\dagger \right).
+\end{equation}
+如第 5 章所述，在\textbf{旋波近似}（RWA）下略去能量不守恒的快变项（海森堡绘景中快速振荡的项），可得
+\begin{equation}
+  H_{\mathrm{AF}} = \hbar g \left( \sigma a^\dagger + \sigma^\dagger a \right),
+\end{equation}
+也就是说，只保留“吸收一个光子使原子激发”和“原子退激发并放出一个光子”这两项。根据归一化条件
+\begin{equation}
+  \int \dd^3 r\, |\vb{f}(\vb{r})|^2 = 1,
+\end{equation}
+如果该模式在光学腔体积 $V$（亦称量子化体积）内均匀分布，则 $|\vb{f}(\vb{r})| = 1/\sqrt{V}$。此时耦合常数可以用模体积表示为
+\begin{equation}
+  g = -\vu{\varepsilon} \cdot \vb{d}_{ge} \sqrt{\frac{\omega}{2\varepsilon_0 \hbar V}},
+\end{equation}
+其中 $\vu{\varepsilon}$ 为原子位置处场模的偏振单位矢量。更一般地，通常定义耦合常数
+\begin{equation}
+  g_0 = -\vu{\varepsilon} \cdot \vb{d}_{ge} \sqrt{\frac{\omega}{2\varepsilon_0 \hbar V}},
+\end{equation}
+并将空间依赖性写为
+\begin{equation}
+  g(\vb{r}) = g_0 f'(\vb{r}),
+\end{equation}
+其中 $f'(\vb{r})$ 为无量纲模分布函数，最大模长在量级上为 $1$。耦合常数随腔体积减小而增大，道理很直观：光子被束缚得越紧，单光子在局域产生的电场就越强。
+
+略去真空场能量并假设原子固定在位置 $\vb{r}$ 处，总哈密顿量为
+\begin{equation}
+  H = H_{\mathrm{A}} + H_{\mathrm{F}} + H_{\mathrm{AF}} = \hbar\omega_0 \sigma^\dagger\sigma + \hbar\omega a^\dagger a + \hbar g \left( \sigma a^\dagger + \sigma^\dagger a \right).
+  \qquad\text{（Jaynes–Cummings 模型）}
+\end{equation}
+这就是\textbf{Jaynes–Cummings 模型}\footnote{E. T. Jaynes and F. W. Cummings, ``Comparison of quantum and semiclassical radiation theories with application to the beam maser,'' \textit{Proceedings of the IEEE} \textbf{51}, 89 (1963).}：它描述 RWA 下原子与单个近共振腔模的相互作用，暂不考虑自发辐射或腔漏光等任何耗散过程。
+
+\section{动力学演化}
+\label{sec:jc_dynamics}
+
+为了研究 Jaynes–Cummings 模型的动力学，我们将系统状态按 $H_{\mathrm{A}}$ 和 $H_{\mathrm{F}}$ 的共同本征态展开：
+\begin{equation}
+  \ket{\psi} = \sum_{n=0}^{\infty} \left[ c_{g,n}\ket{g,n} + c_{e,n}\ket{e,n} \right].
+\end{equation}
+将此态矢代入薛定谔方程
+\begin{equation}
+  \partial_t \ket{\psi} = -\frac{\ii}{\hbar} \left( H_{\mathrm{A}} + H_{\mathrm{F}} + H_{\mathrm{AF}} \right) \ket{\psi},
+\end{equation}
+并分别左乘 $\bra{e,n}$ 和 $\bra{g,n+1}$ 投影，可得成对耦合的微分方程组：
+\begin{equation}
+  \begin{aligned}
+    \partial_t c_{e,n} &= -\ii(\omega_0 + n\omega) c_{e,n} - \ii \sqrt{n+1}\, g\, c_{g,n+1}, \\
+    \partial_t c_{g,n+1} &= -\ii(n+1)\omega\, c_{g,n+1} - \ii \sqrt{n+1}\, g\, c_{e,n},
+  \end{aligned}
+\end{equation}
+其中我们使用了场湮灭算符的展开形式：
+\begin{equation}
+  a = \sum_{n=0}^{\infty} \sqrt{n+1}\, \ketbra{n}{n+1}.
+\end{equation}
+
+Jaynes–Cummings 模型的这种结构非常关键：只有成对的本征态彼此耦合，哈密顿量呈 $2 \times 2$ 块对角形式，解析对角化极为容易。\footnote{事实上，即使不做 RWA，该哈密顿量（Rabi 模型）也是可解析对角化的，但求解过程要复杂得多；参见 D. Braak, ``Integrability of the Rabi Model,'' \textit{Physical Review Letters} \textbf{107}, 100401 (2011)。} 物理上，这意味着激发态原子可以向腔内发射一个光子再重新吸收，能量交换仅限这一来一回。当然，基态真空振幅 $c_{g,0}$ 不与任何其他态耦合——没有光量子时，自然无法发生吸收。
+
+这组方程在形式上与半经典原子–场相互作用的运动方程（旋转参考系中的 Rabi 振荡）完全等价，对应的 Rabi 频率为 $2g\sqrt{n+1}$，失谐为
+\begin{equation}
+  (n+1)\omega - (\omega_0 + n\omega) = \omega - \omega_0 = \Delta,
+\end{equation}
+这正是光场相对原子共振频率的常规失谐，问题形式与第 5 章完全相同。例如，共振光场下若系统初始处于 $\ket{g, n+1}$，其布居演化为
+\begin{equation}
+  \begin{aligned}
+    P_{e,n} &= \sin^2\left(\sqrt{n+1}\, g t\right) = \frac{1}{2}\left[ 1 - \cos\left(2\sqrt{n+1}\, g t\right) \right], \\
+    P_{g,n+1} &= \cos^2\left(\sqrt{n+1}\, g t\right) = \frac{1}{2}\left[ 1 + \cos\left(2\sqrt{n+1}\, g t\right) \right].
+  \end{aligned}
+  \qquad\text{（Rabi 振荡）}
+\end{equation}
+也就是说，包含 $n+1$ 个能量量子的系统以角频率 $2\sqrt{n+1}\, g$ 作 Rabi 振荡。\footnote{Rabi 频率的量子化及其 $\sqrt{n+1}$ 依赖关系已在里德伯原子实验中直接观测到，参见 M. Brune, F. Schmidt-Kaler, A. Maali, J. Dreyer, E. Hagley, J. M. Raimond, and S. Haroche, ``Quantum Rabi Oscillation: A Direct Test of Field Quantization in a Cavity,'' \textit{Physical Review Letters} \textbf{76}, 1800 (1996)。} 特别是单光子情形，振荡频率为 $2g$，因此 $g$ 常被称为单光子 Rabi 频率（不同文献对因子 $2$ 的约定略有差异）。对非共振光场，振荡以广义 Rabi 频率进行：
+\begin{equation}
+  \tilde{\Omega}_n = \sqrt{4(n+1)g^2 + \Delta^2},
+  \qquad\text{（量子化广义 Rabi 频率）}
+\end{equation}
+这与半经典 Rabi 问题完全一致。
+
+这也可以看作自发辐射的一个粗糙模型：初始处于 $\ket{e,0}$ 的原子会振荡到 $\ket{g,1}$。但结果却有些反常——由于腔内只有单一频率的场模，自发辐射出的光子还会被重新吸收。对一般的叠加态，每一对能级都以各自的 Rabi 频率振荡，多个频率叠加会产生复杂的拍频。比如，若原子初态为激发态，而光场处于多个光子数态的叠加，动力学就不再是简单的简谐振荡。特别是当光场初始处于相干态
+\begin{equation}
+  \ket{\alpha} = \sum_{n=0}^{\infty} \frac{\alpha^n}{\sqrt{n!}}\, \ee^{-|\alpha|^2/2} \ket{n},
+\end{equation}
+时，原子布居会出现\textbf{崩塌与复苏}（collapses and revivals）。\footnote{崩塌与复苏现象已在单原子微波激射器（one-atom maser）中被观测到，参见 Gerhard Rempe, Herbert Walther, and Norbert Klein, ``Observation of quantum collapse and revival in a one-atom maser,'' \textit{Physical Review Letters} \textbf{58}, 353 (1987)。} 举个例子，初始激发的原子与平均光子数 $\bar{n} = 10$（$\alpha = \sqrt{10}$）的相干态腔场相互作用时，激发态布居 $\rho_{ee}$ 的 Rabi 振荡会迅速崩塌，过一段时间又重新复苏；平均光子数更大时（如 $\bar{n} = 20$，$\alpha = \sqrt{20}$），复苏来得更晚，而且能看到更多次相干复苏。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch10_fig1.png}
+  \caption{初始处于激发态的二能级原子与平均光子数 $\bar{n}=10$ 的相干态腔场共振相互作用时，激发态布居 $\rho_{ee}$ 随无量纲时间 $gt$ 的崩塌与复苏演化。}
+  \label{fig:ch10-fig1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch10_fig2.png}
+  \caption{平均光子数增大至 $\bar{n}=20$ 时激发态布居 $\rho_{ee}$ 的崩塌与复苏演化，复苏出现得更晚且呈现出更多次相干复苏。}
+  \label{fig:ch10-fig2}
+\end{figure}
+
+即便如此，这里的振荡衰减也不同于光学 Bloch 方程预言的指数衰减。崩塌与复苏正是离散能谱的标志：只要能谱离散（且只有有限个态有显著布居），演化就呈近似准周期性，系统最终总会任意接近初态。从这个意义上说，向单模光场的自发辐射是可逆的；只有当原子与连续谱耦合时，才会出现不可逆的指数衰减——这一点第 11 章就会证明。
+
+\section{缀饰态与真空 Rabi 双峰}
+\label{sec:dressed_states_vacuum_rabi}
+
+利用 RWA 下 Jaynes–Cummings 哈密顿量的块对角结构，我们也可以为耦合的原子–量子化光场系统定义\textbf{缀饰态}（dressed states）。每个 $2 \times 2$ 子块在形式上都等价于半经典 Rabi 问题，第 5 章的缀饰态结论可直接搬过来。当腔模严格共振（$\omega = \omega_0$）时，裸态 $\ket{e,n}$ 与 $\ket{g,n+1}$ 简并，并以 Rabi 频率 $2g\sqrt{n+1}$ 耦合。对角化这个 $2 \times 2$ 子块，即得缀饰态 $\ket{+,(n)}$ 和 $\ket{-,(n)}$，能量为 $\hbar[(n+1)\omega \pm g\sqrt{n+1}]$，能级分裂为 $2\hbar g\sqrt{n+1}$。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{figures/ch10_fig3.png}
+  \caption{共振情形（$\omega=\omega_0$）下 Jaynes–Cummings 模型的裸态（左）与缀饰态（右）能级阶梯，呈现标志性的 $\sqrt{n+1}$ 非线性真空 Rabi 分裂。}
+  \label{fig:ch10-fig3}
+\end{figure}
+
+对一般失谐情形，裸态间的能量差就是失谐 $\hbar\Delta = \hbar\omega - \hbar\omega_0$——当 $\Delta < 0$ 时 $\ket{e,n}$ 能量高于 $\ket{g,n+1}$，而 $\Delta > 0$ 时则相反。成对的裸态每隔能量 $\hbar\omega$ 重复出现，对应腔内多一个光子。与半经典情形相同，一般缀饰态由旋转型线性叠加给出：
+\begin{equation}
+  \begin{aligned}
+    \ket{+,(n)} &= \sin\theta_n \ket{g,n+1} + \cos\theta_n \ket{e,n}, \\
+    \ket{-,(n)} &= \cos\theta_n \ket{g,n+1} - \sin\theta_n \ket{e,n},
+  \end{aligned}
+  \qquad\text{（缀饰态）}
+\end{equation}
+其中 Stückelberg 角 $\theta_n$ 定义为
+\begin{equation}
+  \tan 2\theta_n = -\frac{2g\sqrt{n+1}}{\Delta}
+  \qquad \left( 0 \le \theta_n < \frac{\pi}{2} \right).
+  \qquad\text{（Stückelberg 角）}
+\end{equation}
+注意在 RWA 下，基态 $\ket{g,0}$ 不与任何态耦合，因此在缀饰态表象中没有频移。在经典极限（$n \gg 1$）下，相邻两对缀饰态的分裂几乎相同，共振荧光中由此出现 Mollow 三重峰（见第 5 章）。但在少光子区域这一图像失效了，因为能级分裂强烈依赖于 $n$。特别是当单个光子与基态原子作用时，缀饰态间只有两条允许跃迁，形成\textbf{真空 Rabi 双峰}（又称真空 Rabi 分裂）。例如，在共振光学腔的弱探测透射谱中，随探测频率扫描就会看到双峰结构。\footnote{单个俘获原子在高精细度腔中的真空 Rabi 分裂（或称“简正模结构”）由以下实验观测到：A. Boca, R. Miller, K. M. Birnbaum, A. D. Boozer, J. McKeever, and H. J. Kimble, ``Observation of the Vacuum Rabi Spectrum for One Trapped Atom,'' \textit{Physical Review Letters} \textbf{93}, 233603 (2004)；以及 P. Maunz, T. Puppe, I. Schuster, N. Syassen, P. W. H. Pinkse, and G. Rempe, ``Normal-Mode Spectroscopy of a Single-Bound-Atom--Cavity System,'' \textit{Physical Review Letters} \textbf{94}, 033002 (2005)。}
+
+\subsection{光子阻塞}
+\label{subsec:photon_blockade}
+
+由于能级分裂随 $\sqrt{n+1}$ 变化，原子–腔系统等效于一种强非线性光学介质，其中最引人注目的效应就是\textbf{光子阻塞}（photon blockade）。\footnote{参见 L. Tian and H. J. Carmichael, ``Quantum trajectory simulations of two-state behavior in an optical cavity containing one atom,'' \textit{Physical Review A} \textbf{46}, R6801 (1992)；“光子阻塞”这一术语由 A. Imamo\u{g}lu, H. Schmidt, G. Woods, and M. Deutsch, ``Strongly interacting photons in a nonlinear cavity,'' \textit{Physical Review Letters} \textbf{79}, 1467 (1997) 引入并阐明。该效应在高精细度微腔中利用单个俘获原子得以实验观测：K. M. Birnbaum, A. Boca, R. Miller, A. D. Boozer, T. E. Northup, and H. J. Kimble, ``Photon blockade in an optical cavity with one trapped atom,'' \textit{Nature} \textbf{436}, 87 (2005)。“光子阻塞”之名类比于库仑阻塞（Coulomb blockade）——在微小器件中由于中间结构一次只能容纳一个电子，电荷输运只能逐个电子进行。} 核心思想是：在适当条件下，腔内一次只能容得下一个光子。设腔共振与原子共振重合，入射探测光调谐到真空 Rabi 双峰的红边带，即探测频率 $\omega_{\mathrm{p}} = \omega - g$。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.34\textwidth]{figures/ch10_fig4.png}
+  \caption{光子阻塞效应的能级跃迁示意图：探测光调谐至 $\omega_{\mathrm{p}}=\omega-g$ 共振激发 $\ket{g,0}\to\ket{-,(0)}$，但向双光子流形 $\ket{-,(1)}$ 的跃迁因 $\sqrt{2}$ 倍分裂差异而失谐被抑制。}
+  \label{fig:ch10-fig4}
+\end{figure}
+
+这时第一个光子可以顺利入腔，触发跃迁 $\ket{g,0} \to \ket{-,(0)}$。但如果第二个光子也想进来，系统就必须跃迁到 $\ket{-,(1)}$。由于双光子流形的分裂是单光子流形的 $\sqrt{2}$ 倍，第二次跃迁的共振频率为 $(2\omega - \sqrt{2}\, g) - (\omega - g) = \omega - (\sqrt{2} - 1)g$，探测光对它存在 $(\sqrt{2} - 2)g$ 的失谐。只要 $g$ 远大于耗散导致的跃迁线宽，第二次跃迁就会被强烈抑制，腔内最多只能同时存在一个光子。结果便是：哪怕入射的是相干光，腔输出光场也会呈现反聚束（antibunched）特性。
+
+\subsection{原子–光子“分子”}
+\label{subsec:atom_photon_molecule}
+
+缀饰态的能级分裂还依赖于空间位置；只要腔内稳态光子数非零，就会产生偶极力。当 $g$ 很大时，哪怕腔内平均只有 $1$ 个光子左右，偶极力也足以把原子俘获在腔内。这相当奇妙：单个原子被单光子光场的偶极力牢牢束缚，构成所谓的“\textbf{原子–光子分子}”（atom-photon molecule）。\footnote{C. J. Hood, T. W. Lynn, A. C. Doherty, A. S. Parkins, and H. J. Kimble, ``The Atom-Cavity Microscope: Single Atoms Bound in Orbit by Single Photons,'' \textit{Science} \textbf{287}, 1447 (2000)。在该实验及同一研究组的其他实验中，耦合速率约为 $g/2\pi \sim 120\,\mathrm{MHz}$，而腔衰变率为 $\kappa/2\pi \sim 40\,\mathrm{MHz}$，自发辐射率为 $\Gamma/2\pi \sim 5\,\mathrm{MHz}$。} 要获得这么高的耦合强度，关键是把腔模体积 $V$ 做小，从而增大 $g$。这类实验采用镜间距仅 $10\,\mu\mathrm{m}$ 的球面镜 Fabry–Pérot 腔，并镀上超高反射率膜层，精细度高达 $10^5$ 量级，几近创纪录。
+
+那原子最初是怎么进腔的呢？实验上先用常规磁光阱（MOT）在腔上方冷却并俘获铯原子，再释放让它们自由下落。原子密度足够低，保证每次只有一个原子穿过腔模。把弱探测光调谐到真空 Rabi 边带（简正模或缀饰态跃迁）之一，就能实时监测单原子过腔：腔内没原子时没有能级分裂，探测光透不过去；原子一进腔，透射信号就冒出一个尖峰，此时迅速提高探测光功率，就能顺势把原子囚禁在腔里。
+
+\section{模型的完善}
+\label{sec:jc_refinements}
+
+为求完整，下面列出对 Jaynes–Cummings 模型的几项修正，使它更贴近真实实验系统。这里先不加证明地给出这些物理上很自然的结果，严格推导留到第 12 章。
+
+首先引入的修正是原子自发辐射，即原子与所有其他模式（尤其是腔外真空模式）的相互作用。借鉴半经典处理方法，我们只需在主方程中加上一个 Lindblad 项：
+\begin{equation}
+  \partial_t \rho = -\frac{\ii}{\hbar} [H, \rho] + \Gamma \mathcal{D}[\sigma]\rho,
+\end{equation}
+这里 $H$ 就是 Jaynes–Cummings 哈密顿量。形式很直观，但要注意：光学腔改变了局域真空模式分布，因此衰变率 $\Gamma$ 未必等于自由空间的值。共振腔对自发辐射的增强称为 \textbf{Purcell 效应}\footnote{E. M. Purcell, ``Spontaneous Emission Probabilities at Radio Frequencies,'' \textit{Physical Review} \textbf{69}, 681 (1946)。该效应首次在超导腔中的里德伯原子实验中被观测到：P. Goy, J. M. Raimond, M. Gross, and S. Haroche, ``Observation of Cavity-Enhanced Single-Atom Spontaneous Emission,'' \textit{Physical Review Letters} \textbf{50}, 1903 (1983)。}，而失谐腔则可以抑制自发辐射。
+
+按照同样的思路，腔内光强也会发生衰减。单模腔本质上是一个谐振子，因此我们可以采用与自发辐射相同形式的衰变项。总的主方程于是变为
+\begin{equation}
+  \partial_t \rho = -\frac{\ii}{\hbar} [H, \rho] + \Gamma \mathcal{D}[\sigma]\rho + \kappa \mathcal{D}[a]\rho,
+\end{equation}
+其中 $\kappa$ 是腔能量衰变率（也有文献将其定义为场振幅衰变率，数值小一半）。我们在第 5 章已经分析过带这类阻尼的谐振子，知道它与经典阻尼谐振子（此处即经典阻尼光学腔）完全一致。
+
+阻尼显然会影响腔动力学，尤其是前面讨论的哈密顿演化。要让 Jaynes–Cummings 模型成为真实动力学的良好近似，系统必须处于\textbf{强耦合}（strong coupling）区，即 $g \gg \kappa, \Gamma$。此时耗散足够慢，短时间内系统基本按哈密顿量演化。（注：有时“强耦合”也仅指 $g \gg \Gamma$，即原子主要向腔模而非其他真空模式辐射。）
+
+最后，为了产生有趣的原子–场相互作用，通常还需要外部能量源。虽然原则上可以将腔制备在任意初态，但阻尼最终会使系统演化至真空稳态。实验中通常用外部经典光场泵浦光学腔，以在稳态下提供光子驱动原子–场相互作用。我们可以在哈密顿量中加入驱动项来对此建模：
+\begin{equation}
+  H = H_{\mathrm{A}} + H_{\mathrm{F}} + H_{\mathrm{AF}} + H_{\mathrm{drive}}
+    = \hbar\omega_0 \sigma^\dagger\sigma + \hbar\omega a^\dagger a + \hbar g \left( \sigma a^\dagger + \sigma^\dagger a \right)
+      + \hbar\mathcal{E} \left( a \ee^{\ii\omega_{\mathrm{L}} t} + a^\dagger \ee^{-\ii\omega_{\mathrm{L}} t} \right),
+\end{equation}
+其中 $\omega_{\mathrm{L}}$ 是经典驱动光频率，$\mathcal{E} = \sqrt{\kappa P / (\hbar\omega_{\mathrm{L}})}$，$P$ 为驱动激光功率。这个驱动项与光学 Bloch 方程中的半经典相互作用形式相同。正如第 5 章所示，没有原子–腔耦合时，腔场最终会弛豫到一个相干态，振幅取决于 $\mathcal{E}$ 和光场–腔失谐。
+
+\section{习题}
+\label{sec:ch10_exercises}
+
+\begin{enumerate}[label=\textbf{习题 10.\arabic*}, leftmargin=*, align=left]
+  \item 一个简单的光学腔阻尼模型是用一束处于基态的二能级原子与腔模相互作用。\footnote{关于利用里德伯原子束监测腔场状态的真实实验实现，参见 Christine Guerlin, Julien Bernu, Samuel Del\'eglise, Cl\'ement Sayrin, S\'ebastien Gleyzes, Stefan Kuhr, Michel Brune, Jean-Michel Raimond, and Serge Haroche, ``Progressive field-state collapse and quantum non-demolition photon counting,'' \textit{Nature} \textbf{448}, 889 (2007)。} 假设每次只有一个原子与腔模相互作用，作用时间很短，且原子到达速率远快于腔的演化速率。在此条件下，证明腔的约化密度算符 $\rho_{\mathrm{c}}(t)$ 满足主方程
+  \begin{equation}
+    \partial_t \rho_{\mathrm{c}}(t) = -\ii\omega [a^\dagger a, \rho_{\mathrm{c}}] + \kappa \mathcal{D}[a]\rho_{\mathrm{c}}.
+  \end{equation}
+  \begin{enumerate}[label=(\alph*)]
+    \item 假设原子–腔相互作用由 Jaynes–Cummings 哈密顿量描述。设时刻 $t$ 的总密度算符为 $\rho(t) = \rho_{\mathrm{c}}(t)\ketbra{g}{g}$，计算 $\rho(t+\tau)$ 至 $\tau$ 的一阶项以及 $g\tau$ 的二阶项（因为随后我们将取 $g$ 很大的极限）。假设在相互作用时间 $\tau$ 内耦合常数 $g$ 为常数。（提示：在相互作用绘景中计算涉及的项更少，但在薛定谔绘景中同样可行。）
+    \item 对原子态求偏迹，得到 $\rho_{\mathrm{c}}(t+\tau)$。
+    \item 最后，假设 $\tau$ 很小，且前一个原子离开腔后（经历强度为 $g$、时长为 $\tau$ 的相互作用），下一个原子立即进入并重复相同过程。取极限 $\tau \to 0$（同时以适当方式令 $g \to \infty$），写出 $\rho_{\mathrm{c}}(t)$ 的微分方程，并给出 $\kappa$ 的表达式。
+  \end{enumerate}
+
+  \item 一个二能级原子初始处于叠加态
+  \begin{equation}
+    \ket{\psi} = \frac{1}{\sqrt{2}} \left( \ket{g} + \ket{e} \right),
+  \end{equation}
+  它缓慢穿过光学腔的模体积。假设腔内仅在单个场模中含有光子，且该场模远离原子共振；忽略自发辐射与腔衰变。定性解释为什么相互作用之后测量原子的相位就相当于测量腔内光子数，并说明在弱原子–场耦合假设下，相移如何随光子数标度。
+
+  \item 在习题 10.1 中，你建立了一个由二能级原子束引起的腔阻尼简单模型，其中共振原子–腔系统在吸收区导致了能量耗散。本题将研究色散区中的腔阻尼。考虑相同的光学腔，一束二能级原子逐个穿过腔模，原子–腔耦合仍由 Jaynes–Cummings 模型描述，但此时原子–腔失谐很大（$|\Delta| \gg g$）。
+  \begin{enumerate}[label=(\alph*)]
+    \item 回顾在极大失谐下，裸态 $\ket{e,n}$ 和 $\ket{g,n+1}$ 可以分别与其对应的缀饰态等同。利用你对半经典缀饰态和 Jaynes–Cummings 缀饰态的知识，写出由耦合速率 $g$ 引起的这些态的 AC Stark 频移，并证明你的结果与经典光场中二能级原子的 AC Stark 频移一致。
+    \item 当原子穿过腔时，耦合速率 $g(t)$ 随时间变化（从零增至最大再回到零）。假设 $g(t)$ 变化足够缓慢以至于缀饰态是绝热本征态，利用 (a) 的结果论证原子–场相互作用哈密顿量可替换为有效相互作用
+    \begin{equation}
+      H_{\mathrm{int}} = \frac{\hbar g^2(t)}{\Delta} \left( a^\dagger a \sigma\sigma^\dagger - a a^\dagger \sigma^\dagger\sigma \right).
+    \end{equation}
+    \item 假设每个原子初始处于态
+    \begin{equation}
+      \ket{\psi} = \frac{1}{\sqrt{2}} \left( \ket{g} + \ee^{\ii\theta}\ket{e} \right).
+    \end{equation}
+    证明在 (b) 中的有效相互作用下，相对相位 $\theta$ 的变化取决于腔态，从而实现对腔光子数的（非破坏性）测量。假设腔处于态 $\ket{n}$，写出相移 $\delta\theta$ 的表达式。
+    \item 最后，假设在每个时长为 $\tau$ 的时间间隔内有一个处于上述初态的原子穿过腔，但相位 $\theta$ 是随机的（此时原子的密度算符是什么？）。假设 $\tau$ 足够长以使 $g(t)$ 缓慢变化，但又远快于腔动力学。由此可以对原子态求偏迹，并形式上取极限 $\tau \to 0$（保留获得最简单非平庸结果所需的原子–场耦合最低阶项），推导出如下形式的腔态主方程：
+    \begin{equation}
+      \partial_t \rho_{\mathrm{c}} = -\frac{\ii}{\hbar}[H_0, \rho_{\mathrm{c}}] + \gamma \mathcal{D}[a^\dagger a]\rho_{\mathrm{c}}.
+    \end{equation}
+    对你得到的阻尼方程给出物理解释（特别是关于能量耗散的讨论）。
+  \end{enumerate}
+\end{enumerate}

@@ -1,0 +1,970 @@
+\chapter{Casimir 能量的路径积分计算}
+
+\section{标量理论}
+
+在第 13 章和第 14 章中，我们已经用过两种方法计算原子–表面相互作用：一种是在偶极近似下结合原子–场耦合做显式模式求和（仅限于理想导体边界），另一种是更普适的格林张量（Green-tensor）方法，能处理电介质边界。然而，一旦表面几何形状不再高度对称，这两种方法都会变得非常棘手。这时，发展适合数值计算的方法就成了当务之急。
+
+本章发展计算一般 Casimir 力的路径积分方法——也称世界线方法。它不仅能算 Casimir–Polder 效应，还能处理宏观物体之间的相互作用力。这一方法最初针对标量场提出\footnote{Holger Gies, Kurt Langfeld, and Laurent Moyaerts, ``Casimir effect on the worldline,'' \textit{Journal of High Energy Physics} \textbf{06}, 018 (2003). 关于世界线技术的早期工作综述，参见 Christian Schubert, ``An Introduction to the Worldline Technique for Quantum Field Theory Calculations,'' \textit{Acta Physica Polonica B} \textbf{27}, 3965 (1996); C. Schubert, ``Perturbative quantum field theory in the string-inspired formalism,'' \textit{Physics Reports} \textbf{355}, 73 (2001).}；虽然标量场还不是真实的电磁场，但用它来引入整个框架最为简洁。这种方法本质上是对路径积分做蒙特卡洛求解，与前面几章的解析思路截然不同。计算路径积分时，我们将广泛用到第 17 章建立的随机过程工具。
+
+\subsection{量子标量场}
+
+我们考虑由拉格朗日量
+\begin{equation}
+L = \frac{\hbar^2}{2} \int \dd^d\vb{r} \left[ (\partial_t \phi)^2 - c^2 (\nabla \phi)^2 - \frac{m^2 c^4}{\hbar^2} \phi^2 \right]
+\end{equation}
+在 $d$ 维空间中定义的标量场 $\phi(\vb{r})$，其中包含了与质量 $m$ 的耦合（关于电磁场中类似的质量耦合，参见习题 8.16）。注意此处采用国际单位制（mks 单位制），其中 $\phi^2$ 具有体积倒数的量纲，而 $\hbar/mc$ 为康普顿波长。因此，该拉格朗日量整体具有能量的平方量纲。作为与物质体相互作用的模型，我们可以考虑随空间变化的质量
+\begin{equation}
+m(\vb{r}) = m_0 + \delta m(\vb{r}),
+\end{equation}
+其中 $m_0$ 是质量函数的“渐近”值，代表场本身的质量，而偏离量 $\delta m(\vb{r})$ 用于模拟物质体的效应。由于
+\begin{equation}
+m^2(\vb{r}) = m_0^2 + 2 m_0 \delta m(\vb{r}) + \delta m^2(\vb{r}),
+\end{equation}
+我们可以定义一个背景“势”函数 $V(\vb{r})$：
+\begin{equation}
+V(\vb{r}) := \frac{1}{2} \left[ 2 m_0 \delta m(\vb{r}) + \delta m^2(\vb{r}) \right] c^4,
+\end{equation}
+它同样具有能量的平方量纲。此时拉格朗日量可写为（标量场模型拉格朗日量）：
+\begin{equation}
+L = \frac{1}{2} \int \dd^3\vb{r} \left[ \hbar^2 (\partial_t \phi)^2 - \hbar^2 c^2 (\nabla \phi)^2 - m_0^2 c^4 \phi^2 - 2 V(\vb{r}) \phi^2 \right].
+\end{equation}
+再次强调，势函数 $V(\vb{r})$ 最终将代表 Casimir 效应中的宏观物体，但它与电磁场中通常的介电常数 $\epsilon(\vb{r})$ 之间并没有简单的对应关系。
+
+场 $\phi$ 的共轭动量为
+\begin{equation}
+\pi(\vb{r}) := \frac{\delta L}{\delta \dot{\phi}} = \hbar^2 \partial_t \phi(\vb{r}).
+\end{equation}
+由此可得哈密顿量为
+\begin{equation}
+H = \int \dd^3\vb{r}\, \pi \dot{\phi} - L = \frac{1}{2} \int \dd^3\vb{r} \left[ \frac{\pi^2}{\hbar^2} + \hbar^2 c^2 (\nabla \phi)^2 + m_0^2 c^4 \phi^2 + 2 V(\vb{r}) \phi^2 \right].
+\end{equation}
+哈密顿方程给出了一对关于耦合场 $\phi$ 和 $\pi$ 的时间一阶演化方程：
+\begin{equation}
+\partial_t \phi = \frac{\pi}{\hbar^2}, \qquad \partial_t \pi = \hbar^2 c^2 \nabla^2 \phi - m_0^2 c^4 \phi - 2 V(\vb{r}) \phi.
+\end{equation}
+将这两个方程解耦后，便得到非齐次波动方程（标量场波动方程）：
+\begin{equation}
+\left( \nabla^2 - \frac{1}{c^2} \partial_t^2 \right) \phi = \left[ \frac{m_0^2 c^2}{\hbar^2} + \frac{2}{\hbar^2 c^2} V(\vb{r}) \right] \phi,
+\end{equation}
+它描述了解耦后的时间二阶演化。
+
+在量子力学中，我们只需将共轭场 $\pi(\vb{r})$ 和 $\phi(\vb{r})$ 视为算符——可以设想空间每一点 $\vb{r}$ 处都有一个谐振子，用来表示该处场的振幅。算符 $\phi(\vb{r})$ 扮演该谐振子的位置算符 $x \propto (a + a^\dagger)$，给出局域的含时场振幅；$\pi(\vb{r})$ 则扮演局域共轭（正交分量）算符 $p \propto (a - a^\dagger)$（详见第 21.1.4.2 节）。
+
+通常我们对无质量标量场取背景质量 $m_0 = 0$，但这里需要注意，任何非零质量都可以直接吸收进 $V(\vb{r})$ 的一个整体常数偏移中。此后我们将不再显式写出质量 $m_0$，尽管本章的处理方法同样适用于有质量标量场。
+
+\subsection{配分函数}
+
+我们最终需要求得与不同构型 $V(\vb{r})$ 相关联的能量，而这由哈密顿量决定。获取能量的一种通用方法是考察配分函数（partition function）：
+\begin{equation}
+Z := \Tr \left( \ee^{-\beta H} \right),
+\end{equation}
+其中 $\beta := 1/(k_{\mathrm{B}} T)$，$T$ 为温度，$k_{\mathrm{B}}$ 为玻尔兹曼常数。用能量本征态基 $\ket{n}$（对应能量 $E_n$）表示，有
+\begin{equation}
+Z = \sum_n \bra{n} \ee^{-\beta H} \ket{n} = \sum_n \ee^{-\beta E_n}.
+\end{equation}
+回顾统计力学中的玻尔兹曼分布，上式中的每一项代表占据态 $\ket{n}$ 的相对概率，而配分函数是这些相对概率之和，从而提供了正确的概率归一化。也就是说，占据态 $\ket{n}$ 的概率为 $\ee^{-\beta E_n}/Z$。因此能量的期望值为
+\begin{equation}
+E \equiv \expval{H} = \sum_n \frac{\ee^{-\beta E_n}}{Z} E_n = -\frac{1}{Z} \partial_\beta \sum_n \ee^{-\beta E_n} = -\frac{1}{Z} \partial_\beta Z,
+\end{equation}
+即（用配分函数表示的能量）：
+\begin{equation}
+E = -\partial_\beta \log Z.
+\end{equation}
+因此，我们的目标是计算 $\log Z$，进而求得 Casimir 能量。
+
+一般而言，Casimir 能量是与真空相关联的能量（即该效应并非源于真实光子，而仅源于虚光子）。在零温极限下，系统以概率 1 占据真空态；从配分函数可以看出，当 $\beta \to \infty$ 时，基态能量项主导其他所有项：
+\begin{equation}
+\lim_{\beta \to \infty} Z = \ee^{-\beta E_0}.
+\end{equation}
+因此，对配分函数求导即可直接给出基态能量。当然，利用这种方法我们也可以推导出基态能量的有限温度修正。
+
+\subsubsection{自由能}
+
+当我们考虑有限温度效应时（例如在第 21.1.6 节中），需要计算的不是内能 $E$，而是亥姆霍兹自由能（Helmholtz free energy）：
+\begin{equation}
+F := E - TS,
+\end{equation}
+其中 $T$ 为温度，$S$ 为熵。为了理解原因，回顾热力学第一定律
+\begin{equation}
+\dd E = \dd Q - \dd W,
+\end{equation}
+它给出了内能的微小变化 $\dd E$ 与传递给系统的微小热量 $\dd Q$ 以及系统对外做的功 $\dd W$（通常写作 $P\,\dd V$）之间的关系。由于熵变为 $\dd S = \dd Q/T$，热力学第一定律可改写为
+\begin{equation}
+-\dd W = \dd E - T\,\dd S = \dd F,
+\end{equation}
+这里假设微分 $\dd F$ 是在恒温下进行的。因此，在恒温下可将自由能 $F$ 视为相应的 Casimir 势，它的变化正好等于重新排布物体所需的功（这里 $-\dd W$ 是外界对系统做的功，与系统对外做功 $\dd W$ 符号相反）。如果将该功视为抵抗力 $\vb{F}$ 将其中一个物体移动微小位移 $\dd\vb{r}$ 所做的功，则有
+\begin{equation}
+\dd W = \vb{F} \cdot \dd\vb{r},
+\end{equation}
+从而（力与自由能的关系）：
+\begin{equation}
+\vb{F} = -\nabla F.
+\end{equation}
+也就是说，在恒温下作用在物体上的热力学力等于自由能关于代表物体位置的坐标的负梯度。
+
+为了用配分函数表示 $F$，我们可以从
+\begin{equation}
+E = F + TS = F - T \frac{\partial F}{\partial T}
+\end{equation}
+出发，其中对温度的偏导是在不做功（例如恒定体积）条件下取的。于是
+\begin{equation}
+E = -T^2 \partial_T \left( \frac{F}{T} \right),
+\end{equation}
+利用 $E = -\partial_\beta \log Z$ 以及 $(-1/k_{\mathrm{B}} T^2)\partial_\beta = \partial_T$，可得（用配分函数表示的自由能）：
+\begin{equation}
+F = -k_{\mathrm{B}} T \log Z = -\frac{1}{\beta} \log Z.
+\end{equation}
+注意在零温极限下，由 $\lim_{\beta\to\infty} \log Z = -\beta E_0$ 可知，在零温时 $F$ 和 $E$ 都给出基态能量 $E_0$。$E$ 和 $F$ 在 $T=0$ 时重合这一点从定义 $F := E - TS$ 也是显而易见的。
+
+\subsubsection{配分函数的重整化}
+
+正如我们此前所见，Casimir 能量是发散的，必须通过减去物体之间没有耦合时的能量来进行重整化。在讨论具体例子时我们会再次回到这一问题，这里仅指出我们需要形如（重整化的 Casimir 能量）
+\begin{equation}
+E - E_0 = -\partial_\beta \log \frac{Z}{Z_0}
+\end{equation}
+的减除，其中 $E_0$ 代表参考构型下的场能量（例如 $V(\vb{r})=0$ 或其他恰当的参考构型）。关键在于：配分函数里的整体常数因子（比如归一化因子）会在重整化时相互抵消，因此推导中可以放心丢弃，不影响最终结果。当然，在非零温度情形下，自由能也适用类似的重整化。
+
+\subsection{量子场的路径积分}
+
+为便于分析，我们引入场算符 $\phi$ 的本征态基，它们满足完备性关系：
+\begin{equation}
+\int \dd\phi\, \ketbra{\phi}{\phi} = 1.
+\end{equation}
+这些态的标记 $\phi(\vb{r})$ 对应于所有可能的局域激发经典场构型及其各种振幅。于是配分函数的迹可以写在此基下：
+\begin{equation}
+Z = \int \dd\phi\, \bra{\phi} \ee^{-\beta H} \ket{\phi}.
+\end{equation}
+注意此处的记号隐含了体积积分：
+\begin{equation}
+\int \dd\phi \equiv \int \dd^d\vb{r}\, \dd\phi(\vb{r}),
+\end{equation}
+其中 $d$ 为空间维数（通常 $d=3$），以得到标量积分结果。
+
+现在将 $\beta$ 等分为 $N$ 份，$\Delta\beta := \beta/N$，并在每两个拆分后的指数因子之间插入单位算符：
+\begin{align}
+Z &= \int \dd\phi\, \bra{\phi} \ee^{-\Delta\beta H} \left( \int \dd\phi_{N-1}\, \ketbra{\phi_{N-1}}{\phi_{N-1}} \right) \cdots \ee^{-\Delta\beta H} \left( \int \dd\phi_1\, \ketbra{\phi_1}{\phi_1} \right) \ee^{-\Delta\beta H} \ket{\phi} \nonumber \\
+  &= \int \dd\phi\, \bra{\phi} \left\{ \prod_{j=1}^{N-1} \int \dd\phi_j \left( \ee^{-\Delta\beta H} \ketbra{\phi_j}{\phi_j} \right) \right\} \ee^{-\Delta\beta H} \ket{\phi}.
+\end{align}
+这与第 20.1.1 节中量子力学路径积分的步骤完全相同，只是推广到了量子场的情形。若令
+\begin{equation}
+\phi_0 \equiv \phi_N \equiv \phi,
+\end{equation}
+类似于端点等同关系，我们可以将配分函数改写为
+\begin{equation}
+Z = \int \prod_{j=1}^N \dd\phi_j\, \bra{\phi_j} \ee^{-\Delta\beta H} \ket{\phi_{j-1}}.
+\end{equation}
+引入路径积分体积元的简记（场路径积分测度）：
+\begin{equation}
+\mathcal{D}\phi := \prod_{j=1}^N \dd\phi_j = \prod_{j=0}^N \dd\phi_j\, \delta(\phi_N - \phi_0),
+\end{equation}
+于是得到（场路径积分）：
+\begin{equation}
+Z = \int \mathcal{D}\phi \prod_{j=1}^N \bra{\phi_j} \ee^{-\Delta\beta H} \ket{\phi_{j-1}},
+\end{equation}
+由于 $\ket{\phi_N} \equiv \ket{\phi_0}$，该路径积分是周期性的。
+
+\subsubsection{动量投影算符与虚时间}
+
+到目前为止写出的路径积分可以解释为场态在虚时间（imaginary time）中经历许多微小增量 $\Delta\beta$ 的传播。这一观察启发了下一步计算：指数演化算符生成的是时间一阶演化，而如前所述，标量场的演化是时间二阶的，或者在引入共轭动量场 $\pi$ 耦合后是时间一阶的。由于哈密顿量以及演化算符同时包含这两个场，这一步也是非常自然的。利用哈密顿量（取 $m_0=0$），我们将演化算符显式写为
+\begin{equation}
+\ee^{-\Delta\beta H} = \exp\left( -\frac{\Delta\beta}{2} \int \dd^3\vb{r}\, \frac{\pi^2}{\hbar^2} \right) \exp\left( -\frac{\Delta\beta}{2} \int \dd^3\vb{r} \left[ \hbar^2 c^2 (\nabla \phi)^2 + 2 V(\vb{r}) \phi^2 \right] \right) + O(\Delta\beta^2).
+\end{equation}
+注意这里我们将指数拆分成了共轭的两部分；由于处于 $\Delta\beta \to 0$ 的极限，高阶修正项可以忽略。针对乘积中的单个因子，我们插入动量场本征态 $\ket{\pi}$ 的完备性关系：
+\begin{align}
+\bra{\phi_j} \ee^{-\Delta\beta H} \ket{\phi_{j-1}}
+&= \int \dd\pi_j\, \braket{\phi_j}{\pi_j} \bra{\pi_j} \ee^{-\Delta\beta H} \ket{\phi_{j-1}} \nonumber \\
+&= \int \dd\pi_j\, \braket{\phi_j}{\pi_j} \braket{\pi_j}{\phi_{j-1}} \exp\left( -\frac{\Delta\beta}{2\hbar^2} \int \dd^3\vb{r}\, \pi_j^2 \right) \nonumber \\
+&\quad \times \exp\left( -\frac{\Delta\beta}{2} \int \dd^3\vb{r} \left[ \hbar^2 c^2 (\nabla \phi_{j-1})^2 + 2 V(\vb{r}) \phi_{j-1}^2 \right] \right).
+\end{align}
+注意势能项中的 $\phi_{j-1}$ 同样可以写成 $\phi_j$ 与 $\phi_{j-1}$ 的任意组合。内积对应于共轭变量本征态的内积（例如 $\braket{x}{p} = \ee^{\ii p x/\hbar}/\sqrt{2\pi\hbar}$），因此
+\begin{align}
+\bra{\phi_j} \ee^{-\Delta\beta H} \ket{\phi_{j-1}}
+&\propto \int \dd\pi_j\, \exp\left( \int \dd^3\vb{r} \left[ \frac{\ii}{\hbar} \pi_j (\phi_j - \phi_{j-1}) - \frac{\Delta\beta}{2\hbar^2} \pi_j^2 \right] \right) \nonumber \\
+&\quad \times \exp\left( -\frac{\Delta\beta}{2} \int \dd^3\vb{r} \left[ \hbar^2 c^2 (\nabla \phi_{j-1})^2 + 2 V(\vb{r}) \phi_{j-1}^2 \right] \right).
+\end{align}
+
+聚焦于依赖动量的因子，我们可以显式完成动量积分。首先配方：
+\begin{align}
+&\int \dd\pi_j\, \exp\left( \int \dd^3\vb{r} \left[ \frac{\ii}{\hbar} \pi_j (\phi_j - \phi_{j-1}) - \frac{\Delta\beta}{2\hbar^2} \pi_j^2 \right] \right) \nonumber \\
+&\quad = \int \dd\pi_j\, \exp\left[ -\frac{\Delta\beta}{2\hbar^2} \int \dd^3\vb{r} \left( \pi_j - \ii \frac{\hbar}{\Delta\beta} (\phi_j - \phi_{j-1}) \right)^2 \right] \exp\left( -\frac{1}{2} \int \dd^3\vb{r}\, \frac{(\phi_j - \phi_{j-1})^2}{\Delta\beta} \right),
+\end{align}
+同样在拆分指数时只保留到 $\Delta\beta$ 阶。类比高斯积分
+\begin{equation}
+\int_{-\infty + \ii\eta}^{\infty + \ii\eta} \exp(-\alpha x^2)\,\dd x = \int_{-\infty}^{\infty} \exp(-\alpha x^2)\,\dd x = \sqrt{\frac{\pi}{\alpha}} \qquad (\operatorname{Re}[\alpha] > 0),
+\end{equation}
+由于高斯函数的解析性，在复平面上沿虚轴平移积分路径不改变积分值。因此对 $\pi_j$ 的积分只给出一个与场无关的整体常数因子，可以从配分函数中舍弃。将剩余的二次因子并入指数中，得到
+\begin{equation}
+\bra{\phi_j} \ee^{-\Delta\beta H} \ket{\phi_{j-1}} \propto \exp\left( -\frac{\Delta\beta}{2} \int \dd^3\vb{r} \left[ \frac{(\phi_j - \phi_{j-1})^2}{\Delta\beta^2} + \hbar^2 c^2 (\nabla \phi_{j-1})^2 + 2 V(\vb{r}) \phi_{j-1}^2 \right] \right).
+\end{equation}
+配分函数包含大量此类因子的乘积。取极限 $\Delta\beta \to \dd\beta$，并引入“玻尔兹曼长度” $\tilde{\beta} := \hbar c \beta$，可得（场路径积分的 $\beta$-积分形式）：
+\begin{equation}
+Z = \int \mathcal{D}\phi\, \exp\left( -\frac{1}{2\hbar c} \int \dd\tilde{\beta}\,\dd^3\vb{r} \left[ \hbar^2 c^2 (\partial_{\tilde{\beta}} \phi)^2 + \hbar^2 c^2 (\nabla \phi)^2 + 2 V(\vb{r}) \phi^2 \right] \right).
+\end{equation}
+这里我们定义了对应于第 $(j-1)$ 个场的导数：
+\begin{equation}
+\partial_{\tilde{\beta}} \phi_{j-1} := \frac{\phi_j - \phi_{j-1}}{\Delta\tilde{\beta}}.
+\end{equation}
+由于动能项中不再有其他对 $\phi$ 的依赖，这里不存在算符排序或“空间依赖质量”的问题。
+
+注意到配分函数现在具有如下形式：
+\begin{equation}
+Z = \left. \int \mathcal{D}\phi\, \exp\left( \frac{\ii}{\hbar} \int \dd t\, L(\phi, \partial_t \phi) \right) \right|_{t \to -\ii \tilde{\beta}/c},
+\end{equation}
+其中 $L$ 为拉格朗日量。这正是（相干）路径积分传播子的形式，只不过经过了虚时间替换 $t \to -\ii \tilde{\beta}/c = -\ii\hbar\beta$，将幺正演化积分转化为了扩散型路径积分。这就是路径积分的 Wick 转动（Wick rotation），它通过改变拉格朗日量二次型中时间项的负号，有效地将闵可夫斯基度规转化为欧几里得度规。
+
+\subsection{希尔伯特空间的约化}
+
+由于我们处理的是一个线性系统（即二次型哈密顿量），上述路径积分可以大大简化。这非常幸运，因为以场为积分变量的路径积分通常并不容易直接处理。
+
+\subsubsection{高斯泛函积分的计算}
+
+首先注意到配分函数中是指数化的二次型，对导数项分部积分后有
+\begin{equation}
+Z = \int \mathcal{D}\phi\, \exp\left( -\frac{1}{2\hbar c} \int \dd\tilde{\beta}\,\dd^3\vb{r}\, \phi(\vb{r}, \tilde{\beta}) \left[ -\hbar^2 c^2 \partial_{\tilde{\beta}}^2 - \hbar^2 c^2 \nabla^2 + 2 V(\vb{r}) \right] \phi(\vb{r}, \tilde{\beta}) \right).
+\end{equation}
+这是一个（泛函）高斯积分，总是可以解析计算。为此，回顾有限维高斯积分的推广：
+\begin{equation}
+\int \dd z_1 \cdots \dd z_N\, \exp\left( -\frac{1}{2} z_\alpha (S^{-1})_{\alpha\beta} z_\beta \right) = (2\pi)^{N/2} \sqrt{\det(S_{\alpha\beta})}.
+\end{equation}
+这里 $S_{\alpha\beta} = \expval{z_\alpha z_\beta}$（期望值关于归一化高斯函数求取），且二次型中的矩阵总可以取为对称矩阵。因此它可通过正交变换对角化，变换后积分化为
+\begin{equation}
+\int \dd z_1 \cdots \dd z_N\, \exp\left( -\frac{1}{2} \sum_\alpha \frac{z_\alpha^2}{\sigma_\alpha^2} \right) = (2\pi)^{N/2} \prod_{\alpha=1}^N \sigma_\alpha,
+\end{equation}
+其中 $\sigma_\alpha^2$ 为 $S_{\alpha\beta}$ 的本征值，而本征值之积恰好就是行列式。
+
+将此论证推广至泛函情形并舍弃常数因子，我们得到
+\begin{equation}
+Z = \sqrt{\det \left[ c^2 \left( -\hbar^2 \partial_{\tilde{\beta}}^2 - \hbar^2 \nabla^2 \right) + 2V \right]^{-1}},
+\end{equation}
+即
+\begin{equation}
+\log Z = -\frac{1}{2} \log \det \left[ c^2 \left( -\hbar^2 \partial_{\tilde{\beta}}^2 - \hbar^2 \nabla^2 \right) + 2V \right].
+\end{equation}
+再利用对任意对称矩阵 $A$ 成立的恒等式
+\begin{equation}
+\log \det A = \Tr \log A
+\end{equation}
+（在对角情形下，本征值乘积的对数等于本征值对数之和，一般情形由正交变换立得），最终写为（配分函数的迹-对数形式）：
+\begin{equation}
+\log Z = -\frac{1}{2} \Tr \log \left[ c^2 \left( -\hbar^2 \partial_{\tilde{\beta}}^2 - \hbar^2 \nabla^2 \right) + 2V \right].
+\end{equation}
+至此，我们将泛函积分化归为求一个算符的迹（或等价地，行列式）。需要牢记，由于舍弃了 $Z$ 的整体因子，这一表达式仅在重整化的语境下才有意义。在场论中通常采用 $\hbar = c = 1$ 的自然单位制，且不在势能项中保留因子 2，此时上式写作
+\begin{equation}
+\log Z = -\frac{1}{2} \Tr \log \left( -\partial_{\tilde{\beta}}^2 - \nabla^2 + V \right).
+\end{equation}
+将因子 $\hbar^2 c^2$ 从对数中提出，并将因子 $2/(\hbar^2 c^2)$ 吸收进势能（使其获得长度平方倒数的量纲），即可得到这一形式。但我们将保留原单位制，以便更好地与相对论性粒子建立联系，因子 2 的用处很快就会显现。
+
+观察到上述算符正是标量场波动方程
+\begin{equation}
+\left( \frac{\partial_t^2}{c^2} - \nabla^2 + \frac{2}{\hbar^2 c^2} V(\vb{r}) \right) \phi(\vb{r}, t) = 0
+\end{equation}
+在热时间替换 $t \to \ii \tilde{\beta}/c = \ii\hbar\beta$ 下的（缩放）算符：
+\begin{equation}
+\left( -\partial_{\tilde{\beta}}^2 - \nabla^2 + \frac{2}{\hbar^2 c^2} V(\vb{r}) \right) \phi(\vb{r}, \tilde{\beta}) = 0.
+\end{equation}
+标量场的（经典）格林函数 $G(\vb{r}, t; \vb{r}', t')$ 定义为波动方程对应于局域在时空点 $(\vb{r}', t')$ 处微扰的解：
+\begin{equation}
+\left( \hbar^2 \partial_t^2 - \hbar^2 c^2 \nabla^2 + 2V \right) G(\vb{r}, t; \vb{r}', t') = \delta^3(\vb{r} - \vb{r}') \delta(t - t').
+\end{equation}
+注意 $G$ 的定义可相差一个任意常数因子，此处我们做出了特定选择。我们可以将 $G(\vb{r}, t; \vb{r}', t')$ 视为算符 $G$ 在时空态基 $\ket{\vb{r}, t}$ 下的矩阵元，从而格林算符的定义方程为
+\begin{equation}
+\left( \hbar^2 \partial_t^2 - \hbar^2 c^2 \nabla^2 + 2V \right) G = 1,
+\end{equation}
+即
+\begin{equation}
+G = \frac{1}{\hbar^2 \partial_t^2 - \hbar^2 c^2 \nabla^2 + 2V}.
+\end{equation}
+于是用格林函数表示，配分函数可写作（配分函数的格林函数形式）：
+\begin{equation}
+\log Z = \frac{1}{2} \Tr \log \tilde{G},
+\end{equation}
+其中
+\begin{equation}
+\tilde{G} = \left. G \right|_{t \to \ii \tilde{\beta}/c}
+\end{equation}
+是虚时间格林算符。
+
+\subsubsection{题外话：二次量子化与模式求和}
+
+在零温下计算 Casimir 能量时，我们本质上是在对所有场模式的零点能求和，更准确地说，是求比较不同边界构型时零点能的差值。这里我们将迄今得到的表达式与模式求和图像联系起来，以获得直观理解。
+
+首先，我们显式量子化标量场以更精确地刻画量子场模式。若取
+\begin{equation}
+\phi(\vb{r}, t) = \phi(\vb{r}) \ee^{-\ii\omega t} + \text{H.c.},
+\end{equation}
+则标量波动方程的时间与空间依赖分离，给出类亥姆霍兹方程：
+\begin{equation}
+\left( -\nabla^2 + \frac{2}{\hbar^2 c^2} V(\vb{r}) \right) f_j(\vb{r}) = \frac{\omega_j^2}{c^2} f_j(\vb{r}),
+\end{equation}
+其中 $j$ 为模式指标，第 $j$ 个模式的本征值为 $\omega_j^2/c^2$，模式函数 $f_j$ 满足归一化条件
+\begin{equation}
+\int \dd^3\vb{r}\, |f_j(\vb{r})|^2 = 1.
+\end{equation}
+这就是标量场的简正模分解。通过将模式的时间依赖 $\ee^{-\ii\omega t}$ 替换为湮灭算符，即可量化简正模，得到量子化简正模算符（量子简正模场）：
+\begin{equation}
+\phi_j = \frac{1}{\sqrt{2\hbar\omega_j}} \left[ f_j(\vb{r}) a_j + \text{H.c.} \right],
+\end{equation}
+此处整体常数的选取是为了使下面的哈密顿量形式简洁。量子化的共轭简正模算符由 $\pi = \hbar^2 \partial_t \phi$ 给出（量子简正模动量场）：
+\begin{equation}
+\pi_j = -\ii\hbar \sqrt{\frac{\hbar\omega_j}{2}} \left[ f_j(\vb{r}) a_j - \text{H.c.} \right],
+\end{equation}
+二次量子化场算符为
+\begin{equation}
+\phi = \sum_j \phi_j, \qquad \pi = \sum_j \pi_j.
+\end{equation}
+注意到本征值方程蕴含着
+\begin{equation}
+\phi_j \left( -\nabla^2 + \frac{2}{\hbar^2 c^2} V(\vb{r}) \right) \phi_j = \frac{\omega_j^2}{c^2} \phi_j^2,
+\end{equation}
+将模式算符代入哈密顿量可得
+\begin{align}
+H &= \frac{1}{2} \int \dd^d\vb{r} \left[ \frac{\pi^2}{\hbar^2} + \phi \left( -\hbar^2 c^2 \nabla^2 + 2V(\vb{r}) \right) \phi \right] \nonumber \\
+  &= \frac{1}{2} \sum_j \int \dd^d\vb{r} \left[ \frac{\pi_j^2}{\hbar^2} + \hbar^2 \omega_j^2 \phi_j^2 \right] \nonumber \\
+  &= \frac{1}{2} \sum_j \int \dd^d\vb{r}\, \hbar\omega_j \left( a_j^\dagger a_j + a_j a_j^\dagger \right) |f_j(\vb{r})|^2 = \frac{1}{2} \sum_j \hbar\omega_j \left( 2 a_j^\dagger a_j + 1 \right),
+\end{align}
+最终得到
+\begin{equation}
+H = \sum_j \hbar\omega_j \left( a_j^\dagger a_j + \frac{1}{2} \right),
+\end{equation}
+这正是每个简正模对应的谐振子之和。在推导中我们利用了只有 $a_j^\dagger a_j$ 和 $a_j a_j^\dagger$ 项对哈密顿量有贡献，以及谐振子的对易关系 $[a, a^\dagger] = 1$。特别地，在零温下场处于真空态，场能量为（真空能量的模式求和）：
+\begin{equation}
+E = \bra{0} H \ket{0} = \sum_j \frac{\hbar\omega_j}{2},
+\end{equation}
+即所有（经典）简正模零点能之和（同样，该量显然发散，必须通过计算两种构型之差来正则化）。
+
+或者，我们也可以保留空间积分，将哈密顿量写为
+\begin{equation}
+H = \sum_j \int \dd^d\vb{r}\, |f_j(\vb{r})|^2 \hbar\omega_j \left( a_j^\dagger a_j + \frac{1}{2} \right),
+\end{equation}
+其中被积函数代表场的能量密度。我们可以将零温下的能量密度定义为被积函数的真空期望值（真空能量密度的模式求和）：
+\begin{equation}
+\mathcal{E}(\vb{r}) = \sum_j \frac{\hbar\omega_j}{2} |f_j(\vb{r})|^2,
+\end{equation}
+它同样是对零点能的求和，并以相应归一化模式函数的模平方的局域值加权。这里的能量密度为理解 Casimir–Polder 效应提供了一种直观途径：原子“采样”了场的局域能量密度，而由于所有模式函数的叠加，该能量密度具有空间依赖性。
+
+\subsubsection{题外话续：泛函行列式的模式求和}
+
+回顾配分函数本质上是格林算符的行列式：
+\begin{equation}
+Z = \sqrt{\det \tilde{G}}.
+\end{equation}
+用 $\tilde{G}$ 的本征值 $\lambda_j$ 表示，有
+\begin{equation}
+Z = \sqrt{\prod_j \lambda_j}, \qquad \log Z = \frac{1}{2} \sum_j \log \lambda_j.
+\end{equation}
+在零温极限下，零点能正比于 $\log Z$。不过，这里是对本征值的对数求和，而模式求和能量却是对特征频率直接求和，并不带对数。这两者到底是不是同一回事，乍看并不明显；下面我们直接按本征值展开行列式，把先前的模式求和还原出来。
+
+关键在于，波动算符的本征值 $\omega_j$ 不同于格林算符的本征值。我们考察虚时间中的逆格林算符：
+\begin{equation}
+\tilde{G}^{-1} \propto -\partial_{\tilde{\beta}}^2 - \nabla^2 + \frac{2}{\hbar^2 c^2} V,
+\end{equation}
+它具有与波动算符相同的形式，只是多了一个虚时间维度 $\tilde{\beta}$。在这一维度上，它是自由标量波（不与势 $V$ 耦合），但受限于 $0$ 到 $\hbar\beta$ 的区间并满足周期性边界条件（第 21.1.6 节将更详细地论证）。因此，记 $\tilde{G}$ 的本征值为 $\lambda_{n,j}$，我们可以写出（差一个常数因子）：
+\begin{equation}
+\frac{c^2}{\lambda_{n,j}} = \left( \frac{2\pi n}{\hbar\beta} \right)^2 + \omega_j^2,
+\end{equation}
+其中右侧第一项给出满足周期性边界条件的频率平方（$n \in \mathbb{Z}$），第二项来自空间模式本征值方程。将这些本征值代入配分函数（舍弃 $c$ 的整体因子），有
+\begin{equation}
+Z = \prod_{n=-\infty}^\infty \prod_j \left[ \left( \frac{2\pi n}{\hbar\beta} \right)^2 + \omega_j^2 \right]^{-1/2}.
+\end{equation}
+注意到该函数关于 $n$ 为偶函数，合并正负 $n$ 可得
+\begin{equation}
+Z = \prod_j \frac{1}{\omega_j} \prod_{n=1}^\infty \left[ \left( \frac{2\pi n}{\hbar\beta} \right)^2 + \omega_j^2 \right]^{-1}.
+\end{equation}
+由于带有额外维度的格林算符拥有比波动算符多得多的本征值（由额外指标 $n$ 体现），该量比我们所求的模式求和更加发散。我们需要相对于自由的额外维度进行归一化，即用逆格林算符 $-\partial_{\tilde{\beta}}^2$ 的配分函数对 $Z$ 进行归一化，以消除额外自由度的影响：
+\begin{equation}
+\frac{Z}{Z(-\partial_{\tilde{\beta}}^2)} = \prod_j \frac{1}{\omega_j} \prod_{n=1}^\infty \frac{\left( \frac{2\pi n}{\hbar\beta} \right)^2}{\left( \frac{2\pi n}{\hbar\beta} \right)^2 + \omega_j^2} = \prod_j \left\{ \omega_j \prod_{n=1}^\infty \left[ 1 + \left( \frac{\hbar\omega_j \beta}{2\pi n} \right)^2 \right] \right\}^{-1},
+\end{equation}
+注意我们排除了原本会导致问题的零本征值模式。利用无穷乘积恒等式
+\begin{equation}
+\sinh z = z \prod_{j=1}^\infty \left[ 1 + \left( \frac{z}{\pi j} \right)^2 \right],
+\end{equation}
+可得
+\begin{equation}
+\frac{Z}{Z(-\partial_{\tilde{\beta}}^2)} = \prod_j \left[ \frac{2}{\hbar\beta} \sinh\left( \frac{\hbar\omega_j \beta}{2} \right) \right]^{-1}.
+\end{equation}
+再由 $1/\sinh x = 2/(\ee^x - \ee^{-x}) = 2\ee^{-x}/(1 - \ee^{-2x})$，配分函数化为
+\begin{equation}
+\frac{Z}{Z(-\partial_{\tilde{\beta}}^2)} = \prod_j \frac{\hbar\beta}{2} \left( \frac{\ee^{-\hbar\omega_j \beta/2}}{1 - \ee^{-\hbar\omega_j \beta}} \right).
+\end{equation}
+括号中的量正是频率为 $\omega_j$ 的量子谐振子的标准配分函数，而整体因子 $\hbar\beta/2$ 对应于重整化时被舍弃的整体能量偏移。舍弃因子 $2/\hbar\beta$ 并取对数，得到
+\begin{equation}
+\log \frac{Z}{Z(-\partial_{\tilde{\beta}}^2)} = -\sum_j \log \sinh \left( \frac{\hbar\omega_j \beta}{2} \right).
+\end{equation}
+利用 $\partial_x \log \sinh x = \coth x$，对配分函数的对数求导即得能量（热态的模式求和能量）：
+\begin{equation}
+E = -\partial_\beta \log \frac{Z}{Z(-\partial_{\tilde{\beta}}^2)} = \sum_j \frac{\hbar\omega_j}{2} \coth\left( \frac{\hbar\omega_j \beta}{2} \right).
+\end{equation}
+在零温极限下，利用 $\lim_{x\to\infty} \coth x = 1$，可得
+\begin{equation}
+E_0 = \sum_j \frac{\hbar\omega_j}{2},
+\end{equation}
+这正是我们先前得到的模式求和结果，而上式则是该模式求和能量在有限温度下的推广。
+
+\subsubsection{对数的积分表示}
+
+为了继续推进路径积分的构造，我们引入一个变换\footnote{该变换曾被 Julian Schwinger 用于 ``On Gauge Invariance and Vacuum Polarization,'' \textit{Physical Review} \textbf{82}, 664 (1951)。因此，$T$ 常被称为 Schwinger 固有时或 Fock–Schwinger 固有时，以纪念 V. Fock 的早期工作（1937）。}，它可以将配分函数转化为另一个路径积分。我们可以为格林算符写出积分恒等式
+\begin{equation}
+\tilde{G} = \int_0^\infty \dd T\, \exp\left( -\frac{T}{\tilde{G}} \right),
+\end{equation}
+然后利用该积分形式考察其逆算符的变分 $\delta(\tilde{G}^{-1})$：
+\begin{equation}
+\delta(\tilde{G}^{-1}) \tilde{G} = \delta(\tilde{G}^{-1}) \int_0^\infty \dd T\, \exp\left( -\frac{T}{\tilde{G}} \right) = -\delta \left[ \int_0^\infty \frac{\dd T}{T} \exp\left( -\frac{T}{\tilde{G}} \right) \right].
+\end{equation}
+注意，这里把 $\tilde{G}^{-1}$ 当作变分的“自变量”。左侧等价于 $\delta \log(\tilde{G}^{-1}) = -\delta \log \tilde{G}$，因此去掉变分符号后得到
+\begin{equation}
+\log \tilde{G} = \int_0^\infty \frac{\dd T}{T} \exp\left( -\frac{T}{\tilde{G}} \right).
+\end{equation}
+于是配分函数化为
+\begin{equation}
+\log Z = \frac{1}{2} \int_0^\infty \frac{\dd T}{T} \Tr \left[ \exp\left( -\frac{T}{\tilde{G}} \right) \right].
+\end{equation}
+严格来说，该积分在 $T=0$ 处发散，但只要考察两个此类积分之差，这一发散就会被消除：
+\begin{equation}
+\lim_{\epsilon \to 0} \left( \int_\epsilon^\infty \frac{\dd T}{T} \ee^{-AT} - \int_\epsilon^\infty \frac{\dd T}{T} \ee^{-BT} \right) = -\log \frac{A}{B}.
+\end{equation}
+可以看到，相减消除了 $T=0$ 处的奇点，结果直接由上式得出。对于配分函数而言，这意味着现在应当如第 21.1.2.2 节所述对其进行显式重整化：
+\begin{equation}
+\log \frac{Z}{Z_0} = \frac{1}{2} \int_0^\infty \frac{\dd T}{T} \Tr \left[ \exp\left( -\frac{T}{\tilde{G}} \right) - \exp\left( -\frac{T}{\tilde{G}_0} \right) \right],
+\end{equation}
+其中 $Z_0$ 和 $\tilde{G}_0$ 分别对应于背景势 $V_0$ 的配分函数和格林函数。将格林函数显式写出，即得（重整化配分函数的四维形式）：
+\begin{equation}
+\log \frac{Z}{Z_0} = \frac{1}{2} \int_0^\infty \frac{\dd T}{T} \Tr \left\{ \exp\left[ -T \left( c^2(-\hbar^2 \partial_{\tilde{\beta}}^2 - \hbar^2 \nabla^2) + 2V \right) \right] - \exp\left[ -T \left( c^2(-\hbar^2 \partial_{\tilde{\beta}}^2 - \hbar^2 \nabla^2) + 2V_0 \right) \right] \right\}.
+\end{equation}
+$V_0$ 的选取取决于具体问题，它可以对应于标量场质量，甚至取 $V_0 = 0$（对于多个相互作用物体的情形，背景势通常对应于将所有物体移至任意远的距离）。
+
+为了在继续之前简化 $\log Z$ 的表达式，我们做缩放变换 $T \to 2T/(\hbar^2 c^2)$，得到（缩放格林算符后的四维配分函数）：
+\begin{equation}
+\log Z = \frac{1}{2} \int_0^\infty \frac{\dd T}{T} \Tr \left\{ \exp\left[ -T \left( -\frac{1}{2} \partial_{\tilde{\beta}}^2 - \frac{1}{2} \nabla^2 + \frac{V}{\hbar^2 c^2} \right) \right] \right\}.
+\end{equation}
+为保持表达式简洁，此处略去了重整化减除项，但始终默契地认为所得表达式仅在可比物质构型之差的意义下成立。
+
+现在我们可以如下完成对 $\tilde{\beta}$ 的积分。首先，将上述迹用时空基 $\ket{\vb{r}, \tilde{\beta}}$ 写出：
+\begin{equation}
+\log Z = \frac{1}{2} \int \dd^3\vb{r}\,\dd\tilde{\beta} \int_0^\infty \frac{\dd T}{T} \bra{\vb{r}, \tilde{\beta}} \exp\left[ -T \left( -\frac{1}{2} \partial_{\tilde{\beta}}^2 - \frac{1}{2} \nabla^2 + \tilde{V} \right) \right] \ket{\vb{r}, \tilde{\beta}},
+\end{equation}
+其中 $\tilde{V} := V/(\hbar^2 c^2)$。聚焦于依赖 $\tilde{\beta}$ 的因子，我们得到一个高斯积分：
+\begin{align}
+\int_0^{\hbar c\beta} \dd\tilde{\beta}\, \bra{\tilde{\beta}} \exp\left( \frac{T}{2} \partial_{\tilde{\beta}}^2 \right) \ket{\tilde{\beta}}
+&= \int_0^{\hbar c\beta} \dd\tilde{\beta} \int \dd\xi\, \bra{\tilde{\beta}} \exp\left( \frac{T}{2} \partial_{\tilde{\beta}}^2 \right) \ket{\xi} \braket{\xi}{\tilde{\beta}} \nonumber \\
+&= \int_0^{\hbar c\beta} \dd\tilde{\beta} \int \dd\xi\, \exp\left( -\frac{T}{2\hbar^2} \xi^2 \right) |\braket{\tilde{\beta}}{\xi}|^2 \nonumber \\
+&= \frac{1}{2\pi\hbar} \int \dd\xi\, \exp\left( -\frac{T}{2\hbar^2} \xi^2 \right) \int_0^{\hbar c\beta} \dd\tilde{\beta} = \frac{\hbar c\beta}{2\pi\hbar} \sqrt{\frac{2\pi\hbar^2}{T}} = \frac{\hbar c\beta}{\sqrt{2\pi T}},
+\end{align}
+其中引入了与 $\tilde{\beta}$ 共轭的“频率” $\xi$，并再次使用了归一化的一维平面波态 $\braket{x}{p} = \ee^{\ii px/\hbar}/\sqrt{2\pi\hbar}$。于是得到简化表达式（未重整化配分函数的三维形式）：
+\begin{equation}
+\log Z = \frac{\hbar c\beta}{\sqrt{8\pi}} \int_0^\infty \frac{\dd T}{T^{3/2}} \Tr \left\{ \exp\left[ -T \left( -\frac{1}{2} \nabla^2 + \tilde{V} \right) \right] \right\},
+\end{equation}
+利用 $E = -\partial_\beta \log Z$ 即可得能量（未重整化标量场 Casimir 能量的三维形式）：
+\begin{equation}
+E = -\frac{\hbar c}{\sqrt{8\pi}} \int_0^\infty \frac{\dd T}{T^{3/2}} \Tr \left\{ \exp\left[ -T \left( -\frac{1}{2} \nabla^2 + \tilde{V} \right) \right] \right\},
+\end{equation}
+现在其中的迹仅对空间态求取。同样，该能量表达式必须通过比较两个合理构型进行重整化，才能得到有限且具有物理意义的结果。
+
+\subsubsection{粒子路径积分}
+
+接下来的思路是重复第 21.1.3 节的路径积分构造，但改用普通坐标态。这与第 20.1 节的步骤紧密呼应。首先，在空间基 $\ket{\vb{r}}$ 下展开迹：
+\begin{equation}
+E = -\frac{\hbar c}{\sqrt{8\pi}} \int \dd^3\vb{r} \int_0^\infty \frac{\dd T}{T^{3/2}} \bra{\vb{r}} \exp\left[ -T \left( -\frac{1}{2} \nabla^2 + \tilde{V} \right) \right] \ket{\vb{r}}.
+\end{equation}
+将“固有时”变量 $T$ 等分为 $N$ 小段 $\Delta T = T/N$，并插入空间完备性关系，得到
+\begin{align}
+\int \dd^3\vb{r}\, \bra{\vb{r}} \exp\left[ -T \left( -\frac{1}{2} \nabla^2 + \tilde{V} \right) \right] \ket{\vb{r}}
+&= \int \prod_{j=1}^N \dd^3\vb{r}_j\, \bra{\vb{r}_j} \exp\left[ -\Delta T \left( -\frac{1}{2} \nabla^2 + \tilde{V} \right) \right] \ket{\vb{r}_{j-1}} \nonumber \\
+&= \int_{\vb{r}(T)=\vb{r}(0)} \mathcal{D}\vb{r} \prod_{j=1}^N \bra{\vb{r}_j} \exp\left[ -\Delta T \left( -\frac{1}{2} \nabla^2 + \tilde{V} \right) \right] \ket{\vb{r}_{j-1}},
+\end{align}
+这里再次采用记号 $\vb{r}_0 \equiv \vb{r}_N \equiv \vb{r}$ 以及路径积分测度：
+\begin{equation}
+\mathcal{D}\vb{r} := \prod_{j=1}^N \dd^d\vb{r}_j = \prod_{j=0}^N \dd^d\vb{r}_j\, \delta^d(\vb{r}_N - \vb{r}_0).
+\end{equation}
+在每个矩阵元中，忽略高阶小量 $O(\Delta T^2)$ 项以拆分指数，并插入动量基完备性关系：
+\begin{align}
+\bra{\vb{r}_j} \exp\left[ -\Delta T \left( -\frac{1}{2} \nabla^2 + \tilde{V} \right) \right] \ket{\vb{r}_{j-1}}
+&= \int \dd^d\vb{p}_j\, \braket{\vb{r}_j}{\vb{p}_j} \bra{\vb{p}_j} \ee^{\Delta T \nabla^2/2} \ee^{-\Delta T \tilde{V}(\vb{r}_{j-1})} \ket{\vb{r}_{j-1}} \nonumber \\
+&= \frac{1}{(2\pi\hbar)^d} \int \dd^d\vb{p}_j\, \ee^{\ii \vb{p}_j \cdot (\vb{r}_j - \vb{r}_{j-1})/\hbar} \ee^{-\Delta T \vb{p}_j^2/(2\hbar^2)} \ee^{-\Delta T \tilde{V}(\vb{r}_{j-1})}.
+\end{align}
+此处引入了与 $\vb{r}_j$ 共轭的动量 $\vb{p}_j$ 以及空间维数 $d$（通常 $d=3$）。配方并完成高斯积分（记住积分变量的虚部可以平移消除）：
+\begin{align}
+\bra{\vb{r}_j} \exp\left[ -\Delta T \left( -\frac{1}{2} \nabla^2 + \tilde{V} \right) \right] \ket{\vb{r}_{j-1}}
+&= \frac{1}{(2\pi\hbar)^d} \int \dd^d\vb{p}_j\, \ee^{-(\Delta T/2\hbar^2) \vb{p}_j^2} \ee^{-(\vb{r}_j - \vb{r}_{j-1})^2/(2\Delta T) - \Delta T \tilde{V}(\vb{r}_{j-1})} \nonumber \\
+&= \frac{1}{(2\pi\Delta T)^{d/2}} \exp\left\{ -\Delta T \left[ \frac{1}{2} \left( \frac{\vb{r}_j - \vb{r}_{j-1}}{\Delta T} \right)^2 + \tilde{V}(\vb{r}_{j-1}) \right] \right\}.
+\end{align}
+将所有因子合并，即得
+\begin{equation}
+\int \dd^d\vb{r}\, \bra{\vb{r}} \exp\left[ -T \left( -\frac{1}{2} \nabla^2 + \tilde{V} \right) \right] \ket{\vb{r}}
+= \frac{1}{(2\pi\Delta T)^{Nd/2}} \int_{\vb{r}(T)=\vb{r}(0)} \mathcal{D}\vb{r}\, \exp\left[ -\int_0^T \dd\tau \left( \frac{(\partial_\tau \vb{r})^2}{2} + \tilde{V}(\vb{r}) \right) \right].
+\end{equation}
+与场路径积分一样，指数上的积分是大量接近 1 的指数因子乘积的简记。这里选择 $\vb{r}_{j-1}$（而非 $\vb{r}_j$ 或两者的某种组合）当然并不唯一，由第 20.4 节可知，时间切片的选择对应于特定类型的随机微积分（此处为 Itô 微积分）。对于当前问题这并无影响，因为不存在曲率或空间依赖的质量——所有显式的空间依赖都在势能中。不过在电磁场情形下，这一区分会变得更加重要。
+
+为完整起见，我们将 Casimir 能量写出（未重整化的标量场 Casimir 能量）：
+\begin{equation}
+E = -\frac{\hbar c}{\sqrt{8\pi}} \int_0^\infty \frac{\dd T}{T^{3/2}} \eta(T) \int_{\vb{r}(T)=\vb{r}(0)} \mathcal{D}\vb{r}(\tau)\, \exp\left[ -\int_0^T \dd\tau \left( \frac{(\partial_\tau \vb{r})^2}{2} + \frac{V(\vb{r})}{\hbar^2 c^2} \right) \right],
+\end{equation}
+其中将发散因子记为 $\eta(T) = (2\pi\Delta T)^{-Nd/2}$。请牢记，该式只有在减去用 $V_0$ 表示的类似背景能量完成重整化后才有意义。注意到这里引入的固有时变量 $T$ 和 $\tau$ 实际上具有长度平方的量纲。
+
+\subsubsection{蒙特卡洛积分与随机“环”}
+
+现在我们将该积分转化为适合计算机求值的蒙特卡洛平均。基本思想如下（同第 20.3.1 节）：设 $f(x)$ 为归一化的非负（概率）分布，则可将含 $f(x)$ 的积分改写为期望值：
+\begin{equation}
+\int \dd x\, f(x) g(x) = \langle\!\langle g(x) \rangle\!\rangle_{f(x)},
+\end{equation}
+其中双尖括号表示关于分布 $f(x)$ 的平均。在计算上，我们只需按分布 $f(x)$ 抽取随机样本 $x_n$，并对 $g(x_n)$ 取平均即可估计该积分。
+
+在 Casimir 能量积分中，我们希望选取因子
+\begin{equation}
+\exp\left[ -\int_0^T \dd\tau\, \frac{(\partial_\tau \vb{r})^2}{2} \right]
+\end{equation}
+作为概率分布。为求其归一化常数，注意到去掉势能后有等价关系
+\begin{equation}
+\int \dd^3\vb{r}\, \bra{\vb{r}} \exp\left( \frac{T}{2} \nabla^2 \right) \ket{\vb{r}} = \eta(T) \int_{\vb{r}(T)=\vb{r}(0)} \mathcal{D}\vb{r}\, \exp\left[ -\int_0^T \dd\tau\, \frac{(\partial_\tau \vb{r})^2}{2} \right].
+\end{equation}
+仿照前面的高斯积分步骤，可得
+\begin{equation}
+\bra{\vb{r}} \exp\left( \frac{T}{2} \nabla^2 \right) \ket{\vb{r}} = \frac{1}{(2\pi\hbar)^d} \int \dd^d\vb{p}\, \exp\left( -\frac{T}{2\hbar^2} \vb{p}^2 \right) = \frac{1}{(2\pi T)^{d/2}}.
+\end{equation}
+注意我们尚未对剩余的 $\vb{r}$ 积分（积分会导致发散；这可以理解为任意一点的能量密度是有限的，但总背景能量如预期般发散）。记住 $\vb{r}$ 正是路径积分中的起终点变量 $\vb{r}_0 = \vb{r}_N$，于是可得归一化关系：
+\begin{equation}
+\int \mathcal{D}'\vb{r}\, \exp\left[ -\int_0^T \dd\tau\, \frac{(\partial_\tau \vb{r})^2}{2} \right] = \frac{1}{\eta(T)} \bra{\vb{r}} \exp\left( \frac{T}{2} \nabla^2 \right) \ket{\vb{r}} = \frac{1}{\eta(T) (2\pi T)^{d/2}},
+\end{equation}
+其中 $\mathcal{D}'\vb{r} = \prod_{j=1}^{N-1} \dd^d\vb{r}_j$ 仅对中间路径坐标积分。
+
+因此，为转化为蒙特卡洛平均，我们将该部分积分替换为关于此分布的期望值，并乘上补偿归一化因子 $(2\pi T)^{-d/2}$。于是 Casimir 能量化为（标量场 Casimir 能量的蒙特卡洛形式）：
+\begin{equation}
+E = -\frac{\hbar c}{2 (2\pi)^{D/2}} \int_0^\infty \frac{\dd T}{T^{1+D/2}} \int \dd^d\vb{x}_0\, \left\langle\!\left\langle \exp\left[ -\frac{1}{\hbar^2 c^2} \int_0^T \dd\tau\, V[\vb{x}(\tau)] \right] \right\rangle\!\right\rangle_{\vb{x}(\tau)},
+\end{equation}
+其中引入了总时空维数 $D := 1 + d$（通常 $D=4$；类时维度虽单独归一化，但对总归一化的贡献与类空维度相同），并将剩余的空间积分变量 $\vb{r}$ 改记为 $\vb{x}_0$。此处的期望值是对按（未归一化）高斯概率密度
+\begin{equation}
+\exp\left[ -\int_0^T \dd\tau\, \frac{(\partial_\tau \vb{x})^2}{2} \right]
+\end{equation}
+并满足闭合条件 $\vb{x}(0) = \vb{x}(T) = \vb{x}_0$ 选取的路径 $\vb{x}(\tau)$ 求取的。在离散形式中，这对应于按增量高斯概率密度
+\begin{equation}
+\prod_{j=1}^N \exp\left[ -\frac{(\vb{x}_j - \vb{x}_{j-1})^2}{2\Delta T} \right]
+\end{equation}
+选取的闭合路径，其中 $\vb{x}_0 = \vb{x}_N = \vb{r}$ 为路径的起点与终点。
+
+让我们进一步审视上述表达式的物理含义。当 $V=0$ 时，高斯速度加权因子 $\exp[-(\vb{x}_j - \vb{x}_{j-1})^2/(2\Delta T)]$ 要求相邻时刻的坐标间距在 $\sqrt{\Delta T}$ 量级以内，否则对积分的贡献可忽略不计。因此在大 $N$ 极限下，只有对应于连续路径的极小一部分构型有贡献。蒙特卡洛形式正是直接按这一高斯权重随机抽样路径：相邻点 $\vb{r}(\tau)$ 与 $\vb{r}(\tau-\Delta T)$ 之间的随机位移在每个方向上的方差为 $\Delta T$。由于首尾重合，这是一条随机“环”（stochastic loop），即连续随机游走，其形式为
+\begin{equation}
+\vb{x}(\tau) = \vb{x}_0 + \sqrt{T}\, \vb{B}\!\left( \frac{\tau}{T} \right),
+\end{equation}
+其中 $\vb{B}(t)$ 为矢量布朗桥（Brownian bridge），其 $d$ 个分量为标量布朗桥 $B_j(t)$。回顾第 17.7 节，布朗桥是回到起点的连续高斯随机游走，满足 $\vb{B}(1) = \vb{B}(0)$。这些由“固有时” $T$ 参数化的路径 $\vb{x}(\tau)$ 本身就是量子蒙特卡洛计算中的\textbf{世界线}（world lines）。下面我们通过几个简单例子来演示如何在此形式下解析计算 Casimir 势。
+
+\subsection{标量 Casimir 能量的解析计算}
+
+\subsubsection{强耦合极限：原子–平面相互作用}
+
+为计算原子与导体平面之间的 Casimir–Polder 相互作用，首先注意本理论未包含色散，因此我们限定于理想导体平面，且不指望得到从 $z^{-3}$ 到 $z^{-4}$ 的过渡行为（这需要原子的色散，即频率依赖的极化率）。为模拟理想导体平面，我们取“强耦合极限”：在导体所在区域 $V(\vb{r}) \to \infty$，而在导体外 $V(\vb{r}) = 0$。具体可写为
+\begin{equation}
+V(\vb{r}) = \chi \Theta(z - d),
+\end{equation}
+其中耦合参数 $\chi \to \infty$，$\Theta(x)$ 为亥维赛阶跃函数，平面边界位于 $z = d$，原子位于原点，因此 $d$ 即为原子–镜面间距。
+
+回顾（参见式 (1.60)）原子通过诱导偶极矩与电场相互作用的偶极势为 $V_{\mathrm{dipole}} = -\frac{1}{2}\alpha_0 E^2$，其中 $\alpha_0$ 为静极化率。由于忽略色散，我们隐含假设 $\alpha(\omega) = \alpha_0$。在真空中，应将电场平方解释为真空期望值：
+\begin{equation}
+V_{\mathrm{dipole}} = -\frac{1}{2} \alpha_0 \expval{E^2}.
+\end{equation}
+另一方面，电磁场的真空能量密度具有类似形式：
+\begin{equation}
+\mathcal{E}(\vb{r}) = \epsilon_0 \expval{E^2(\vb{r})}.
+\end{equation}
+将其与从蒙特卡洛 Casimir 能量表达式中读出的能量密度（相对于真空 $V_0(\vb{r}) = 0$ 重整化）对比：
+\begin{equation}
+\mathcal{E}(\vb{r}) - \mathcal{E}_0(\vb{r}) = \frac{\hbar c}{8\pi^2} \int_0^\infty \frac{\dd T}{T^3} \left\langle\!\left\langle 1 - \exp\left[ -\int_0^T \dd\tau\, \tilde{V}[\vb{x}(\tau)] \right] \right\rangle\!\right\rangle_{\vb{x}(\tau)},
+\end{equation}
+其中 $\vb{x}(0) = \vb{x}(T) = \vb{r}$ 取为原子所在的原点。结合上述三式，即得 Casimir–Polder 势的世界线形式：
+\begin{equation}
+V_{\mathrm{dipole}} = -\frac{\hbar c \alpha_0}{16\pi^2 \epsilon_0} \int_0^\infty \frac{\dd T}{T^3} \left\langle\!\left\langle 1 - \exp\left[ -\int_0^T \dd\tau\, \tilde{V}[\vb{x}(\tau)] \right] \right\rangle\!\right\rangle_{\vb{x}(\tau)}.
+\end{equation}
+这一形式完全普适，适用于任意势函数 $V(\vb{r})$ 以及以原子位置 $\vb{r}$ 为起点的路径。
+
+严格讲，直接把总能量里的空间被积函数当成能量密度还不够严谨——毕竟不同的函数完全可以有相同的空间积分。为此，我们可以从拉格朗日量密度 $\mathcal{L}(\vb{r})$（$L = \int \dd^3\vb{r}\,\mathcal{L}(\vb{r})$）和哈密顿量密度 $\mathcal{H}(\vb{r})$（$H = \int \dd^3\vb{r}\,\mathcal{H}(\vb{r})$）出发，定义配分函数“密度”
+\begin{equation}
+\mathcal{Z}(\vb{r}) := \Tr \left[ \ee^{-\beta \mathcal{H}(\vb{r})\,\dd^3\vb{r}} \right].
+\end{equation}
+将总配分函数的迹展开并把空间积分视为所有空间点的乘积：
+\begin{equation}
+Z = \sum_n \bra{n} \exp\left( -\beta \int \dd^3\vb{r}\, \mathcal{H}(\vb{r}) \right) \ket{n} = \prod_{\vb{r}} \sum_n \bra{n} \exp\left( -\beta \mathcal{H}(\vb{r})\,\dd^3\vb{r} \right) \ket{n},
+\end{equation}
+取对数后（舍弃加性常数）即得
+\begin{equation}
+\log Z = \int \dd^3\vb{r}\, \log \mathcal{Z}(\vb{r}).
+\end{equation}
+由于 $\mathcal{Z}(\vb{r})$ 仅表示单点 $\vb{r}$ 处的场能量，沿用前述推导（仅对 $\tilde{\beta}$ 积分而不再对 $\vb{r}$ 积分），所得结果恰好就是总能量表达式中的空间被积函数。这证明了总能量中的空间积分正是哈密顿量中的空间积分。
+
+回到平面镜问题，在强耦合极限下该表达式的解释极为简洁：若路径触及平面，指数上的积分发散至 $-\infty$，指数项为零，该路径对期望值的贡献为 1；否则，未触及平面的路径贡献严格为零（这是重整化的直接结果，因为这些路径贡献于 Lamb 移位）。因此只需追踪路径 $z$ 坐标的最大偏移 $\sup[z(\tau)]$ 是否超过 $z = d$。用亥维赛阶跃函数表示，有
+\begin{align}
+V_{\mathrm{dipole}} &= -\frac{\hbar c \alpha_0}{16\pi^2 \epsilon_0} \int_0^\infty \frac{\dd T}{T^3} \left\langle\!\left\langle \Theta\left\{ \sup[z(\tau)] - d \right\} \right\rangle\!\right\rangle_{\vb{x}(\tau)} \nonumber \\
+&= -\frac{\hbar c \alpha_0}{16\pi^2 \epsilon_0} \int_0^\infty \frac{\dd T}{T^3} \left\langle\!\left\langle \Theta\left\{ \sqrt{T} \sup[B(t)] - d \right\} \right\rangle\!\right\rangle_{B(t)},
+\end{align}
+其中转换到了尺度无关的标准布朗桥 $B(t)$，$t = \tau/T \in [0, 1]$。可见重整化仅仅截断了积分的下限（发散端）。对每条路径分别实施截断，即可解析完成对 $T$ 的积分：
+\begin{align}
+V_{\mathrm{dipole}} &= -\frac{\hbar c \alpha_0}{16\pi^2 \epsilon_0} \left\langle\!\left\langle \int_{d^2/\sup^2[B(t)]}^\infty \frac{\dd T}{T^3} \right\rangle\!\right\rangle_{B(t)} \nonumber \\
+&= -\frac{\hbar c \alpha_0}{32\pi^2 \epsilon_0 d^4} \left\langle\!\left\langle \left\{ \sup[B(t)] \right\}^4 \right\rangle\!\right\rangle_{B(t)}.
+\end{align}
+由此可见，Casimir–Polder 势的 $d^{-4}$ 标度律直接内嵌在路径尺度与 $T^{-3}$ 积分依赖之中，路径统计仅提供一个整体常数因子。标准布朗桥单侧最大偏移 $x = \sup[B(t)]$（$t \in [0,1]$）的概率密度为（参见式 (17.383)）：
+\begin{equation}
+f(x) = 4 x \ee^{-2x^2} \qquad (x \ge 0),
+\end{equation}
+其四阶矩为 $1/2$（参见式 (17.385)）。代入即得标量结果（理想导体平面的 Casimir–Polder 势，标量结果）：
+\begin{equation}
+V_{\mathrm{dipole}} = -\frac{\hbar c \alpha_0}{64\pi^2 \epsilon_0 d^4} = -\frac{3 \hbar c \alpha_0}{(4\pi\epsilon_0) 8\pi d^4} \left( \frac{1}{6} \right).
+\end{equation}
+作为对比，大距离极限下电磁场的远场 Casimir–Polder 势（参见式 (13.60)）为
+\begin{equation}
+V_{\mathrm{CP}} = -\frac{3 \hbar c \alpha_0}{(4\pi\epsilon_0) 8\pi d^4},
+\end{equation}
+两者仅相差一个因子 $1/6$。由于我们忽略了色散，与仅依赖静极化率的远场结果比较是最合理的。尽管标量结果与完整电磁 Casimir–Polder 势不完全一致，但它精确重现了总势能中仅由 TE 模式贡献的部分（因子 $1/6$ 正是式 (13.181) 中的因子）。这在物理上很自然：在平面界面上，TE 模式的入射波、反射波和透射波偏振方向一致，偏振矢量互相抵消，行为等同于标量波；而 TM 波的入射、反射、透射偏振各不相同，标量理论自然捕捉不到这一层复杂性。
+
+\subsubsection{强耦合极限：原子与两平行平面的相互作用}
+
+接下来考虑稍复杂的情形：原子与两块平行理想导体平面相互作用。设原子位于 $z = 0$，两块导体壁分别位于 $z = -a$ 和 $z = L - a$。我们只考虑原子位于两平面之间的情况（若原子在外部，势能就是较近单平面的势能）。
+
+此时我们需要计算随机路径触及任一表面的概率，这等价于布朗桥逃逸出区间 $[-a, L-a]$ 的概率。标准布朗桥的逃逸概率此前已求得（参见式 (17.415)）：
+\begin{equation}
+P_{\mathrm{escape}} = \ee^{-2a^2} + \sum_{j=1}^\infty \left[ \ee^{-2(jL - a)^2} + \ee^{-2(jL + a)^2} - 2\ee^{-2 j^2 L^2} \right].
+\end{equation}
+由于路径 $\vb{x}(\tau)$ 的时间长度为 $T$，将所有长度平方按 $T$ 缩放，即得逃逸概率：
+\begin{equation}
+P_{\mathrm{escape}}(T) = \ee^{-2a^2/T} + \sum_{j=1}^\infty \left[ \ee^{-2(jL - a)^2/T} + \ee^{-2(jL + a)^2/T} - 2\ee^{-2 j^2 L^2/T} \right].
+\end{equation}
+这正是路径平均值（触及任一平面时为 1，否则为 0）。代入 Casimir–Polder 势表达式，并利用积分公式
+\begin{equation}
+\int_0^\infty \dd x\, \frac{\ee^{-a/x}}{x^3} = \frac{1}{a^2},
+\end{equation}
+最终得到（两导体平面间的 Casimir–Polder 势）：
+\begin{equation}
+V_{\mathrm{dipole}} = -\frac{\hbar c \alpha_0}{64\pi^2 \epsilon_0} \left[ \frac{1}{a^4} + \sum_{j=1}^\infty \left( \frac{1}{(jL - a)^4} + \frac{1}{(jL + a)^4} - \frac{2}{j^4 L^4} \right) \right].
+\end{equation}
+注意到第一项与单板结果一致，其余项代表另一面镜子产生的“镜像反射”，在单板极限 $L \to \infty$ 下均趋于零。此外该结果在替换 $a \to L - a$ 下保持不变，符合对称性要求。与 $a$ 无关的项严格来说不影响原子受力，可在重整化中舍弃，此处保留以作说明。
+
+最后，利用多伽马函数（polygamma function）求和公式
+\begin{equation}
+\sum_{j=1}^\infty \frac{1}{(j + x)^4} = \frac{\psi^{(3)}(1 + x)}{6},
+\end{equation}
+其中 $\psi^{(n)}(x)$ 为双伽马函数 $\psi(x) := \partial_x \log \Gamma(x)$ 的 $n$ 阶导数，且 $\psi^{(3)}(1) = 6\zeta(4) = \pi^4/15$，可得标量理论下两平面间原子势的解析形式：
+\begin{equation}
+V_{\mathrm{dipole}} = -\frac{\hbar c \alpha_0}{64\pi^2 \epsilon_0} \left\{ \frac{1}{a^4} - \frac{\pi^4}{45 L^4} + \frac{1}{6 L^4} \left[ \psi^{(3)}(1 - a/L) + \psi^{(3)}(1 + a/L) \right] \right\}.
+\end{equation}
+
+\subsubsection{强耦合极限：平面–平面相互作用}
+
+作为最后一个例子，我们直接计算间距为 $L$ 的两块平行理想导体平面之间的 Casimir 相互作用（不含原子）。回到未重整化 Casimir 能量公式，我们希望重整化后的能量在 $L \to \infty$ 时趋于零。因此令 $V(\vb{x})$ 对应间距为 $L$ 的两平行平面，$V_0(\vb{x})$ 对应相距任意远的两平行平面。如前所述，每个指数的期望值等于 $1 - P_{\mathrm{touch}}$，其中 $P_{\mathrm{touch}}$ 为路径触及相应势垒表面的概率。
+
+对于 $V(\vb{x})$，$P_{\mathrm{touch}}$ 是触及任一平面的概率；而对于 $V_0(\vb{x})$，由于两板相距极远，每条路径需分别与靠近每块孤立板的背景路径对比，因此重整化后的路径平均为
+\begin{align}
+\left( 1 - P_{\mathrm{touch}}[V(\vb{x})] \right) - \left( 1 - P_{\mathrm{touch}}[V_0(\vb{x})] \right)
+&= P_{\mathrm{touch}}[V_0(\vb{x})] - P_{\mathrm{touch}}[V(\vb{x})] \nonumber \\
+&= P(\text{触及板 1}) + P(\text{触及板 2}) - P(\text{触及板 1} \lor \text{触及板 2}) \nonumber \\
+&= P(\text{触及板 1} \land \text{触及板 2}).
+\end{align}
+也就是说，重整化后\textbf{只计数同时触及两块平面的路径}；仅触及一块平面或两块均未触及的路径均被抵消。结合 Casimir 能量的整体负号，该方案给出负的相互作用能，对应于两板间的吸引力。
+
+我们将能量分为两块平面的\textbf{外部}和\textbf{内部}两部分来计算。首先考虑外部：对于距较近平面距离为 $a$ 的外部点，同时触及两块平面的概率就是触及较远平面（距离为 $L + a$）的概率。利用标准布朗桥越过距离 $d$ 处边界的概率 $P_{\mathrm{cross}}(d) = \ee^{-2d^2}$，缩放后得
+\begin{equation}
+P(\text{触及板 1} \land \text{触及板 2}) = \ee^{-2(L+a)^2/T}.
+\end{equation}
+两个外部区域等价，因此单位横截面积 $A$ 的外部贡献为
+\begin{equation}
+\frac{(E - E_0)_{\mathrm{exterior}}}{A} = -\frac{\hbar c}{8\pi^2} \int_0^\infty \frac{\dd T}{T^3} \left( 2 \int_0^\infty \dd a\, \ee^{-2(L+a)^2/T} \right) = -\frac{\hbar c}{16\pi^2} \int_0^\infty \frac{\dd a}{(L+a)^4} = -\frac{\hbar c}{32\pi^2 L^3} \left( \frac{2}{3} \right).
+\end{equation}
+尽管这看起来像是来自两板“外部”的贡献，但它实际上是重整化的产物：在外部区域，触及近板与触及任一板的贡献精确抵消，剩下的触及远板项源于减除单体自能。
+
+对于内部区域，取距板 1 距离为 $a$ 的内点，利用两板逃逸概率可得同时触及两板的概率：
+\begin{align}
+P(\text{触及板 1} \land \text{触及板 2})
+&= \ee^{-2a^2/T} + \ee^{-2(L-a)^2/T} - P_{\mathrm{escape}}(T) \nonumber \\
+&= \ee^{-2(L-a)^2/T} - \sum_{j=1}^\infty \left[ \ee^{-2(jL - a)^2/T} + \ee^{-2(jL + a)^2/T} - 2\ee^{-2 j^2 L^2/T} \right].
+\end{align}
+先对 $T$ 积分，再对 $a \in [0, L]$ 积分，可得单位面积的内部贡献：
+\begin{align}
+\frac{(E - E_0)_{\mathrm{interior}}}{A}
+&= -\frac{\hbar c}{32\pi^2} \int_0^L \dd a \left\{ \frac{1}{(L-a)^4} - \sum_{j=1}^\infty \left[ \frac{1}{(jL - a)^4} + \frac{1}{(jL + a)^4} - \frac{2}{j^4 L^4} \right] \right\} \nonumber \\
+&= \frac{\hbar c}{32\pi^2 L^3} \sum_{j=1}^\infty \left[ \frac{2}{3} \left( \frac{1}{j^3} - \frac{1}{(j+1)^3} \right) - \frac{2}{j^4} \right] = \frac{\hbar c}{32\pi^2 L^3} \left( \frac{2}{3} - \frac{\pi^4}{45} \right).
+\end{align}
+将外部与内部贡献相加，公共的 $2/3$ 项精确抵消，仅留下 $-\pi^4/45$ 项，最终得到（两导体平面的标量 Casimir 能量密度）：
+\begin{equation}
+\frac{E - E_0}{A} = -\frac{\pi^2 \hbar c}{1440 L^3}.
+\end{equation}
+这一结果恰好是两理想导体平面真实电磁 Casimir 能量密度\footnote{H. B. G. Casimir, ``On the attraction between two perfectly conducting plates,'' \textit{Proceedings of the Koninklijke Nederlandse Akademie van Wetenschappen} \textbf{51}, 793 (1948).}的一半：
+\begin{equation}
+\frac{E - E_0}{A} = -\frac{\pi^2 \hbar c}{720 L^3},
+\end{equation}
+这表明在该几何构型下，电磁场的两个独立偏振表现得如同两个独立的标量场。
+
+\subsection{有限温度下的世界线}
+
+到此为止，我们一直聚焦于标量 Casimir 效应的零温极限。不过，将该理论推广到非零温度并不困难\footnote{Klaus Klingm\"uller and Holger Gies, ``Geothermal Casimir phenomena,'' \textit{Journal of Physics A: Mathematical and Theoretical} \textbf{41}, 164042 (2008).}。为此，我们回到配分函数的四维时空迹表达式，再次聚焦于依赖 $\tilde{\beta}$ 的因子，但不再直接求值，而是将其转化为路径积分。令 $\Delta T = T/N$，且 $\tilde{\beta}_0 \equiv \tilde{\beta}_N \equiv \tilde{\beta}$，有
+\begin{equation}
+\int_0^{\hbar c\beta} \dd\tilde{\beta}\, \bra{\tilde{\beta}} \exp\left( T \partial_{\tilde{\beta}}^2 \right) \ket{\tilde{\beta}}
+= \int_{\tilde{\beta}(T)=\tilde{\beta}(0)} \mathcal{D}\tilde{\beta} \prod_{j=1}^N \bra{\tilde{\beta}_j} \ee^{\Delta T \partial_{\tilde{\beta}}^2} \ket{\tilde{\beta}_{j-1}}.
+\end{equation}
+这里需注意积分限：端点 $\tilde{\beta}$ 遍及 $0$ 到 $\hbar c\beta$，而其余中间坐标 $\tilde{\beta}_j$ 是无限制的，从而可以引入常规动量本征态（平面波）。在每个矩阵元中插入共轭动量 $\xi_j$ 的完备性关系并完成高斯积分：
+\begin{equation}
+\bra{\tilde{\beta}_j} \ee^{\Delta T \partial_{\tilde{\beta}}^2} \ket{\tilde{\beta}_{j-1}}
+= \frac{1}{2\pi\hbar} \int \dd\xi_j\, \ee^{\ii \xi_j (\tilde{\beta}_j - \tilde{\beta}_{j-1})/\hbar} \ee^{-\Delta T \xi_j^2/\hbar^2}
+= \frac{1}{\sqrt{4\pi\Delta T}} \exp\left[ -\frac{(\tilde{\beta}_j - \tilde{\beta}_{j-1})^2}{4\Delta T} \right].
+\end{equation}
+（对于最后一个矩阵元 $\tilde{\beta}_N$，其共轭动量谱是离散的，可通过再次插入 $\ket{\xi_{N-1}}$ 修正并得到等价结果。）代回后得
+\begin{equation}
+\int_0^{\hbar c\beta} \dd\tilde{\beta}\, \bra{\tilde{\beta}} \exp\left( T \partial_{\tilde{\beta}}^2 \right) \ket{\tilde{\beta}}
+= \frac{1}{(4\pi\Delta T)^{N/2}} \int_{\tilde{\beta}(T)=\tilde{\beta}(0)} \mathcal{D}\tilde{\beta}\, \exp\left[ -\int_0^T \dd\tau\, \frac{(\partial_\tau \tilde{\beta})^2}{4} \right],
+\end{equation}
+其归一化因子为 $\hbar c\beta/\sqrt{4\pi T}$。因此，转换为路径平均时，我们所做的替换是
+\begin{equation}
+\int_0^{\hbar c\beta} \dd\tilde{\beta}\, \bra{\tilde{\beta}} \exp\left( T \partial_{\tilde{\beta}}^2 \right) \ket{\tilde{\beta}} \longrightarrow \frac{\hbar c\beta}{\sqrt{4\pi T}} \langle\!\langle \cdots \rangle\!\rangle_{\tilde{\beta}(\tau)}.
+\end{equation}
+对 $\log Z$ 关于 $\beta$ 求导后因子 $\beta$ 消去，得到与零温相同形式的表达式，但路径平均现在是针对四维路径（第四维为虚时间 $\tilde{\beta}$ 方向）进行的。由于势能不耦合到这一维度，我们可以将其与三维空间路径分开计算。
+
+回顾 $\tilde{\beta}$ 是配分函数中的虚时间，场满足周期性边界条件 $\phi(\vb{r}, \tilde{\beta} = \hbar c\beta) = \phi(\vb{r}, \tilde{\beta} = 0)$，因此 $\tilde{\beta}$ 本身是一个周期为 $\hbar c\beta$ 的周期坐标。由于路径积分的中间步长定义在无界坐标上，一条从 $\tilde{\beta}$ 出发的路径可以游走出 $[0, \hbar c\beta]$ 区间，只要在终点重新连接到某个“镜像”位置 $\tilde{\beta} + n\hbar c\beta$（$n \in \mathbb{Z}$）。这等价于路径运行在一个圆柱流形上：$\tilde{\beta}$ 方向是周期的，而空间维度是无限延展的。路径既可以直接闭合到原点，也可以绕着 $\tilde{\beta}$ 方向缠绕 $n$ 圈（缠绕数 $n$）再闭合。在零温极限 $\beta \to \infty$ 下，圆柱半径趋于无穷大，退化为延展的四维空间。
+
+由布朗桥的性质（第 17.7 节）可知，通过引入常漂移可将标准布朗桥形变为连接 $0$ 与 $c$ 的桥，形变桥相对于标准桥的权重为
+\begin{equation}
+\frac{P[W(2T) = c]}{P[W(2T) = 0]} = \ee^{-c^2/(4T)}.
+\end{equation}
+令 $c \to n\hbar c\beta$，将所有缠绕数 $n$ 的路径按此权重加权并映射到零温路径上，即可消去 $\tilde{\beta}$ 方向的路径积分，得到非零温度下的（未重整化）标量场 Casimir 能量：
+\begin{equation}
+E = -\frac{\hbar c}{32\pi^2} \int_0^\infty \frac{\dd T}{T^3} \left( \sum_{n=-\infty}^\infty \ee^{-n^2 \hbar^2 c^2 \beta^2/(4T)} \right) \int \dd^3\vb{r}\, \left\langle\!\left\langle \exp\left[ -\int_0^T \dd\tau\, \tilde{V}[\vb{x}(\tau)] \right] \right\rangle\!\right\rangle.
+\end{equation}
+当 $\beta \to \infty$ 时，仅 $n=0$ 项存活，求和化为 1，退回到零温结果。
+
+\subsubsection{示例：有限温度下的原子–导体平面势}
+
+类似地，有限温度下的原子–表面势可写为
+\begin{equation}
+V_{\mathrm{dipole}} = -\frac{\hbar c \alpha_0}{64\pi^2 \epsilon_0} \int_0^\infty \frac{\dd T}{T^3} \left( \sum_{n=-\infty}^\infty \ee^{-n^2 \hbar^2 c^2 \beta^2/(4T)} \right) \left\langle\!\left\langle 1 - \exp\left[ -\int_0^T \dd\tau\, \tilde{V}[\vb{x}(\tau)] \right] \right\rangle\!\right\rangle_{\vb{x}(\tau)}.
+\end{equation}
+对于强耦合极限下距原子为 $d$ 的导体平面，路径平均为触及平面的概率 $\ee^{-d^2/T}$。代入并利用积分公式 $\int_0^\infty \dd x\, \ee^{-a/x}/x^3 = 1/a^2$，可得
+\begin{align}
+V_{\mathrm{dipole}} &= -\frac{\hbar c \alpha_0}{64\pi^2 \epsilon_0} \int_0^\infty \frac{\dd T}{T^3} \sum_{n=-\infty}^\infty \ee^{-(n^2 \hbar^2 c^2 \beta^2 + 4d^2)/(4T)} \nonumber \\
+&= -\frac{\hbar c \alpha_0}{64\pi^2 \epsilon_0 d^4} \sum_{n=-\infty}^\infty \frac{1}{\left( 1 + n^2 \hbar^2 c^2 \beta^2 / 4d^2 \right)^2}
+= -\frac{\hbar c \alpha_0}{(4\pi\epsilon_0) 16\pi d^4} \left( \frac{2\pi d k_{\mathrm{B}} T}{\hbar c} \right) \coth\left( \frac{2\pi d k_{\mathrm{B}} T}{\hbar c} \right).
+\end{align}
+当 $T \to 0$ 时，由 $\lim_{x\to 0} x\coth x = 1$ 恢复零温结果；而在高温极限 $T \to \infty$ 下，利用 $\lim_{x\to\infty} \coth x = 1$ 得到（高温标量原子–表面势）：
+\begin{equation}
+V_{\mathrm{dipole}} = -\frac{k_{\mathrm{B}} T \alpha_0}{(4\pi\epsilon_0) 8 d^3}.
+\end{equation}
+有趣的是，这恰好是完整电磁结果（式 (14.325)）的 $1/2$，而不是零温极限下的 $1/6$。
+
+\section{世界线与相对论性标量粒子}
+
+为了完善标量粒子 Casimir 能量的世界线计算，本节我们回顾经典与量子相对论性标量粒子的一般理论。这将阐明世界线路径积分的形式由来，以及配分函数路径积分被称为“世界线”的原因。
+
+\subsection{作用量}
+
+在广义相对论中，点粒子的轨迹对应于测地线运动。在平直时空中，这意味着固有时（proper time）
+\begin{equation}
+\tau = \int \dd\tau, \qquad (\dd\tau)^2 = (\dd t)^2 - (\dd x/c)^2
+\end{equation}
+取极值（此处考虑一维空间）。写为局域时间 $t$ 的积分，有
+\begin{equation}
+\tau = \int \sqrt{\dd t^2 - \dd x^2/c^2} = \int \dd t\, \sqrt{1 - \frac{\dot{x}^2}{c^2}}.
+\end{equation}
+因此，我们取相对论性粒子的作用量为（含背景势 $V(x, t)$）：
+\begin{equation}
+S = \int \dd t \left[ \alpha \sqrt{1 - \frac{\dot{x}^2}{c^2}} - V(x, t) \right],
+\end{equation}
+其中待定常数 $\alpha$ 具有能量量纲。括号内即为拉格朗日量 $L(x, \dot{x})$，其共轭动量为
+\begin{equation}
+p = \frac{\partial L}{\partial \dot{x}} = -\alpha \left( 1 - \frac{\dot{x}^2}{c^2} \right)^{-1/2} \frac{\dot{x}}{c^2}.
+\end{equation}
+为与通常的相对论性动量一致，需取 $\alpha = -mc^2$，从而
+\begin{equation}
+p = \frac{m\dot{x}}{\sqrt{1 - \dot{x}^2/c^2}}, \qquad \dot{p} = -\frac{\partial V}{\partial x}.
+\end{equation}
+由此构造哈密顿量：
+\begin{equation}
+H(x, p) = p\dot{x} - L = \sqrt{p^2 c^2 + m^2 c^4} + V(x, t),
+\end{equation}
+它正是包含外势的相对论性能量表达式。总结起来，相对论性粒子的拉格朗日量、作用量与动能为
+\begin{equation}
+S[x] = \int \dd t\, L(x, \dot{x}), \qquad L(x, \dot{x}) = -mc^2 \sqrt{1 - \frac{\dot{x}^2}{c^2}} - V(x, t), \qquad T = \sqrt{p^2 c^2 + m^2 c^4} - mc^2.
+\end{equation}
+对于自由粒子（$V=0$），若能量 $H(x, p) = E$ 守恒，则有\textbf{质壳条件}（mass-shell condition）：
+\begin{equation}
+E^2 - p^2 c^2 = m^2 c^4.
+\end{equation}
+
+\subsection{重参数化无关性}
+
+上述作用量是用局域时间坐标 $t$ 参数化的，我们也可以用固有时 $\tau$ 参数化：
+\begin{equation}
+S[x, t] = -mc^2 \int \dd\tau \left[ \sqrt{\left(\frac{\dd t}{\dd\tau}\right)^2 - \frac{1}{c^2}\left(\frac{\dd x}{\dd\tau}\right)^2} - \frac{\dd t}{\dd\tau} \frac{V(x, t)}{mc^2} \right].
+\end{equation}
+若引入任意双射函数 $\lambda(\tau)$ 作为重新缩放的时间参数，利用 $\dd\lambda = (\dd\lambda/\dd\tau)\,\dd\tau$，作用量保持完全相同的形式。这就是\textbf{重参数化无关性}（reparameterization independence）。
+
+在相对论中，作用量 $S$ 描述的是粒子的世界线——粒子所占据的全部时空事件的集合。由于世界线本身是与坐标系无关的几何对象，作用量也应仅由世界线的几何决定，而不依赖于参数化方式。从这个意义上讲，重参数化构成了一种\textbf{规范自由度}（gauge freedom）：选择不同的类固有时参数，类似于选择不同的规范，但对应同一物理世界线。
+
+\subsection{二次作用量}
+
+平方根形式的作用量虽具有重参数化无关性，但在量子力学中处理平方根十分棘手。为了隐藏平方根，我们尝试在固有时参数化下构造二次作用量：
+\begin{equation}
+S = \int \left[ \alpha \left( \dot{t}^2 - \frac{\dot{x}^2}{c^2} \right) - \frac{1}{2} mc^2 \right] \dd\tau,
+\end{equation}
+其中 $\dot{x} := \dd x/\dd\tau$，$\dot{t} := \dd t/\dd\tau$，并引入了常数能量偏移 $-mc^2/2$。求共轭动量并令空间动量与 $p_x = m(\dd x/\dd\tau)$ 一致，得 $\alpha = -mc^2/2$，从而
+\begin{equation}
+p_x = m \frac{\dd x}{\dd\tau}, \qquad p_t = -mc^2 \frac{\dd t}{\dd\tau}.
+\end{equation}
+欧拉–拉格朗日方程给出 $\dd^2 t/\dd\tau^2 = 0$ 和 $\dd^2 x/\dd\tau^2 = 0$，表明自由粒子沿直线世界线运动。相应的拉格朗日量与哈密顿量为
+\begin{equation}
+L(x, t, \dot{x}, \dot{t}; \tau) = \frac{1}{2} m \dot{x}^2 - \frac{1}{2} mc^2 \dot{t}^2 - \frac{1}{2} mc^2, \qquad H(x, t, p_x, p_t; \tau) = \frac{p_x^2}{2m} - \frac{p_t^2}{2mc^2} + \frac{mc^2}{2}.
+\end{equation}
+利用固有时定义 $\dd\tau = \dd t \sqrt{1 - (\dd x/\dd t)^2/c^2}$，易见在无外势时始终有 $H = 0$（这正是引入 $-mc^2/2$ 的原因）。注意该二次作用量不再对任意重参数化不变，而仅在\textbf{仿射参数}（affine parameter）变换 $\lambda = a\tau + b$ 下保持欧拉–拉格朗日方程不变。
+
+\subsubsection{无质量粒子的世界线}
+
+上述作用量对无质量粒子（$m \to 0$）失效，因为沿光锥固有时变化为零。为此做缩放 $\tau \to m\tau/c^2$，即改用参数 $\lambda = c^2\tau/m$（在 $m \to 0$ 时仍良定义），得到重参数化后的拉格朗日量与哈密顿量：
+\begin{equation}
+L_m(x, t, \dot{x}, \dot{t}; \lambda) := \frac{1}{2c^2} \dot{x}^2 - \frac{1}{2} \dot{t}^2 - \frac{m^2 c^4}{2}, \qquad H_m(x, t, p_x, p_t; \lambda) = \frac{p_x^2 c^2}{2} - \frac{p_t^2}{2} + \frac{m^2 c^4}{2} = 0,
+\end{equation}
+其中 $p_x = \dot{x}/c^2$，$p_t = -\dot{t}$，两者均具有能量平方的量纲，且在 $m \to 0$ 时完全良定义。
+
+\subsubsection{变质量势}
+
+借助上述重标度哈密顿量，我们可以通过空间变化的质量 $m(x) = m_0 + \delta m(x)$ 引入外势 $V(x) := \frac{1}{2}[2m_0 \delta m(x) + \delta m^2(x)] c^4$，从而
+\begin{equation}
+H_m = \frac{p_x^2 c^2}{2} - \frac{p_t^2}{2} + \frac{m_0^2 c^4}{2} + V(x), \qquad L_m = \frac{1}{2c^2} \dot{x}^2 - \frac{1}{2} \dot{t}^2 - \frac{m_0^2 c^4}{2} - V(x).
+\end{equation}
+如此引入的外势既保持了 $H_m = 0$，又给出哈密顿方程 $\dd p_x/\dd\tau = -\partial V/\partial x$ 与 $\dd p_t/\dd\tau = 0$。
+
+\subsection{受约束的作用量}
+
+为了同时保留良定义的 $m \to 0$ 极限与一般的重参数化无关性，我们在二次作用量中引入辅助函数 $e(\tau)$——称为\textbf{单标架}（einbein）：
+\begin{equation}
+S[x, t, e] = \frac{1}{2} \int \dd\tau \left[ \frac{1}{e c^2} \left(\frac{\dd x}{\dd\tau}\right)^2 - \frac{1}{e} \left(\frac{\dd t}{\dd\tau}\right)^2 - e m^2 c^4 \right].
+\end{equation}
+在规范变换（重参数化）
+\begin{equation}
+\tau \longrightarrow \lambda(\tau), \qquad e(\tau) \longrightarrow e_\lambda[\lambda(\tau)] := e(\tau) \left( \frac{\dd\lambda}{\dd\tau} \right)^{-1}
+\end{equation}
+下，该作用量显式不变。由于作用量不含 $\dot{e}$，对 $e$ 变分给出约束方程：
+\begin{equation}
+\frac{\delta S}{\delta e} = -\frac{\dot{x}^2}{e^2 c^2} + \frac{\dot{t}^2}{e^2} - m^2 c^4 = 0 \implies e = \frac{\sqrt{\dot{t}^2 - \dot{x}^2/c^2}}{m c^2}.
+\end{equation}
+将此 $e$ 代回作用量，立即恢复先前的平方根作用量 $S = -mc^2 \int \dd\tau \sqrt{\dot{t}^2 - \dot{x}^2/c^2}$。用共轭动量 $p_x = \dot{x}/(ec^2)$ 和 $p_t = -\dot{t}/e$ 表示，约束方程正是质壳条件：
+\begin{equation}
+p_t^2 - p_x^2 c^2 = m^2 c^4 \qquad (\text{即 } E^2 - p_x^2 c^2 = m^2 c^4).
+\end{equation}
+
+\subsubsection{规范固定}
+
+表面上看我们可以直接取规范固定 $e = 1$（即第 21.2.3 节的做法），但引入 $e$ 的意义在于自动导出质壳约束条件。这类似于电磁学：固定规范固然可行，但仍需额外施加源自规范自由度的高斯定律约束。
+
+\subsubsection{术语说明}
+
+在重参数化 $\tau \to \lambda$ 下，坐标如标量般变换 $x^\mu(\tau) = \tilde{x}^\mu(\lambda)$，而 $e(\tau)\,\dd\tau = \tilde{e}(\lambda)\,\dd\lambda$，即 $e$ 在一维流形上像 1-形式（协变矢量）一样变换，因此得名“einbein”（德语意为“单腿/一维标架”）。
+
+\subsubsection{变质量势}
+
+将变质量势 $V(x)$ 引入含单标架的作用量，有
+\begin{equation}
+S[x, t, e] = \int \dd\tau \left[ \frac{1}{2 e c^2} \left(\frac{\dd x}{\dd\tau}\right)^2 - \frac{1}{2 e} \left(\frac{\dd t}{\dd\tau}\right)^2 - \frac{e m_0^2 c^4}{2} - e V(x) \right].
+\end{equation}
+此时质壳约束依然满足，且欧拉–拉格朗日方程给出
+\begin{equation}
+\frac{\dd p_x}{\dd\tau} = -e \frac{\dd V(x)}{\dd x},
+\end{equation}
+消去 $e$ 后可写为
+\begin{equation}
+\frac{\dd}{\dd t} \left( \frac{m_0 (\dd x/\dd t)}{\sqrt{1 - (\dd x/\dd t)^2/c^2}} \right) = -\frac{\sqrt{1 - (\dd x/\dd t)^2/c^2}}{[m^2(x)/m_0] c^2} \frac{\dd V(x)}{\dd x}.
+\end{equation}
+可见，以重参数化无关方式（即乘以因子 $e$）引入的任何外势，都自然具有空间依赖质量的形式。
+
+\subsection{Klein–Gordon 方程}
+
+Klein–Gordon 方程（Klein–Gordon equation）是相对论性标量粒子对应的波动方程。若直接将 $E = \sqrt{p^2 c^2 + m^2 c^4}$ 代入薛定谔方程 $\ii\hbar \partial_t \phi = H\phi$，平方根算符会导致包含各阶导数的非局域方程。Klein–Gordon 方程的替代方案是对 $\ii\hbar\partial_t \equiv H$ 平方，即 $-\hbar^2 \partial_t^2 \equiv H^2$，整理得（Klein–Gordon 方程）：
+\begin{equation}
+\left( \partial_x^2 - \frac{1}{c^2} \partial_t^2 \right) \phi = \left( \frac{mc}{\hbar} \right)^2 \phi.
+\end{equation}
+消除平方根的代价是引入了负能解 $E = -\sqrt{p^2 c^2 + m^2 c^4}$，它们被解释为沿时间反向传播的解（即反粒子）。同样，通过空间依赖质量引入背景势 $V(x)$，即得含背景势的 Klein–Gordon 方程：
+\begin{equation}
+\left( \partial_x^2 - \frac{1}{c^2} \partial_t^2 \right) \phi = \left( \frac{m_0 c}{\hbar} \right)^2 \phi + \frac{2}{\hbar^2 c^2} V(x) \phi.
+\end{equation}
+
+\subsection{路径积分}
+
+若直接用平方根作用量构造 Klein–Gordon 方程的路径积分，会导致非高斯积分。下面我们介绍费曼提出的固有时路径积分方法。
+
+\subsubsection{固有时路径积分}
+
+在 Klein–Gordon 方程中引入辅助“能量”参数 $\mathcal{E}$：
+\begin{equation}
+\left( -\frac{\hbar^2 c^2}{2} \partial_x^2 + \frac{\hbar^2}{2} \partial_t^2 + \frac{m_0^2 c^4}{2} + V(x) \right) \phi = \mathcal{E} \phi,
+\end{equation}
+令 $\mathcal{E} = 0$ 即可恢复原方程。定义旋转波函数 $\varphi := \phi \ee^{-\ii \mathcal{E} T}$，则方程化为关于“固有时” $T$ 的类薛定谔方程：
+\begin{equation}
+\ii \partial_T \varphi = \mathcal{H} \varphi, \qquad \mathcal{H} := -\frac{\hbar^2 c^2}{2} \partial_x^2 + \frac{\hbar^2}{2} \partial_t^2 + \frac{m_0^2 c^4}{2} + V(x).
+\end{equation}
+利用傅里叶投影，原方程（$\mathcal{E}=0$）的解可由扩展方程的解对 $T$ 积分得到：$\phi(x, t) = \int_{-\infty}^\infty \dd T\, \varphi(x, t; T)$。
+
+使用第 15 章的格林函数与预解算符语言，定义能量域推迟格林算符 $(\mathcal{E} - \mathcal{H} + \ii 0^+) \tilde{G}_T^+(\mathcal{E}) = 1$ 及固有时域推迟格林函数 $(\ii\partial_T - \mathcal{H}) G_T^+(T, 0) = \ii\delta(T)$，两者满足
+\begin{equation}
+\tilde{G}_T^+(\mathcal{E} = 0) = \frac{1}{\ii} \int_0^\infty \dd T\, G_T^+(T, 0).
+\end{equation}
+由于 Klein–Gordon 传播子满足 $-\mathcal{H} G^+(t, t_0) = \ii\delta(t - t_0)$，对比可得 $G^+(t, t_0) = \ii \bra{t} \tilde{G}_T^+(\mathcal{E}=0) \ket{t_0}$，从而 $t \ge t_0$ 时的传播子为
+\begin{equation}
+K(x, t; x_0, t_0) = \int_0^\infty \dd T\, \bra{x, t} G_T^+(T, 0) \ket{x_0, t_0}.
+\end{equation}
+由于 $\ii\partial_T \varphi = \mathcal{H} \varphi$ 形式上就是非相对论薛定谔方程，其传播子可直接用标准路径积分写出，最终得到 Klein–Gordon 方程的\textbf{世界线路径积分传播子}：
+\begin{equation}
+K(x, t; x_0, t_0) = \int_0^\infty \dd T \int_{(x_0, t_0)}^{(x, t)} \mathcal{D}x(\tau)\, \exp\left[ \ii \int_0^T \dd\tau \left( \frac{\dot{x}^2}{2c^2} - \frac{\dot{t}^2}{2} - \frac{m_0^2 c^4}{2} - V(x) \right) \right] = \int_0^\infty \dd T \int_{(x_0, t_0)}^{(x, t)} \mathcal{D}x(\tau)\, \exp\left[ \ii \int_0^T \dd\tau\, L_m(x, t, \dot{x}, \dot{t}; \tau) \right].
+\end{equation}
+本质上，这是对所有在固有时 $T$ 内从 $(x_0, t_0)$ 运动到 $(x, t)$ 的世界线做路径积分，再对所有可能的固有时 $T$ 积分。
+
+\subsubsection{虚时间}
+
+类比非相对论统计力学，考虑虚（局域）时间中的传播子：
+\begin{equation}
+K(x, -\ii\hbar\beta; x, 0) = \int_0^\infty \dd T \int_{(x_0, 0)}^{(x, -\ii\hbar\beta)} \mathcal{D}x\, \exp\left[ \ii \int_0^T \dd\tau \left( \frac{(\partial_\tau x)^2}{2c^2} + \frac{(\partial_\tau \tilde{\beta})^2}{2} - \frac{m_0^2 c^4}{2} - V(x) \right) \right],
+\end{equation}
+其中 $\tilde{\beta} := \hbar\beta$。进一步通过 Wick 转动 $\tau \to -\ii\tau$ 与 $T \to -\ii T$ 转入虚固有时，得
+\begin{equation}
+\tilde{K}(x, -\ii\hbar\beta; x, 0) = -\ii \int_0^\infty \dd T \int_{(x_0, 0)}^{(x, -\ii\hbar\beta)} \mathcal{D}x\, \exp\left[ -\int_0^T \dd\tau \left( \frac{(\partial_\tau x)^2}{2c^2} + \frac{(\partial_\tau \tilde{\beta})^2}{2} + \frac{m_0^2 c^4}{2} + V(x) \right) \right].
+\end{equation}
+但需注意，我们不能直接通过对 $x$ 求迹将其等同于相对论性粒子的配分函数：在虚局域时间与虚固有时下，出现的哈密顿量是
+\begin{equation}
+H_m(x, t, p_x, p_t; \tau) = \frac{p_x^2 c^2}{2} + \frac{p_t^2}{2} + \frac{m_0^2 c^4}{2} + V(x) = p^2 c^2 + m^2 c^4,
+\end{equation}
+即相对论性能量的平方，它给出的是形如 $\ee^{-\beta E_n^2}$ 的项，而非标准玻尔兹曼因子。尽管如此，这种形式的虚时间格林函数确实以不同的 $T$ 积分权重进入了标量场配分函数的世界线路径积分中。
+
+\section{习题}
+
+\begin{enumerate}[label=\textbf{习题 21.\arabic*}, leftmargin=*]
+\item 回顾平均能量由配分函数的导数给出：$E = \expval{H} = -\partial_\beta \log Z$。证明二阶导数
+\begin{equation}
+\sigma_E^2 = \expval{(H - \expval{H})^2} = \partial_\beta^2 \log Z
+\end{equation}
+给出了能量的方差。这对于零温下 Casimir 能量的涨落意味着什么？
+
+\item 带有任意源函数 $f(\vb{r})$ 和背景势 $V(\vb{r})$ 的非齐次亥姆霍兹方程
+\begin{equation}
+\left( \nabla^2 + k^2 - \frac{2}{\hbar^2 c^2} V(\vb{r}) \right) \psi(\vb{r}) = -f(\vb{r}),
+\end{equation}
+其格林函数（预解算符）定义为
+\begin{equation}
+\left( -\nabla^2 - k^2 + \frac{2}{\hbar^2 c^2} V(\vb{r}) \right) \tilde{G}(\vb{r}, \vb{r}'; k^2) = \delta^d(\vb{r} - \vb{r}').
+\end{equation}
+证明推迟格林函数具有世界线表示：
+\begin{equation}
+\tilde{G}^+(\vb{r}, \vb{r}'; k) = \ii \int_0^\infty \dd T\, \ee^{\ii k^2 T} \int_{\vb{r}}^{\vb{r}'} \mathcal{D}\vb{x}(\tau)\, \exp\left[ \ii \int_0^T \dd\tau \left( \frac{\dot{\vb{x}}^2}{4} - \frac{2}{\hbar^2 c^2} V(\vb{x}) \right) \right],
+\end{equation}
+或者经过 Wick 转动 $T \to -\ii T$、$k \to \ii\kappa$ 并将 $T$ 缩放因子 2 后，得到“欧几里得”形式：
+\begin{equation}
+\tilde{G}^+(\vb{r}, \vb{r}'; -\ii\kappa) = \frac{1}{2} \int_0^\infty \dd T\, \ee^{-T \kappa^2/2} \int_{\vb{r}}^{\vb{r}'} \mathcal{D}\vb{x}(\tau)\, \exp\left[ -\int_0^T \dd\tau \left( \frac{\dot{\vb{x}}^2}{2} + \frac{1}{\hbar^2 c^2} V(\vb{x}) \right) \right].
+\end{equation}
+上述两式均应在相对于背景势构型（如 $V=0$）重整化的意义下理解。同时，请用布朗桥写出欧几里得路径积分的归一化（蒙特卡洛）形式。
+
+\item 证明在 $D$ 维时空中起止于 $\vb{r}$ 的路径所给出的（重整化前）Casimir–Polder 势的世界线形式
+\begin{equation}
+V_{\mathrm{CP}}(\vb{r}) = \frac{\hbar c \alpha_0}{2 (2\pi)^{D/2} \epsilon_0} \int_0^\infty \frac{\dd T}{T^3} \left\langle\!\left\langle \exp\left[ -\frac{1}{\hbar^2 c^2} \int_0^T \dd\tau\, V[\vb{x}(\tau)] \right] \right\rangle\!\right\rangle_{\vb{x}(\tau)}
+\end{equation}
+可以由下式导出：
+\begin{equation}
+V_{\mathrm{CP}}(\vb{r}) = \frac{\hbar \alpha_0}{2\pi \epsilon_0 c^2} \int_0^\infty \dd s\, s^2 \tilde{G}^+(\vb{r}, \vb{r}; \ii s),
+\end{equation}
+其中 $\tilde{G}^+(\vb{r}, \vb{r}; \ii s)$ 是习题 21.2 中亥姆霍兹方程的推迟格林函数，$s$ 为虚频率（$\omega = \ii s$）。
+
+\item (a) 从 Casimir 能量的世界线路径积分出发，利用第 21.1.5.3 节中两平行镜面强耦合 Casimir 能量的计算，证明该构型下单位面积的 Casimir 力可由如下路径积分给出：
+\begin{equation}
+\frac{F}{A} = -\frac{\hbar c}{(2\pi)^{D/2}} \int \dd x_0\, \left\langle\!\left\langle \frac{\Theta\left( -\min[x(\tau)] \right)}{d(x_0) T_{\min}^{D/2}[x(\tau)]} \right\rangle\!\right\rangle_{x(\tau)}.
+\end{equation}
+该式隐含假设两镜面分别位于 $x=0$ 与 $x=L$，并给出作用在 $x=L$ 镜面上的力。其中 $d$ 为空间维数，$D = d+1$ 为时空维数，$d(x_0)$ 为路径起点 $x_0$ 到 $x=L$ 镜面的距离，$T_{\min}[x(\tau)]$ 为路径触及 $x=L$ 镜面所需的最小运行时间 $T$，而亥维赛阶跃函数在路径 $x(\tau)$ 触及 $x=0$ 镜面时“触发”。
+
+(b) 该表达式如何推广到任意几何形状？
+\end{enumerate}

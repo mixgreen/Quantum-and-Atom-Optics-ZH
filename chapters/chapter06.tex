@@ -1,0 +1,643 @@
+\chapter{三能级原子与经典场的相互作用}
+
+前面我们已经相当彻底地讨论了二能级原子，接下来转向稍微复杂一点的体系——三能级原子。由于不同能级之间存在多条“路径”，量子相干与干涉效应在这类系统中往往会带来比二能级原子戏剧性得多的现象。
+
+\section{受激拉曼跃迁}
+
+在讨论光学驻波中的布拉格散射时，我们曾简要提过受激拉曼效应。现在考虑 $\Lambda$ 型构型的三能级原子：两个基态 $\ket{g_1}$ 与 $\ket{g_2}$ 分别通过两束光场耦合到同一个激发态 $\ket{e}$。我们要证明，在适当条件下，原子布居可以在两个基态之间来回驱动，行为就如同一个等效的二能级系统。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.52\textwidth]{figures/ch06_fig1.png}
+  \caption{受激拉曼跃迁的 $\Lambda$ 型三能级原子结构示意图：两个基态 $\ket{\mathrm{g}_1}$、$\ket{\mathrm{g}_2}$ 通过频率分别为 $\omega_1$、$\omega_2$ 的光场耦合至激发态 $\ket{\mathrm{e}}$。}
+  \label{fig:ch06-fig1}
+\end{figure}
+
+从经典非线性光学的角度看，这一效应很好理解：照射到原子上的两束光波通过原子的非线性响应发生混频，在两束光的拍频（差频）处产生一个等效极化波，从而驱动两个基态之间的跃迁。而从量子力学来看，两个跃迁各自对应的偶极矩之间存在相干性，它们协同工作，在不显著布居激发态的前提下把布居从一个基态转移到另一个基态。当然，这只有在远失谐激发下才能实现——否则自发辐射会“打乱”偶极矩的相位，破坏量子相干性。因此，本节采用薛定谔方程来建模，显式假设激发过程处于远失谐区域，从而忽略自发辐射。
+
+合成光场可写为
+\begin{align}
+\vb{E}(\vb{r}, t) &= \vu{\epsilon}_1 E_{01} \cos(\vb{k}_1 \cdot \vb{r} - \omega_1 t) + \vu{\epsilon}_2 E_{02} \cos(\vb{k}_2 \cdot \vb{r} - \omega_2 t) \nonumber \\
+&= \vb{E}^{(+)}(\vb{r}, t) + \vb{E}^{(-)}(\vb{r}, t),
+\end{align}
+其中正频和负频旋转分量 $\vb{E}^{(\pm)}(\vb{r}, t)$ 分别为
+\begin{equation}
+\vb{E}^{(\pm)}(\vb{r}, t) = \frac{1}{2} \left( \vu{\epsilon}_1 E_{01} \ee^{\pm\ii \vb{k}_1 \cdot \vb{r}} \ee^{\mp\ii \omega_1 t} + \vu{\epsilon}_2 E_{02} \ee^{\pm\ii \vb{k}_2 \cdot \vb{r}} \ee^{\mp\ii \omega_2 t} \right),
+\end{equation}
+$\vu{\epsilon}_{1,2}$ 为两束光场的单位偏振矢量。
+
+自由原子哈密顿量为
+\begin{equation}
+H_{\mathrm{A}} = \frac{\vb{p}^2}{2m} - \hbar\omega_{01}\ketbra{g_1}{g_1} - \hbar\omega_{02}\ketbra{g_2}{g_2},
+\end{equation}
+这里取激发态 $\ket{e}$ 的能量为零。在电偶极近似和旋波近似（RWA）下，原子–场相互作用哈密顿量为
+\begin{equation}
+H_{\mathrm{AF}} = -\vb{d}^{(+)} \cdot \vb{E}^{(-)} - \vb{d}^{(-)} \cdot \vb{E}^{(+)}.
+\end{equation}
+假设基态劈裂远小于光学跃迁频率，即 $\omega_{21} := \omega_{02} - \omega_{01} \ll \omega_{0\alpha}$（为具体起见，设 $\ket{g_2}$ 能量高于 $\ket{g_1}$）。将偶极算符 $\vb{d}$ 分解为正频和负频旋转分量：
+\begin{align}
+\vb{d} &= \vb{d}^{(+)} + \vb{d}^{(-)} \nonumber \\
+&= \left[ \bra{g_1}\vb{d}\ket{e}\sigma_1 + \bra{g_2}\vb{d}\ket{e}\sigma_2 \right] + \left[ \bra{g_1}\vb{d}\ket{e}\sigma_1^\dagger + \bra{g_2}\vb{d}\ket{e}\sigma_2^\dagger \right],
+\end{align}
+其中 $\sigma_\alpha := \ketbra{g_\alpha}{e}$ 为下降（湮灭）算符。这里假设偶极矩阵元为实数——一般情形下虽然需要引入一个相对相位，但变换到旋转坐标系时它会自动消失。将上式代入相互作用哈密顿量，得
+\begin{align}
+H_{\mathrm{AF}} &= -\frac{1}{2}\bra{g_1}\vu{\epsilon}_1 \cdot \vb{d}\ket{e} E_{01} \left( \sigma_1 \ee^{-\ii \vb{k}_1 \cdot \vb{r}} \ee^{\ii\omega_1 t} + \sigma_1^\dagger \ee^{\ii \vb{k}_1 \cdot \vb{r}} \ee^{-\ii\omega_1 t} \right) \nonumber \\
+&\quad - \frac{1}{2}\bra{g_2}\vu{\epsilon}_2 \cdot \vb{d}\ket{e} E_{02} \left( \sigma_2 \ee^{-\ii \vb{k}_2 \cdot \vb{r}} \ee^{\ii\omega_2 t} + \sigma_2^\dagger \ee^{\ii \vb{k}_2 \cdot \vb{r}} \ee^{-\ii\omega_2 t} \right).
+\end{align}
+假设失谐 $\Delta_\alpha := \omega_\alpha - \omega_{0\alpha}$ 近似相等。为使问题更易处理，我们先假设光场 $\vb{E}_\alpha$ 只把 $\ket{g_\alpha}$ 耦合到 $\ket{e}$，等求完解后再把交叉耦合作为微扰补回来。定义 Rabi 频率
+\begin{equation}
+\Omega_\alpha := -\frac{\bra{g_\alpha}\vu{\epsilon}_\alpha \cdot \vb{d}\ket{e} E_{0\alpha}}{\hbar},
+\end{equation}
+用来表征光场 $\vb{E}_\alpha$ 耦合 $\ket{g_\alpha} \to \ket{e}$ 跃迁的强度，于是相互作用哈密顿量可紧凑地写为
+\begin{equation}
+H_{\mathrm{AF}} = \frac{\hbar\Omega_1}{2}\left( \sigma_1 \ee^{-\ii \vb{k}_1 \cdot \vb{r}} \ee^{\ii\omega_1 t} + \sigma_1^\dagger \ee^{\ii \vb{k}_1 \cdot \vb{r}} \ee^{-\ii\omega_1 t} \right) + \frac{\hbar\Omega_2}{2}\left( \sigma_2 \ee^{-\ii \vb{k}_2 \cdot \vb{r}} \ee^{\ii\omega_2 t} + \sigma_2^\dagger \ee^{\ii \vb{k}_2 \cdot \vb{r}} \ee^{-\ii\omega_2 t} \right).
+\end{equation}
+
+在写运动方程之前，先把基态变换到激光场的旋转坐标系中。这与二能级原子的做法类似，只不过这里以激发态作为能量参考点最方便。将态矢的内态部分写作
+\begin{equation}
+\ket{\psi} = c_1\ket{g_1} + c_2\ket{g_2} + c_e\ket{e},
+\end{equation}
+旋转坐标系中的态矢定义为
+\begin{equation}
+\ket{\tilde{\psi}} = \tilde{c}_1\ket{g_1} + \tilde{c}_2\ket{g_2} + c_e\ket{e},
+\end{equation}
+其中缓变基态振幅为
+\begin{equation}
+\tilde{c}_\alpha(t) = c_\alpha(t)\ee^{-\ii\omega_\alpha t}.
+\end{equation}
+附加的相位因子等效地把 $\ket{g_\alpha}$ 态的能量抬高了 $\hbar\omega_\alpha$，因此旋转坐标系中的自由原子哈密顿量为
+\begin{equation}
+\tilde{H}_{\mathrm{A}} = \frac{\vb{p}^2}{2m} + \hbar\Delta_1\ketbra{g_1}{g_1} + \hbar\Delta_2\ketbra{g_2}{g_2},
+\end{equation}
+相互作用哈密顿量则变为
+\begin{align}
+\tilde{H}_{\mathrm{AF}} &= -\vb{d}^{(+)} \cdot \tilde{\vb{E}}^{(-)} - \vb{d}^{(-)} \cdot \tilde{\vb{E}}^{(+)} \nonumber \\
+&= \frac{\hbar\Omega_1}{2}\left( \sigma_1 \ee^{-\ii \vb{k}_1 \cdot \vb{r}} + \sigma_1^\dagger \ee^{\ii \vb{k}_1 \cdot \vb{r}} \right) + \frac{\hbar\Omega_2}{2}\left( \sigma_2 \ee^{-\ii \vb{k}_2 \cdot \vb{r}} + \sigma_2^\dagger \ee^{\ii \vb{k}_2 \cdot \vb{r}} \right),
+\end{align}
+其中缓变场振幅定义为 $\tilde{\vb{E}}_{0\alpha}^{(+)} := \vb{E}_{0\alpha}^{(+)}\ee^{\ii\omega_\alpha t}$。
+
+\subsection{等效二能级动力学}
+
+下面来看运动方程。因为 $\Delta_\alpha \gg \Gamma$（$\Gamma$ 为 $\ket{e}$ 的衰减率），我们可以直接用薛定谔方程来描述演化，显式忽略自发辐射：
+\begin{equation}
+\ii\hbar\partial_t\ket{\psi} = (\tilde{H}_{\mathrm{A}} + \tilde{H}_{\mathrm{AF}})\ket{\psi}.
+\end{equation}
+将态矢按外态和内态展开为
+\begin{equation}
+\ket{\psi} = \ket{\psi_{g1}}\ket{g_1} + \ket{\psi_{g2}}\ket{g_2} + \ket{\psi_e}\ket{e},
+\end{equation}
+并令 $\psi_\alpha(\vb{r}, t) := \braket{\vb{r}}{\psi_\alpha}$，得到运动方程组：
+\begin{align}
+\ii\hbar\partial_t \psi_e &= \frac{\vb{p}^2}{2m}\psi_e + \frac{\hbar\Omega_1}{2}\ee^{\ii \vb{k}_1 \cdot \vb{r}}\psi_{g1} + \frac{\hbar\Omega_2}{2}\ee^{\ii \vb{k}_2 \cdot \vb{r}}\psi_{g2} - \hbar\Delta\psi_e, \nonumber \\
+\ii\hbar\partial_t \psi_{g1} &= \frac{\vb{p}^2}{2m}\psi_{g1} + \frac{\hbar\Omega_1}{2}\ee^{-\ii \vb{k}_1 \cdot \vb{r}}\psi_e + \hbar(\Delta_1 - \Delta)\psi_{g1}, \nonumber \\
+\ii\hbar\partial_t \psi_{g2} &= \frac{\vb{p}^2}{2m}\psi_{g2} + \frac{\hbar\Omega_2}{2}\ee^{-\ii \vb{k}_2 \cdot \vb{r}}\psi_e + \hbar(\Delta_2 - \Delta)\psi_{g2}.
+\end{align}
+这里把所有能级整体平移了 $-\hbar\Delta$，其中 $\Delta := (\Delta_1 + \Delta_2)/2$（相当于给态矢乘以一个全局相位 $\ee^{\ii\Delta t}$）。因为假设了 $|\Delta_2 - \Delta_1| \ll |\Delta|$，$\psi_e$ 显然带着频率量级为 $|\Delta| \gg \Gamma$ 的快振荡。我们关心的运动发生在比 $1/\Gamma$ 更慢的时间尺度上，而快振荡会通过与真空场的耦合在 $1/\Gamma$ 时间内被阻尼掉。因此可以对 $\psi_e$ 作绝热消去（adiabatic elimination）：近似认为 $\psi_e$ 瞬时弛豫到平衡态，即令 $\partial_t\psi_e = 0$。再结合 $\vb{p}^2/2m \ll \hbar|\Delta|$，得
+\begin{equation}
+\psi_e = \frac{\Omega_1}{2\Delta}\ee^{\ii \vb{k}_1 \cdot \vb{r}}\psi_{g1} + \frac{\Omega_2}{2\Delta}\ee^{\ii \vb{k}_2 \cdot \vb{r}}\psi_{g2}.
+\end{equation}
+
+推导这一步时，能量平移 $-\hbar\Delta$ 的选取很关键：它把绝热消去后剩余态的自然旋转压到了最低。实际上，只要满足下文要推导的共振条件，两个基态根本没有任何自然振荡。在密度矩阵的表述下，这一步会看得更清楚——被消去的正是振荡的相干项——只是由于这里能级较多，密度矩阵写起来比较繁琐。将上式代回其余两个方程，就得到两个基态的耦合运动方程：
+\begin{align}
+\ii\hbar\partial_t \psi_{g1} &= \frac{\vb{p}^2}{2m}\psi_{g1} + \left(\hbar\Delta_1 + \hbar\omega_{\mathrm{AC}1}\right)\psi_{g1} + \frac{\hbar\Omega_{\mathrm{R}}}{2}\ee^{\ii(\vb{k}_2 - \vb{k}_1)\cdot\vb{r}}\psi_{g2}, \nonumber \\
+\ii\hbar\partial_t \psi_{g2} &= \frac{\vb{p}^2}{2m}\psi_{g2} + \left(\hbar\Delta_2 + \hbar\omega_{\mathrm{AC}2}\right)\psi_{g2} + \frac{\hbar\Omega_{\mathrm{R}}}{2}\ee^{\ii(\vb{k}_1 - \vb{k}_2)\cdot\vb{r}}\psi_{g1},
+\end{align}
+其中我们已经去掉了 $-\hbar\Delta$ 的整体能量平移。这组方程在形式上与二能级原子的运动方程完全等价：Rabi 频率（称为拉曼 Rabi 频率或双光子 Rabi 频率）为
+\begin{equation}
+\Omega_{\mathrm{R}} := \frac{\Omega_1\Omega_2}{2\Delta},
+\end{equation}
+AC Stark 频移为
+\begin{equation}
+\omega_{\mathrm{AC}\alpha} := \frac{\Omega_\alpha^2}{4\Delta}.
+\end{equation}
+相应的等效拉曼哈密顿量为
+\begin{equation}
+H_{\mathrm{R}} = \frac{\vb{p}^2}{2m} + \hbar(\Delta_1 + \omega_{\mathrm{AC}1})\ketbra{g_1}{g_1} + \hbar(\Delta_2 + \omega_{\mathrm{AC}2})\ketbra{g_2}{g_2} + \frac{\hbar\Omega_{\mathrm{R}}}{2}\left( \sigma_{\mathrm{R}}\ee^{\ii(\vb{k}_2 - \vb{k}_1)\cdot\vb{r}} + \sigma_{\mathrm{R}}^\dagger\ee^{\ii(\vb{k}_1 - \vb{k}_2)\cdot\vb{r}} \right),
+\end{equation}
+其中拉曼下降算符定义为 $\sigma_{\mathrm{R}} := \ketbra{g_1}{g_2}$。别忘了 $\exp(-\ii\vb{k}\cdot\vb{r})$ 是动量平移算符，满足 $\exp(-\ii\vb{k}\cdot\vb{r})\ket{\vb{p}} = \ket{\vb{p} - \hbar\vb{k}}$（因而 $\exp(-\ii\vb{k}\cdot\vb{r})\psi(\vb{p}) = \psi(\vb{p}+\hbar\vb{k})$，其中 $\psi(\vb{p}) := \braket{\vb{p}}{\psi}$）。从 $H_{\mathrm{R}}$ 一眼就能看出：从 $\ket{g_2}$ 跃迁到 $\ket{g_1}$ 最多伴随两个光子反冲动量的动量传递，逆跃迁则伴随相反方向的两个光子反冲动量。把耦合运动方程写到动量表象中，这一点会更直观：
+\begin{align}
+\ii\hbar\partial_t \psi_{g1}(\vb{p}) &= \left(\frac{\vb{p}^2}{2m} + \hbar\Delta_1 + \hbar\omega_{\mathrm{AC}1}\right)\psi_{g1}(\vb{p}) + \frac{\hbar\Omega_{\mathrm{R}}}{2}\psi_{g2}(\vb{p} + 2\hbar\delta\vb{k}), \nonumber \\
+\ii\hbar\partial_t \psi_{g2}(\vb{p} + 2\hbar\delta\vb{k}) &= \left(\frac{(\vb{p} + 2\hbar\delta\vb{k})^2}{2m} + \hbar\Delta_2 + \hbar\omega_{\mathrm{AC}2}\right)\psi_{g2}(\vb{p} + 2\hbar\delta\vb{k}) + \frac{\hbar\Omega_{\mathrm{R}}}{2}\psi_{g1}(\vb{p}),
+\end{align}
+其中 $2\delta\vb{k} := \vb{k}_1 - \vb{k}_2$。跃迁 $\ket{\vb{p}}\ket{g_1} \to \ket{\vb{p} + 2\hbar\delta\vb{k}}\ket{g_2}$ 的共振条件为
+\begin{equation}
+\left(\frac{(\vb{p} + 2\hbar\delta\vb{k})^2}{2m\hbar} + \Delta_2 + \omega_{\mathrm{AC}2}\right) - \left(\frac{\vb{p}^2}{2m\hbar} + \Delta_1 + \omega_{\mathrm{AC}1}\right) = 0,
+\end{equation}
+整理后即为拉曼共振条件：
+\begin{equation}
+\Delta_{\mathrm{R}} := 4\omega_{\mathrm{R}}\left(\frac{p_\parallel + \hbar\delta k}{\hbar\delta k}\right) + (\Delta_2 - \Delta_1) + (\omega_{\mathrm{AC}2} - \omega_{\mathrm{AC}1}) = 0.
+\end{equation}
+这里 $p_\parallel$ 是 $\vb{p}$ 沿 $\delta\vb{k}$ 方向的分量，拉曼反冲能量定义为 $\hbar\omega_{\mathrm{R}} := \hbar^2(\delta k)^2/2m$（即动量为 $\hbar\delta k$ 的原子所具有的动能）。第一项对应原子以初末态动量的平均值运动时，两束光场的多普勒频移之差。至此，受激拉曼问题彻底约化为一个等效二能级系统：能级劈裂为 $\hbar\Delta_{\mathrm{R}}$，由强度为 $\hbar\Omega_{\mathrm{R}}/2$ 的直流相互作用耦合。
+
+\subsubsection{交叉耦合}
+
+接下来处理先前忽略的交叉耦合（cross-couplings）效应。实际中两个基态的寿命极长，拉曼跃迁线宽非常窄，仅受限于有限的相互作用时间。既然假设拉曼共振条件近似成立，交叉耦合对应的拉曼跃迁就比目标跃迁远离共振得多（通常相差数个数量级），因此可以在二次 RWA 中把这些额外的拉曼耦合直接略去。不过，交叉耦合依然会给基态能级带来额外的 AC Stark 频移，只需把 AC Stark 频移修正为
+\begin{align}
+\omega_{\mathrm{AC}1} &:= \frac{\Omega_1^2}{4\Delta} + \frac{\Omega_{1(2)}^2}{4(\Delta - \omega_{21})}, \nonumber \\
+\omega_{\mathrm{AC}2} &:= \frac{\Omega_2^2}{4\Delta} + \frac{\Omega_{2(1)}^2}{4(\Delta + \omega_{21})},
+\end{align}
+其中 $\Omega_{\alpha(\beta)}$ 是光场 $\alpha$ 耦合跃迁 $\ket{g_\beta} \to \ket{e}$ 的交叉耦合 Rabi 频率：
+\begin{equation}
+\Omega_{\alpha(\beta)} := -\frac{\bra{g_\beta}\vu{\epsilon}_\alpha \cdot \vb{d}\ket{e} E_{0\alpha}}{\hbar},
+\end{equation}
+这里假设了 $\omega_{21} \gg |\Delta|$。一般而言，这些附加的 Stark 频移与原来的 Stark 频移相比并不可忽略。
+
+\subsection{自发辐射}
+
+我们也可以估算一下自发辐射率，借此检验前面“显式忽略自发辐射”这一处理的准确度。利用绝热消去得到的 $\psi_e$，将激发态总布居用密度矩阵元表示为
+\begin{align}
+R_{\mathrm{sc}} &= \Gamma\rho_{ee} \nonumber \\
+&= \frac{\Gamma\Omega_1^2}{4\Delta^2}\rho_{g_1 g_1} + \frac{\Gamma\Omega_2^2}{4\Delta^2}\rho_{g_2 g_2} + \frac{\Gamma\Omega_1\Omega_2}{4\Delta^2}\ee^{\ii(\vb{k}_2 - \vb{k}_1)\cdot\vb{r}}\rho_{g_1 g_2} + \frac{\Gamma\Omega_1\Omega_2}{4\Delta^2}\ee^{\ii(\vb{k}_1 - \vb{k}_2)\cdot\vb{r}}\rho_{g_2 g_1},
+\end{align}
+其中 $\rho_{\alpha\alpha}$ 为态 $\ket{\alpha}$ 的布居，满足 $\rho_{g_1 g_1} + \rho_{g_2 g_2} \simeq 1$，$\Gamma$ 为激发态的总衰减率。该式隐含假设了 $\Delta_1 \approx \Delta_2$。后两项体现了原子相干性对自发散射的增强或抑制；例如，态
+\begin{equation}
+\ket{\psi} = \eta\left(\Omega_2 \ee^{-\ii \vb{k}_1 \cdot \vb{r}}\ket{\psi_{g1}} - \Omega_1 \ee^{-\ii \vb{k}_2 \cdot \vb{r}}\ket{\psi_{g2}}\right)
+\end{equation}
+（$\eta$ 为归一化因子）就是一个\textbf{暗态}，其散射率 $R_{\mathrm{sc}} = 0$。不过，只有当交叉耦合可忽略时，该态才是严格暗的。在更实际的估算中，常把散射率建模为所有耦合项 $(\Gamma\Omega^2/4\Delta^2)\rho_{g_\alpha g_\alpha}$ 的非相干叠加。这种“变暗”现象就是\textbf{相干布居囚禁}，后面还会详细讨论。
+
+\subsection{多激发态情形}
+
+真实原子中，基态几乎总是同时耦合到多个激发态 $\ket{e_n}$。好在前面的方法依然适用：只需在激发态流形中任选一个参考能量（比如某个激发态的能量），让各激发态相对该参考能量具有能量 $\hbar\delta_n$，满足 $|\delta_n| \ll \omega_{0\alpha}$（这里 $\alpha$ 标记基态，$n$ 标记激发态）。将 Rabi 频率的定义推广到每个可能跃迁：
+\begin{equation}
+\Omega_{\alpha n} := -\frac{\bra{g_\alpha}\vu{\epsilon}_\alpha \cdot \vb{d}\ket{e_n} E_{0\alpha}}{\hbar}.
+\end{equation}
+旋转坐标系中的自由原子哈密顿量写为
+\begin{equation}
+\tilde{H}_{\mathrm{A}} = \frac{\vb{p}^2}{2m} + \hbar\Delta_1\ketbra{g_1}{g_1} + \hbar\Delta_2\ketbra{g_2}{g_2} + \sum_n \hbar\delta_n\ketbra{e_n}{e_n},
+\end{equation}
+相互作用哈密顿量为
+\begin{equation}
+\tilde{H}_{\mathrm{AF}} = \sum_n \frac{\hbar\Omega_{1n}}{2}\left(\sigma_{1n}\ee^{-\ii \vb{k}_1 \cdot \vb{r}} + \sigma_{1n}^\dagger\ee^{\ii \vb{k}_1 \cdot \vb{r}}\right) + \sum_n \frac{\hbar\Omega_{2n}}{2}\left(\sigma_{2n}\ee^{-\ii \vb{k}_2 \cdot \vb{r}} + \sigma_{2n}^\dagger\ee^{\ii \vb{k}_2 \cdot \vb{r}}\right),
+\end{equation}
+其中下降算符 $\sigma_{\alpha n} := \ketbra{g_\alpha}{e_n}$。除了要对激发态求和、且各激发态失谐依赖于 $n$ 之外，整个设定与单激发态情形如出一辙。照搬前面的推导，等效拉曼哈密顿量依然成立，只是拉曼 Rabi 频率变为
+\begin{equation}
+\Omega_{\mathrm{R}} = \sum_n \frac{\Omega_{1n}\Omega_{2n}}{2(\Delta - \delta_n)},
+\end{equation}
+AC Stark 频移变为
+\begin{equation}
+\omega_{\mathrm{AC}\alpha} = \sum_n \frac{\Omega_{\alpha n}^2}{4(\Delta - \delta_n)}.
+\end{equation}
+这一结果同样可以推广以包含交叉耦合以及与其他能级的耦合。若忽略干涉效应，自发辐射率就是光场耦合的所有跃迁对应的 $\Gamma\Omega_n^2 / 4\Delta_n^2$ 之和。
+
+\subsection{速度选择性}
+
+回顾拉曼共振条件，受激拉曼跃迁在满足下式时共振：
+\begin{equation}
+\Delta_{\mathrm{R}} = 4\omega_{\mathrm{R}}\left(\frac{p_\parallel + \hbar\delta k}{\hbar\delta k}\right) + (\Delta_2 - \Delta_1) + (\omega_{\mathrm{AC}2} - \omega_{\mathrm{AC}1}) = 0.
+\end{equation}
+如果忽略原子运动（即令 $m \to \infty$，从而 $\omega_{\mathrm{R}} \to 0$），共振条件化简为
+\begin{equation}
+\Delta_{\mathrm{R}} = (\Delta_2 - \Delta_1) + (\omega_{\mathrm{AC}2} - \omega_{\mathrm{AC}1}) = 0.
+\end{equation}
+也就是说，计入 AC Stark 频移后，只要两束光场相对于激发态的失谐相等，跃迁就共振。然而一旦考虑原子运动，共振条件就会依赖于原子动量。由于 $\omega_{\mathrm{R}} \sim (\hbar\delta k)^2$，当 $\delta k$ 最大时，原子速度的贡献也最大。
+
+具体来看两种极端构型。在\textbf{对向传播}（counterpropagating）构型中，设 $\vb{k} = \vb{k}_2 \approx -\vb{k}_1$（假设基态劈裂很小），则 $\delta k \approx k$，拉曼跃迁的动量变化为 $2\hbar k$（若定义 $\vb{k} := (\vb{k}_1 - \vb{k}_2)/2$，这一关系甚至是精确的）。由共振条件反解原子动量，处于 $\ket{g_1}$ 态的原子的共振动量为
+\begin{equation}
+p_\parallel(g_1) = \hbar k \frac{(\Delta_1 - \Delta_2) + (\omega_{\mathrm{AC}1} - \omega_{\mathrm{AC}2})}{4\omega_{\mathrm{R}}} - \hbar k,
+\end{equation}
+此时拉曼反冲频率正好等于通常的光子反冲频率：$\hbar\omega_{\mathrm{R}} = \hbar^2 k^2 / 2m = \hbar\omega_{\mathrm{r}}$。跃迁到 $\ket{g_2}$ 态后，原子动量变为
+\begin{equation}
+p_\parallel(g_2) = \hbar k \frac{(\Delta_1 - \Delta_2) + (\omega_{\mathrm{AC}1} - \omega_{\mathrm{AC}2})}{4\omega_{\mathrm{R}}} + \hbar k.
+\end{equation}
+
+相反，在\textbf{同向传播}（copropagating）构型中，若基态劈裂很小（例如碱金属原子的微波跃迁），动量反冲 $\hbar\delta k$ 比光学反冲 $\hbar k_{1,2}$ 小好几个数量级。此时拉曼反冲频率 $\omega_{\mathrm{R}} = \hbar(\delta k)^2/2m$ 变为 $\hbar\omega_{21}^2 / 2mc^2$，共振条件中依赖动量的项几乎可以忽略。举个例子：取微波基态劈裂 $\omega_{21}/2\pi = 1\,\mathrm{GHz}$、原子质量 $m = 10^{-25}\,\mathrm{kg}$，算出 $\omega_{\mathrm{R}}/2\pi = 40\,\mathrm{nHz}$；而光学跃迁频率 $\omega_{01} \approx \omega_{02} = 5 \times 10^{14}\,\mathrm{Hz}$ 对应的反冲频率为 $\omega_{\mathrm{r}}/2\pi = 4\,\mathrm{kHz}$。因此，对典型的毫秒级“长”拉曼脉冲而言，对向传播构型能达到单光子反冲甚至更高的速度分辨率，而同向传播构型在多个反冲动量的尺度上几乎没有任何速度选择性。
+
+对向传播构型下的这种速度依赖性，使受激拉曼跃迁成为原子速度选择的有力工具\footnote{M.~Kasevich, D.~S.~Weiss, E.~Riis, K.~Moler, S.~Kasapi, and S.~Chu, ``Atomic velocity selection using stimulated Raman transitions,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{66}, 2297 (1991); K.~Moler, D.~S.~Weiss, M.~Kasevich, and S.~Chu, ``Theoretical analysis of velocity-selective Raman transitions,'' \textit{Phys.\ Rev.\ A}\ \textbf{45}, 342 (1992).}。做法很直观：要选出特定速度的原子，只需在两个基态之间驱动一个 $\pi$ 脉冲，并按共振条件调节两束激光的频差来瞄准目标速度群。由于频差通常需要稳定在 $\mathrm{kHz}$ 量级以内，两束光一般由同一台激光器经声光或电光调制产生，或者用两台主动锁相的独立激光器——在光电二极管上探测拍频信号，再通过锁相环反馈控制“从”激光器的频率。基态线宽通常远小于激光线宽，因此速度选择的宽度主要由双光子跃迁的功率展宽决定（有效失谐范围约 $\Omega_{\mathrm{R}}$），对向传播下选出的动量宽度约为 $\delta p_\parallel \approx \hbar k \Omega_{\mathrm{R}} / 4\omega_{\mathrm{r}}$。想要达到反冲动量量级的分辨率，就需要持续毫秒或更长的 $\pi$ 脉冲。脉冲结束后，目标动量附近的原子就通过内态被“标记”了出来：如果原子最初都在 $\ket{g_1}$，那么具有目标动量的原子就会进入 $\ket{g_2}$。有时这样就够了；如果需要把不需要的原子清理掉，可以再打一束共振光把它们“吹走”——比如把 $\ket{g_1}$ 耦合到另一个只向 $\ket{g_1}$ 而不向 $\ket{g_2}$ 衰减的激发态，利用光压把多余原子推开。
+
+这项技术的一大难点在于对杂散场的极端敏感性。磁场会在原本简并的原子能级上引入约 $0.1\,\mathrm{MHz/G}$ 量级的 Zeeman 频移，而地磁场就有大约 $0.7\,\mathrm{G}$；反冲量级的速度选择却要求 $\mathrm{kHz}$ 甚至更高的频率精度。因此，实验中必须借助补偿线圈、高磁导率金属屏蔽层，并清除原子附近的一切铁磁材料来消除杂散磁场。
+
+\subsection{脉冲形状的考量}
+
+\subsubsection{方形脉冲}
+
+既然（对向传播的）速度选择拉曼脉冲常用来按动量“标记”一部分原子，脉冲的时间包络如何影响标记分布就成了关键问题。最简单的是方形脉冲，即光场在一段时间内保持恒定光强开启。假设所有原子最初都处于 $\ket{g_1}$，标记过程就由 Rabi 频率为 $\Omega_{\mathrm{R}}$、拉曼失谐为 $\Delta_{\mathrm{R}}$ 的二能级光学 Bloch 方程的解给出：
+\begin{equation}
+\rho_{g_2 g_2}(t) = \frac{\Omega_{\mathrm{R}}^2}{\Omega_{\mathrm{R}}^2 + \Delta_{\mathrm{R}}^2} \sin^2\left(\frac{1}{2}\sqrt{\Omega_{\mathrm{R}}^2 + \Delta_{\mathrm{R}}^2}\, t\right).
+\end{equation}
+这正是二能级原子中熟悉的广义 Rabi 振荡，失谐 $\Delta_{\mathrm{R}} = 4\omega_{\mathrm{r}}$ 对应 $\hbar k$ 的动量移动。该线型两翼衰减较慢，且有一系列零点。对相互作用时间 $\delta t$，零点位置在
+\begin{equation}
+\Delta_{\mathrm{R}} = \sqrt{\frac{4n^2\pi^2}{(\delta t)^2} - \Omega_{\mathrm{R}}^2}
+\end{equation}
+（$n$ 为正整数）。对常见脉宽，零点表达式很简洁：持续时间 $\delta t = \pi/\Omega_{\mathrm{R}}$ 的 $\pi$ 脉冲，零点在 $\Delta_{\mathrm{R}} = \Omega_{\mathrm{R}}\sqrt{4n^2 - 1}$；持续时间 $\delta t = \pi/(2\Omega_{\mathrm{R}})$ 的 $\pi/2$ 脉冲，零点在 $\Delta_{\mathrm{R}} = \Omega_{\mathrm{R}}\sqrt{16n^2 - 1}$。早期拉曼冷却方案正利用了这些零点\footnote{J.~Reichel, F.~Bardou, M.~Ben Dahan, E.~Peik, S.~Rand, C.~Salomon, and C.~Cohen-Tannoudji, ``Raman Cooling of Cesium below 3 nK: New Approach Inspired by L\'evy Flight Statistics,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{75}, 4575 (1995).}：把线型的第一个零点放在零动量处，就能在那里造出一个供原子累积的暗区。对重要的 $\pi$ 脉冲情形，中心布居峰的半高半宽（HWHM）为 $0.799\,\Omega_{\mathrm{R}}$。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch06_fig2.png}
+  \caption{方脉冲受激拉曼激发的布居转移线型，分别对应 $\pi/2$ 脉冲、$\pi$ 脉冲与 $2\pi$ 脉冲。}
+  \label{fig:ch06-fig2}
+\end{figure}
+
+此外，速度选择拉曼脉冲往往会同时激发一定失谐范围内的原子，因此转移布居并不会呈现简单的正弦 Rabi 振荡。对方形脉冲，必须把激发轮廓对原子速度分布作平均。在宽速度分布极限下，被激发的总布居正比于
+\begin{align}
+\int_{-\infty}^{\infty} \rho_{g_2 g_2}(t)\,\dd\Delta_{\mathrm{R}} &= \frac{\pi\Omega_{\mathrm{R}}}{2}\operatorname{Ji}_0(\Omega_{\mathrm{R}} t) \nonumber \\
+&= \frac{\pi\Omega_{\mathrm{R}}^2 t}{2}\left\{ J_0(\Omega_{\mathrm{R}} t) + \frac{\pi}{2}\left[ J_1(\Omega_{\mathrm{R}} t)\mathbf{H}_0(\Omega_{\mathrm{R}} t) - J_0(\Omega_{\mathrm{R}} t)\mathbf{H}_1(\Omega_{\mathrm{R}} t) \right] \right\},
+\end{align}
+其中 $J_n(x)$ 为普通 Bessel 函数，$\mathbf{H}_n(x)$ 为 Struve 函数，$\operatorname{Ji}_n(x) := \int_0^x J_n(x')\,\dd x'$。此时布居虽然仍在振荡，但由于不同动量组分之间发生退相干，振荡表现出一种有效阻尼。在短时间极限（$\Omega_{\mathrm{R}} t \ll 1$）下，上式化简为 $(\pi/2)\Omega_{\mathrm{R}}^2 t + O(t^2)$，因此只要满足 $\Omega_{\mathrm{R}} t \ll 1$，就可以定义一个正比于 $\Omega_{\mathrm{R}}^2$（即正比于两束激光光强乘积）的非零跃迁速率。
+
+\subsubsection{Blackman 脉冲}
+
+如果希望有效抑制标记分布的旁瓣，可以换用 \textbf{Blackman 脉冲}\footnote{M.~Kasevich and S.~Chu, ``Laser Cooling below a Photon Recoil with Three-Level Atoms,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{69}, 1741 (1992); N.~Davidson, H.~J.~Lee, M.~Kasevich, and S.~Chu, ``Raman Cooling of Atoms in Two and Three Dimensions,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{72}, 3158 (1994).}。归一化为单位面积的 Blackman 脉冲包络为
+\begin{equation}
+f_{\mathrm{B}}(t) = \frac{1}{0.42\tau}\left[ -0.5\cos\left(\frac{2\pi t}{\tau}\right) + 0.08\cos\left(\frac{4\pi t}{\tau}\right) + 0.42 \right]
+\end{equation}
+（对 $t \in [0, \tau]$；其余时刻 $f_{\mathrm{B}}(t) = 0$），其中 $\tau$ 为脉冲持续时间（支集宽度）。由于 Blackman 包络具有紧支集且处处连续，其傅里叶频谱的尾部比方形脉冲受到极大抑制，拉曼激发谱也因此陡峭得多。不过，如果拉曼光束会引起跃迁的 AC Stark 频移，Blackman 脉冲用起来就会麻烦一些：为了保住良好的频率分辨率，必须对拉曼频率进行啁啾，实时补偿随光强变化的 Stark 频移。
+
+\subsection{受激拉曼冷却}
+
+\subsubsection{自由空间}
+
+凭借优异的速度选择性，受激拉曼跃迁非常适合用来冷却原子，中性原子的受激拉曼冷却也早已在实验中成功实现\footnote{M.~Kasevich and S.~Chu, \textit{Phys.\ Rev.\ Lett.}\ \textbf{69}, 1741 (1992); J.~Reichel et al., \textit{Europhys.\ Lett.}\ \textbf{28}, 477 (1994); J.~Reichel et al., \textit{Phys.\ Rev.\ Lett.}\ \textbf{75}, 4575 (1995); H.~J.~Lee et al., \textit{Phys.\ Rev.\ Lett.}\ \textbf{76}, 2658 (1996).}。尽管实验实现起来颇具挑战，但它的优势十分突出：不仅能达到极低的亚反冲温度，还不会像强迫蒸发冷却那样损失大量原子。
+
+这一方案的核心是在 $p = 0$ 附近划出一个供原子累积的“目标区”（target zone）。以一维情形为例，一个冷却循环包含以下步骤：
+\begin{enumerate}
+\item 所有原子初始处于同一基态，例如 $\ket{g_1}$。
+\item 用对向传播的受激拉曼脉冲把目标区之外的原子转移到 $\ket{g_2}$ 态，完成“标记”。标记某一速度群时，两束光的方向要选好，使得 $2\hbar k$ 的反冲动量把原子推向 $p = 0$ 附近的目标区。通常需要多个脉冲才能覆盖所有待标记的原子：高动量区用较短的脉冲（标记较宽的分布），靠近目标区时则改用长而高分辨率的脉冲。
+\item 打一束与 $\ket{g_2} \to \ket{e}$ 共振的光，把已标记原子“重置”——激发后再通过自发辐射衰变回暗态 $\ket{g_1}$。这一步通常由来自各个方向的光束（比如原本就有的 optical molasses 光束）完成，被标记原子的动量分布会因此展宽约 $\hbar k$。正是这个自发拉曼步骤为冷却提供了必不可少的耗散（即熵的“出口通道”）。
+\item 多次重复上述循环。
+\end{enumerate}
+
+为什么这套循环能把原子冷到亚反冲温度？在循环作用下，所有原子本质上都在动量空间朝目标区做有偏随机游走。理想情况下，由于受激拉曼跃迁的速度选择性，原子一旦落入目标区就不会再离开。虽然拉曼脉冲每次传递 $2\hbar k$ 的动量，但自发辐射允许原子以小于一个反冲动量 $\hbar k$ 的步长移动，因此目标区可以做得比 $\hbar k$ 更窄，突破单光子反冲极限。当然，原子永远待在目标区里只是理想图景：标记分布的拖尾和非共振激发会让原子在目标区里只有有限的停留时间。只要这段停留时间远长于循环周期，冷却就依然有效。整个过程可以用 Lévy 飞行来理解——原子在动量空间中扩散，时不时在 $p = 0$ 附近“黏附”一段时间，随后再重新扩散出去。
+
+推广到三维时，每次迭代都得在三个方向上分别标记，目标区变成三维动量空间里的一个小盒子。目标区占初始分布的比例小得多，冷却时间自然长得多，但方案依然可行。显然这需要操纵更多激光束，再加上拉曼跃迁对磁场极为敏感，三维亚反冲冷却必须对杂散磁场做严格的屏蔽与补偿。
+
+\subsubsection{边带分辨拉曼冷却}
+
+如果原子被囚禁在紧束缚势阱中，且振动能级劈裂远大于相关跃迁的线宽，光谱边带就能清晰分辨，这时就可以采用\textbf{边带分辨拉曼冷却}（resolved-sideband Raman cooling）。
+
+基本原理如下。设束缚势近似为频率 $\omega_{\mathrm{trap}}$ 的谐振子势，原子在其中做机械振荡。一束单色激光沿运动方向照射原子，原子感受到的便是带有时变多普勒频移的相位调制波：
+\begin{equation}
+E^{(+)}(x, t) = E_0^{(+)} \ee^{\ii[kx - \omega t + \delta\varphi \sin(\omega_{\mathrm{trap}} t)]}.
+\end{equation}
+对相位求时间导数（差一负号）得到瞬时频率 $\omega - \delta\varphi\,\omega_{\mathrm{trap}}\cos(\omega_{\mathrm{trap}} t)$；而借助展开式
+\begin{equation}
+E^{(+)}(x, t) = E_0^{(+)} \ee^{\ii kx}\ee^{-\ii\omega t}\ee^{\ii\delta\varphi\sin(\omega_{\mathrm{trap}} t)} = E_0^{(+)} \ee^{\ii kx}\ee^{-\ii\omega t}\sum_{j=-\infty}^{\infty} J_j(\delta\varphi)\ee^{\ii j\omega_{\mathrm{trap}} t},
+\end{equation}
+可以看出频谱由频率为 $\omega$ 的“载波”和一系列位于 $\omega_j = \omega - j\omega_{\mathrm{trap}}$（$j$ 为非零整数）的边带构成。上述展开源于 Bessel 函数的生成函数：
+\begin{equation}
+\exp\left[\frac{x}{2}\left(t - \frac{1}{t}\right)\right] = \sum_{j=-\infty}^{\infty} J_j(x) t^j.
+\end{equation}
+关键在于：只要边带清晰分辨（即 $\omega_{\mathrm{trap}}$ 远大于基态的任何衰减率），束缚原子的吸收谱就会由通常的原子共振 $\omega_0$ 以及间隔为阱频的边带 $\omega_0 + j\omega_{\mathrm{trap}}$ 组成。原子在红边带或蓝边带上吸收光子时，能量守恒要求电子跃迁的同时伴随着振动量子数的相应改变。
+
+与自由空间方案类似，边带分辨拉曼冷却按如下步骤循环：
+\begin{enumerate}
+\item 所有原子初始处于同一电子态，例如 $\ket{g_1}$。
+\item 在 $\omega_0 - \omega_{\mathrm{trap}}$ 边带上驱动受激拉曼跃迁，实现 $\ket{g_1, n} \to \ket{g_2, n - 1}$（整数 $n$ 为振动量子数），使振动能量减少一个量子。注意 $\ket{g_1, 0}$ 是暗态，激光不会把它共振耦合到任何其他态。
+\item 通过共振激发到激发态，把原子重新泵浦回 $\ket{g_1}$。只要振动能级劈裂大于跃迁线宽，这一步平均而言不会改变振动量子数。于是平均每个循环，原子的振动能量净减少约一个量子。
+\item 重复上述过程。
+\end{enumerate}
+经过足够多轮循环，原子以接近 $1$ 的概率留在振动基态。推广到三维时（假设三个方向的阱频不简并），需要依次驱动三个对应的边带，且光束不能沿势阱主轴入射。该方法已在离子阱\footnote{C.~Monroe et al., ``Resolved-Sideband Raman Cooling of a Bound Atom to the 3D Zero-Point Energy,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{75}, 4011 (1995).}和光晶格中性原子\footnote{S.~E.~Hamann et al., \textit{Phys.\ Rev.\ Lett.}\ \textbf{80}, 4149 (1998); V.~Vuleti\'c et al., \textit{Phys.\ Rev.\ Lett.}\ \textbf{81}, 5768 (1998); A.~J.~Kerman et al., \textit{Phys.\ Rev.\ Lett.}\ \textbf{84}, 439 (2000); D.-J.~Han et al., \textit{Phys.\ Rev.\ Lett.}\ \textbf{85}, 724 (2000).}体系中成功实现。
+
+\subsection{原子干涉仪}
+
+受激拉曼跃迁的另一大应用是构建\textbf{原子干涉仪}（atom interferometer）——通过分束与合束原子波包来实现超高灵敏度测量。早期的原子干涉仪采用热原子束，靠实体狭缝掩模或微加工（吸收型）衍射光栅当“分束器”；而超冷原子干涉仪凭借出色的可控性和极长的相互作用时间，天然适合更高精度的测量。
+
+基于受激拉曼跃迁的原子干涉仪工作流程如下\footnote{M.~Kasevich and S.~Chu, ``Atomic interferometry using stimulated Raman transitions,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{67}, 181 (1991).}。原子缓慢运动时（比如在原子喷泉中被抛起后自由落体），依次施加一组对向传播的受激拉曼脉冲：设所有原子初始都在 $\ket{g_1}$ 态，第一个 $\pi/2$ 脉冲把原子制备到 $\ket{g_1}$ 与 $\ket{g_2}$ 的叠加态。进入 $\ket{g_2}$ 态的原子同时获得 $2\hbar k$ 的反冲动量；若拉曼光束垂直于原子运动路径，两束原子波包便在横向上分开。随后施加一个 $\pi$ 脉冲，交换两群原子的内态与横向速度，让它们重新靠拢。等两群原子再次重合时，施加最后一个 $\pi/2$ 脉冲将其合束并产生干涉条纹。类比光学 Mach–Zehnder 干涉仪，$\pi/2$ 脉冲相当于 50/50 分束器，$\pi$ 脉冲则相当于高反镜。
+
+任何能在两条路径之间引入相对相位的相互作用，都可以用这种干涉仪灵敏地测出来，其中最成功的应用之一便是重力测量。设重力方向垂直于干涉仪两臂的水平段，两群原子在“倾斜段”积累的相位彼此抵消，但在“水平段”沿不同重力势高度传播，由此产生相位差 $mg\Delta z\,\Delta t / 2\hbar$——其中 $m$ 为原子质量，$g$ 为局域重力加速度，$\Delta z$ 为两臂间距，$\Delta t$ 为两个 $\pi/2$ 脉冲之间的时间间隔。利用这套装置，局域重力加速度 $g$ 的测量精度在约 $1\,\mathrm{s}$ 积分时间内可达 $\delta g/g \sim 10^{-8}$，积分约 1 天更是能达到 $\sim 10^{-10}$\footnote{A.~Peters, K.~Y.~Chung, and S.~Chu, ``High-precision gravity measurements using atom interferometry,'' \textit{Metrologia}\ \textbf{38}, 25 (2001).}，足以媲美传统的落体角锥光学干涉仪。在不同位置同时做一对测量还能测定重力梯度；若改用玻色–爱因斯坦凝聚体替代普通冷原子云，灵敏度还能进一步跃升。在基础物理中，重力和重力梯度测量可用于测定引力常数 $G$ 和检验广义相对论；在工程应用上，它在探测地下构造、油气与水资源储层以及完全无源导航等领域也有重要价值。
+
+还有一种实质等价的方案，是用光晶格中的布拉格散射来充当原子分束器和反射镜。如前所述，布拉格散射本质上就是动量态之间的受激拉曼过程，因此只需把布拉格散射分别设定为等效的 $\pi/2$ 和 $\pi$ 脉冲，就能直接扮演分束器和高反镜的角色。
+
+另外，由于反冲能量直接出现在共振条件里，这种干涉仪的变体还能用来测量精细结构常数 $\alpha$。思路很巧妙：对向传播拉曼光束的共振条件包含反冲能量 $\hbar\omega_{\mathrm{r}}$，测出反冲能量就能定出 $h/m$；再结合原子质量的精密测量，便可得到 $\hbar/m_e$（$m_e$ 为电子质量），进而换算出 $\alpha$\footnote{D.~S.~Weiss, B.~C.~Young, and S.~Chu, ``Precision measurement of the photon recoil of an atom using atomic interferometry,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{70}, 2706 (1993).}。
+
+\section{相干布居囚禁}
+
+量子干涉在 $\Lambda$ 型原子中还有另一项戏剧性的表现——\textbf{相干布居囚禁}（coherent population trapping, CPT）\footnote{E.~Arimondo and G.~Orriols, ``Nonabsorbing atomic coherences by coherent two-photon transitions in a three-level optical pumping,'' \textit{Lett.\ Nuovo Cimento}\ \textbf{17}, 333 (1976); H.~R.~Gray, R.~M.~Whitley, and C.~R.~Stroud, Jr., ``Coherent trapping of atomic populations,'' \textit{Opt.\ Lett.}\ \textbf{3}, 218 (1978).}。我们再次考虑第 6.1 节的 $\Lambda$ 型原子，沿用前面的做法，但这次忽略质心运动。旋转坐标系中的自由原子哈密顿量为
+\begin{equation}
+\tilde{H}_{\mathrm{A}} = \hbar\Delta_1\ketbra{g_1}{g_1} + \hbar\Delta_2\ketbra{g_2}{g_2},
+\end{equation}
+原子–场相互作用哈密顿量为
+\begin{equation}
+\tilde{H}_{\mathrm{AF}} = \frac{\hbar\Omega_1}{2}\left(\sigma_1 + \sigma_1^\dagger\right) + \frac{\hbar\Omega_2}{2}\left(\sigma_2 + \sigma_2^\dagger\right).
+\end{equation}
+
+如果对两个基态做一次基矢变换，让其中一个新基态与激发态退耦，问题就会大大简化。受 6.1.2 节自发辐射结果的启发，我们定义新基矢：
+\begin{align}
+\ket{g_+} &= \frac{1}{\sqrt{\Omega_1^2 + \Omega_2^2}}\left(\Omega_1\ket{g_1} + \Omega_2\ket{g_2}\right) = \cos\theta\ket{g_1} + \sin\theta\ket{g_2}, \nonumber \\
+\ket{g_-} &= \frac{1}{\sqrt{\Omega_1^2 + \Omega_2^2}}\left(-\Omega_2\ket{g_1} + \Omega_1\ket{g_2}\right) = -\sin\theta\ket{g_1} + \cos\theta\ket{g_2},
+\end{align}
+激发态保持不变，退耦旋转角 $\theta$ 满足
+\begin{equation}
+\tan\theta = \frac{\Omega_2}{\Omega_1}.
+\end{equation}
+新基态 $\ket{g_+}$ 和 $\ket{g_-}$ 显然仍然归一且正交，逆变换只需将旋转角反号：
+\begin{align}
+\ket{g_1} &= \cos\theta\ket{g_+} - \sin\theta\ket{g_-}, \nonumber \\
+\ket{g_2} &= \sin\theta\ket{g_+} + \cos\theta\ket{g_-}.
+\end{align}
+代入自由原子哈密顿量，得
+\begin{equation}
+\tilde{H}_{\mathrm{A}} = \hbar\Delta_+\ketbra{g_+}{g_+} + \hbar\Delta_-\ketbra{g_-}{g_-} + \hbar\Omega_g\left(\ketbra{g_+}{g_-} + \ketbra{g_-}{g_+}\right),
+\end{equation}
+其中旋转后的失谐为
+\begin{align}
+\Delta_+ &= \cos^2\theta\,\Delta_1 + \sin^2\theta\,\Delta_2, \nonumber \\
+\Delta_- &= \sin^2\theta\,\Delta_1 + \cos^2\theta\,\Delta_2,
+\end{align}
+两个新基态之间的耦合速率为
+\begin{equation}
+\Omega_g = (\Delta_2 - \Delta_1)\sin\theta\cos\theta = (\Delta_2 - \Delta_1)\frac{\Omega_1\Omega_2}{\Omega_1^2 + \Omega_2^2}.
+\end{equation}
+
+同样把逆变换代入相互作用哈密顿量，得
+\begin{equation}
+\tilde{H}_{\mathrm{AF}} = \frac{\hbar\Omega_+}{2}\left(\sigma_+ + \sigma_+^\dagger\right) + \frac{\hbar\Omega_-}{2}\left(\sigma_- + \sigma_-^\dagger\right),
+\end{equation}
+其中 $\sigma_\pm := \ketbra{g_\pm}{e}$，新的 Rabi 频率为
+\begin{align}
+\Omega_+ &= \cos\theta\,\Omega_1 + \sin\theta\,\Omega_2 = \frac{\Omega_1^2 + \Omega_2^2}{\sqrt{\Omega_1^2 + \Omega_2^2}} = \sqrt{\Omega_1^2 + \Omega_2^2}, \nonumber \\
+\Omega_- &= \cos\theta\,\Omega_2 - \sin\theta\,\Omega_1 = \frac{\Omega_1\Omega_2 - \Omega_2\Omega_1}{\sqrt{\Omega_1^2 + \Omega_2^2}} = 0.
+\end{align}
+于是相互作用哈密顿量简化为
+\begin{equation}
+\tilde{H}_{\mathrm{AF}} = \frac{\hbar\sqrt{\Omega_1^2 + \Omega_2^2}}{2}\left(\sigma_+ + \sigma_+^\dagger\right).
+\end{equation}
+$\ket{g_-}$ 与 $\ket{e}$ 之间的耦合完全消失，只有 $\ket{g_+}$ 以 Rabi 频率 $\Omega_+$ 耦合到 $\ket{e}$。
+
+在拉曼共振（$\Delta_1 = \Delta_2 = \Delta$）处，自由原子哈密顿量也大幅简化——此时 $\Omega_g = 0$ 且 $\Delta_+ = \Delta_- = \Delta$：
+\begin{equation}
+\tilde{H}_{\mathrm{A}} = \hbar\Delta\left(\ketbra{g_+}{g_+} + \ketbra{g_-}{g_-}\right).
+\end{equation}
+此时自由原子哈密顿量是对角的，而 $\tilde{H}_{\mathrm{AF}}$ 又与失谐无关；因此在哈密顿演化下，$\ket{g_-}$ 与 $\ket{g_+}$、$\ket{e}$ 都彻底退耦。
+
+那么自发辐射会带来什么影响？算符形式的主方程为
+\begin{equation}
+\partial_t \tilde{\rho} = -\frac{\ii}{\hbar}\left[\tilde{H}_{\mathrm{A}} + \tilde{H}_{\mathrm{AF}}, \tilde{\rho}\right] + \Gamma_1\mathcal{D}[\sigma_1]\tilde{\rho} + \Gamma_2\mathcal{D}[\sigma_2]\tilde{\rho},
+\end{equation}
+其中 $\Gamma_\alpha$ 是 $\ket{e}$ 到 $\ket{g_\alpha}$ 的衰减率，总衰减率为 $\Gamma = \Gamma_1 + \Gamma_2$。变换到新基矢后，主方程变为
+\begin{equation}
+\partial_t \tilde{\rho} = -\frac{\ii}{\hbar}\left[\tilde{H}_{\mathrm{A}} + \tilde{H}_{\mathrm{AF}}, \tilde{\rho}\right] + \Gamma_+\mathcal{D}[\sigma_+]\tilde{\rho} + \Gamma_-\mathcal{D}[\sigma_-]\tilde{\rho} + (\Gamma_2 - \Gamma_1)\sin\theta\cos\theta\left(\sigma_-\tilde{\rho}\sigma_+^\dagger + \sigma_+\tilde{\rho}\sigma_-^\dagger\right),
+\end{equation}
+其中
+\begin{align}
+\Gamma_+ &= \cos^2\theta\,\Gamma_1 + \sin^2\theta\,\Gamma_2, \nonumber \\
+\Gamma_- &= \sin^2\theta\,\Gamma_1 + \cos^2\theta\,\Gamma_2.
+\end{align}
+耗散项的形式与原来相似，最后一项则用来处理向 $\ket{g_1}$ 和 $\ket{g_2}$ 的非对称衰减。关键在于，激发态 $\ket{e}$ 照常同时向 $\ket{g_+}$ 和 $\ket{g_-}$ 衰减。因此取对称条件 $\Gamma_1 = \Gamma_2 = \Gamma/2 = \Gamma_+ = \Gamma_-$ 并不影响基本结论，此时主方程化为
+\begin{equation}
+\partial_t \tilde{\rho} = -\frac{\ii}{\hbar}\left[\tilde{H}_{\mathrm{A}} + \tilde{H}_{\mathrm{AF}}, \tilde{\rho}\right] + \Gamma\mathcal{D}[\sigma_+]\tilde{\rho} + \Gamma\mathcal{D}[\sigma_-]\tilde{\rho}.
+\end{equation}
+
+于是我们得到了一个新的等效 $\Lambda$ 型原子：激发态同时向两个基态衰减，但外光场只泵浦其中一个基态（亮态 $\ket{g_+}$）。在拉曼共振处，$\ket{g_+}$ 与 $\ket{g_-}$ 之间没有耦合（远离共振时两者以速率 $\Omega_g$ 耦合），因此 $\ket{g_-}$ 是一个\textbf{暗态}。只要 $\Omega_+ \neq 0$，所有布居最终都会掉进 $\ket{g_-}$，稳态下原子完全不散射光。回到原始基矢来看，这是因为两个跃迁的偶极矩之间存在相长或相消干涉：若发生相消干涉，原子便不散射光，相当于与光场退耦；若发生相长干涉，自发辐射会不断打乱偶极矩相位，直到干涉变成纯相消干涉为止。这种由量子干涉将布居“囚禁”在 $\ket{g_-}$ 中的效应，正是\textbf{相干布居囚禁}。
+
+如果固定一束激光频率，扫描另一束激光（比如扫 $\omega_2$）来测吸收谱，原本应该看到宽度为 $\Gamma_1 + \Gamma_2$ 的 Lorentz 吸收峰；但在 $\Delta_1 = \Delta_2$ 处会突然挖出一个吸收凹陷（dip），而且这个凹陷可以非常窄。求解三能级光学 Bloch 方程的稳态解可以证明，吸收线型近似为两个 Lorentz 线型之差：一个对应激发态自然线宽的宽 Lorentz 峰，减去一个造成相干凹陷的窄 Lorentz 峰，凹陷的半高全宽（FWHM）为
+\begin{equation}
+\delta\omega = \frac{\Omega_1^2 + \Omega_2^2}{2(\Gamma_1 + \Gamma_2)}.
+\end{equation}
+由于这是一种相干效应，任何削弱基态相干性的退相干过程都会让凹陷变浅、变宽。如果第一束激光偏离共振，而第二束弱得多的激光扫过第一束激光频率，则会出现一个窄的色散型共振——对应于干涉导致的非对称 \textbf{Fano 线型}。
+
+\subsection{速度选择相干布居囚禁（VSCPT）}
+
+一旦把原子运动加回来，暗态条件（$\Delta_1 = \Delta_2$）就必须计入原子动量，形式上和受激拉曼共振条件如出一辙。这催生了一种将原子冷却到极低温度的巧妙方法——\textbf{速度选择相干布居囚禁}（velocity-selective coherent population trapping, VSCPT）\footnote{A.~Aspect, E.~Arimondo, R.~Kaiser, N.~Vansteenkiste, and C.~Cohen-Tannoudji, ``Laser Cooling below the One-Photon Recoil Energy by Velocity-Selective Coherent Population Trapping,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{61}, 826 (1988).}。
+
+做法如下：假设原子有两个简并基态，两束频率相等、对向传播的激光分别将它们耦合到同一个激发态（例如氦原子中的 $J = 1 \to J' = 1$ 跃迁），且两束光的偏振不同，使得每束光只耦合其中一个基态。若公共光频红失谐于原子共振，通常的多普勒激光冷却照常工作：运动原子优先散射迎面而来的光束（多普勒频移使其更接近共振），从而不断减速。但三能级结构在计入原子运动后还存在一个暗态；当两束光强相等时，该暗态为
+\begin{equation}
+\ket{\psi}_{\mathrm{dark}} = \frac{1}{\sqrt{2}}\left(\ket{g_1, -\hbar k} + \ket{g_2, +\hbar k}\right).
+\end{equation}
+暗态的频率宽度主要由公共 Rabi 频率决定，弱光下可以非常窄，对应的动量宽度小于 $\hbar k$。因此，VSCPT 也是一种亚反冲冷却技术，最终原子动量分布在 $\pm\hbar k$ 附近形成两个亚反冲尖峰。值得一提的是，最终的暗态实际上是原子内态与外态之间的纠缠态。一维构型下该方法最适合原子束准直，但也已成功推广到三维；配合脉冲激光产生 Ramsey 条纹效应，还能用于具有更高简并度的复杂原子。
+
+\subsection{电磁感应透明}
+
+换个角度看相干布居囚禁：一束光场的吸收轮廓会因另一束光场的存在而改变。把光场 1 当作（强）泵浦场，光场 2 当作（弱）探测场，泵浦场的存在可以把探测场的吸收系数压到零——这就是\textbf{电磁感应透明}（electromagnetically induced transparency, EIT）\footnote{S.~P.~Tewari and G.~S.~Agarwal, \textit{Phys.\ Rev.\ Lett.}\ \textbf{56}, 1811 (1986); S.~E.~Harris, J.~E.~Field, and A.~Imamo\u{g}lu, \textit{Phys.\ Rev.\ Lett.}\ \textbf{64}, 1107 (1990). 综述可参见 R.~W.~Boyd and D.~J.~Gauthier, ``\,`Slow' and `Fast' Light,'' \textit{Progress in Optics}\ \textbf{43}, 497 (2002).}。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch06_fig3.png}
+  \caption{两个可分辨激发态对应的稳态吸收光谱随平均失谐 $(\Delta_1+\Delta_2)/(2\Gamma)$ 的变化曲线（$\delta=10\Gamma$，$\Gamma_1=\Gamma_2=\Gamma$，$\Omega_1=\Omega_2=3\Gamma$）。}
+  \label{fig:ch06-fig3}
+\end{figure}
+
+下面在弱探测场近似下定量分析这一现象。采用与前文相同形式的主方程：
+\begin{equation}
+\partial_t \tilde{\rho} = -\frac{\ii}{\hbar}\left[\tilde{H}_{\mathrm{A}} + \tilde{H}_{\mathrm{AF}}, \tilde{\rho}\right] + \Gamma_1\mathcal{D}[\sigma_1]\tilde{\rho} + \Gamma_2\mathcal{D}[\sigma_2]\tilde{\rho} + \gamma_g\mathcal{D}[\sigma_g]\tilde{\rho},
+\end{equation}
+新增的最后一项（$\sigma_g := \ketbra{g_2}{g_2} - \ketbra{g_1}{g_1}$）用来模拟基态间的相干弛豫（如蒸气碰撞或局域晶体场引起的退相干）。由此写出探测跃迁相干项的运动方程：
+\begin{align}
+\partial_t \tilde{\rho}_{e g_2} &= \left(-\frac{\Gamma_2}{2} + \ii\Delta_2\right)\tilde{\rho}_{e g_2} + \frac{\ii\Omega_2}{2}(\rho_{ee} - \rho_{g_2 g_2}) - \frac{\ii\Omega_1}{2}\tilde{\rho}_{g_1 g_2} \nonumber \\
+&\approx \left(-\frac{\Gamma_2}{2} + \ii\Delta_2\right)\tilde{\rho}_{e g_2} - \frac{\ii\Omega_2}{2} - \frac{\ii\Omega_1}{2}\tilde{\rho}_{g_1 g_2}.
+\end{align}
+在 $\Omega_2$ 的最低阶近似下，因为 $\rho_{ee}$ 与 $\rho_{g_2 g_2}$ 都乘以 $\Omega_2$，所以直接取 $\rho_{g_2 g_2} \approx 1$ 和 $\rho_{ee} \approx 0$。要求出决定探测光吸收率的稳态 $\tilde{\rho}_{e g_2}$，还得看与它耦合的基态相干项 $\tilde{\rho}_{g_1 g_2}$：
+\begin{align}
+\partial_t \tilde{\rho}_{g_1 g_2} &= \ii(\Delta_2 - \Delta_1)\tilde{\rho}_{g_1 g_2} - \gamma_g\tilde{\rho}_{g_1 g_2} - \frac{\ii\Omega_1}{2}\tilde{\rho}_{e g_2} + \frac{\ii\Omega_2}{2}\tilde{\rho}_{g_1 e} \nonumber \\
+&\approx \ii\left[(\Delta_2 - \Delta_1) + \ii\gamma_g\right]\tilde{\rho}_{g_1 g_2} - \frac{\ii\Omega_1}{2}\tilde{\rho}_{e g_2},
+\end{align}
+这里舍去了 $\tilde{\rho}_{g_1 e}$ 项——它在 $\Omega_2$ 最低阶下不被布居，本身又带着因子 $\Omega_2$。令稳态下 $\partial_t \tilde{\rho}_{g_1 g_2} = 0$，得
+\begin{equation}
+\tilde{\rho}_{g_1 g_2} = \frac{\Omega_1 \tilde{\rho}_{e g_2}}{2\left[(\Delta_2 - \Delta_1) + \ii\gamma_g\right]}.
+\end{equation}
+再令 $\partial_t \tilde{\rho}_{e g_2} = 0$，有
+\begin{equation}
+\left(-\frac{\Gamma_2}{2} + \ii\Delta_2\right)\tilde{\rho}_{e g_2} - \frac{\ii\Omega_1}{2}\tilde{\rho}_{g_1 g_2} = \frac{\ii\Omega_2}{2}.
+\end{equation}
+代入 $\tilde{\rho}_{g_1 g_2}$ 解出 $\tilde{\rho}_{e g_2}$：
+\begin{equation}
+\tilde{\rho}_{e g_2} = \frac{\ii(\Omega_2/2)\left[(\Delta_2 - \Delta_1) + \ii\gamma_g\right]}{(\ii\Delta_2 - \Gamma_2/2)\left[(\Delta_2 - \Delta_1) + \ii\gamma_g\right] - \ii(\Omega_1/2)^2}.
+\end{equation}
+
+介质对探测光的光学响应就由这一相干项决定。单位体积内的电偶极矩（电极化强度）为
+\begin{equation}
+P^{(+)} = N\bra{g_2}\vu{\epsilon}_2 \cdot \vb{d}\ket{e}\tilde{\rho}_{e g_2} =: \epsilon_0 \chi E^{(+)},
+\end{equation}
+其中 $\chi$ 为原子蒸气的线性电极化率（linear susceptibility），$N$ 为原子数密度，$E^{(+)}$ 为探测光的正频旋转电场振幅。由此得到 EIT 电极化率：
+\begin{equation}
+\chi = -\frac{\ii N |\bra{g_2}\vu{\epsilon}_2 \cdot \vb{d}\ket{e}|^2}{\epsilon_0 \hbar} \frac{(\Delta_2 - \Delta_1) + \ii\gamma_g}{(\ii\Delta_2 - \Gamma_2/2)\left[(\Delta_2 - \Delta_1) + \ii\gamma_g\right] - \ii(\Omega_1/2)^2}.
+\end{equation}
+复折射率是介电常数的平方根，对稀薄介质（$|\chi| \ll 1$）有
+\begin{equation}
+\tilde{n} = \sqrt{1 + \chi} \approx 1 + \frac{\chi}{2}.
+\end{equation}
+取实部得到相位折射率：
+\begin{equation}
+n = \RePart[\tilde{n}] \approx 1 + \frac{\RePart[\chi]}{2}.
+\end{equation}
+而对比平面波的衰减因子 $\ee^{-\ImPart[\tilde{n}]k_0 z} = \ee^{-(a/2)z}$，光强吸收系数 $a$ 为
+\begin{equation}
+a = 2k_0 \ImPart[\tilde{n}] \approx k_0 \ImPart[\chi].
+\end{equation}
+因此，探测光的吸收系数正比于 $\chi$ 的虚部。
+
+当处于拉曼共振 $\Delta_1 = \Delta_2$、且为简单起见取单光子共振 $\Delta_2 = 0$ 时，极化率化简为
+\begin{equation}
+\chi = \frac{\ii N |\bra{g_2}\vu{\epsilon}_2 \cdot \vb{d}\ket{e}|^2}{\epsilon_0 \hbar} \frac{\gamma_g}{(\Gamma_2/2)\gamma_g + (\Omega_1/2)^2}.
+\end{equation}
+此时 $\chi$ 为纯虚数（相位折射率为 $1$），并且随着泵浦光强（$\Omega_1$）增大单调趋于零——泵浦场在共振处硬生生“打开”了对探测光的透明窗口。
+
+因果律要求复折射率的实部与虚部满足 Kramers–Kronig 关系：
+\begin{align}
+\RePart[\tilde{n}(\omega)] &= 1 + \frac{1}{\pi}\mathcal{P}\int_{-\infty}^{\infty} \frac{\ImPart[\tilde{n}(\omega')]}{\omega' - \omega}\,\dd\omega', \nonumber \\
+\ImPart[\tilde{n}(\omega)] &= -\frac{1}{\pi}\mathcal{P}\int_{-\infty}^{\infty} \frac{\RePart[\tilde{n}(\omega')] - 1}{\omega' - \omega}\,\dd\omega',
+\end{align}
+其中 $\mathcal{P}\int$ 表示柯西主值积分，即希尔伯特变换（与核 $1/\omega$ 的卷积）。核 $1/\omega$ 在 $\omega = 0$ 附近变号且幅值最大，定性来说希尔伯特变换就像求导一样。既然 EIT 相干凹陷可以极窄，$\tilde{n}$ 的虚部就有极大的导数，这就迫使 $\tilde{n}$ 的实部（相位折射率）在共振附近出现极为陡峭的色散斜率。对共振强泵浦场（$\Delta_1 = 0$，大 $\Omega_1$，小 $\Delta_2$），极化率近似为
+\begin{equation}
+\chi = \frac{N |\bra{g_2}\vu{\epsilon}_2 \cdot \vb{d}\ket{e}|^2}{\epsilon_0 \hbar} \frac{\ii\gamma_g - \Delta_2}{(\Omega_1/2)^2},
+\end{equation}
+相位折射率 $n \approx 1 + \RePart[\chi]/2$ 的色散部分为
+\begin{equation}
+n - 1 \approx -\frac{2 N |\bra{g_2}\vu{\epsilon}_2 \cdot \vb{d}\ket{e}|^2}{\epsilon_0 \hbar} \frac{\Delta_2}{\Omega_1^2}.
+\end{equation}
+群折射率定义为
+\begin{equation}
+n_g = n + \omega\frac{\dd n}{\dd\omega},
+\end{equation}
+衡量真空光速与光脉冲在介质中群速度之比。假设第二项占主导，EIT 介质的群折射率为
+\begin{equation}
+n_g \approx \frac{2\omega N |\bra{g_2}\vu{\epsilon}_2 \cdot \vb{d}\ket{e}|^2}{\epsilon_0 \hbar \Omega_1^2}.
+\end{equation}
+代入碱金属原子的典型参数（$\omega/2\pi = 5 \times 10^{14}\,\mathrm{Hz}$，$N = 10^{11}\,\mathrm{cm}^{-3}$，$\bra{g_2}\vu{\epsilon}_2 \cdot \vb{d}\ket{e} = 10^{-29}\,\mathrm{C\cdot m}$，$\Omega_1/2\pi = 10\,\mathrm{MHz}$），算得 $n_g \approx 2 \times 10^4$！更妙的是，只要脉冲频谱不至于太宽，这一巨大群折射率恰好落在介质吸收最小的窗口里。借助这种“慢光”（slow light）技术，光脉冲在超冷原子气体中已被减速至区区 $17\,\mathrm{m/s}$\footnote{L.~V.~Hau, S.~E.~Harris, Z.~Dutton, and C.~H.~Behroozi, ``Light speed reduction to 17 metres per second in an ultracold atomic gas,'' \textit{Nature}\ \textbf{397}, 594 (1999); M.~M.~Kash et al., \textit{Phys.\ Rev.\ Lett.}\ \textbf{82}, 5229 (1999).}。
+
+\subsection{受激拉曼绝热布居转移（STIRAP）}
+
+假设你想在三能级原子中用双光子受激拉曼跃迁，把全部布居从 $\ket{g_1}$ 转移到 $\ket{g_2}$。常规做法是用 $\pi$ 脉冲，或者像二能级原子那样啁啾拉曼频率来实现绝热转移。但因为暗态本身就依赖于两束激光的相对光强，这里还有一招绝热转移的妙法，称为\textbf{受激拉曼绝热布居转移}（stimulated Raman adiabatic passage, STIRAP）\footnote{J.~Oreg, F.~T.~Hioe, and J.~H.~Eberly, \textit{Phys.\ Rev.\ A}\ \textbf{29}, 690 (1984); U.~Gaubatz et al., \textit{Chem.\ Phys.\ Lett.}\ \textbf{149}, 463 (1988); U.~Gaubatz et al., \textit{J.\ Chem.\ Phys.}\ \textbf{92}, 5363 (1990); M.~Weitz, B.~C.~Young, and S.~Chu, \textit{Phys.\ Rev.\ Lett.}\ \textbf{73}, 2563 (1994).}。
+
+STIRAP 的脉冲顺序颇为反直觉：两束分别对应两个光学跃迁的激光脉冲，你得\textbf{先开}耦合 $\ket{g_2} \to \ket{e}$ 的脉冲（$\Omega_2$），\textbf{稍后再开}耦合 $\ket{g_1} \to \ket{e}$ 的脉冲（$\Omega_1$），让它们在时间上部分重叠。奥秘全在脉冲重叠和暗态的形式里：当 $\Omega_2$ 很大而 $\Omega_1 = 0$ 时，暗态就是初态 $\ket{g_1}$；等 $\Omega_1$ 很大而 $\Omega_2 = 0$ 时，暗态就平滑变成了目标末态 $\ket{g_2}$。既然任意 $(\Omega_1, \Omega_2)$ 下都存在暗态 $\ket{g_-}$，只要在慢于 $(\Omega_1^2 + \Omega_2^2)^{-1/2}$ 的时间尺度上绝热地改变场振幅，原子就会老老实实绝热跟随 $\ket{g_-}$，一路走到末态 $\ket{g_2}$。因为原子始终待在暗态里，哪怕激光接近共振，也几乎不受自发辐射的影响。当然，只要微调脉冲形状，同样可以把原子停在两个基态的任意叠加态上。
+
+\subsection{量子拍}
+
+到目前为止，我们只聊了 $\Lambda$ 型三能级原子；换成其他构型的三能级原子，又会有什么新花样？最引人注目的现象之一，就是共振荧光中的\textbf{量子拍}（quantum beats）。先回头看看 $\Lambda$ 型原子的辐射：偶极矩正比于两个跃迁的下降算符之和，
+\begin{equation}
+\vb{d}^{(+)} \sim \sigma_1 + \sigma_2,
+\end{equation}
+其中 $\sigma_\alpha := \ketbra{g_\alpha}{e}$（略去不影响定性结论的偶极矩阵元）。辐射光强满足
+\begin{equation}
+\expval{\vb{E}^{(-)}\vb{E}^{(+)}} \propto \expval{\vb{d}^{(-)}\vb{d}^{(+)}} \propto \expval{(\sigma_1^\dagger + \sigma_2^\dagger)(\sigma_1 + \sigma_2)} = 2\rho_{ee},
+\end{equation}
+这里用到了 $\sigma_\alpha^\dagger \sigma_\beta = \ketbra{e}{g_\alpha}\ketbra{g_\beta}{e} = \ketbra{e}{e}\delta_{\alpha\beta}$。可见，$\Lambda$ 型原子的总辐射率只正比于激发态布居。
+
+换成 \textbf{V 型原子}（vee atom）——单个基态 $\ket{g}$ 耦合到两个激发态 $\ket{e_1}$ 和 $\ket{e_2}$——情况就大不一样了。如果两个跃迁衰减到相同的偏振模式，偶极算符依然是
+\begin{equation}
+\vb{d}^{(+)} \sim \sigma_1 + \sigma_2,
+\end{equation}
+只是现在 $\sigma_\alpha := \ketbra{g}{e_\alpha}$。此时
+\begin{equation}
+\sigma_\alpha^\dagger \sigma_\beta = \ketbra{e_\alpha}{g}\ketbra{g}{e_\beta} = \ketbra{e_\alpha}{e_\beta},
+\end{equation}
+于是
+\begin{equation}
+\expval{\vb{E}^{(-)}\vb{E}^{(+)}} \propto \expval{\vb{d}^{(-)}\vb{d}^{(+)}} \propto \expval{(\sigma_1^\dagger + \sigma_2^\dagger)(\sigma_1 + \sigma_2)} = \rho_{e_1 e_1} + \rho_{e_2 e_2} + \tilde{\rho}_{e_1 e_2} + \tilde{\rho}_{e_2 e_1}.
+\end{equation}
+辐射光强不再只取决于两个激发态布居之和，后面的相干项还带来了两个跃迁之间的干涉！当 $\ket{e_1}$ 和 $\ket{e_2}$ 能量不同时，这些相干项会以两能级的劈裂频率（瞬态地）旋转，从而在共振荧光中调制出\textbf{量子拍}。这和任意两个经典辐射振子产生拍频是一个道理，但也说明自发辐射并非完全非相干——干涉效应在自发辐射中同样清晰可见。当然，上述推导假设了两个跃迁衰减到同一模式；如果两个跃迁的辐射可区分（比如偏振正交），就不能在取期望值前把衰减算符相加，量子拍也就无从谈起。
+
+\subsubsection{主方程与量子拍}
+
+这正好揭示了写三能级原子主方程时容易遇到的一个歧义。对 $\Lambda$ 型原子，我们前面写的主方程（可区分辐射）使用了两个独立的耗散项：
+\begin{equation}
+\partial_t \tilde{\rho} = -\frac{\ii}{\hbar}\left[\tilde{H}_{\mathrm{A}} + \tilde{H}_{\mathrm{AF}}, \tilde{\rho}\right] + \Gamma_1\mathcal{D}[\sigma_1]\tilde{\rho} + \Gamma_2\mathcal{D}[\sigma_2]\tilde{\rho},
+\end{equation}
+其中 Lindblad 超算符定义为
+\begin{equation}
+\mathcal{D}[c]\tilde{\rho} := c\tilde{\rho}c^\dagger - \frac{1}{2}\left(c^\dagger c\tilde{\rho} + \tilde{\rho}c^\dagger c\right).
+\end{equation}
+可要是先把算符相加，也能写出只含单个耗散项的主方程（不可区分辐射）：
+\begin{equation}
+\partial_t \tilde{\rho} = -\frac{\ii}{\hbar}\left[\tilde{H}_{\mathrm{A}} + \tilde{H}_{\mathrm{AF}}, \tilde{\rho}\right] + \mathcal{D}\left[\sqrt{\Gamma_1}\sigma_1 + \sqrt{\Gamma_2}\sigma_2\right]\tilde{\rho}.
+\end{equation}
+
+究竟哪一个对？全看物理情景。两个衰减过程如果能被不同的探测器分别监测，即辐射\textbf{可区分}，就用独立的耗散项；如果衰减过程无法区分、不存在任何“路径信息”（which-way information），即辐射\textbf{不可区分}，就得把“振幅”（衰减算符）先相加再取平方，用单个合并的耗散项来刻画潜在的干涉。
+
+把不可区分辐射的主方程对 $\Lambda$ 型原子展开，两者的差别一目了然：
+\begin{equation}
+\partial_t \tilde{\rho} = -\frac{\ii}{\hbar}\left[\tilde{H}_{\mathrm{A}} + \tilde{H}_{\mathrm{AF}}, \tilde{\rho}\right] + \Gamma_1\mathcal{D}[\sigma_1]\tilde{\rho} + \Gamma_2\mathcal{D}[\sigma_2]\tilde{\rho} + \sqrt{\Gamma_1\Gamma_2}\left(\sigma_1\tilde{\rho}\sigma_2^\dagger + \sigma_2\tilde{\rho}\sigma_1^\dagger\right).
+\end{equation}
+多出来的最后两项涉及激发态布居，且只耦合到基态相干项，代表自发辐射在基态之间诱导出额外相干性。对 $\Lambda$ 型原子而言，不可区分性通常没那么突出——即使辐射偏振相同，原则上也总能通过探测原子最终落入哪个基态来获知“路径信息”。不过我们在讨论相干布居囚禁、把主方程变换到暗态/亮态基矢时，其实已经见过这种交叉相干项了，因为在新基矢下每次衰减都会落到两个基态的叠加态上。
+
+\subsubsection{稳态量子拍}
+
+可区分与不可区分主方程之间的巨大差异，在 V 型原子的一个变体中展现得淋漓尽致——这就是\textbf{稳态量子拍}（steady-state quantum beats）\footnote{D.~A.~Cardimona, M.~G.~Raymer, and C.~R.~Stroud, Jr., ``Steady-state quantum interference in resonance fluorescence,'' \textit{J.\ Phys.\ B}\ \textbf{15}, 55 (1982).}。考虑一个两个激发态非简并（能级劈裂为 $\delta$）的 V 型原子，它们由同一束单色光场从基态耦合。按常规定义旋转系哈密顿量、失谐 $\Delta_\alpha$、Rabi 频率 $\Omega_\alpha$ 及衰减率 $\Gamma_\alpha$（$\alpha \in \{1, 2\}$），激发态布居的 Bloch 方程为
+\begin{align}
+\partial_t \rho_{e_1 e_1} &= \frac{\ii\Omega_1}{2}(\tilde{\rho}_{e_1 g} - \tilde{\rho}_{g e_1}) + (\text{耗散项}), \nonumber \\
+\partial_t \rho_{e_2 e_2} &= \frac{\ii\Omega_2}{2}(\tilde{\rho}_{e_2 g} - \tilde{\rho}_{g e_2}) + (\text{耗散项}).
+\end{align}
+光子吸收率即原子被激发的总速率：
+\begin{equation}
+R_{\mathrm{abs}} = \frac{\ii\Omega_1}{2}(\tilde{\rho}_{e_1 g} - \tilde{\rho}_{g e_1}) + \frac{\ii\Omega_2}{2}(\tilde{\rho}_{e_2 g} - \tilde{\rho}_{g e_2}) = \ImPart\left[\Omega_1 \tilde{\rho}_{g e_1} + \Omega_2 \tilde{\rho}_{g e_2}\right].
+\end{equation}
+
+当两个激发态的辐射\textbf{可区分}时，主方程为
+\begin{equation}
+\partial_t \tilde{\rho} = -\frac{\ii}{\hbar}\left[\tilde{H}_{\mathrm{A}} + \tilde{H}_{\mathrm{AF}}, \tilde{\rho}\right] + \Gamma_1\mathcal{D}[\sigma_1]\tilde{\rho} + \Gamma_2\mathcal{D}[\sigma_2]\tilde{\rho}.
+\end{equation}
+此时稳态吸收谱随平均失谐 $(\Delta_1 + \Delta_2)/2$ 呈双峰结构，就像两个互不相干的 Lorentz 吸收峰简单相加。但一旦两个激发态的辐射\textbf{不可区分}，主方程变为
+\begin{equation}
+\partial_t \tilde{\rho} = -\frac{\ii}{\hbar}\left[\tilde{H}_{\mathrm{A}} + \tilde{H}_{\mathrm{AF}}, \tilde{\rho}\right] + \mathcal{D}\left[\sqrt{\Gamma_1}\sigma_1 + \sqrt{\Gamma_2}\sigma_2\right]\tilde{\rho},
+\end{equation}
+相同参数下惊人的一幕发生了：在两峰正中点处，吸收率竟然完全降为零！哪怕在饱和效应不可忽略的高光强下（如 $\Omega = 3\Gamma$），这一零吸收点依然存在；而且对多于两个激发态的情形同样成立。
+
+这显然是类似于相干布居囚禁的干涉效应，却又更奇妙几分：即使原子已经完全“变暗”，激发态上依然有非零布居！稳态下吸收率必须等于辐射率，而我们刚刚才推导过，辐射率并不只正比于总激发态布居，而是正比于
+\begin{equation}
+\rho_{e_1 e_1} + \rho_{e_2 e_2} + \tilde{\rho}_{e_1 e_2} + \tilde{\rho}_{e_2 e_1}.
+\end{equation}
+正是相干干涉项锁死了辐射通道，即便激发态已被布居也无法衰减。归根结底：\textbf{相干布居囚禁源于 $\Lambda$ 型原子哈密顿演化中的干涉，而稳态量子拍则源于 V 型原子耗散演化中的干涉}。
+
+最后提一句很有意思的联系：稳态量子拍还为 EIT 提供了另一种物理图像。在 $\Lambda$ 型原子中，强泵浦激光把激发态“缀饰”分裂成一个双峰（即 Autler–Townes 分裂）；弱探测光相当于耦合到一个等效的 V 型原子上，在适当失谐处，正是稳态量子拍抑制了探测光的吸收。
+
+\section{习题}
+
+\begin{enumerate}[label=\textbf{习题 6.\arabic*}]
+\item 相位调制光波的形式为
+\begin{equation}
+E^{(+)}(x, t) = E_0^{(+)}(x)\ee^{-\ii\omega t + \ii\delta\varphi\sin(\omega_{\mathrm{mod}} t)},
+\end{equation}
+其中 $\omega_{\mathrm{mod}}$ 为调制频率。例如，让光波通过一块由频率为 $\omega_{\mathrm{mod}}$ 的交流信号调制折射率的电光晶体，即可产生这种光波。
+\begin{enumerate}[(a)]
+\item 对时间依赖为 $\exp[-\ii\varphi(t)]$ 的波，定义瞬时频率 $\omega_{\mathrm{inst}} := \dd\varphi/\dd t$。计算该相位调制波的瞬时频率，并由此说明其频率围绕 $\omega$ 振荡，即相位调制在某种意义上等价于频率调制。
+\item 将相位调制波写为平面波之和 $\sum_{j=-\infty}^{\infty} c_j \ee^{\ii(kx - \omega_j t)}$。提示：利用正文给出的 Bessel 函数生成函数，先写出 $\exp(\ii K \sin x)$ 的 Bessel 级数。
+\item 根据 (b) 的结果，论证（通过 Fabry–Pérot 光谱分析仪观察到的）光强谱由一系列相对强度为 $J_j^2(\delta\varphi)$ 的谱峰组成（假设分析仪的响应慢于调制频率）。这种相位调制技术在实验室中常用于移动激光频率或产生多频率激光。
+\end{enumerate}
+
+\item 考虑可观测到稳态量子拍的 V 型原子，其两个激发态（能级劈裂为 $\delta$）均由同一束单色电场从基态耦合。
+\begin{enumerate}[(a)]
+\item 用适当的失谐和 Rabi 频率写出旋转坐标系中的自由原子哈密顿量 $\tilde{H}_{\mathrm{A}}$ 和相互作用哈密顿量 $\tilde{H}_{\mathrm{AF}}$。
+\item 假设主方程为可区分衰减通道的形式
+\begin{equation}
+\partial_t \tilde{\rho} = -\frac{\ii}{\hbar}\left[\tilde{H}_{\mathrm{A}} + \tilde{H}_{\mathrm{AF}}, \tilde{\rho}\right] + \Gamma_1\mathcal{D}[\sigma_1]\tilde{\rho} + \Gamma_2\mathcal{D}[\sigma_2]\tilde{\rho},
+\end{equation}
+写出密度矩阵元 $\tilde{\rho}_{\alpha\beta}$ 的光学 Bloch 方程。
+\item 在不可区分衰减通道情形下，主方程为
+\begin{equation}
+\partial_t \tilde{\rho} = -\frac{\ii}{\hbar}\left[\tilde{H}_{\mathrm{A}} + \tilde{H}_{\mathrm{AF}}, \tilde{\rho}\right] + \mathcal{D}\left[\sqrt{\Gamma_1}\sigma_1 + \sqrt{\Gamma_2}\sigma_2\right]\tilde{\rho},
+\end{equation}
+与 (b) 相比，Bloch 方程中出现了哪些新项？尽可能给出这些额外项的物理解释。
+\end{enumerate}
+
+\item 对习题 6.2 中的 V 型原子，考虑不可区分衰减通道情形，取 $\Gamma_1 = \Gamma_2 = \Gamma$，$\Omega_1 = \Omega_2$，且光场频率精确调谐在两个激发态的正中点。在 $\Omega_1, \Omega_2$ 的最低非平凡阶（即极弱场下的线性响应）求解该系统光学 Bloch 方程的稳态解，并由此证明稳态量子拍的发生。（该效应并不依赖于弱场条件，任意参数下均可求得解析解，但微扰极限下计算要容易得多。）
+
+\item 考虑共振频率为 $\omega_0$ 的两能级 $\ket{g}$ 和 $\ket{e}$ 之间的跃迁，在接近共振频率一半的 $2\omega \approx \omega_0$ 处驱动。此时可能发生双光子吸收，非线性地驱动该跃迁。这源于涉及其他中间态 $\ket{j}$ 的拉曼型跃迁，但前文的受激拉曼分析并不直接适用——因为 $\omega$ 不将 $\ket{g}$ 或 $\ket{e}$ 共振耦合到任何中间能级，无法一开始就作通常的 RWA。请按以下步骤建立双光子跃迁理论，证明该系统等效约化为 $\ket{g}$ 和 $\ket{e}$ 的二能级系统：
+\begin{enumerate}[1.]
+\item 写出自由原子哈密顿量：取 $\ket{g}$ 的能量为零，$\ket{g} \to \ket{j}$ 跃迁频率为 $\omega_j$。
+\item 写出原子–场相互作用哈密顿量，用 $\Omega_{gj}$ 表示 $\ket{g} \to \ket{j}$ 的 Rabi 频率，$\Omega_{ej}$ 表示 $\ket{e} \to \ket{j}$ 的 Rabi 频率。暂忽略 $\ket{g}$ 与 $\ket{e}$ 之间的直接耦合（例如假设其为偶极禁戒跃迁），且在此阶段不作任何 RWA。
+\item 将态矢写作 $\ket{\psi} = c_g\ket{g} + c_e\ket{e} + \sum_j c_j\ket{j}$，推导各系数的运动方程。
+\item 通过引入适用于 $\omega_0 \approx 2\omega$ 的缓变系数 $\tilde{c}_e = c_e \ee^{\ii 2\omega t}$ 变换到旋转坐标系，用新变量重写系数运动方程。
+\item 假设 $c_g$ 和 $\tilde{c}_e$ 在光频振荡的时间尺度上缓慢变化，对 $\partial_t c_j$ 方程积分以得到 $c_j(t)$ 的近似表达式。
+\item 用所得近似结果从运动方程中消去 $c_j$，并在此时作适当的 RWA，将运动方程化为二能级系统的标准形式。
+\end{enumerate}
+在答案中给出 $\ket{g}$ 和 $\ket{e}$ 的 AC Stark 频移以及双光子 Rabi 频率的表达式。在同等近似精度下，若光场同时以 Rabi 频率 $\Omega$ 直接耦合 $\ket{g} \to \ket{e}$ 跃迁，结果会有何变化？
+
+\item 尽可能多地列出推导拉曼 Rabi 频率公式 $\Omega_{\mathrm{R}} = \Omega_1\Omega_2 / (2\Delta)$ 时所作的全部近似。
+
+\item 考虑通过 STIRAP 实现 $\Lambda$ 型原子两个基态之间的跃迁。若脉冲序列未能绝热驱动原子完成跃迁，原子就会散射光子；请估算这一过程中的光子散射概率。为此，把该问题转化为避免交叉（avoided crossing），利用 Landau–Zener 理论估算原子“隧穿”出暗态的概率。将两束激光脉冲建模为相同的高斯脉冲：
+\begin{equation}
+\Omega(t) = \Omega_0 \exp\left(-\frac{t^2}{2\,\delta t^2}\right),
+\end{equation}
+假设两束脉冲分别与各自跃迁精确共振、峰值 Rabi 频率相同，两脉冲峰值的时间间隔为 $\tau$。（注：严格而言 Landau–Zener 理论仅适用于裸态能量随时间线性变化的避免交叉，但由于绝大部分隧穿发生在能隙最窄处，可在避免交叉附近用线性 Landau–Zener 模型近似本问题的能级。）
+
+\item 考虑彼此靠近的两个二能级原子，除原子自身辐射的光场外没有其他外加光场。回忆原子辐射场的空间分布由经典偶极辐射场给出。
+\begin{enumerate}[(a)]
+\item 将两原子间的相互作用视为一个原子与另一个原子辐射场之间的通常电偶极相互作用。证明在适当的 RWA 下，原子–原子相互作用可写为
+\begin{equation}
+H_{\mathrm{int}} = \hbar\left(\Xi^*\sigma_1\sigma_2^\dagger + \Xi\sigma_1^\dagger\sigma_2\right),
+\end{equation}
+其中 $\sigma_{1,2}$ 为原子 1 和 2 的下降算符，自由原子哈密顿量为 $H_0 = \hbar\omega_0(\sigma_1^\dagger\sigma_1 + \sigma_2^\dagger\sigma_2)$。假设两个原子偶极矩取向相同，写出依赖于两原子间距和相对取向的耦合速率 $\Xi$ 的表达式。
+\item 论证在适当的旋转坐标系中，相互作用哈密顿量保持不变，而自由演化哈密顿量变为 $\tilde{H}_0 = 0$。
+\item 考虑对应于单激发的对称初态与反对称初态：
+\begin{equation}
+\ket{\psi_\pm} = \frac{1}{\sqrt{2}}\left(\ket{e_1, g_2} \pm \ket{g_1, e_2}\right).
+\end{equation}
+证明在两原子间距很小的极限下（此时 $\Xi \in \mathbb{R}$），这两个态均为旋转系哈密顿量 $\tilde{H}_{\mathrm{int}}$ 的本征态。
+\item 假设两原子按主方程
+\begin{equation}
+\partial_t \tilde{\rho} = -\frac{\ii}{\hbar}[\tilde{H}_{\mathrm{int}}, \tilde{\rho}] + \Gamma\mathcal{D}[\sigma_1 + \sigma_2]\tilde{\rho}
+\end{equation}
+演化（即假设两原子辐射的偶极场完美干涉，这仅在两原子取向相同且距离极近时成立）。证明从对称态出发的原子对的衰减速率快于单个孤立激发态原子（只需在短时间极限下证明）。这一效应称为\textbf{Dicke 超辐射}\footnote{R.~H.~Dicke, ``Coherence in Spontaneous Radiation Processes,'' \textit{Phys.\ Rev.}\ \textbf{93}, 99 (1954).}，物理上源于两个辐射场的相长干涉。
+\item 证明从反对称态出发的原子对的衰减速率慢于单个孤立激发态原子。这一效应称为\textbf{亚辐射}（subradiance），源于两个辐射场的相消干涉。
+\item 为什么将这一问题（特别是 $H_{\mathrm{int}}$ 的形式）描述为“两个原子在打光子乒乓球”十分贴切？
+\end{enumerate}
+\end{enumerate}

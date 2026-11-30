@@ -1,0 +1,2496 @@
+
+--- [PDF PAGE 29] ---
+Chapter 1
+Classical Atom–Field Interactions
+We will now model the interaction between light and atoms, using a classical model of the atom. This will
+allow us to treat a variety of phenomena from the refractive index of atomic vapors to the conductivity of
+metals to laser cooling and trapping of atoms.
+We will model the atom as a classical harmonic oscillator, an electron bound to the nucleus by a
+harmonic force (linear spring):
+m¨x + mω 2
+0 x = 0.
+(1.1)
+Here, x represents the average position of the electron, since quantum-mechanically, the electron is not
+localized, and ω0 is the resonant frequency of the harmonic potential. The above equation is also in center-
+of-mass coordinates, so that we can ignore the motion of the nucleus. Thus, m is the reduced mass of the
+electron, given by
+m =
+memn
+me + mn
+,
+(1.2)
+where me is the electron mass, and mn is the nuclear mass. Generally me ≪mn, so
+m ≈me
+
+1 −me
+mn
+
+,
+(1.3)
+and generally, it is a good approximation to use m ≈me.
+Why use a classical calculation, when an atom is a manifestly quantum-mechanical object? It turns out
+that the classical calculation gets many phenomena correct, and these results can be justiﬁed by quantum
+calculations. Essentially, the classical calculation is good for weak atomic excitations, when the harmonic
+potential, the lowest-order approximation to an arbitrary potential, is an accurate model. (It is even a good
+approximation to treat the quantum electromagnetic ﬁeld classically as long as many photons are present,
+since the ﬁeld turns out to be a set of harmonic oscillators, which are “not very quantum-mechanical.” Then
+our requirement of weak excitation of the atom implies an atom–ﬁeld coupling that is in some sense very
+weak; we will see that this is true when discussing the atomic cross section in Section 1.2.1.) In particular,
+the classical model does not predict any saturation eﬀects, and as we will see, it requires a bit of patching
+to make it quantitatively correct, even in the limit of small intensity.
+1.1
+Polarizability
+We will now consider the interaction of the atom with a monochromatic ﬁeld of the form
+E(+)(t) = ˆεE(+)
+0
+e−iωt,
+(1.4)
+
+
+--- [PDF PAGE 30] ---
+30
+Chapter 1. Classical Atom–Field Interactions
+where ˆε is the unit polarization vector. Here, we are using the complex notation for the ﬁeld, where we
+separate according to the positive- and negative-frequency components:
+E(r, t) = E(r) cos(ωt + φ)
+= E(r)e−iφ
+2
+e−iωt + E(r)eiφ
+2 eiωt
+=: E(+)(r)e−iωt + E(−)(r)eiωt.
+(1.5)
+Recall that we are deﬁning E(±) to go with e∓iωt, since by convention e−iωt corresponds to the positive
+frequency ω and eiωt = e−i(−ω)t corresponds to the negative frequency (−ω). The physical ﬁeld is just the
+sum of the positive- and negative-frequency parts. But notice that these parts are complex conjugates, as is
+required to get a real (physical) ﬁeld. Thus, we can always write the physical ﬁeld as E(+) with its conjugate:
+E(r, t) = E(+)(r)e−iωt + c.c. = 2Re
+n
+E(+)(r)e−iωto
+.
+(1.6)
+Of course, we apply this notation to all other quantities driven by the ﬁeld, such as the displacement of the
+electron that we consider below. Mathematically, it is simpler to keep only one part of the solution, but to
+obtain the physical result, you always need to add the complex conjugate (assuming that all the calculations
+are linear). Note that classically, this decomposition arises as a mathematical convenience. As we will see
+much later, in the quantum treatment of the ﬁeld this decomposition is more fundamental and signiﬁcant,
+since the two components will play the roles of photon creation and annihilation operators.
+In writing down the expression (1.4), we are making the dipole approximation: we are assuming
+that the size of the atom is much smaller than the optical wavelength, so that the electron only sees the ﬁeld
+at the nuclear position. Thus, we need not consider the spatial dependence or propagation direction of the
+ﬁeld. The force on the electron due to the ﬁeld is
+F(+) = −eE(+),
+(1.7)
+where e is the fundamental charge, the magnitude of the electron charge (so that the electron charge is
+−e).
+Then the equation of motion for the electron becomes
+m¨x(+) + mω 2
+0 x(+) = −ˆεeE(+)
+0
+e−iωt.
+(1.8)
+We need only worry about the electron motion in the direction of the electric ﬁeld; we will ignore any motion
+except that induced by the ﬁeld, as we will justify when considering the damped version of the harmonic
+oscillator.
+We will now make the ansatz that the solution has the same time dependence as the ﬁeld:
+x(+)(t) = ˆεx(+)
+0
+e−iωt.
+(1.9)
+With this solution, Eq. (1.8) becomes
+−mω2x(+)
+0
++ mω 2
+0 x(+)
+0
+= −eE(+)
+0
+,
+(1.10)
+which we can solve for x(+)
+0
+to obtain the solution
+x(+)
+0
+= eE(+)
+0 /m
+ω2 −ω 2
+0
+.
+(1.11)
+Again, we are breaking the electron displacement into its positive and negative components x(t) = x(+)(t) +
+x(−)(t).
+The dipole moment of the atom is
+d(+) = −ex(+),
+(1.12)
+
+
+--- [PDF PAGE 31] ---
+1.2 Damping: Lorentz Model
+31
+where x = ˆεx.
+Since the dipole moment is induced by the ﬁeld (the electron displacement is zero in
+equilibrium), we can deﬁne the polarizability α to describe how easily the ﬁeld induces the dipole moment
+by
+d(+) = α(ω)E(+).
+(1.13)
+(polarizability deﬁnition)
+From Eqs. (1.11) and (1.12), we can write the polarizability as
+α(ω) =
+e2/m
+ω 2
+0 −ω2 .
+(1.14)
+(classical polarizability)
+The polarizability completely characterizes the response of the atom to the applied ﬁeld. Of course, this
+is the frequency-space response function, which we have obtained via an implicit Fourier transform of the
+applied ﬁeld.
+1.1.1
+Connection to Dielectric Media
+Recall that the polarization density P is the dipole moment per unit volume. Thus, for an atomic vapor of
+number density N,
+P(+) = Nd(+) = Nα(ω)E(+) = ˆε Ne2/m
+ω 2
+0 −ω2 E(+)
+0
+e−iωt.
+(1.15)
+This expression is valid for a rareﬁed medium, where the interactions between the atoms are negligible.
+In dense media, correlations between dipoles cause deviations from these results. We can thus write the
+susceptibility for the vapor as
+χ(ω) = Ne2/mǫ0
+ω 2
+0 −ω2 ,
+(1.16)
+(classical susceptibility)
+in view of the deﬁning relation P = ǫ0χE.
+Keeping the polarizability as the fundamental microscopic
+quantity, we can of course also write
+χ(ω) = N
+ǫ0
+α(ω)
+(1.17)
+(susceptibility–polarizability relation)
+for the susceptibility of a vapor of number density N in terms of the polarizability.
+1.2
+Damping: Lorentz Model
+A better model of the atom is a damped harmonic oscillator. This improved model is known as the Lorentz
+model of the atom, and the equation of motion is
+m¨x(+) + mγ ˙x(+) + mω 2
+0 x(+) = −ˆεeE(+)
+0
+e−iωt.
+(1.18)
+(Lorentz model)
+The damping (“friction”) term models radiation reaction due to the charge acceleration (the classical analogue
+of spontaneous emission) and collisions with other atoms. A quantum-mechanical calculation shows that for
+an isolated atom, the damping rate is the same as the Einstein A coeﬃcient (spontaneous emission rate):
+γ = A21.
+Again, we assume a solution of the form x(+)(t) = ˆεx(+)
+0
+e−iωt.
+Following the method above, the
+solution is
+x(+)
+0
+=
+eE(+)
+0 /m
+ω2 −ω 2
+0 + iγω .
+(1.19)
+Now the displacement is complex, reﬂecting a phase lag of the displacement behind the ﬁeld, with phase
+angle
+δ = tan−1
+
+γω
+ω 2
+0 −ω2
+
+.
+(1.20)
+
+
+--- [PDF PAGE 32] ---
+32
+Chapter 1. Classical Atom–Field Interactions
+The phase lag approaches zero for ω ≪ω0 and π for ω ≫ω0 (δ = π/2 exactly on resonance). Then for this
+case, the polarizability becomes
+α(ω) =
+e2/m
+ω 2
+0 −ω2 −iγω .
+(1.21)
+(polarizability with damping)
+The susceptibility likewise becomes
+χ(ω) =
+Ne2/mǫ0
+ω 2
+0 −ω2 −iγω .
+(1.22)
+(susceptibility with damping)
+It is worth reiterating here that α and χ are complex quantities deﬁned for the positive-rotating ﬁelds via
+d(+) = α(ω)E(+) and P(+) = ǫ0χE(+), and therefore must be treated appropriately.
+If χ is small (as for a dilute vapor), the complex refractive index is
+˜n(ω) =
+p
+1 + χ(ω) ≈1 + χ(ω)
+2
+= 1 + Ne2
+2mǫ0
+(ω 2
+0 −ω2)
+(ω 2
+0 −ω2)2 + γ2ω2 + i Ne2
+2mǫ0
+γω
+(ω 2
+0 −ω2)2 + γ2ω2 .
+(1.23)
+The real and imaginary parts of the complex index have distinct interpretations. Recall that a plane wave
+propages with a phase factor according to
+E(z) = E0 exp(ikz) = E0 exp(i˜nk0z) = E0 exp(iRe[˜n]k0z) exp(−Im[˜n]k0z),
+(1.24)
+and so we can deﬁne the phase index and absorption coeﬃcient respectively as
+n(ω) := Re[˜n(ω)]
+a(ω) := 2k0Im[˜n(ω)],
+(1.25)
+(phase index and absorption coeﬃcient)
+where k is the wave number in the medium and k0 is the vacuum wave number, so that n(ω) represents the
+phase shift of the propagating wave, while a(ω) represents attenuation of the ﬁeld due to absorption. Note
+that the absorption coeﬃcient is deﬁned such that
+dI
+dz = −aI
+=⇒
+I(z) = I0e−az,
+(1.26)
+which explains the factors of 2 and k0. We can thus read oﬀthe phase index as the real part,
+n(ω) ≈1 + Ne2
+2mǫ0
+(ω 2
+0 −ω2)
+(ω 2
+0 −ω2)2 + γ2ω2 ,
+(1.27)
+(classical refractive index)
+while the (intensity) absorption coeﬃcient becomes
+a(ω) ≈Ne2ω2
+mǫ0c
+γ
+(ω 2
+0 −ω2)2 + γ2ω2 .
+(classical absorption coeﬃcient)
+(1.28)
+The region where signiﬁcant absorption occurs for small detunings of the ﬁeld from the atomic resonance,
+|ω −ω0| ≪ω0. Then
+ω 2
+0 −ω2 = (ω0 −ω)(ω0 + ω) ≈2ω(ω0 −ω).
+(1.29)
+This is eﬀectively equivalent to the rotating-wave approximation in quantum optics. With this approximation,
+the phase index and absorption become
+n(ω) ≈1 + Ne2
+2mǫ0
+(ω0 −ω)/2ω
+(ω0 −ω)2 + (γ/2)2
+a(ω) ≈
+Ne2
+mǫ0cγ
+(γ/2)2
+(ω0 −ω)2 + (γ/2)2 .
+(1.30)
+(Lorentzian absorption proﬁle)
+
+
+--- [PDF PAGE 33] ---
+1.2 Damping: Lorentz Model
+33
+Thus, we recover the Lorentzian absorption proﬁle (hence the name) with full width at half maximum γ and
+resonant absorption coeﬃcient a0 = a(0) = Ne2/mǫ0cγ. Also, we see that in the same regime,
+n −1 = 2(ω0 −ω)
+γ
+
+Ne2
+2mǫ0γω
+(γ/2)2
+(ω0 −ω)2 + (γ/2)2
+
+= 2(ω0 −ω)
+γ
+Im[˜n(ω)],
+(1.31)
+as required by the Kramers–Kronig relations (Section 14.1.4.2).
+Im[n~(w)]
+Re[n~(w)]o-o1
+w
+This gives the dispersive form for the phase index, as shown here.
+In general, we can have atoms with multiple electrons that we need to sum over. Then the polarizability
+and susceptibility become
+α(ω) =
+X
+j
+e2
+m
+f0j
+ ω 2
+j0 −ω2 −iγjω
+
+χ(ω) =
+X
+j
+Ne2
+mǫ0
+f0j
+ ω 2
+j0 −ω2 −iγjω
+.
+(1.32)
+(corrected response functions)
+Here, f0j is the absorption oscillator strength, which acts as a weighting factor for each electron, or possibly
+something like a probability for an electron to behave as diﬀerent possible harmonic oscillators. The quantum-
+mechanical (and correct) interpretation of these expressions is that each term in the sum represents a
+transition from the ground level 0 to excited level j. The oscillator strength can only be obtained from a
+quantum calculation, and is necessary to make the classical calculation quantitatively correct. Because of
+the quantitative importance of this factor, we will explore it in more detail.
+1.2.1
+Oscillator Strength
+Since the absorption coeﬃcient scales as the susceptibility and thus the oscillator strength (for a dilute gas),
+the oscillator strength also scales with the cross section. On resonance, the cross section for absorption is
+deﬁned by
+a(ω0) = σ(ω0)N = σ0N.
+(1.33)
+Thus, using Eq. (1.28), we can write the classical absorption cross section as
+σclassical(ω0) = e2ω2
+mǫ0c
+γ
+(ω 2
+0 −ω2)2 + γ2ω2
+
+ω=ω0
+=
+e2
+mǫ0cγ .
+(1.34)
+(classical cross section)
+This cross section is not quantitatively correct, as the correct quantum-mechanical expression for the cross
+section for the transition to level j [see Eq. (3.21)] is
+σ0j = σj(ω0) = λ 2
+j0
+2π = 2πc2
+ω 2
+j0
+.
+(1.35)
+(quantum cross section)
+
+
+--- [PDF PAGE 34] ---
+34
+Chapter 1. Classical Atom–Field Interactions
+Note that this cross section assumes an orientational average (and thus a factor of 1/3) that is generally
+appropriate for our purposes. We can then deﬁne the absorption oscillator strength to be the “fudge factor”
+to ﬁx the classical cross section:
+f0j :=
+σ0j
+σ0, classical
+= 2πǫ0mc3γj
+e2ω 2
+j0
+.
+(1.36)
+(oscillator strength)
+We can also write the cross section as
+σ0j = f0j
+e2
+mǫ0cγj
+,
+(1.37)
+which will be useful later.
+More commonly, the absorption oscillator strength is deﬁned to include the
+degeneracy of the level structure,1
+f0j = 2πǫ0mc3γj
+e2ω 2
+j0
+gj
+g0
+,
+(1.38)
+where gα is the degeneracy of level α (i.e., the number of ways to have energy Eα), with a separate expression
+deﬁned for the emission oscillator strength f0j (which just ﬂips the degeneracy ratio).
+Also, in the limit of large frequency, the susceptibility of Eqs. (1.32) becomes
+χ(ω) −→−Ne2
+mǫ0ω2
+X
+j
+f0j.
+(1.39)
+In this limit, the induced electron displacements are small, and thus the damping and harmonic-potential
+forces are not important. We thus expect to recover the behavior of the free-electron plasma in the high-
+frequency limit (i.e., the conductor without damping). This corresponds to Eq. (1.16) in the limit ω0 −→0,
+since the electrons are not bound. Thus, we can write
+χ(ω) = −Ne2
+mǫ0ω2 .
+(1.40)
+Comparing these two expressions for the susceptibility, we ﬁnd the Thomas–Reiche–Kuhn sum rule for
+the oscillator strength:
+X
+j
+f0j = 1.
+(1.41)
+(Thomas–Reiche–Kuhn sum rule)
+Since f0j > 0, the sum rule tells us that f0j < 1. The interpretation is that the classical cross section
+represents the maximum possible cross section, which turns out to be distributed over all the possible transi-
+tions from the ground level. Note that transitions to unbound (ionized) states are also included in this sum,
+making it diﬃcult to verify this with atomic transition data.2
+1.3
+Dipole Radiation
+The electric and magnetic ﬁelds for an oscillating dipole are3
+E(+)(r, t) =
+1
+4πǫ0
+[3(ˆε · ˆr)ˆr −ˆε]
+d(+)(tr)
+r3
++
+˙d(+)(tr)
+cr2
+
++
+1
+4πǫ0
+[(ˆε · ˆr)ˆr −ˆε]
+¨d(+)(tr)
+c2r
+H(+)(r, t) = c
+4π (ˆε × ˆr)
+ ˙d(+)(tr)
+cr2
++
+¨d(+)(tr)
+c2r
+
+,
+(dipole radiation ﬁelds)
+(1.42)
+1Alan Corney, Atomic and Laser Spectroscopy (Oxford, 1987).
+2See Peter W. Milonni and Joseph H. Eberly, Lasers (Wiley, 1988), p. 239.
+3See John David Jackson, Classical Electrodynamics, 3rd ed. (Wiley, 1999), p. 411 or Peter W. Milonni and Joseph H.
+Eberly, Lasers (Wiley, 1988), p. 44.
+
+
+--- [PDF PAGE 35] ---
+1.3 Dipole Radiation
+35
+where tr = t−r/c is the retarded time, and ˆε is the polarization unit vector of the applied ﬁeld (and thus the
+dipole orientation vector). Only the 1/r terms actually transport energy to inﬁnity (i.e., they correspond to
+radiation), so we can drop the rest to obtain
+E(+)(r, t) ≈
+1
+4πǫ0c2 [(ˆε · ˆr)ˆr −ˆε]
+¨d(+)(tr)
+r
+H(+)(r, t) ≈
+1
+4πc(ˆε × ˆr)
+¨d(+)(tr)
+r
+.
+(1.43)
+The energy transport is governed by the Poynting vector, which we can write as
+⟨S⟩= E(+) × H(−) + c.c.
+=
+1
+16π2ǫ0c3
+| ¨d(+)|2
+r2
+[(ˆε · ˆr)ˆr −ˆε] × (ˆε∗× ˆr) + c.c.
+=
+ˆr
+16π2ǫ0c3
+| ¨d(+)|2
+r2
+
+1 −|ˆr · ˆε|2
++ c.c.,
+(1.44)
+where we have used
+[(ˆε · ˆr)ˆr −ˆε] × (ˆε∗× ˆr) =
+
+1 −|ˆr · ˆε|2
+ˆr
+(1.45)
+for the angular dependence.
+There are two main possibilities for the polarization vector: the incident light can be linearly or
+circularly polarized.
+1. Linear polarization (ˆε = ˆz): 1 −|ˆr · ˆε|2 = sin2 θ. This is the usual “doughnut-shaped” radiation
+pattern for an oscillating dipole.
+2. Circular polarization (ˆε = ˆε± := ∓(ˆx ± iˆy)/
+√
+2): 1 −|ˆr · ˆε|2 = (1 + cos2 θ)/2. This is a “peanut-
+shaped” radiation pattern for a rotating dipole.
+Here, θ is the angle from the z-axis, while φ is the angle around the azimuth. Note that any arbitrary polar-
+ization can be represented as a superposition of these three basis vectors. The (intensity/power) radiation
+patterns for the linear and circular dipole cases are shown here.
+circular dipole
+linear
+dipole
+x
+z
+
+
+--- [PDF PAGE 36] ---
+36
+Chapter 1. Classical Atom–Field Interactions
+The three-dimensional distributions are generated by sweeping these patterns around the z-axis.
+The corresponding electric ﬁelds for the dipole radiation are polarized. From Eq. (1.43), we can see
+that the polarization vector is proportional to (ˆε·ˆr)ˆr−ˆε. For linear polarization (ˆε = ˆz), this factor turns out
+to be sin θ ˆθ, while for circular polarization (ˆε = ˆε± = ∓(ˆx ± iˆy)/
+√
+2), the polarization vector is proportional
+to (cos θ ˆθ ∓iˆφ)e∓iφ/
+√
+2.
+Now let’s deﬁne the angular-distribution function via
+fˆε(θ, φ) := 3
+8π
+
+1 −|ˆr · ˆε|2
+.
+(1.46)
+(radiative angular distribution)
+For linear and circular polarization, this takes the form
+fˆz(θ, φ) = 3
+8π sin2(θ)
+f±(θ, φ) =
+3
+16π
+
+1 + cos2(θ)
+
+.
+(1.47)
+This function has the nice property that it is normalized, and thus represents a probability distribution for
+photon emission in quantum mechanics:
+Z
+fˆε(θ, φ) dΩ= 1.
+(1.48)
+Here, dΩ= sin θ dθ dφ is the usual solid-angle element.
+Now we can write the Poynting vector in terms of the angular-distribution function as
+⟨S⟩=
+ˆr
+3πǫ0c3
+| ¨d(+)|2
+r2
+fˆε(θ, φ).
+(1.49)
+The power radiated per unit solid angle is then
+dPrad
+dΩ
+= r2⟨S⟩· ˆr = | ¨d(+)|2
+3πǫ0c3 fˆε(θ, φ),
+(1.50)
+and the total radiated power is
+Prad =
+Z
+dΩdPrad
+dΩ
+= | ¨d(+)|2
+3πǫ0c3 = e2|¨x(+)|2
+3πǫ0c3 .
+(1.51)
+Of course, the incident intensity is contained implicitly in the electron acceleration ¨x.
+1.3.1
+Damping Coefﬁcient
+Now we can connect the radiated power to the damping term in the Lorentz model,4 Eq. (1.8). Note that
+the radiated power in Eq. (1.51) is the time-averaged power, since we used the complex representation. In
+terms of the real displacement, we can make the replacement
+|¨x(+)|2 −→⟨¨x2⟩
+2 ,
+(1.52)
+where the angle brackets denote the time average. Then the average work done by radiation reaction must
+balance the energy emitted into the ﬁeld:
+Z x
+x0
+Frr · dx′ =
+Z t
+t0
+Frr ˙x(t′) dt′ = −
+e2
+6πǫ0c3
+Z t
+t0
+(¨x)2 dt′
+= −
+e2
+6πǫ0c3
+"
+˙x¨x
+
+t
+t0
+−
+Z t
+t0
+˙x˙˙˙x dt′
+#
+.
+(1.53)
+4This argument follows Alan Corney, Atomic and Laser Spectroscopy (Oxford, 1987), p. 230.
+
+
+--- [PDF PAGE 37] ---
+1.4 Atom Optics: Mechanical Effects of Light on Atoms
+37
+Here Frr refers to the radiation-reaction force. If we pick t−t0 to be an integer multiple of the optical period,
+the boundary term vanishes (it is also negligible for large t −t0). Then the radiation-reaction force is
+Frr =
+e2
+6πǫ0c3 ˙˙˙x.
+(1.54)
+This is, in fact, the Abraham–Lorentz model of radiation reaction, which has problems involving un-
+physical runaway solutions.5 We can avoid such problems by going back to the complex representation and
+noting that the displacement is a harmonic function, so we can make the approximation
+F(+)
+rr
+=
+e2
+6πǫ0c3 ˙˙˙x(+) ≈−e2ω 2
+0
+6πǫ0c3 ˙x(+),
+(1.55)
+which assumes the atom is driven close to resonance. If we deﬁne
+γ =
+e2ω 2
+0
+6πmǫ0c3 ,
+(1.56)
+(classical damping rate)
+then we recover the damping term in the harmonic oscillator:
+F(+)
+rr
+= −mγ ˙x(+).
+(1.57)
+Note that the oscillator is highly underdamped here, since Eq. (1.56) can be written as γ/ω0 = (4π/3)re/λ,
+where re ≈2.8 × 10−15 m is the classical electron radius and λ is the optical wavelength. For example,
+122 nm is the lowest-lying hydrogen line, which gives γ/ω0 ∼10−7. For real quantum transitions, this ratio
+is slightly smaller (due to the addition of the oscillator strength as we mention below), on the order of 10−8.
+We now have the classical result for the spontaneous emission rate, which isn’t quite correct. Again,
+we can patch this with the substitution e2/m −→(e2/m)f0j, with the result
+γj = e2ω 2
+0jf0j
+6πmǫ0c3 .
+(1.58)
+(quantum damping rate)
+This is consistent with Eq. (1.36) if we take σ0j = 3λ 2
+j0/2π (i.e., no orientational average for the dipole).
+Again, there are some subtleties here regarding the cross sections and orientational averages that are better
+handled by angular-momentum algebra.
+1.4
+Atom Optics: Mechanical Effects of Light on Atoms
+Now we will have a brief look at the ﬁeld of atom optics, or optics with matter (de Broglie) waves. We
+will only be looking here at how to trap and cool atoms with laser light using the classical Lorentz model of
+the atom, so in a sense we will be doing “geometrical atom optics.”
+Broadly speaking, there are two types of mechanical forces that light can have on atoms.6 The ﬁrst,
+the dipole force, is related to the potential energy of the induced dipole in the electric ﬁeld, and is thus
+related to the real part of α(ω) [see Eq. (1.66)]. The second is radiation pressure due to absorption and
+rescattering of the incident light, which is thus related to the imaginary part of α(ω) [see Eq. (1.85)].
+5See David J. Griﬃths, Introduction to Electrodynamics, 4th ed. (Prentice-Hall, 2013), p. 489, and John David Jackson,
+Classical Electrodynamics, 3rd ed. (Wiley, 1999), Chapter 16, p. 748.
+6Strictly speaking, this decomposition into two forces is only true for scalar atoms—atoms with no orientation. This is
+appropriate for the form of the polarizability we have assumed here, but in the case of atoms with nonvanishing vector or tensor
+polarizabilities, as in Eq. (7.471), other forces associated with polarization gradients arise. See, for example, G. Nienhuis, P.
+van der Straten, and S-Q. Shang, Physical Review A 44, 462 (1991) (doi: 10.1103/PhysRevA.44.462 ).
+
+
+--- [PDF PAGE 38] ---
+38
+Chapter 1. Classical Atom–Field Interactions
+1.4.1
+Dipole Force
+The dipole moment of the atom is induced by the external ﬁeld, so we can write the potential energy of the
+induced dipole (with d = αE) as
+Vdipole = −d · E
+2
+= −d E
+2 .
+(1.59)
+The extra factor of 1/2 compared to the usual dipole energy is because the dipole is induced, and thus
+Vdipole = −
+Z E
+0
+(d) dE = −
+Z E
+0
+αE dE = −1
+2αE2.
+(1.60)
+Since we found the solution for the positive-frequency component of the ﬁeld, we should write out the
+potential in terms of the same components:
+Vdipole = −1
+2
+
+d(+) + d(−)
+·
+
+E(+) + E(−)
+.
+(1.61)
+Noting that
+d(±) ∼e∓iωt,
+E(±) ∼e∓iωt,
+(1.62)
+we can see that the terms of the form
+d(±) · E(±) ∼e∓i2ωt
+(1.63)
+rotate at twice the optical frequency, which is too fast for the atoms to respond mechanically. So we will
+drop these terms in the time average (the same average that leads to the intensity). The terms of the form
+d(±) · E(∓) ∼1
+(1.64)
+are dc, so we can keep these. Thus,
+Vdipole = −1
+2d(+) · E(−) −1
+2d(−) · E(+)
+= −1
+2
+h
+α(ω)E(+)i
+· E(−) −1
+2
+h
+α(ω)E(−)i
+· E(+)
+= −Re[α(ω)]
+E(+)
+2
+= −η0
+2 Re[α(ω)]I(r).
+(1.65)
+and in terms of the intensity,
+Vdipole = −η0
+2 Re[α(ω)]I(r).
+(1.66)
+(dipole potential)
+Here, η0 is the vacuum wave impedance
+η0 :=
+rµ0
+ǫ0
+= µ0c = 1
+ǫ0c ≈377 Ω,
+(1.67)
+(wave impedance of vacuum)
+and we are regarding the electric-ﬁeld envelope E(+)(r) to be a slowly varying function of position. Recall
+that the intensity in vacuum is given in terms of the real and complex ﬁeld amplitudes E0 and E(+)
+0
+by
+I = |E0|2/2η0 = 2|E(+)
+0
+|2/η0.
+(1.68)
+(intensity related to ﬁeld amplitude)
+Putting in the explicit form for the polarizability, we can write the dipole potential as
+Vdipole =
+−e2
+2mǫ0c
+ω 2
+0 −ω2
+(ω 2
+0 −ω2)2 + γ2ω2 I(r).
+(1.69)
+
+
+--- [PDF PAGE 39] ---
+1.4 Atom Optics: Mechanical Effects of Light on Atoms
+39
+Thus, the atom sees a spatial potential proportional to I(r) and to (n −1).
+This potential-shift eﬀect
+(also known as the ac Stark shift) is the atomic counterpart of the phase shift (due to n −1) of a beam
+propagating through a vapor. Both eﬀects follow from the coupling of the ﬁeld to the atom.
+The corresponding force is given by the potential gradient
+Fdipole = −∇Vdipole ∝∇I(r).
+(1.70)
+Thus, the dipole force responds to intensity gradients. If the dipole is viewed as two slightly separated,
+opposite charges, there is only a net force if the two charges see a diﬀerent electric ﬁeld, which is only
+possible in the ideal dipole limit if the ﬁeld has a gradient.
+The sign of the dipole potential is set solely by the detuning of the ﬁeld from the atomic resonance.
+Deﬁning the detuning ∆:= ω −ω0, we can write the dipole potential as
+Vdipole =
+e2
+2mǫ0c
+(ω0 + ω)∆
+[(ω0 + ω)∆]2 + γ2ω2 I(r).
+(1.71)
+Everything in this expression is positive except for the factor of ∆in the numerator. Thus, for positive ∆
+(ω > ω0, or blue detuning), Vdipole > 0, while for negative ∆(ω < ω0, or red detuning), Vdipole < 0. That is,
+a bright spot in space (e.g., due to a tightly focused Gaussian beam) will repel an atom for blue detunings,
+forming a potential barrier, while for red detunings, the spot attracts atoms and forms a potential well.
+The sign dependence of Vdipole makes sense in terms of the phase lag (1.20). Recall that for small
+frequencies (∆< 0), the phase lag of the dipole behind the ﬁeld is smaller than π/2, while for large
+frequencies (∆> 0), the phase lag is between π/2 and π. Since Vdipole ∝−d · E, the phase lag is important
+because then d and E are mostly aligned or mostly opposed for ∆< 0 and ∆> 0, respectively. Thus,
+Vdipole ≷0 for ∆≷0.
+1.4.1.1
+Dipole Potential: Standard Form
+By writing the dipole potential in a more standard form, we can see that it matches the result of a quantum
+calculation, at least in the limit of low intensity. To do this, we ﬁrst need to patch the classical result of
+Eq. (1.69) as before by including the oscillator strength and summing over all transitions:
+Vdipole = −
+X
+j
+e2f0j
+2mǫ0c
+ω 2
+j0 −ω2
+(ω 2
+j0 −ω2)2 + γ 2
+j ω2 I(r).
+(1.72)
+(corrected dipole potential)
+Now to put this in more standard form, we need to deﬁne the saturation intensity for the atom. When we
+encounter rate equations in the next chapter, we will see that it is sensible to deﬁne an intensity scale known
+as the saturation intensity, given by
+Isat := ℏω0γ
+2σ0
+.
+(1.73)
+(saturation intensity)
+(The damping rate γ here will correspond to the Einstein A coeﬃcient in the rate-equation treatment.)
+Brieﬂy, the saturation intensity is relevant here in that this classical model is valid—that is, it agrees with
+quantum predictions—if either the driving intensity is small (I ≪Isat) or the detuning from any resonance
+is large (|ω −ωj0| ≫γj). For the maximum possible resonant cross section of σ0 = 3λ2/2π (where there
+is no average over the dipole orientation), the saturation intensity is Isat = 1.10 mW/cm2 for 133Cs on
+the D2 transition (852 nm), while for 87Rb on the same transition (780 nm), the saturation intensity is
+Isat = 1.67 mW/cm2. We can also write the saturation intensity in terms of the oscillator strength by using
+Eq. (1.37), with the result
+Isat,j = ℏω0jmǫ0cγ 2
+j
+2e2f0j
+.
+(1.74)
+Even though the above numerical values are often quoted for the saturation intensity, this is actually a
+context-dependent quantity. A safe but cumbersome approach is to use the quantum-mechanical formalism
+for angular momentum to directly calculate the cross section and thus saturation intensity.7
+7Daniel A. Steck, “Cesium D Line Data,” 2003. Available online at http://steck.us/alkalidata.
+
+
+--- [PDF PAGE 40] ---
+40
+Chapter 1. Classical Atom–Field Interactions
+Using Eq. (1.74), we can write the dipole potential (1.72) as
+Vdipole = −
+X
+j
+ℏωj0γ 2
+j
+4
+ω 2
+j0 −ω2
+(ω 2
+j0 −ω2)2 + γ2
+j ω2
+I(r)
+Isat,j
+.
+(quantum dipole potential, small intensity)
+(1.75)
+This is the general expression for any frequency, so long as the intensity is small. To simplify this, we can
+look at the functional form far away from all resonances (|ωj0 −ω| ≫γj for all j) so that
+Vdipole =
+X
+j
+ℏωj0γ 2
+j
+4
+1
+ ω2 −ω 2
+j0
+ I(r)
+Isat,j
+=
+X
+j
+ℏγ 2
+j
+8
+
+1
+ω −ωj0
+−
+1
+ω + ωj0
+ I(r)
+Isat,j
+.
+(1.76)
+(far oﬀresonance)
+The ﬁrst term in the parentheses is the inverse of the detuning, and represents the Stark shift due to the
+atomic resonances. The second term can be interpreted as the weak, additional Stark shift due to resonances
+at the corresponding negative frequencies. This secondary shift is always negative (like a red detuning), and
+accounts for part of the Bloch–Siegert shift (Section 5.9), as well as other eﬀects such as the Lamb shift
+(Section 13.12) and the Casimir–Polder eﬀect (Chapters 13-14). Note that this expression also recovers
+the dc Stark shift (or equivalently, the dc polarizability up to some universal factor) when ω = 0, when both
+terms contribute equal, negative energy shifts.
+If one resonance is dominant (that is, the laser is tuned far away from resonance, but much closer to
+one than all the others), then we can make the rotating-wave approximation and neglect the second term in
+the parentheses of Eq. (1.76) to obtain
+Vdipole = ℏγ 2
+8∆
+I(r)
+Isat
+,
+(1.77)
+(far oﬀsingle dominant resonance)
+where again ∆= ω −ω0 is the detuning from resonance. Note that for a far-detuned, linearly polarized laser
+creating this potential, it turns out that σ0 = λ 2
+0 /2π is the appropriate resonant cross section, so the above
+saturation intensity values should be multiplied by 3 before being used in this formula.
+Typically, a focused, red-detuned, Gaussian laser beam is used to make a dipole trap or far-oﬀ
+resonance trap (FORT)8 for atoms via the dipole force.9 Below is an example image of about 105 87Rb
+atoms conﬁned in a dipole trap formed by a 10 W, 1090 nm Gaussian laser beam (far below the 780 and
+794 nm main resonances) focused to a 31 µm beam waist (1/e2 radius), implying a Rayleigh length (depth
+of focus along the beam direction) of 2.8 mm.
+The dipole trap clearly runs from left to right with a slight downward angle; the dimensions of the image
+are 270 × 29 CCD pixels (6.59 × 0.71 mm). This is an absorption image, where the shadow cast by the
+atoms in a brief, resonant laser probe is imaged and recorded on a CCD camera. (The image greyscale is
+inverted so the atoms appear bright rather than dark.)
+But now the important question to address is under what conditions the trap is stable, since as the
+atom scatters photons, it heats up until it boils out of the trap. So we will need to take a closer look at the
+radiation of the Lorentz atom.
+8Steven L. Rolston, Christoph Gerz, Kristian Helmerson, P. S. Jessen, Paul D. Lett, William D. Phillips, R. J. Spreeuw, and
+C. I. Westbrook, “Trapping atoms with optical potentials,” Proceedings of SPIE 1726, 205 (1992) (doi: 10.1117/12.130392).
+9The ﬁrst observation of atoms trapped in a dipole-force potential was Steven Chu, J. E. Bjorkholm, A. Ashkin, and A.
+Cable, “Experimental Observation of Optically Trapped Atoms,” Physical Review Letters 57, 314 (1986) (doi: 10.1103/Phys-
+RevLett.57.314).
+
+
+--- [PDF PAGE 41] ---
+1.4 Atom Optics: Mechanical Effects of Light on Atoms
+41
+1.4.1.2
+Photon Scattering Rate
+Now we can compute the rate of photon scattering as a way to get to the rate of momentum transfer. We
+can write the total radiated power from Eq. (1.51) in terms of the polarizability as
+Prad = ω4|α(ω)|2
+6πǫ 2
+0 c4
+I,
+(1.78)
+(total radiated power)
+where we used d(+) = α(ω)E(+)
+0
+e−iωt.
+As a brief aside, though, we can write down the scattering cross section from the total radiated power,
+given the deﬁning relation Prad = σI:
+σRayleigh = ω4|α(ω)|2
+6πǫ 2
+0 c4 .
+(1.79)
+(Rayleigh scattering cross section)
+The overall scaling is as ω4 (neglecting the small modiﬁcation due to the polarizability). This is the usual
+explanation for why the sky is blue and sunsets are red: blue wavelengths are preferentially scattered by the
+atmosphere, while red wavelengths are preferentially transmitted.
+We can continue by writing out explicitly the polarizability in Eq. (1.78), using Eq. (1.32):
+Prad =
+e2ω4
+6πm2ǫ 2
+0 c2
+
+X
+j
+f0j
+ω 2
+j0 −ω2 −iγjω
+
+2
+I.
+(1.80)
+Using Eq. (1.58) to eliminate the oscillator strengths,
+Prad = 6πc2
+
+X
+j
+ω2
+ω 2
+j0
+γj
+ω 2
+j0 −ω2 −iγjω
+
+2
+I
+= ℏ
+2
+
+X
+j
+ω2
+√ωj0
+γ3/2
+j
+ω 2
+j0 −ω2 −iγjω
+s
+I
+Isat,j
+
+2
+,
+(1.81)
+where we used σ0j = 3λ 2
+0 /2π to write the saturation intensity as
+Isat,j = ℏωj0γj
+2σ0j
+= ℏω 3
+j0γj
+4πc2 .
+(1.82)
+The photon scattering rate Rsc is the radiated power divided by the photon energy ℏω:
+Rsc = Prad
+ℏω =
+
+X
+j
+ω3/2
+p2ωj0
+γ3/2
+j
+ω 2
+j0 −ω2 −iγjω
+s
+I
+Isat,j
+
+2
+.
+(1.83)
+(photon scattering rate)
+Again, this expression simpliﬁes greatly for certain detunings.
+Near one resonance, we can ignore the
+contribution of the others:
+Rsc ≈ω3
+2ω0
+γ3
+|ω 2
+0 −ω2 −iγω|2
+I
+Isat
+= ω3
+2ω0
+γ3
+(ω 2
+0 −ω2)2 + γ2ω2
+I
+Isat
+(1.84)
+Using Eq. (1.32) restricted to a single resonance, we ﬁnd
+Rsc = η0
+ℏ
+ω2
+ω 2
+0
+Im[α]I(r),
+(1.85)
+(single dominant resonance)
+which shows the connection of the scattering rate (and hence the radiation pressure force below) to the
+absorptive part of the polarizability. But as we have seen, this is only true near a single resonance.
+
+
+--- [PDF PAGE 42] ---
+42
+Chapter 1. Classical Atom–Field Interactions
+1.4.1.3
+Optical Theorem
+Actually, what we just said isn’t quite true: the scattering rate can be generally written in terms of the
+imaginary part of the polarizability. The problem is actually with the Lorentz model, when we tried to
+mock it up to model multiple transitions. To see this, we start with the susceptibility expression (1.17),
+χ(ω) = (N/ǫ0)α(ω). Now for a rareﬁed vapor, we can use Eq. (1.23) for the complex refractive index to
+write
+˜n(ω) ≈1 + χ(ω)
+2
+= 1 + N
+2ǫ0
+α(ω).
+(1.86)
+Then the absorption coeﬃcient from (1.28) for the vapor is
+a(ω) = 2ω
+c Im[˜n(ω)] = Nω
+ǫ0c Im[α(ω)].
+(1.87)
+The power absorbed from an incident, monochromatic ﬁeld of intensity I(ω) by the atomic vapor is given
+by Pabs(ω) = σ(ω)I(ω) in terms of the cross-section σ, which is related to the absorption coeﬃcient by
+a(ω) = σ(ω)N. (Note how the units work out in these two expressions.) Putting these together, the power
+absorbed is
+Pabs(ω) = a(ω)I(ω)
+N
+= ω
+ǫ0cIm[α(ω)] I(ω).
+(1.88)
+For energy to be conserved, the power emitted from Eq. (1.78) must match this expression for the power
+absorbed. Equating these, we arrive at the optical theorem
+Im[α(ω)] =
+1
+4πǫ0
+2ω3
+3c3 |α(ω)|2.
+(1.89)
+(optical theorem)
+Of course, this statement of energy conservation in principle only applies in steady state (since we neglect
+energy stored in the atom), but we have already implied we are considering steady-state behavior just by
+writing down the polarizability. Thus, the result above from Eq. (1.85),
+Rsc = η0
+ℏ
+ω2
+ω 2
+0
+Im[α]I(r),
+(1.90)
+(general scattering rate)
+is generally true, and it emphasizes that the imaginary part of the polarizability represents absorption or
+loss, and equivalently scattering. We will return to this statement later in Section 14.1.4.1 and see that the
+imaginary parts of generalized response functions always represent loss.
+However, as we have already noted, the Lorentz polarizability for multiple transitions (“electrons”)
+does not satisfy the optical theorem.10 We can see this by looking at Eq. (1.83), where the terms in the sum
+[representing the same sum in α(ω)] are combined and then squared, so that there are cross terms involving
+diﬀerent resonances. But when considering the equivalent expression in terms of Im[α(ω)], this scattering
+rate involves a sum over terms of the form of Eq. (1.84), which always involve a single resonance. There
+are no cross terms in this case. In the ﬁrst case, the cross terms reﬂect the fact that the ﬁelds radiated
+on each transition can interfere, which is why ﬁeld amplitudes are added and then squared in Eq. (1.83).
+This is apparently not captured in the imaginary part of α(ω), which indicates a defect in our polarizability
+expression. This problem is somewhat academic, however, since optical atomic resonances have separations
+much larger than their widths, and the diﬀerence between the two expressions is usually negligible. For
+practical purposes, the Lorentz polarizability (1.32) is just ﬁne.
+10For a discussion of quantum-mechanical polarizabilities and their compatibility with the optical theorem, see Paul R.
+Berman, Robert W. Boyd, and Peter W. Milonni, “Polarizability and the optical theorem for a two-level atom with radiative
+broadening,” Physical Review A 74, 053816 (2006) (doi: 10.1103/PhysRevA.74.053816).
+
+
+--- [PDF PAGE 43] ---
+1.4 Atom Optics: Mechanical Effects of Light on Atoms
+43
+1.4.1.4
+Scaling
+Far away from the dominant resonance (|∆| ≫γ), but still close enough for the resonance to still dominate,
+we ﬁnd that
+Rsc ≈γ3
+8∆2
+I
+Isat
+= γ
+ℏ∆Vdipole,
+(1.91)
+(far oﬀsingle dominant resonance)
+where in the last formula we have used Eq. (1.77) for the dipole potential. This is a fundamentally important
+scaling law for making productive use of dipole forces, as we will now discuss.
+The result (1.91) for Rsc, along with (1.77) for Vdipole, are of prime importance in the design of an
+optical dipole trap. The photon scattering rate represents heating of the atoms, as we will discuss, because
+of the random nature of photon emission. But the scattering rate and dipole potential scale as
+Rsc ∝I
+∆2 ; Vdipole ∝I
+∆.
+(1.92)
+(far oﬀsingle dominant resonance)
+These scaling laws are actually interrelated by a nice qualitative argument. From the scaling of Rsc, we
+conclude that the radiated ﬁeld is proportional to
+√
+I/∆. Now recall that the dipole potential scales as the
+phase refractive index n −1, which at a microscopic level arises due to the interference of the radiated ﬁeld
+with the forward ﬁeld (thus changing the phase velocity of the transmitted ﬁeld), whose amplitude is
+√
+I.
+Hence n −1 and thus the dipole potential scale as (
+√
+I/∆)
+√
+I, or as I/∆.
+So, for a given desired potential depth, the scattering (heating) rate can be made very small by making
+the detuning ∆large. The resulting decrease in trap depth is compensated by increasing the intensity. Thus,
+dipole traps with small heating rates and hence long lifetimes (up to minutes for dipole traps created by
+CO2 laser light) can be created in this way. For example, a CO2-laser dipole trap has been realized for
+Cs atoms,11 where a beam waist of 110 µm with 25 W of power gives a trap 120 µK deep, deep enough
+to conﬁne laser-cooled atoms. The intensities here are incredibly high compared to the saturation intensity
+(1 mW/cm2) because the laser is so far oﬀresonance (λ = 10.6 µm vs. a resonance wavelength λ0 = 852 nm).
+In this regime the above scaling laws are invalid, and in fact the laser ﬁeld can be treated as static to good
+approximation.
+Note that for a linearly polarized, far-detuned dipole trap where these scalings are valid, the same
+saturation intensities are to be used to calculate the dipole force and scattering rate, as discussed above.
+1.4.2
+Radiation Pressure
+Now we will examine the forces due to absorption and reemission of the incident light. Each photon carries
+a momentum of ℏk. Thus, the photon scattering rate (1.84) implies a rate of momentum transfer and thus
+a force due to radiation pressure of
+Frad = ℏkRsc,
+(1.93)
+Note that even though we have invoked the concept of the photon here, which will be convenient when
+discussing the heating rate, everything here is really classical, since the classical ﬁeld momentum is related
+to the absorbed beam power: F = dp/dt = Pabs/c = σI/c.
+To get a sense of scale of the momenta involved, we can compute the recoil velocity vr, deﬁned as
+the velocity corresponding to one photon recoil momentum ℏk:
+vr = ℏk
+m .
+(1.94)
+For 133Cs at 852 nm, vr = 3.5 mm/s, and for 87Rb at 780 nm, vr = 5.9 mm/s, so the recoil velocity is orders
+of magnitude smaller than typical room-temperature velocities.
+Close to a single resonance, the scattering rate from Eq. (1.84) is
+Rsc =
+(γ/2)3
+∆2 + (γ/2)2
+I
+Isat
+,
+(1.95)
+11H. Engler, T. Weber, M. Mudrich, R. Grimm, and M. Weidemüller, “Very long storage times and evaporative cooling of
+cesium atoms in a quasielectrostatic dipole trap,” Physical Review A 62, 031402 (2000) (doi: 10.1103/PhysRevA.62.031402).
+
+
+--- [PDF PAGE 44] ---
+44
+Chapter 1. Classical Atom–Field Interactions
+so that the force due to radiation pressure becomes
+Frad =
+ℏk0(γ/2)3
+∆2 + (γ/2)2
+I
+Isat
+.
+(1.96)
+(radiation pressure)
+Again, depending on the polarization and exactly how close the detuning is (i.e., whether or not the hyperﬁne
+structure is resolved), the appropriate value of the saturation intensity might be very diﬀerent, so some
+caution is necessary in applying these formulae.
+1.4.3
+Laser Cooling: Optical Molasses
+Now let’s explore how we can use the radiation-pressure force to cool atoms. The simplest setup we can
+consider is an atom moving with velocity v, exposed to identical but counterpropagating laser ﬁelds along
+the velocity direction.
+laser 1
+laser 2
+v
+The radiation-pressure force on the atom due to the two ﬁelds from Eq. (1.96) is
+Frad = ℏk(γ/2)3
+
+1
+∆2
+1 + (γ/2)2 −
+1
+∆2
+2 + (γ/2)2
+ I
+Isat
+,
+(1.97)
+where ∆1,2 are the eﬀective detunings of the two lasers. The detunings of the two lasers are the same in the
+laboratory frame, but the idea behind Doppler cooling is to tune the lasers below the atomic resonance, so that
+the beam that opposes the atomic velocity is Doppler-shifted into resonance, thus tending to stop the atom.
+With the pictured setup, the frequency of laser 1 is Doppler shifted (red shifted) by −kv, while the frequency
+of laser 2 is Doppler shifted (blue shifted) by +kv. Since the detunings are given by ∆1,2 = ω1,2 −ω0, we
+can write
+∆1 = ∆−kv
+∆2 = ∆+ kv,
+(1.98)
+where ∆= ω −ω0 is the detuning in the laboratory frame. Then the force is
+Frad = ℏk(γ/2)3
+
+1
+(∆−kv)2 + (γ/2)2 −
+1
+(∆+ kv)2 + (γ/2)2
+ I
+Isat
+.
+(1.99)
+Regarded as a function of velocity, this expression is the diﬀerence of two Lorentzians, each displaced by
+|∆|/k from zero velocity. This force is plotted for ∆= −γ/2, and the two oﬀset Lorentzians are shown as
+dashed lines.
+F
+±|D|/kº
+rad
+v
+
+
+--- [PDF PAGE 45] ---
+1.4 Atom Optics: Mechanical Effects of Light on Atoms
+45
+For small velocity [v ≪max(|∆|, γ)/k], we can expand to lowest order in v to obtain the viscous damping
+(“friction”) force:
+Frad = ℏk 2γ3
+2
+∆
+[∆2 + (γ/2)2]2
+I
+Isat
+v.
+(1.100)
+(optical molasses, small v)
+Because this force is damping for ∆< 0, typically leading to heavily overdamped motion for trapped atoms,
+this light conﬁguration is called optical molasses.12 The maximum damping rate occurs for ∆= −γ/2
+√
+3,
+although it turns out that the optimal detuning is actually something else for reasons we will soon discuss.
+The velocity capture range is the range in velocity for which the force is appreciable. Thus, the capture
+range is on the order of
+±|∆|
+k
+∼± γ
+2k = ±γλ
+4π ,
+(1.101)
+(capture velocity range)
+assuming ∆∼−γ/2. For both 133Cs (γ = 32.8 × 106 s−1, λ0 = 852 nm) and 87Rb (γ = 38.1 × 106 s−1,
+λ0 = 780 nm), the capture range is about ±2 m/s. Thus, only fairly slowly moving atoms can be cooled
+at all with this method. Traditionally to load atomic traps, atoms were slowed by other methods from hot
+atomic beams to below the capture velocity and then trapped. However, it is possible to load a trap from
+room-temperature vapor with this method by capturing only the small fraction of the atoms with small
+enough velocity.
+1.4.3.1
+Doppler Cooling Limit
+For laser cooling in three dimensions, it is suﬃcient to simply combine three of the above one-dimensional
+setups, one along each axis.13
+Then we can write the force vector for small velocities as,
+Frad = ℏk 2γ3
+2
+∆
+[∆2 + (γ/2)2]2
+I
+Isat
+v.
+(1.102)
+where I is still the intensity of a single beam.
+Our treatment so far makes it appear as though the atomic velocity may be damped completely away.
+However, we have only considered the average cooling force. There are also ﬂuctuations of the cooling force
+that lead to a temperature limit. We will now derive this temperature limit, the Doppler limit, for the
+cooling mechanism presented here.
+Let’s look at the variance of the velocity distribution:
+d
+dt
+
+v2
+= 2
+
+v · dv
+dt
+
+=
+2
+mA
+
+v · dp
+dt
+
+=
+2
+mA
+⟨v · Frad⟩.
+(1.103)
+12Steven Chu, J. E. Bjorkholm, A. Ashkin, and A. Cable, “Experimental Observation of Optically Trapped Atoms,” Physical
+Review Letters 57, 314 (1986) (doi: 10.1103/PhysRevLett.57.314).
+13Graphics by Windell Oskay.
+
+
+--- [PDF PAGE 46] ---
+46
+Chapter 1. Classical Atom–Field Interactions
+Here, mA is the atomic mass, and the angle brackets denote an ensemble average. With the small-velocity
+expression (1.100) for the average cooling force, this equation of motion becomes
+d
+dt⟨v2⟩= ℏk 2γ3
+mA
+∆
+[∆2 + (γ/2)2]2
+I
+Isat
+⟨v2⟩.
+(1.104)
+Again, according to this diﬀerential equation, the velocity damps to zero for ∆< 0.
+Now we will include the force ﬂuctuations heuristically, since the ﬂuctuations are quantum–mechan-
+ical in origin (although there is a more general connection between damping and ﬂuctuations known as the
+ﬂuctuation–dissipation relation; see Problem 5.26 and Section 14.3.8.1). In the course of scattering a
+photon from one of the laser beams, there is a photon absorption and a photon emission. Each absorption
+leads to a momentum “kick” of magnitude ℏk, and the direction is random but along one of the six beams.
+The emission is also in a random direction (not in a dipole-radiation pattern if we assume all polarizations
+to be equally present), leading to a second kick of magnitude ℏk in a random direction. Thus, a scattering
+event is eﬀectively equivalent to two steps in a random walk in velocity space, where the step size is ℏk/mA.
+These scattering events happen at the scattering rate
+Rsc =
+(γ/2)3
+∆2 + (γ/2)2
+6I
+Isat
+,
+(1.105)
+since there are six beams present. Recall that for a random walk (see Section 17.1, p. 687), each step increases
+⟨v2⟩by a ﬁxed amount, given by the variance after one step starting from the origin. The three-dimensional
+probability distribution for a single scattering event is conﬁned to a shell of radius ℏk/mA in velocity space
+for either the absorption or emission event. The probability distribution is also inversion symmetric in either
+case. Thus if the atom is initially at rest, then after one step in the random walk, we can write
+⟨v2
+initial⟩= 0
+−→
+⟨v2
+ﬁnal⟩=
+ ℏk
+mA
+2
+,
+(1.106)
+so that ⟨v2⟩increases at the rate
+2Rsc
+ ℏk
+mA
+2
+.
+(1.107)
+Including the heating rate in Eq. (1.104), we ﬁnd
+d
+dt⟨v2⟩= ℏk 2γ3
+mA
+∆
+[∆2 + (γ/2)2]2
+I
+Isat
+⟨v2⟩+ 3γ3
+2
+1
+∆2 + (γ/2)2
+I
+Isat
+ ℏk
+mA
+2
+.
+(1.108)
+In steady state, we can set the right-hand side to zero, with the result
+⟨v2⟩= 3ℏγ
+4mA
+1 + (2∆/γ)2
+(−2∆/γ)
+.
+(1.109)
+This is an expression for the equilibrium kinetic energy, which we can convert to a temperature via
+1
+2mA⟨v2⟩= 3
+2kBT,
+(1.110)
+where kB is the Boltzmann constant. This gives
+kBT = ℏγ
+4
+1 + (2∆/γ)2
+(−2∆/γ)
+.
+(1.111)
+The temperature is minimized for the detuning ∆= −γ/2, giving the Doppler temperature TD:
+kBTD = ℏγ
+2 .
+(1.112)
+(Doppler limit)
+
+
+--- [PDF PAGE 47] ---
+1.4 Atom Optics: Mechanical Effects of Light on Atoms
+47
+This temperature is the best expected for Doppler cooling. For 133Cs at 852 nm, TD = 125 µK, and for 87Rb
+at 780 nm, TD = 146 µK. These temperatures are extremely low. We can compare these temperatures to
+the recoil temperature Tr, which is the temperature corresponding to atoms with an average momentum
+of one photon recoil ℏk (i.e., a one-dimensional rms momentum of one photon recoil):
+kBTr = (ℏk)2
+mA
+.
+(1.113)
+(recoil temperature)
+For 133Cs, Tr = 198 nK, and for 87Rb, Tr = 362 nK, so the Doppler limit is TD = 631 Tr for 133Cs and
+TD = 403 Tr for 87Rb. Since the (one-dimensional) rms velocity is
+vrms =
+r
+TD
+Tr
+ ℏk
+mA
+
+,
+(1.114)
+which is 8.8 cm/s for 133Cs and 12 cm/s for 87Rb. These velocities are about three orders of magnitude
+slower than room-temperature rms velocities.
+It turns out that for alkali vapors, typical laser-cooled samples exhibit temperatures well below the
+Doppler limit. Such “sub-Doppler” cooling is due to the degenerate level structure of alkali atoms.14 For
+example, 133Cs can be laser cooled with the same general setup described above to about 2.5 µK.15
+1.4.3.2
+Magneto-Optical Trap
+Optical molasses tends to stop atoms, making them “stuck,” but it does not conﬁne atoms to a particular
+place. A slight modiﬁcation to the three-dimensional optical molasses is to impose the magnetic ﬁeld due to
+two opposed current loops in the “anti-Helmholtz” conﬁguration. This arrangement is called the magneto-
+optical trap (MOT).16
+The magnetic ﬁeld vanishes at the center point of the trap, thus deﬁning a point for atoms to accumulate.
+We will not go into the operation of the trap in detail yet, but essentially the idea is very similar to laser
+cooling. The additional complication is that the laser beams must all be correctly (circularly) polarized to
+address magnetic substates in the degenerate excited level. The magnetic ﬁeld gives a position-dependent
+“Zeeman” shift of the transition frequency, such that if the atom is away from the center of the trap, the
+appropriate beam comes into resonance and pushes it towards the trap center.17
+14Sub-Doppler temperature were observed in some of the ﬁrst laser cooling experiments. The ﬁrst reported observation is P.
+D. Lett, W. D. Phillips, S. L. Rolston, C. E. Tanner, R. N. Watts, and C. I. Westbrook, “Optical molasses,” Journal of the
+Optical Society of America B 6, 2084 (1989). A classic treatment of sub-Doppler cooling mechanisms is J. Dalibard and C.
+Cohen-Tannoudji, “Laser cooling below the Doppler limit by polarization gradients: simple theoretical models,” Journal of the
+Optical Society of America B 6, 2023 (1989).
+15C. Salomon, J. Dalibard, W. D. Phillips, A. Clairon, and S. Guellati, “Laser Cooling of Cesium Atoms below 3 µK,”
+Europhysics Letters 12, 683 (1990).
+16Graphics by Windell Oskay.
+17Jean Dalibard proposed the idea for the magneto-optical trap, and the MOT was ﬁrst demonstrated by E. L. Raab, M.
+Prentiss, Alex Cable, Steven Chu, and D. E. Pritchard, “Trapping of Neutral Sodium Atoms with Radiation Pressure,” Physical
+Review Letters 59, 2631 (1987) (doi: 10.1103/PhysRevLett.59.2631).
+
+
+--- [PDF PAGE 48] ---
+48
+Chapter 1. Classical Atom–Field Interactions
+1.5
+Cooperative Radiation
+We will close our classical treatment with “cooperative eﬀects,” where the radiation of an atom is inﬂuenced
+by other atoms. The two examples here serve as prototypes for the quantum-mechanical problems and to
+show how far one can get with classical arguments, as in the atom optics presentation above.
+1.5.1
+Atom–Mirror Interaction
+The ﬁrst eﬀect we consider is the inﬂuence of a perfectly conducting plane on a radiating dipole.18 This is
+a classical prototype for both cavity QED and the Casimir–Polder eﬀect, which we will study much later.
+The setup is a dipole located a distance z from a mirror. The ﬁeld due to the boundary is equivalent
+to that of an image dipole at position −z; due to the relative locations of the constituent charges, the image
+dipole is reﬂected in the direction transverse to the plane, but the orientation is the same in the orthogonal
+direction.
+z
+For a dipole oscillating at frequency ω, the ﬁeld amplitude is
+E(+)(r, ω) =
+1
+4πǫ0
+[3(ˆε · ˆr)ˆr −ˆε]
+ 1
+r3 −i k
+r2
+
+d(+)(ω)eikr −
+1
+4πǫ0
+[(ˆε · ˆr)ˆr −ˆε] k2
+r d(+)(ω)eikr,
+(monochromatic dipole ﬁeld)
+(1.115)
+with ω = ck. If we regard the image as the radiating dipole, we are interested in the ﬁeld at the position of
+the atom, so that r = 2z and ˆr = ˆz. Also, it is useful to consider separately the cases of a dipole parallel to
+the surface,
+
+3(ˆε∥· ˆr)ˆr −ˆε∥
+
+= −ˆε∥
+
+(ˆε∥· ˆr)ˆr −ˆε∥
+
+= −ˆε∥,
+(1.116)
+and a dipole perpendicular to the surface,
+[3(ˆε⊥· ˆr)ˆr −ˆε⊥] = 2ˆε⊥= 2ˆz
+[(ˆε⊥· ˆr)ˆr −ˆε⊥] = 0,
+(1.117)
+where recall that ˆε, the polarization vector of the applied ﬁeld, is also the unit vector representing the dipole
+direction. Since we are concerned with the image and not the original dipole, we make the replacements
+ˆε∥−→−ˆε∥and ˆε⊥−→ˆε⊥, as we can see from the above diagram. Thus, the ﬁeld due to the surface at the
+atom is
+E(+)
+mirror(z, ω) =
+k3
+4πǫ0
+
+1
+(2kz)3 −i
+1
+(2kz)2
+ h
+2d(+)
+⊥(ω) + d(+)
+∥
+(ω)
+i
+ei2kz −
+k3
+4πǫ0
+1
+2kz d(+)
+∥
+(ω)ei2kz
+= −3
+2γ k3
+k 2
+0
+mc
+e
+ 1
+z′3 −i 1
+z′2
+ h
+2x(+)
+⊥(ω) + x(+)
+∥
+(ω)
+i
+−1
+z′ x(+)
+∥
+(ω)
+
+eiz′,
+(1.118)
+18See, e.g., H. Morawitz, “Self-Coupling of a Two-Level System by a Mirror,” Physical Review 187, 1792 (1969) (doi:
+10.1103/PhysRev.187.1792).
+
+
+--- [PDF PAGE 49] ---
+1.5 Cooperative Radiation
+49
+where recall that d = −ex,
+z′ := 2kz,
+(1.119)
+k0 = ω0/c, and we have used the classical formula (1.56) for the damping rate γ.
+Now we put this ﬁeld back into the the Lorentz model (1.18) as the driving ﬁeld:
+¨x(+) + γ ˙x(+) + ω 2
+0 x(+) = −e
+mE(+)
+mirror(z, ω)e−iωt.
+(1.120)
+We consider no other driving ﬁeld, since we are simply interested in how the atom damps to equilibrium.
+Assuming again a solution of the form
+x(+)(t) = ˆεx(+)
+0
+e−iωt,
+(1.121)
+we have
+ω 2
+0 −ω2 = iωγ −eˆε · E(+)
+mirror(z, ω0)
+mx(+)
+0
+.
+(1.122)
+Assuming a small perturbation (|ω −ω0| ≪ω0), so that ω 2
+0 −ω2 = (ω0 + ω)(ω0 −ω) ≈2ω0(ω0 −ω) (and we
+can write ω0 for ω when it is isolated), we ﬁnd
+ω = ω0 −iγ
+2 + eˆε · E(+)
+mirror(z, ω0)
+2mω0x(+)
+0
+.
+(1.123)
+Since ω is the rotation frequency of the dipole, the real part corresponds to the actual rotation (energy),
+while the imaginary part corresponds to damping. We can thus see that the mirror ﬁeld induces shifts δω0
+and δγ in the oscillator frequency and damping rate, respectively, according to
+ω = (ω0 + δω0) −i(γ + δγ)
+2
+,
+(1.124)
+so that
+δω0 = Re
+"
+eˆε · E(+)
+mirror(z, ω)
+2mω0x(+)
+0
+#
+δγ = −Im
+"
+eˆε · E(+)
+mirror(z, ω)
+mω0x(+)
+0
+#
+.
+(1.125)
+Evaluating these expressions for a perpendicular dipole, we ﬁnd
+δω0⊥= −3
+2γ
+sin z′
+z′2
++ cos z′
+z′3
+
+δγ⊥= −3γ
+cos z′
+z′2
+−sin z′
+z′3
+
+.
+(1.126)
+(dipole-mirror shifts)
+For the parallel dipole,
+δω0∥= 3
+4γ
+ 1
+z′ −1
+z′3
+
+cos z′ −sin z′
+z′2
+
+δγ∥= −3
+2γ
+ 1
+z′ −1
+z′3
+
+sin z′ + cos z′
+z′2
+
+.
+(1.127)
+(dipole-mirror shifts)
+Note that here that in the near-resonant approximation,
+z′ = 2k0z.
+(1.128)
+The frequency shift (corresponding to a transition-frequency shift of a quantum-mechanical atom), is plotted
+here.
+
+
+--- [PDF PAGE 50] ---
+50
+Chapter 1. Classical Atom–Field Interactions
+0
+30
+2kºz
+0.2
+-0.4
+dwº/g
+»
+^
+This eﬀect can be interpreted as an ac Stark shift of the atom due to its own radiated ﬁeld. Note that only
+the parallel component has a radiative (1/z′) component. In the near ﬁeld, the frequency shift becomes very
+large until the dipole approximation breaks down. The decay rate has similar oscillatory behavior, but the
+prediction is not divergent as the atom approaches the wall.
+0
+30
+2kºz
+»
+^
+2
+0
+(g+dg)/g
+Notice that the decay rate drops to zero as z −→0 for the parallel component; for this component, the dipole
+and its image are out of phase when the dipole is close to the mirror, and so there is complete destructive
+interference of the radiated ﬁeld. For the perpendicular component, the decay rate increases to twice the
+free-space value as z −→0; for this component the dipole and image are in phase near the mirror surface,
+and there is constructive interference of the radiated and image ﬁelds, leading to a sort of superradiance.
+It is possible to combine the expressions (1.126) and (1.127) into a more compact form that will be
+useful for later comparison as follows. Noting that
+1
+2δω0⊥−δω0∥= −3
+4γ cos z′
+z′
+1
+2δω0⊥+ δω0∥= 3
+4γ
+ 1
+z′ −2
+z′3
+
+cos z′ −2sin z′
+z′2
+
+= −3
+4γ∂2
+z′ cos z′
+z′
+,
+(1.129)
+we see that we can write the total shift as
+δω0 = 3
+4γ
+h
+ˆε 2
+∥/2 −ˆε 2
+⊥
+
+−
+
+ˆε 2
+∥/2 + ˆε 2
+⊥
+
+∂2
+z′
+i cos z′
+z′
+.
+(transition frequency shift)
+(1.130)
+
+
+--- [PDF PAGE 51] ---
+1.5 Cooperative Radiation
+51
+Similarly, since
+1
+2δγ⊥−δγ∥= 3
+2γ sin z′
+z′
+1
+2δγ⊥+ δγ∥= −3
+2γ
+ 1
+z′ −2
+z′3
+
+sin z′ −2cos z′
+z′2
+
+= 3
+2γ∂2
+z′ sin z′
+z′
+,
+(1.131)
+we have
+δγ = −3
+2γ
+h
+ˆε 2
+∥/2 −ˆε 2
+⊥
+
+−
+
+ˆε 2
+∥/2 + ˆε 2
+⊥
+
+∂2
+z′
+i sin z′
+z′
+.
+(1.132)
+(damping-rate shift)
+The polarization combinations have the following interpretation. Note that the combination ˆε 2
+∥/2 −ˆε 2
+⊥van-
+ishes if the dipole has all three components equally excited (i.e., isotropic excitation), since it is proportional
+to (ˆx2+ ˆy2)/2−ˆz2 = 0. On the other hand, the combination ˆε 2
+∥/2+ˆε 2
+⊥is proportional to (ˆx2+ ˆy2)/2+ˆz2 = 2.
+Thus, ˆε 2
+∥/2 −ˆε 2
+⊥gives the anisotropic part of the dipole excitation, while ˆε 2
+∥/2 + ˆε 2
+⊥gives the isotropic con-
+tribution to the dipole excitation (isotropic here is with respect to the parallel and perpendicular parts).
+The above forms (1.130) and (1.132) are somewhat nonsensical in the classical framework, since the
+diﬀerent shifts in the diﬀerent directions lead to precession of the dipole vector; however, the interpretation is
+more sensible when we go over to quantum mechanics and interpret the polarization combinations as dipole
+matrix elements (Chapter 14). But for now, we can use these forms to arrive at the compact expressions
+δω0∥= 3
+8γ
+ 1 −∂2
+z′
+ cos z′
+z′
+δω0⊥= −3
+4γ
+ 1 + ∂2
+z′
+ cos z′
+z′
+δγ∥= −3
+4γ
+ 1 −∂2
+z′
+ sin z′
+z′
+δγ⊥= 3
+2γ
+ 1 + ∂2
+z′
+ sin z′
+z′
+(1.133)
+for the separate shifts.
+1.5.2
+Two-Atom Radiation
+A similar problem to the atom-wall interaction is the problem of two coupled atoms. (See Problem 6.7 for
+the quantum version of this problem.)
+r = rzo^
+x
+y
+z
+2
+It is convenient again here to decompose the dipoles into parts that are perpendicular or parallel to the
+z = 0 plane that separates to the two atoms. This is because the ﬁeld due to the parallel part of one dipole
+couples only to the parallel part of the other, and the same is true for the perpendicular parts. This follows
+from the polarization properties of the radiated ﬁeld. The ﬁeld of dipole 1 at the location of dipole 2 has a
+form similar to that of (1.118), but now without the reversal of ˆǫ∥, and with a separation of r.
+E(+)
+dipole 1(z, ω) = −3
+2γ mω0
+e
+
+1
+(k0r)3 −i
+1
+(k0r)2
+ h
+2˜x(+)
+⊥(t) + ˜x(+)
+∥
+(t)
+i
+−
+1
+k0r ˜x(+)
+∥
+(t)
+
+eik0r,
+(1.134)
+
+
+--- [PDF PAGE 52] ---
+52
+Chapter 1. Classical Atom–Field Interactions
+Here, we have assumed that the dipoles are oscillating at approximately their common resonance frequency
+ω0, justifying the decomposition
+x(+)
+⊥,∥(t) = ˜x(+)
+⊥,∥(t)e−iω0t,
+(1.135)
+where ˜x(+)
+⊥,∥(t) is a slowly varying amplitude, so that
+|∂t˜x(+)
+⊥,∥(t)| ≪|ω0˜x(+)
+⊥,∥(t)|.
+(1.136)
+Then we can note the approximate derivatives having the form
+˙x(+) ≈−iω0˜x(+)e−iω0t
+¨x(+) + ω 2
+0 x(+) ≈−i2ω0 ˙˜x(+)e−iω0t
+(1.137)
+Using the Lorentz model (1.18) again, with the above expressions for the time derivatives, we can write the
+equations of motion for the components of the second dipole reacting to the ﬁrst dipole as
+˙˜z(+)
+2
++ γ
+2 ˜z(+)
+2
+= −i3
+2γ
+
+1
+(k0r)3 −i
+1
+(k0r)2
+
+eik0r˜z(+)
+1
+=: −iΩz(r)˜z(+)
+1
+˙˜x(+)
+2
++ γ
+2 ˜x(+)
+2
+= −i3
+2γ
+
+1
+(k0r)3 −i
+1
+(k0r)2 −
+1
+k0r
+
+eik0r˜x(+)
+1
+=: −iΩx(r)˜x(+)
+1
+.
+(1.138)
+Here, we are writing out the explicit displacement components in coordinates, so that z is the perpendicular
+component, and x and y are the parallel components. Of course, ˜y(+)
+2
+satisﬁes an equation of the same form
+as ˜x(+)
+2
+. Similarly, the equations of motion for the ﬁrst dipole become
+˙˜z(+)
+1
++ γ
+2 ˜z(+)
+1
+= −iΩz(r)˜z(+)
+2
+˙˜x(+)
+1
++ γ
+2 ˜x(+)
+1
+= −iΩx(r)˜x(+)
+2
+,
+(1.139)
+leading to pairs of coupled equations for each vector component of the displacement.19
+For any component, we thus have a pair of coupled equations of the form
+˙α + γ
+2 α = −iΩβ
+˙β + γ
+2 β = −iΩα.
+(1.140)
+We can solve these by the method of Laplace transforms. The Laplace transforms of the equations are
+(s + γ/2)L [α] −α0 = −iΩL [β]
+(s + γ/2)L [β] −β0 = −iΩL [α],
+(1.141)
+which we can decouple and solve. For example, the solution for α is
+L [α] =
+(s + γ/2)α0
+(s + γ/2)2 + Ω2 −i
+Ωβ0
+(s + γ/2)2 + Ω2 .
+(1.142)
+19Note that we are ignoring the time delay in the propagating waves between the two dipoles, which leads to “signaling”
+behavior between the two atoms.
+This amounts to a coarse-graining on time scales of order γ−1, and is valid as long as
+r ≪c/γ. For alkali atoms, γ−1 ∼30 ns, so this approximation is good as long as r ≪10 m. See P. W. Milonni and P. L.
+Knight, “Retardation in coupled dipole–oscillator systems, American Journal of Physics 44, 741 (1976) (doi: 10.1119/1.10122).
+
+
+--- [PDF PAGE 53] ---
+1.5 Cooperative Radiation
+53
+The inverse transform gives the solution in terms of the initial values α0 and β0:
+α(t) = α0e−γt/2 cos Ωt −iβ0e−γt/2 sin Ωt
+= α0 −β0
+2
+e−(γ/2−iΩ)t + α0 + β0
+2
+e−(γ/2+iΩ)t.
+(1.143)
+The ﬁrst term here represents an antisymmetric or out-of-phase component in the initial excitation, while
+the second term represents the symmetric or in-phase component.
+In view of the decomposition (1.135), we can see that the real and imaginary parts of the exponential
+frequencies are signiﬁcant as shifts in the frequency and damping rate, as in the atom–mirror problem. In
+particular,
+δω0± = ±Re[Ω]
+δγ± = ∓2Im[Ω].
+(1.144)
+Here, the + subscript refers to the in-phase part, and the −subscript refers to the out-of-phase part. From
+Eq. (1.138), we can write the shifts as
+δω0z± = ∓3
+2γ
+sin k0r
+(k0r)2 + cos k0r
+(k0r)3
+
+= ∓3
+4γ
+ 1 + ∂2
+r′
+ cos r′
+r′
+δγz± = ∓3γ
+cos k0r
+(k0r)2 −sin k0r
+(k0r)3
+
+= ±3
+2γ
+ 1 + ∂2
+r′
+ sin r′
+r′
+(1.145)
+for the perpendicular components, and
+δω0x± = ∓3
+4γ
+ 1
+k0r −
+1
+(k0r)3
+
+cos k0r −sin k0r
+(k0r)2
+
+= ∓3
+8γ
+ 1 −∂2
+r′
+ cos r′
+r′
+δγx± = ±3
+2γ
+ 1
+k0r −
+1
+(k0r)3
+
+sin k0r + cos k0r
+(k0r)2
+
+= ±3
+4γ
+ 1 −∂2
+r′
+ sin r′
+r′
+(1.146)
+for the parallel components. To shorten the notation, we have used r′ = k0r here. Also, the y component
+again satisﬁes an equation of this same form. These relations have the same form as the atom–mirror shifts
+of Eqs. (1.126) and (1.127), in the sense that for the perpendicular component, the + solution matches the
+atom–mirror result, while for the parallel component, the −solution matches the atom–mirror case. This is
+what we expect from the phases of the image-dipole components relative to the source dipole. The shifts for
+both components and both relative phases are plotted below.
+0
+30
+kºr
+0.4
+-0.4
+dwº/g
+^,+
+^,-
+»,+
+»,-
+For the frequency (energy) shift, we can see that for small distances and in-phase dipoles, the perpendicular
+(z-z) orientation produces an attractive potential, while the parallel (x-x) orientation produces a repulsive
+potential, as we expect for static dipoles.
+
+
+--- [PDF PAGE 54] ---
+54
+Chapter 1. Classical Atom–Field Interactions
+0
+30
+kºr
+2
+0
+(g+dg)/g
+^,+
+^,-
+»,+
+»,-
+For the decay-rate shift, we see superradiant behavior for either orientation when the dipoles are in phase
+and subradiant behavior when the dipoles are out of phase. This is what we expect from the respective
+constructive or destructive interference of the emitted waves.
+Note that again we can write all components together with both the symmetric and antisymmetric
+phases, here in coordinate-free form:
+δω = −3
+8γ
+
+[3(ˆε1 · ˆr)(ˆε2 · ˆr) −ˆε1 · ˆε2]
+ 1 + ∂2
+r′
+
+−[(ˆε1 · ˆr)(ˆε2 · ˆr) −ˆε1 · ˆε2]
+ 1 −∂2
+r′
+	 cos r′
+r′
+δγ = 3
+4γ
+
+[3(ˆε1 · ˆr)(ˆε2 · ˆr) −ˆε1 · ˆε2]
+ 1 + ∂2
+r′
+
+−[(ˆε1 · ˆr)(ˆε2 · ˆr) −ˆε1 · ˆε2]
+ 1 −∂2
+r′
+	 sin r′
+r′
+.
+(two-atom resonance and damping-rate shifts)
+(1.147)
+In the far-ﬁeld (the radiation zone), these simplify to
+δω = 3
+4γ [(ˆε1 · ˆr)(ˆε2 · ˆr) −ˆε1 · ˆε2] cos r′
+r′
+δγ = −3
+2γ [(ˆε1 · ˆr)(ˆε2 · ˆr) −ˆε1 · ˆε2] sin r′
+r′
+,
+(1.148)
+since in this regime, only the 1/r′ terms are important.
+
+
+--- [PDF PAGE 55] ---
+1.6 Exercises
+55
+1.6
+Exercises
+Problem 1.1
+Estimate the absorption coeﬃcient of room-temperature rubidium (87Rb) on the D2 resonance at
+780 nm as follows.
+(a) Write down an expression for the one-dimensional atomic velocity distribution in the direction
+of the pumping laser beam. What is the rms velocity? Recalling that the Doppler shift is given by
+∆ω = k0v, where v is the velocity component opposite to the pumping-beam direction, what is the
+corresponding full width at half maximum ∆ωD in frequency (the Doppler width)?
+(b) Now write down an expression for the absorption coeﬃcient that accounts for the Doppler broaden-
+ing eﬀect. The result is involves a convolution of the frequency distribution from (a) with the natural
+lineshape, but you only need the result at one frequency. Noting that 1/γ = 26.2 ns, you should argue
+that γ ≪∆ωD to simplify your calculation.
+(c) Use the above values for γ and λ0 to compute the absorption oscillator strength fD2 for this
+transition. Note that this is a J = 1/2 −→J′ = 3/2 transition, so that the degeneracy ratio g′/g = 2
+(the prime here refers to the excited level).
+(d) Now give a numerical value for the absorption coeﬃcient. Assume a vapor pressure for Rb of
+3 × 10−7 torr at room temperature. Note that the relative abundance of 87Rb is about 28% (the rest
+being 85Rb).
+(e) The answer to (d) does not predict the absorption coeﬃcient well, because it assumes that the
+Doppler width is much larger than the splittings of the various hyperﬁne levels. In fact, this is only
+marginally true for the excited states, which span an eﬀective range of 400 MHz. The ground-state
+doublet is in fact resolved at room temperature, since the splitting is 6.8 GHz. For what temperature
+range would you expect the above treatment to become valid?
+We will return to the room-temperature case when we have the formalism to properly handle the
+hyperﬁne structure.
+Problem 1.2
+The radiation of an atom is collected and collimated by a lens of radius a and focal length f, reﬂected
+by a planar mirror, and imaged back onto the atom by the lens.
+f  
+ 
+As in the direct atom–mirror interaction, the interaction of the atom with the distant mirror here
+causes a shift of the energy level that changes sinusoidally as the mirror is translated. This leads to
+potential wells for the atom due to its interaction with its own radiated ﬁeld.20
+(a) Give a qualitative explanation for why the sign of the potential varies with the distance to the
+mirror, and from your explanation predict the period of the variation.
+(b) Using the classical model of the atom, give an expression for the depth of the potential wells near
+the focus (the maximum energy shift, in this case). Also assume for simplicity that the atom radiates
+in a spherically symmetric pattern, and that the lens is small enough that the radiation intensity is
+20This mechanical eﬀect of a distant mirror on an atom has been observed experimentally with a trapped Ba ion. See Pavel
+Bushev, Alex Wilson, Jürgen Eschner, Christoph Raab, Ferdinand Schmidt-Kaler, Christoph Becher, and Rainer Blatt, “Forces
+between a Single Atom and Its Distant Mirror Image,” Physical Review Letters 92 223602 (2004).
+
+
+--- [PDF PAGE 56] ---
+56
+Chapter 1. Classical Atom–Field Interactions
+uniform in the plane of the lens. It will help to know the following result from diﬀraction theory:
+suppose a converging, spherical wave has radius of curvature f and a uniform intensity Iaperture over
+some aperture of radius a; then the maximum intensity is given by
+I0 = π2a4
+λ2f 2 Iaperture
+(1.149)
+where the wave converges.21
+(c) Use parameters appropriate to 87Rb and assume the lens has a numerical aperture of 0.4 to give a
+numerical value to your answer in (b). Report your answer as a temperature.
+Problem 1.3
+Compute the frequency and decay-rate shifts for a Lorentz atom situated between two parallel mirrors
+separated by distance L and located a distance a from the closest mirror. You may assume that the
+dipole is oriented perpendicular to the mirrors. Make plots of your results for the case a = L/2.
+Hint: how many image dipoles do you need to use? (The answer isn’t two.)
+Problem 1.4
+Consider a vapor of atoms (with number density N), where the atoms are described by the Lorentz
+polarizability
+α(ω) =
+e2/m
+ω 2
+0 −ω2 −iγω .
+(1.150)
+We will use this model to explore the physics of free-electron gases, as in plasmas or metals, which
+corresponds to the limit ω0 −→0. (Note that metals have density-induced correlations that are missed
+by the models here.)
+(a) First ignoring any damping (γ −→0), show that the complex refractive index for the free electron
+gas is
+˜n(ω) =
+r
+1 −
+ωp
+ω
+2
+,
+(1.151)
+where ωp :=
+p
+Ne2/mǫ0 is the plasma frequency. This is the plasma model for the refractive
+index.
+(b) At an interface of the electron gas with vacuum (say, a metal–vacuum interface), the intensity
+(Fresnel) reﬂection coeﬃcient for monochromatic light incident from the vacuum on the interface is
+R(ω) =
+
+1 −˜n(ω)
+1 + ˜n(ω)
+
+2
+,
+(1.152)
+assuming normal incidence to the interface. This expression can be derived by imposing appropriate
+boundary conditions on the electromagnetic ﬁelds, but here you may take this expression to be given.
+According to the plasma model, what is R(ω) for ω < ωp? What is R(ω) for ω ≫ωp? What do these
+results imply for the reﬂectances of metal mirrors in the infrared and the deep UV, assuming a plasma
+frequency in the UV range?
+(c) Now put the damping back in, to account for radiation reaction, electron collisions, and so on, and
+show that the complex refractive index becomes
+˜n(ω) =
+s
+1 −
+ω 2
+p
+ω2 + iγω .
+(1.153)
+This is the Drude–Lorentz model for the refractive index.
+21See Max Born and Emil Wolf, Principles of Optics, 7th (expanded) ed. (Cambridge, 1999), Eq. (22), p. 489.
+
+
+--- [PDF PAGE 57] ---
+1.6 Exercises
+57
+(d) Consider the limit of small frequency. In terms of the reﬂectance, how is the Drude–Lorentz model
+more physically sensible than the plasma model? Show as well that the Drude–Lorentz model reduces
+to the plasma model at high frequencies.
+(e) The current density induced by the ﬁeld is
+j = −Ne ˙x.
+(1.154)
+Deﬁning the conductivity of the free-electron gas by the relation j = σE, show that the conductivity
+is given according to the Drude–Lorentz model by
+σ(ω) =
+σ0
+1 −iω/γ ,
+(1.155)
+where σ0 is the dc conductivity. What is σ0?
+Problem 1.5
+We used the Lorentz model to describe the linear response of an atom to the ﬁeld, but it can be modiﬁed
+to describe nonlinear optical media. Anharmonic terms added to the electron binding potential, for
+example, can describe basic nonlinear optics, but here we will explore nonlinear responses in free-
+electron gases.
+(a) In the Lorentz model, we assumed a force induced by the electric ﬁeld of the form F = −eE.
+However, the full Lorentz force, including the magnetic-ﬁeld interaction, is F = −eE −ev × B. The
+extra magnetic-ﬁeld interaction is responsible for a nonlinear response at very large intensities. The
+classical equation of motion for a free electron (ignoring damping) is thus
+m ˙v = −eE −ev × B.
+(1.156)
+Assume the electron is driven by a linearly polarized, monochromatic plane wave
+E(+)(r, t) = ˆεE(+)
+0
+ei(k·r−ωt),
+(1.157)
+with B = ˆk × E/c as required by Maxwell’s equations. Now make a Fourier-series ansatz of the form
+v(+)(t) =
+∞
+X
+j=1
+ˆε(j)v(+)
+(j) (jω) e−ijωt.
+(1.158)
+Put this form for v(t) into the electron equation of motion, ignoring the eﬀect of the magnetic ﬁeld,
+and obtain a zeroth-order perturbative solution for v(+)(t).
+(b) Put the zeroth-order solution back into the right-hand side of the equation of motion, and obtain
+the next-order solution for v(+)(t), this time including the eﬀect of the magnetic-ﬁeld coupling. Write
+down the corresponding induced dipole moment at frequency 2ω. The nonlinear response thus allows
+second-harmonic generation from the driving ﬁeld. In which direction is there no second-harmonic
+radiation? (Note that you should be able to interpret your solution as an electron tracing out a “ﬁgure
+eight.”)
+(c) Estimate the intensity at which the second-harmonic dipole moment becomes comparable to the
+dipole moment at the fundamental frequency.
+(d) Now instead of the magnetic-ﬁeld interaction, consider the relativistic interaction with the electric
+ﬁeld, given by
+˙p = d
+dt(γmv) = d
+dt
+
+
+
+
+mv
+r
+1 −v2
+c2
+
+
+
+= −eE,
+(1.159)
+
+
+--- [PDF PAGE 58] ---
+58
+Chapter 1. Classical Atom–Field Interactions
+where γ is the usual relativistic factor and the driving ﬁeld is the same as before. Show that the second
+harmonic vanishes in this case.
+(e) Obtain a perturbative expression for the relativistic dipole moment at frequency 3ω.
+(f) At what intensity is the third-harmonic relativistic dipole comparable to the fundamental dipole?
+Problem 1.6
+We have already seen how the ﬁeld responds to an atomic vapor, given the Lorentz model for the atoms:
+the real part of the polarizability results in a phase shift (dispersion), while the imaginary part leads
+to absorption. In this problem, you will explore a general classical model for how the electromagnetic
+ﬁeld responds to the polarization ﬁeld P(r, t) of a medium. The polarization, or the dipole moment
+per unit volume, is the macroscopic generalization of the atomic dipole moment.
+(a) Use Maxwell’s equations in a source-free, dielectric medium,
+∇· D = 0
+∇· B = 0
+∇× E = −∂tB
+∇× H = ∂tD,
+(1.160)
+where
+B = µ0H,
+(1.161)
+and the electric ﬁelds are related by
+D = ǫ0E + P,
+(1.162)
+to derive the polarization-driven wave equation
+∇2E −1
+c2 ∂2
+t E =
+1
+ǫ0c2 ∂2
+t P.
+(1.163)
+You may assume the polarization ﬁeld to be transverse, i.e., ∇· P = 0.
+Generally speaking, the
+polarization is induced by the ﬁeld, but here we may view it as an independent object acting to modify
+the ﬁeld.
+(b) Now assume the ﬁelds have the form
+E(r, t) = ˆǫE0
+2 ei(kz−ωt+φ) + c.c.
+P(r, t) = ˆǫP (+)
+0
+ei(kz−ωt+φ) + c.c.,
+(1.164)
+where φ(z, t) is a slowly varying phase, E0(z, t) is a slowly varying (real) ﬁeld amplitude, and P (+)
+0
+(t)
+is a slowly varying (complex, varying in time only) polarization amplitude. Of course, due to a possible
+phase lag of the medium, the polarization phase may have a phase diﬀerent from that of the ﬁeld. In
+this case, “slowly varying” means
+|∂tE0| ≪ωE0;
+|∂zE0| ≪kE0,
+(1.165)
+with similar relations holding for φ and |P (+)
+0
+|. Put the ﬁelds into the above wave equation, making
+the approximation of slowly varying amplitude and phase, to derive the equations
+∂zE0 + 1
+c ∂tE0 = −k
+ǫ0
+Im
+h
+P (+)
+0
+i
+E0
+
+∂zφ + 1
+c ∂tφ
+
+= k
+ǫ0
+Re
+h
+P (+)
+0
+i
+(1.166)
+
+
+--- [PDF PAGE 59] ---
+1.6 Exercises
+59
+for the eﬀect of the polarization on the ﬁeld. We again see the imaginary part causes absorption (or
+gain), and the real part causes a phase shift. These relations are important, for example, in laser
+physics in treating the eﬀect of the gain medium on the laser ﬁeld.
+Note: in the slowly varying approximation, you should throw away second derivatives of E0 and φ, as
+well as other second-derivative terms, e.g., of the form (∂tE0)(∂tφ). This problem treats the lowest-
+order modiﬁcation of the ﬁeld due to the polarization ﬁeld, so you should discard all derivatives of
+P (+)
+0
+. Finally, since we are after a perturbative result, you may assume that E0 approximately satisﬁes
+the homogeneous equation
+−k2E0 + ω2
+c2 E0 ≈0.
+(1.167)
+That is, ignoring the variation, E0 represents a valid solution in the absence of the medium.
+
+
+--- [PDF PAGE 60] ---

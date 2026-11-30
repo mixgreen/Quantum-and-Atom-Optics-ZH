@@ -1,0 +1,1012 @@
+\chapter{量子态}
+
+\section{密度算符}
+
+传统量子力学用态矢量 $\ket{\psi}$ 来表示系统状态。但在研究光与物质相互作用时，光用态矢量还不够——我们需要一个更一般的数学对象。\textbf{密度算符}（density operator）不仅能比态矢量更普遍地刻画量子态，也等价地反映了观测者对系统所掌握的信息。在开放量子系统（与未知外部环境相互作用的系统）以及量子测量和量子信息理论中，密度算符尤为核心。
+
+当量子态可以用态矢量 $\ket{\psi}$ 表示时，密度算符定义为外积：
+\begin{equation}
+  \rho := \ketbra{\psi}{\psi} \qquad \text{（纯态密度算符）}
+\end{equation}
+此时密度算符和态矢量包含的信息完全等价——只差一个没有物理意义的整体相位。
+
+态矢量可以表示相干叠加，而密度算符的强大之处在于它还能表示非相干叠加。比如，对任意一组量子态 $\{\ket{\psi_\alpha}\}$（无需正交等额外限制），构造密度算符
+\begin{equation}
+  \rho = \sum_\alpha P_\alpha \ketbra{\psi_\alpha}{\psi_\alpha} \qquad \text{（一般密度算符）}
+\end{equation}
+这就描述了如下情形：我们不知道系统究竟处于哪个态 $\ket{\psi_\alpha}$，只知道它处于 $\ket{\psi_\alpha}$ 的概率（或权重）是 $P_\alpha$。为保证归一化，权重必须满足
+\begin{equation}
+  \sum_\alpha P_\alpha = 1.
+\end{equation}
+换个角度理解：态矢量 $\ket{\psi}$ 刻画的是量子力学内禀的不确定性；密度算符则还能囊括除此之外的额外经典不确定性。等价地，它也可以代表一个由大量处于不同状态的同种系统组成的系综。
+
+能写成 $\rho = \ketbra{\psi}{\psi}$ 形式的态叫\textbf{纯态}（pure state），写不成这种形式的叫\textbf{混合态}（mixed state）。
+
+\subsection{示例}
+
+来看最简单的例子——一个 qubit，即具有 $\ket{0}$ 和 $\ket{1}$ 两个基态的二能级系统。两个本征态对应的密度算符 $\ketbra{0}{0}$ 和 $\ketbra{1}{1}$ 显然都是纯态。叠加态 $\ket{\psi} = (\ket{0} + \ket{1})/\sqrt{2}$ 也是纯态，其密度算符为
+\begin{equation}
+  \rho = \frac{1}{2}\Bigl(\ketbra{0}{0} + \ketbra{1}{1} + \ketbra{0}{1} + \ketbra{1}{0}\Bigr).
+\end{equation}
+它等于两个本征态密度算符之和，再加上后面两项——正是这两项体现了态的纯度与叠加的相干性。如果把最后两项抹掉，就得到两个本征态的非相干混合：
+\begin{equation}
+  \rho = \frac{1}{2}\Bigl(\ketbra{0}{0} + \ketbra{1}{1}\Bigr).
+\end{equation}
+这显然属于一般的混合态形式，对应以 $P_{0,1} = 1/2$ 的概率处于 $\ket{\psi_0} = \ket{0}$ 或 $\ket{\psi_1} = \ket{1}$。但要注意，同一个混合态还可以用完全不同的方式混合出来！定义
+\begin{equation}
+  \rho' = \frac{1}{2}\Bigl(\ketbra{+}{+} + \ketbra{-}{-}\Bigr),
+\end{equation}
+其中
+\begin{equation}
+  \ket{\pm} := \frac{1}{\sqrt{2}}\bigl(\ket{0} \pm \ket{1}\bigr).
+\end{equation}
+一算便知 $\rho = \rho'$。所以，前面说“混合态是处于不同纯态的经典概率组合”，用起来得格外小心：只看密度算符本身，通常无法唯一确定分解 $\rho = \sum_\alpha P_\alpha \ketbra{\psi_\alpha}{\psi_\alpha}$。如果硬说“系统其实处于某个纯态，只是我们不知道是哪一个”，那就等于脑补了密度算符里根本没有的信息。
+
+\subsection{时间演化}
+
+对密度算符求时间导数，代入薛定谔方程 $\ii\hbar\partial_t \ket{\psi} = H\ket{\psi}$，立即得到密度算符的运动方程：
+\begin{equation}
+  \partial_t \rho = (\partial_t \ket{\psi})\bra{\psi} + \ket{\psi}(\partial_t \bra{\psi}) = -\frac{\ii}{\hbar} H\rho + \frac{\ii}{\hbar} \rho H = -\frac{\ii}{\hbar}[H, \rho]. \qquad \text{（薛定谔–冯·诺依曼方程）}
+\end{equation}
+这就是\textbf{薛定谔–冯·诺依曼方程}（Schrödinger–von Neumann equation）。推导时虽然用了纯态，但结论对任意密度算符都成立。当然，引入密度算符的真正好处，在于它允许我们写出比态矢量动力学更广义的演化方程——统称为\textbf{刘维尔–冯·诺依曼方程}（Liouville–von Neumann equation）或\textbf{主方程}（master equation），一般记为
+\begin{equation}
+  \partial_t \rho = \mathcal{L}\rho. \qquad \text{（主方程一般形式）}
+\end{equation}
+其中 $\mathcal{L}$ 称为\textbf{刘维尔超算符}（Liouvillian superoperator）。之所以叫“超算符”，是因为它作用的对象是算符而非态矢量（比如上面的对易子就需要从左右两侧同时作用在 $\rho$ 上）。如果像下文那样把密度算符看作二维矩阵，刘维尔超算符其实就是一个四阶张量。
+
+\subsection{期望值}
+
+用密度算符算期望值，靠的是求迹运算。算符 $A$ 的迹（trace）定义为它在任意完备正交归一基 $\{\ket{\beta}\}$ 下的对角元之和：
+\begin{equation}
+  \Tr[A] := \sum_\beta \bra{\beta}A\ket{\beta}.
+\end{equation}
+迹有一条非常好用的性质：算符乘积的迹在循环置换下不变。例如对三个算符有
+\begin{equation}
+  \Tr[ABC] = \Tr[BCA] = \Tr[CAB]. \qquad \text{（循环置换不变性）}
+\end{equation}
+这本质上只是交换了求和次序。以两个算符在坐标表象下的计算为例：
+\begin{align}
+  \Tr[AB] &= \int \dd x\, \bra{x}AB\ket{x} \nonumber \\
+  &= \int \dd x \int \dd x'\, \bra{x}A\ket{x'}\bra{x'}B\ket{x} \nonumber \\
+  &= \int \dd x' \int \dd x\, \bra{x'}B\ket{x}\bra{x}A\ket{x'} \nonumber \\
+  &= \int \dd x'\, \bra{x'}BA\ket{x'} = \Tr[BA].
+\end{align}
+当然，这假定了算符性质足够“良好”（对 $\Tr[xp]$ 就不成立）。把 $B$ 换成 $BC$ 就得到三个算符的循环置换。利用这条性质，纯态期望值立刻写成
+\begin{equation}
+  \expval{A} = \bra{\psi}A\ket{\psi} = \Tr[A\rho]. \qquad \text{（纯态期望值）}
+\end{equation}
+推广到一般密度算符也同样直接：对纯态系综再取一次平均，有
+\begin{equation}
+  \expval{\expval{A}} = \sum_\alpha P_\alpha \bra{\psi_\alpha}A\ket{\psi_\alpha} = \Tr[A\rho], \qquad \text{（系综期望值）}
+\end{equation}
+其中双尖括号 $\expval{\expval{\cdot}}$ 表示对量子期望值再做系综平均。为省事起见，下文略去外层括号，统一用单尖括号 $\expval{\cdot}$ 表示纯态或系综的期望值。
+
+\subsection{密度矩阵}
+
+在完备正交归一基 $\{\ket{\alpha}\}$ 下写出矩阵元 $\rho_{\alpha\alpha'}$，能更直观地看清密度算符的物理意义：
+\begin{equation}
+  \rho_{\alpha\alpha'} := \bra{\alpha}\rho\ket{\alpha'}. \qquad \text{（密度矩阵）}
+\end{equation}
+先看纯态 $\rho = \ketbra{\psi}{\psi}$（结论容易推广到一般密度算符）。
+
+对角元 $\rho_{\alpha\alpha}$ 称为\textbf{布居}（populations），给出测得系统处于态 $\ket{\alpha}$ 的概率：
+\begin{equation}
+  \rho_{\alpha\alpha} = \bra{\alpha}\rho\ket{\alpha} = |\braket{\alpha}{\psi}|^2.
+\end{equation}
+非对角元 $\rho_{\alpha\alpha'}$（$\alpha \neq \alpha'$）称为\textbf{相干项}（coherences），它们携带了叠加态不同分量之间的相对相位信息。比如把态矢量按相位显式展开为
+\begin{equation}
+  \ket{\psi} = \sum_\alpha |c_\alpha|\ee^{\ii\varphi_\alpha}\ket{\alpha},
+\end{equation}
+相干项就是
+\begin{equation}
+  \rho_{\alpha\alpha'} = |c_\alpha c_{\alpha'}|\ee^{\ii(\varphi_\alpha - \varphi_{\alpha'})}.
+\end{equation}
+对于非纯态，相干项是多个纯态对应复数的非相干求和；由于各分量的相位通常不会对齐，纯态满足 $|\rho_{\alpha\alpha'}|^2 = \rho_{\alpha\alpha}\rho_{\alpha'\alpha'}$，而一般混合态满足 $|\rho_{\alpha\alpha'}|^2 < \rho_{\alpha\alpha}\rho_{\alpha'\alpha'}$（$\alpha \neq \alpha'$）。
+
+\subsection{纯度}
+
+一般而言，怎么区分纯态和混合态？由于密度矩阵对角元构成概率分布，归一化条件要求
+\begin{equation}
+  \Tr[\rho] = \sum_\alpha \rho_{\alpha\alpha} = 1. \qquad \text{（归一化）}
+\end{equation}
+类似地，把\textbf{纯度}（purity）定义为 $\Tr[\rho^2]$。对纯态，$\rho^2 = \ketbra{\psi}{\psi}\ketbra{\psi}{\psi} = \rho$，因此纯度恒为 $1$：
+\begin{equation}
+  \Tr[\rho^2] = \Tr[\rho] = 1. \qquad \text{（纯态纯度）}
+\end{equation}
+事实上，纯态对任意正整数 $n$ 都满足 $\rho^n = \rho$。但对混合态，$\Tr[\rho^2] < 1$。例如，由正交归一态 $\{\ket{\psi_\alpha}\}$ 构成的混合态有
+\begin{equation}
+  \Tr[\rho^2] = \sum_\alpha P_\alpha^2.
+\end{equation}
+若以等概率处于 $N$ 个正交态中，则 $\Tr[\rho^2] = 1/N$：态越混合，非相干叠加的正交态越多，$\Tr[\rho^2]$ 就越接近零。
+
+要严格证明任意混合态都满足 $\Tr[\rho^2] < 1$，只需利用 $\rho$ 的厄米性（$\rho = \rho^\dagger$），通过幺正变换将其对角化：
+\begin{equation}
+  \rho' = S\rho S^\dagger,
+\end{equation}
+其中 $\rho'$ 为对角矩阵，$S^{-1} = S^\dagger$。因为迹在幺正变换下不变，所以
+\begin{equation}
+  \Tr[\rho^2] = \Tr[\rho'^2] = \sum_\alpha (\rho'_{\alpha\alpha})^2 \le \left(\sum_\alpha \rho'_{\alpha\alpha}\right)^2 = 1.
+\end{equation}
+对角化后，纯态只有一个非零对角元，混合态则至少有两个。再由对角元的非负性：
+\begin{equation}
+  \rho_{\alpha\alpha} = \bra{\alpha}\rho\ket{\alpha} = \sum_k P_k |\braket{\alpha}{\psi_k}|^2 \ge 0,
+\end{equation}
+可知上述不等式只有在求和中仅有一项非零时才取等号。因此，混合态必有 $\Tr[\rho^2] < 1$。
+
+\section{绘景}
+
+\subsection{幺正时间演化算符}
+
+薛定谔方程生成态矢量 $\ket{\psi}$ 的时间演化，把它写成算符形式会非常顺手：
+\begin{equation}
+  \ket{\psi(t_0)} \longrightarrow \ket{\psi(t)} = U(t, t_0)\ket{\psi(t_0)}. \qquad \text{（时间演化算符定义）}
+\end{equation}
+这里 $U(t, t_0)$ 是把量子态从 $t_0$ 演化到 $t$ 的\textbf{幺正时间演化算符}（unitary time-evolution operator）。它必须是幺正的，才能保持态矢量模长不变：由
+\begin{equation}
+  \braket{\psi(t)}{\psi(t)} = \bra{\psi(t_0)}U^\dagger(t, t_0)U(t, t_0)\ket{\psi(t_0)},
+\end{equation}
+要求它对任意初态 $\ket{\psi(t_0)}$ 都等于 $\braket{\psi(t_0)}{\psi(t_0)}$，就得出
+\begin{equation}
+  U^\dagger(t, t_0)U(t, t_0) = 1. \qquad \text{（幺正性条件）}
+\end{equation}
+换句话说，演化的幺正性就是概率守恒的直接体现。
+
+演化算符还满足\textbf{复合性质}（composition property）：
+\begin{equation}
+  U(t_2, t_0) = U(t_2, t_1)U(t_1, t_0). \qquad \text{（复合性质）}
+\end{equation}
+当 $t_0 < t_1 < t_2$ 时，较早的时刻写在右边，因为它先作用在态矢量上。此外，演化算符还满足\textbf{逆性质}（inversion property）：
+\begin{equation}
+  U(t, t') = U^{-1}(t', t) = U^\dagger(t', t), \qquad \text{（逆性质）}
+\end{equation}
+即演化算符的逆对应时间反演。
+
+\subsubsection{无穷小形式}
+
+把薛定谔方程 $\partial_t \ket{\psi} = -\frac{\ii}{\hbar}H\ket{\psi}$ 改写成差分形式：
+\begin{equation}
+  \ket{\psi(t+\dd t)} - \ket{\psi(t)} = -\frac{\ii}{\hbar}H\ket{\psi(t)}\,\dd t,
+\end{equation}
+于是时间间隔 $\dd t$ 内的演化为
+\begin{equation}
+  \ket{\psi(t)} \longrightarrow \ket{\psi(t+\dd t)} = \left(1 - \frac{\ii}{\hbar}H\,\dd t\right)\ket{\psi(t)}.
+\end{equation}
+这给出无穷小时间演化算符：
+\begin{equation}
+  U(t+\dd t, t) = 1 - \frac{\ii}{\hbar}H\,\dd t. \qquad \text{（无穷小时间演化算符）}
+\end{equation}
+不难验证它的幺正性：
+\begin{equation}
+  U^\dagger(t+\dd t, t)U(t+\dd t, t) = \left(1 + \frac{\ii}{\hbar}H\,\dd t\right)\left(1 - \frac{\ii}{\hbar}H\,\dd t\right) = 1 + O(\dd t^2) = 1.
+\end{equation}
+同样也能验证复合性质，从而得到 $U(t+2\dd t, t)$ 的形式。
+
+\subsubsection{演化算符的微分方程}
+
+利用复合性质，有
+\begin{equation}
+  U(t+\dd t, t_0) = U(t+\dd t, t)U(t, t_0) = \left(1 - \frac{\ii}{\hbar}H\,\dd t\right)U(t, t_0).
+\end{equation}
+把 $U(t, t_0)$ 看作 $t$ 的函数时，它与 $\ket{\psi(t)}$ 经历相同的时间平移，因此满足
+\begin{equation}
+  \partial_t U(t, t_0) = -\frac{\ii}{\hbar}H U(t, t_0). \qquad \text{（演化算符的薛定谔方程）}
+\end{equation}
+也就是说，演化算符本身就服从薛定谔方程。
+
+\subsubsection{一般形式}
+
+利用无穷小增量满足 $\dd t^2 = 0$，把无穷小演化算符写成指数形式：
+\begin{equation}
+  U(t+\dd t, t) = 1 - \frac{\ii}{\hbar}H\,\dd t = \ee^{-\ii H\,\dd t/\hbar}.
+\end{equation}
+再由复合性质，就能拼出有限时间间隔的一般演化算符：
+\begin{equation}
+  U(t, t_0) = \prod_{t_0}^{t} \ee^{-\ii H(t_\alpha)\,\dd t_\alpha/\hbar},
+\end{equation}
+连乘遍及 $t_0$ 到 $t$ 之间所有无穷小时间微元 $\dd t_\alpha$，且按时间顺序从右到左排列。如果哈密顿量在不同时刻相互对易（$[H(t), H(t')] = 0$），就能直接套用指数法则 $\ee^A \ee^B = \ee^{A+B}$ 把连乘合并成单一指数：
+\begin{equation}
+  U(t, t_0) = \exp\left[-\frac{\ii}{\hbar}\sum_{t_0}^{t} H(t_\alpha)\,\dd t_\alpha\right] = \exp\left(-\frac{\ii}{\hbar}\int_{t_0}^{t} H(t')\,\dd t'\right). \qquad \text{（$[H(t),H(t')]=0$）}
+\end{equation}
+若不同时刻不对易，就不能这么合并，必须保留时序乘积，通常简记为
+\begin{equation}
+  U(t, t_0) = \mathcal{T}\exp\left(-\frac{\ii}{\hbar}\int_{t_0}^{t} H(t')\,\dd t'\right), \qquad \text{（一般形式）}
+\end{equation}
+其中 $\mathcal{T}$ 为\textbf{编时算符}（chronological / time-ordering operator），提醒我们这个指数其实是无穷小演化算符的时序乘积。最简单的情形是哈密顿量不含时（$H(t) = H$），此时
+\begin{equation}
+  U(t, t_0) = \exp\left[-\frac{\ii}{\hbar}H(t - t_0)\right], \qquad \text{（含时无关哈密顿量）}
+\end{equation}
+时间演化算符直接退化为哈密顿算符的指数。
+
+\subsection{薛定谔绘景与海森堡绘景}
+
+\textbf{薛定谔绘景}（Schrödinger picture）最常见：态矢量 $\ket{\psi(t)}$ 按薛定谔方程演化，算符不含时，期望值算作
+\begin{equation}
+  \expval{A(t)} = \bra{\psi(t)}A\ket{\psi(t)}. \qquad \text{（薛定谔绘景）}
+\end{equation}
+
+等价的另一套方案是\textbf{海森堡绘景}（Heisenberg picture）：让算符携带时间依赖性，态矢量保持不变，期望值写成
+\begin{equation}
+  \expval{A(t)} = \bra{\psi}A(t)\ket{\psi}. \qquad \text{（海森堡绘景）}
+\end{equation}
+
+两种绘景怎么转换？用下标“S”和“H”分别标记薛定谔算符 $A_\mathrm{S}$ 与海森堡算符 $A_\mathrm{H}(t)$。借助时间演化算符，有
+\begin{equation}
+  \bra{\psi(t)}A_\mathrm{S}\ket{\psi(t)} = \bra{\psi(0)}U^\dagger(t,0)A_\mathrm{S}U(t,0)\ket{\psi(0)} = \bra{\psi(0)}A_\mathrm{H}(t)\ket{\psi(0)},
+\end{equation}
+从中直接读出算符的变换关系：
+\begin{equation}
+  A_\mathrm{H}(t) = U^\dagger(t,0)A_\mathrm{S}U(t,0). \qquad \text{（算符变换）}
+\end{equation}
+而海森堡绘景的态矢量就固定为初态：
+\begin{equation}
+  \ket{\psi}_\mathrm{H} = \ket{\psi(0)}_\mathrm{S} = U^\dagger(t,0)\ket{\psi(t)}_\mathrm{S}. \qquad \text{（态矢量变换）}
+\end{equation}
+由于密度算符 $\rho$ 与态矢量地位相当，它也是薛定谔绘景里的对象，变换规则为
+\begin{equation}
+  \rho_\mathrm{H} = U^\dagger(t,0)\rho_\mathrm{S}(t)U(t,0). \qquad \text{（密度算符变换）}
+\end{equation}
+也就是说，密度算符在薛定谔绘景里含时，在海森堡绘景里不含时——正好和可观测量算符反过来。
+
+\subsubsection{海森堡运动方程}
+
+在海森堡绘景中算符随时间演化，我们需要它的运动方程。对 $A_\mathrm{H}$ 求导（简记 $U = U(t,0)$）：
+\begin{align}
+  \partial_t A_\mathrm{H} &= \partial_t\bigl(U^\dagger A_\mathrm{S} U\bigr) = (\partial_t U^\dagger) A_\mathrm{S} U + U^\dagger A_\mathrm{S} (\partial_t U) \nonumber \\
+  &= \frac{\ii}{\hbar} U^\dagger H_\mathrm{S}(t) A_\mathrm{S} U - \frac{\ii}{\hbar} U^\dagger A_\mathrm{S} H_\mathrm{S}(t) U \nonumber \\
+  &= \frac{\ii}{\hbar} U^\dagger H_\mathrm{S}(t) U U^\dagger A_\mathrm{S} U - \frac{\ii}{\hbar} U^\dagger A_\mathrm{S} U U^\dagger H_\mathrm{S}(t) U,
+\end{align}
+整理得
+\begin{equation}
+  \partial_t A_\mathrm{H} = -\frac{\ii}{\hbar}\bigl[A_\mathrm{H},\, U^\dagger H_\mathrm{S}(t) U\bigr]. \qquad \text{（海森堡绘景演化）}
+\end{equation}
+这里假设了 $A_\mathrm{S}$ 不显含时间。因为哈密顿量本身生成时间演化，它的显含时间性来自外部驱动，所以通常不提“海森堡绘景哈密顿量”，下标只是标明它定义在薛定谔绘景中。对不含时哈密顿量，$U(t,0) = \exp(-\ii H t/\hbar)$ 与 $H$ 对易，方程简化为
+\begin{equation}
+  \partial_t A_\mathrm{H} = -\frac{\ii}{\hbar}[A_\mathrm{H}, H]. \qquad \text{（不含时哈密顿量的海森堡演化）}
+\end{equation}
+这与密度算符的薛定谔–冯·诺依曼方程只差一个负号。
+
+\subsection{相互作用绘景}
+
+\textbf{相互作用绘景}（interaction picture）是前两者的折中。将哈密顿量拆成
+\begin{equation}
+  H = H_0 + V,
+\end{equation}
+$V$ 为“相互作用哈密顿量”。相互作用绘景对 $V$ 采用薛定谔绘景，对 $H_0$ 采用海森堡绘景——态矢量承担 $V$ 引起的演化，算符承担 $H_0$ 引起的演化。
+
+为简单起见，先假设 $H_0$ 和 $V$ 都不含时且 $[H_0, V] = 0$。态矢量的变换为
+\begin{equation}
+  \ket{\psi}_\mathrm{I} = \ee^{\ii H_0 t/\hbar}\ket{\psi}_\mathrm{S}, \qquad \text{（相互作用绘景态矢量）}
+\end{equation}
+密度算符为
+\begin{equation}
+  \rho_\mathrm{I} = \ee^{\ii H_0 t/\hbar}\rho_\mathrm{S}(t)\ee^{-\ii H_0 t/\hbar}, \qquad \text{（相互作用绘景密度算符）}
+\end{equation}
+算符为
+\begin{equation}
+  A_\mathrm{I}(t) = \ee^{\ii H_0 t/\hbar}A_\mathrm{S}\ee^{-\ii H_0 t/\hbar}. \qquad \text{（相互作用绘景算符）}
+\end{equation}
+于是背景哈密顿量 $H_0$ 驱动算符演化：
+\begin{equation}
+  \partial_t A_\mathrm{I} = -\frac{\ii}{\hbar}[A_\mathrm{I}, H_0], \qquad \text{（相互作用绘景算符演化）}
+\end{equation}
+而相互作用 $V$ 驱动量子态演化：
+\begin{equation}
+  \partial_t \ket{\psi}_\mathrm{I} = -\frac{\ii}{\hbar}V\ket{\psi}_\mathrm{I}, \qquad
+  \partial_t \rho_\mathrm{I} = -\frac{\ii}{\hbar}[V, \rho_\mathrm{I}]. \qquad \text{（相互作用绘景态演化）}
+\end{equation}
+做微扰论时相互作用绘景特别好用：已知 $H_0$ 的演化可以全部打包进算符，剩下的只需专心处理微扰 $V$。
+
+\section{维格纳分布}
+
+本章的另一个重头戏是\textbf{维格纳函数}（Wigner function，也称维格纳分布），它用来在相空间里描述量子动力学。这在对比量子力学和经典力学时特别有用——经典力学里对应的是相空间系综的刘维尔分布。在维格纳表象中，我们直接和相空间函数打交道，而不用操心态矢量和算符，这在很多问题里能带来极大的直观洞察和简化（当然，有时也会制造新困惑）。
+
+什么是相空间？对于单粒子经典哈密顿量
+\begin{equation}
+  H(x, p) = \frac{p^2}{2m} + V(x),
+\end{equation}
+正则坐标 $(x, p)$ 足以完全确定粒子状态，所以 $(x, p)$ 平面就是相空间。一般地，经典相空间由确定系统状态所需的全部广义坐标张成；对 $N$ 自由度的经典哈密顿系统，相空间通常是 $2N$ 元组 $(x_1, \dots, x_N, p_1, \dots, p_N)$。
+
+维格纳函数通过密度算符定义为
+\begin{equation}
+  W(x, p) := \frac{1}{2\pi\hbar}\int_{-\infty}^{\infty} \dd x'\, \ee^{-\ii p x'/\hbar}\bra{x + x'/2}\rho\ket{x - x'/2}. \qquad \text{（维格纳分布）}
+\end{equation}
+引入旋转后的密度矩阵 $\rho_\mathrm{r}(x, x') := \bra{x + x'/2}\rho\ket{x - x'/2}$，就能看出维格纳函数其实就是它关于第二个变量 $x'$ 的傅里叶变换。因为 $\rho_\mathrm{r}(x, x') = \rho_\mathrm{r}^*(x, -x')$，维格纳函数必定是实函数。对纯态，定义简化为
+\begin{equation}
+  W(x, p) = \frac{1}{2\pi\hbar}\int_{-\infty}^{\infty} \dd x'\, \ee^{-\ii p x'/\hbar}\psi(x + x'/2)\psi^*(x - x'/2).
+\end{equation}
+维格纳函数包含的信息和密度算符完全等价，因为这个变换可逆：对 $W(x, p)$ 关于 $p$ 做逆傅里叶变换就还原出旋转密度矩阵，再转回坐标就得到通常的密度矩阵。为简便起见，这里只写单自由度系统，推广到高维非常直接。
+
+\subsection{边缘分布}
+
+维格纳函数不是唯一的量子相空间分布，但它有几条格外讨喜的性质。最突出的一条是它的\textbf{边缘分布}（marginal distribution）——对其中一个变量积分，恰好给出另一个变量的概率分布。不过，维格纳函数本身并不是联合概率分布，因为它能取负值；很快就会看到，负值正是量子干涉或相干性的标志。
+
+具体来说，对动量 $p$ 积分得到空间概率密度：
+\begin{equation}
+  \int_{-\infty}^{\infty} \dd p\, W(x, p) = \bra{x}\rho\ket{x}. \qquad \text{（$x$ 边缘分布）}
+\end{equation}
+代入定义和 $\delta$ 函数的积分表示即可验证：
+\begin{align}
+  \int_{-\infty}^{\infty} \dd p\, W(x, p) &= \frac{1}{2\pi\hbar}\int_{-\infty}^{\infty} \dd x'\, \bra{x+x'/2}\rho\ket{x-x'/2}\int_{-\infty}^{\infty} \dd p\, \ee^{-\ii p x'/\hbar} \nonumber \\
+  &= \int_{-\infty}^{\infty} \dd x'\, \bra{x+x'/2}\rho\ket{x-x'/2}\delta(x') = \bra{x}\rho\ket{x}.
+\end{align}
+同样地，对坐标 $x$ 积分给出动量概率密度：
+\begin{equation}
+  \int_{-\infty}^{\infty} \dd x\, W(x, p) = \bra{p}\rho\ket{p}. \qquad \text{（$p$ 边缘分布）}
+\end{equation}
+推导只需代入定义，依次作变量替换 $x \to x + x'/2$ 和 $x' \to x' - x$，再利用变换关系
+\begin{equation}
+  \braket{p}{x'} = \frac{1}{\sqrt{2\pi\hbar}}\ee^{-\ii p x'/\hbar}, \qquad \braket{x}{p} = \frac{1}{\sqrt{2\pi\hbar}}\ee^{\ii p x/\hbar}
+\end{equation}
+和完备性关系：
+\begin{align}
+  \int_{-\infty}^{\infty} \dd x\, W(x, p) &= \frac{1}{2\pi\hbar}\int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd x'\, \ee^{-\ii p x'/\hbar}\bra{x+x'/2}\rho\ket{x-x'/2} \nonumber \\
+  &= \frac{1}{2\pi\hbar}\int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd x'\, \ee^{-\ii p x'/\hbar}\bra{x+x'}\rho\ket{x} \nonumber \\
+  &= \frac{1}{2\pi\hbar}\int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd x'\, \ee^{-\ii p(x'-x)/\hbar}\bra{x'}\rho\ket{x} \nonumber \\
+  &= \int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd x'\, \braket{p}{x'}\bra{x'}\rho\ket{x}\braket{x}{p} = \bra{p}\rho\ket{p}.
+\end{align}
+由以上任一式都能看出，维格纳分布自动归一化：
+\begin{equation}
+  \int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd p\, W(x, p) = 1. \qquad \text{（归一化）}
+\end{equation}
+而且边缘分布性质在相空间的任意方向上都成立——因为下文会证明，谐振子势中维格纳分布的演化只是相空间刚性旋转，和经典相空间分布一样，所以上述论证旋转任意角度后照样适用。这正是实验中测量维格纳函数的方法：先测出沿不同角度的边缘分布，再用逆拉东变换（inverse Radon transform）把整个维格纳函数重构出来，即量子层析重构（tomographic reconstruction）。
+
+\subsection{交叠积分}
+
+维格纳函数的另一条直观性质是：两个维格纳函数的交叠积分直接给出对应密度算符的交叠。对分别由 $W_1(x,p)$ 和 $W_2(x,p)$ 表示的两个态，再次利用 $\delta$ 函数的积分表示：
+\begin{align}
+  \int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd p\, W_1(x, p)W_2(x, p)
+  &= \frac{1}{(2\pi\hbar)^2}\int \dd x\,\dd p\,\dd x'\,\dd x''\, \ee^{-\ii p(x'+x'')/\hbar} \nonumber \\
+  &\quad \times \bra{x+x'/2}\rho_1\ket{x-x'/2}\bra{x+x''/2}\rho_2\ket{x-x''/2} \nonumber \\
+  &= \frac{1}{2\pi\hbar}\int \dd x\,\dd x'\,\dd x''\, \delta(x'+x'')\bra{x+x'/2}\rho_1\ket{x-x'/2}\bra{x+x''/2}\rho_2\ket{x-x''/2} \nonumber \\
+  &= \frac{1}{2\pi\hbar}\int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd x'\, \bra{x+x'/2}\rho_1\ket{x-x'/2}\bra{x-x'/2}\rho_2\ket{x+x'/2}.
+\end{align}
+再作变量替换 $x \to x + x'/2$ 及 $x' \to x' - x$，得
+\begin{align}
+  \int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd p\, W_1(x, p)W_2(x, p)
+  &= \frac{1}{2\pi\hbar}\int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd x'\, \bra{x'}\rho_1\ket{x}\bra{x}\rho_2\ket{x'} \nonumber \\
+  &= \frac{1}{2\pi\hbar}\int_{-\infty}^{\infty} \dd x'\, \bra{x'}\rho_1\rho_2\ket{x'} = \frac{1}{2\pi\hbar}\Tr[\rho_1\rho_2].
+\end{align}
+对纯态，$\Tr[\rho_1\rho_2] = |\braket{\psi_1}{\psi_2}|^2$ 就是两个态的\textbf{保真度}（fidelity）。因此 $\Tr[\rho_1\rho_2]$ 是混合态的广义交叠，在维格纳表象中写作
+\begin{equation}
+  2\pi\hbar \int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd p\, W_1(x, p)W_2(x, p) = \Tr[\rho_1\rho_2]. \qquad \text{（交叠积分）}
+\end{equation}
+只要 $\rho_1$ 或 $\rho_2$ 中至少有一个是纯态，$\Tr[\rho_1\rho_2]$ 就是一般意义上的保真度；若两者都是混合态，保真度则定义为 $F(\rho_1, \rho_2) := \max |\braket{1}{2}|^2$（最大值取遍 $\rho_1$ 和 $\rho_2$ 的所有“纯化” $\ket{1}$、$\ket{2}$，见第 4.4.5 节），等价于 $F(\rho_1, \rho_2) = \bigl\{\Tr\bigl[\sqrt{\sqrt{\rho_1}\rho_2\sqrt{\rho_1}}\bigr]\bigr\}^2$。
+
+\subsection{相空间面积}
+
+前面证明了 $\Tr[\rho^2] \le 1$，纯态时取等号。套用交叠积分公式，就有
+\begin{equation}
+  \Tr[\rho^2] = 2\pi\hbar \int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd p\, W^2(x, p) \le 1.
+\end{equation}
+取倒数，得到一种广义不确定性关系：
+\begin{equation}
+  \left(\int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd p\, W^2(x, p)\right)^{-1} \ge 2\pi\hbar, \qquad \text{（面积定理）}
+\end{equation}
+纯态取等号。对照第 2 章归一化谱函数 $s(\omega)$ 的宽度定义，左边正是它的二维推广——代表维格纳函数在相空间里占据的\textbf{面积}，有时叫作维格纳函数的\textbf{聚斯曼测度}（Süßmann measure）。和均方根面积相比，这种度量对某些分布更“稳健”。这个面积定理给出了极其优美的物理图像：纯态的维格纳函数在相空间里占据面积 $h = 2\pi\hbar$，混合态占据更大的面积。
+
+\subsection{典型维格纳分布示例}
+
+下面看几个具体例子，建立更直观的物理图像。
+
+\subsubsection{高斯态}
+
+对高斯态求维格纳函数，相当于对高斯函数做傅里叶变换，结果自然还是高斯函数。以原点为中心的二维一般高斯分布写为
+\begin{equation}
+  W(x, p) = \frac{1}{2\pi\sqrt{\det(S_{\alpha\beta})}}\exp\left(-\frac{1}{2}z_\alpha (S^{-1})_{\alpha\beta} z_\beta\right), \qquad \text{（高斯态）}
+\end{equation}
+其中 $(z_\alpha) = (x, p)$，
+\begin{equation}
+  (S_{\alpha\beta}) = \frac{1}{2}\expval{[z_\alpha, z_\beta]_+} = \begin{pmatrix} V_x & C_{xp} \\ C_{xp} & V_p \end{pmatrix} \qquad \text{（协方差矩阵）}
+\end{equation}
+为\textbf{协方差矩阵}（covariance matrix），逆矩阵为
+\begin{equation}
+  (S^{-1})_{\alpha\beta} = \frac{1}{V_x V_p - C_{xp}^2}\begin{pmatrix} V_p & -C_{xp} \\ -C_{xp} & V_x \end{pmatrix}.
+\end{equation}
+这里 $[a, b]_+ = ab + ba$ 是反对易子，$V_x = \expval{x^2}$ 和 $V_p = \expval{p^2}$ 分别是位置和动量方差，$C_{xp} = \expval{xp + px}/2$ 是协方差。不难验证该分布归一化且给出正确的二阶矩：
+\begin{align}
+  \int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd p\, W(x,p)\, x^2 &= V_x = \expval{x^2}, \nonumber \\
+  \int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd p\, W(x,p)\, p^2 &= V_p = \expval{p^2}, \nonumber \\
+  \int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd p\, W(x,p)\, xp &= C_{xp} = \frac{1}{2}\expval{xp + px}. \qquad \text{（高斯矩）}
+\end{align}
+留意最后一项里的协方差对应对称排序的期望值，这一点下文很快还会遇到。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.58\textwidth]{figures/ch04_wigner_gauss.png}
+  \caption{一般高斯态在相空间 $(x, p)$ 中的 Wigner 分布，呈现为处处非负的二维高斯轮廓。}
+  \label{fig:ch4-wigner-gauss}
+\end{figure}
+
+计算高斯态的平方积分：
+\begin{align}
+  \int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd p\, W^2(x, p)
+  &= \int_{-\infty}^{\infty} \dd x \int_{-\infty}^{\infty} \dd p\, \frac{1}{4\pi^2\det(S_{\alpha\beta})}\exp\bigl[-z_\alpha (S^{-1})_{\alpha\beta} z_\beta\bigr] \nonumber \\
+  &= \frac{1}{4\pi\sqrt{\det(S_{\alpha\beta})}} = \frac{1}{4\pi\sqrt{V_x V_p - C_{xp}^2}}.
+\end{align}
+由面积定理立刻得到
+\begin{equation}
+  V_x V_p - C_{xp}^2 \ge \frac{\hbar^2}{4}, \qquad \text{（广义不确定性关系）}
+\end{equation}
+这是高斯态的广义不确定性关系，比通常的 $V_x V_p \ge \hbar^2/4$ 更强——即便纯高斯态在相空间里转了个角度，它依然取等号。再看纯度公式：
+\begin{equation}
+  \Tr[\rho^2] = \frac{\hbar/2}{\sqrt{V_x V_p - C_{xp}^2}}, \qquad \text{（高斯态纯度）}
+\end{equation}
+说明高斯态在相空间中的尺度直接决定它的纯度。
+
+高斯态还有另一层重要意义。\textbf{哈德逊定理}（Hudson's theorem）表明：至少在单自由度系统中，唯一处处非负的纯态维格纳函数就是高斯态。从这个角度看，高斯纯态堪称“最经典”的量子态——至少在相空间经典概率分布的层面上，它们站得住脚。
+
+\subsubsection{相干叠加态}
+
+考虑粒子处于 $\pm x_0$ 两处的相干叠加。为保证物理性，取两个均方根宽度均为 $\sigma$ 的高斯态叠加：
+\begin{equation}
+  \psi(x) = \frac{1}{\sqrt{2}}\frac{1}{(2\pi\sigma^2)^{1/4}}\left[\ee^{-(x-x_0)^2/4\sigma^2} + \ee^{-(x+x_0)^2/4\sigma^2}\right].
+\end{equation}
+代入纯态维格纳函数定义，得
+\begin{equation}
+  W(x, p) = \frac{1}{4\pi\hbar}\ee^{-2\sigma^2 p^2/\hbar^2}\left[\ee^{-(x-x_0)^2/2\sigma^2} + \ee^{-(x+x_0)^2/2\sigma^2} + 2\ee^{-x^2/2\sigma^2}\cos\!\left(\frac{2px_0}{\hbar}\right)\right].
+\end{equation}
+方括号里前两项是以 $\pm x_0$ 为中心的高斯峰，对应两个独立的态。最后一项则是干涉项：它中心在原点，沿着 $p$ 方向带有周期为 $\pi\hbar/x_0$ 的余弦调制。也就是说，叠加态的相干性就编码在这两个布居峰正中间的振荡结构里。事实上，改变两个高斯态之间的相对相位，余弦调制的相位也会跟着变；而如果换成非相干叠加（密度算符直接相加），由于维格纳函数对密度算符是线性的，这组振荡条纹就会彻底消失。
+
+在波函数里，相干性藏在复数的相位中；维格纳函数是实函数，没法用复相位，于是改用两个相空间区域正中间的振荡结构来承载相干性。从这个意义上讲，维格纳分布的负值正是量子相干性的指纹。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.65\textwidth]{figures/ch04_wigner_cat.png}
+  \caption{位于 $\pm x_0$ 的两个高斯波包相干叠加态（“薛定谔猫态”）的 Wigner 分布：两个高斯峰正中间沿 $p$ 方向的振荡条纹（含负值区域）编码了量子相干性。}
+  \label{fig:ch4-wigner-cat}
+\end{figure}
+
+这组振荡结构也是还原正确边缘分布所必需的。对 $p$ 积分求位置分布时，振荡项刚好积分为零，只留下两个高斯峰：
+\begin{equation}
+  \bra{x}\rho\ket{x} = \int_{-\infty}^{\infty} \dd p\, W(x, p) = \frac{1}{2\sqrt{2\pi\sigma^2}}\left[\ee^{-(x-x_0)^2/4\sigma^2} + \ee^{-(x+x_0)^2/4\sigma^2}\right]^2 \approx \frac{1}{2\sqrt{2\pi\sigma^2}}\left[\ee^{-(x-x_0)^2/2\sigma^2} + \ee^{-(x+x_0)^2/2\sigma^2}\right],
+\end{equation}
+最后一步近似在两峰充分分离（$|x_0| \gg \sigma$）时成立。而对 $x$ 积分求动量分布时，它则给出干涉条纹——就像两个高斯狭缝的远场衍射图样：
+\begin{equation}
+  \bra{p}\rho\ket{p} = \int_{-\infty}^{\infty} \dd x\, W(x, p) = \frac{2\sigma}{\sqrt{2\pi}\hbar}\ee^{-2\sigma^2 p^2/\hbar^2}\cos^2\!\left(\frac{2px_0}{\hbar}\right).
+\end{equation}
+可见调制条纹的方向很有讲究：两个相空间区域的相干叠加，会在两者正中间排出一组平行条纹，且两区域隔得越远，条纹越密、越多。
+
+\subsubsection{谐振子本征态}
+
+对于哈密顿量为
+\begin{equation}
+  H(x, p) = \frac{p^2}{2m} + \frac{1}{2}m\omega_0^2 x^2
+\end{equation}
+的谐振子，下文会证明它的量子与经典运动方程完全一致。单个经典质点的相空间轨迹是闭合椭圆；重新标度坐标后，哈密顿量写成
+\begin{equation}
+  H'(x', p') = \frac{p'^2}{2} + \frac{x'^2}{2},
+\end{equation}
+此时经典轨迹变成同心圆，都以角频率 $\omega_0$ 旋转。同样地，在标度坐标下，维格纳函数随时间只是以频率 $\omega_0$ 做刚性旋转。
+
+由此就能猜到，谐振子本征态的维格纳函数在标度坐标下必然旋转不变。确实，第 $n$ 个本征态的维格纳函数为
+\begin{equation}
+  W_n(x, p) = \frac{(-1)^n}{\pi\hbar}\ee^{-r^2(x,p)/\hbar}L_n\!\left(\frac{2r^2(x,p)}{\hbar}\right), \qquad \text{（谐振子本征态）}
+\end{equation}
+其中
+\begin{equation}
+  r^2(x, p) = m\omega_0 x^2 + \frac{p^2}{m\omega_0},
+\end{equation}
+$L_n(x)$ 为拉盖尔多项式（Laguerre polynomials）：
+\begin{equation}
+  L_n(x) = \sum_{j=0}^{n} \binom{n}{j}\frac{(-x)^j}{j!}.
+\end{equation}
+因此 $W_n(x, p)$ 称为拉盖尔–高斯函数（Laguerre–Gaussian functions）。它们的边缘分布自然必须重现谐振子的位置与动量概率密度：
+\begin{align}
+  |\psi_n(x)|^2 &= \frac{1}{2^n n!}\sqrt{\frac{m\omega_0}{\pi\hbar}}\exp\left(-\frac{m\omega_0 x^2}{\hbar}\right)H_n^2\!\left(\sqrt{\frac{m\omega_0}{\hbar}}\,x\right), \nonumber \\
+  |\varphi_n(p)|^2 &= \frac{1}{2^n n!}\sqrt{\frac{1}{\pi m\omega_0\hbar}}\exp\left(-\frac{p^2}{m\omega_0\hbar}\right)H_n^2\!\left(\sqrt{\frac{1}{m\omega_0\hbar}}\,p\right),
+\end{align}
+其中 $H_n(x) = (-1)^n \ee^{x^2/2}\partial_x^n \ee^{-x^2/2}$ 为埃尔米特多项式（Hermite polynomials），波函数为埃尔米特–高斯函数。显然，对 $n > 0$，边缘分布里出现节点（零点），这就注定了维格纳函数在某些区域必须取负值。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.47\textwidth]{figures/ch04_wigner_n1.png}\hfill
+  \includegraphics[width=0.47\textwidth]{figures/ch04_wigner_n2.png}
+  \caption{谐振子能量本征态 $n = 1$（左）与 $n = 2$（右）的 Wigner 分布，在标度相空间中呈旋转对称并包含负值区域。}
+  \label{fig:ch4-wigner-n1-n2}
+\end{figure}
+
+\subsection{外尔对应与算符排序}
+
+维格纳表象用实函数取代了态矢量和算符。但问题来了：要在维格纳体系里算期望值，怎么把相空间函数对应回算符？对于 $x$ 和 $p$ 这样简单的函数，对应 $\op{x}$ 和 $\op{p}$ 毫无悬念；但遇到 $x^2 p^2$ 这种乘积，由于\textbf{排序问题}（ordering problem），多种不同顺序的算符乘积都对应同一个经典函数，对应关系就有了歧义。（本节我们显式给算符戴上帽子以区分实数，但密度算符 $\rho$ 不会混淆，仍不加帽子。）
+
+\subsubsection{外尔规则}
+
+考虑指数函数 $\ee^{\ii(\pi_x x + \pi_p p)/\hbar}$，其中 $\pi_x$ 和 $\pi_p$ 是 $x$ 和 $p$ 的傅里叶共轭变量。把它对应到\textbf{特征算符}（characteristic operator）：
+\begin{equation}
+  \op{M}(\pi_x, \pi_p) = \ee^{\ii(\pi_x \op{x} + \pi_p \op{p})/\hbar}. \qquad \text{（特征算符）}
+\end{equation}
+仅凭这一条指数对应规则
+\begin{equation}
+  \ee^{\ii(\pi_x x + \pi_p p)/\hbar} \longrightarrow \ee^{\ii(\pi_x \op{x} + \pi_p \op{p})/\hbar}, \qquad \text{（外尔对应）}
+\end{equation}
+就足以唯一确定任意相空间函数对应的算符。
+
+\textbf{外尔规则}（Weyl's prescription）把任意相空间函数 $F(x,p)$ 映射成算符的步骤如下。先写出傅里叶逆变换：
+\begin{equation}
+  F(x, p) = \frac{1}{2\pi\hbar}\int_{-\infty}^{\infty}\dd\pi_x \int_{-\infty}^{\infty}\dd\pi_p\, \tilde{F}(\pi_x, \pi_p)\,\ee^{\ii(\pi_x x + \pi_p p)/\hbar},
+\end{equation}
+把指数换成特征算符，就得到对应的算符：
+\begin{equation}
+  \op{F}(\op{x}, \op{p}) = \frac{1}{2\pi\hbar}\int_{-\infty}^{\infty}\dd\pi_x \int_{-\infty}^{\infty}\dd\pi_p\, \tilde{F}(\pi_x, \pi_p)\,\ee^{\ii(\pi_x \op{x} + \pi_p \op{p})/\hbar}.
+\end{equation}
+消去中间函数 $\tilde{F}(\pi_x, \pi_p)$，可以直接用原函数显式写出：
+\begin{equation}
+  \op{F}(\op{x}, \op{p}) = \frac{1}{(2\pi\hbar)^2}\int_{-\infty}^{\infty}\dd\pi_x \int_{-\infty}^{\infty}\dd\pi_p \int_{-\infty}^{\infty}\dd x \int_{-\infty}^{\infty}\dd p\, F(x, p)\,\ee^{\ii[\pi_x(\op{x}-x) + \pi_p(\op{p}-p)]/\hbar}. \qquad \text{（外尔规则）}
+\end{equation}
+
+\subsubsection{期望值}
+
+对上式在任意量子态 $\rho$ 下求期望值，得
+\begin{equation}
+  \expval{\op{F}(\op{x}, \op{p})} = \frac{1}{(2\pi\hbar)^2}\int \dd\pi_x\,\dd\pi_p\,\dd x\,\dd p\, F(x,p)\,M(\pi_x, \pi_p)\,\ee^{-\ii(\pi_x x + \pi_p p)/\hbar},
+\end{equation}
+其中
+\begin{equation}
+  M(\pi_x, \pi_p) := \expval{\op{M}(\pi_x, \pi_p)} = \expval{\ee^{\ii(\pi_x \op{x} + \pi_p \op{p})/\hbar}} \qquad \text{（特征函数）}
+\end{equation}
+称为\textbf{特征函数}（characteristic function）。利用贝克–坎贝尔–豪斯多夫（Baker–Campbell–Hausdorff, BCH）公式的特例——当 $[A, [A, B]] = [B, [A, B]] = 0$ 时，
+\begin{equation}
+  \exp(A + B) = \exp(A)\exp(B)\exp\!\left(-\frac{1}{2}[A, B]\right) = \exp(B)\exp(A)\exp\!\left(\frac{1}{2}[A, B]\right),
+\end{equation}
+结合 $[\op{x}, \op{p}] = \ii\hbar$，可得
+\begin{equation}
+  \ee^{\ii(\pi_x \op{x} + \pi_p \op{p})/\hbar} = \ee^{\ii\pi_p \op{p}/2\hbar}\ee^{\ii\pi_x \op{x}/\hbar}\ee^{\ii\pi_p \op{p}/2\hbar}.
+\end{equation}
+于是特征函数化成
+\begin{align}
+  M(\pi_x, \pi_p) &= \Tr\bigl[\ee^{\ii\pi_p \op{p}/2\hbar}\ee^{\ii\pi_x \op{x}/\hbar}\ee^{\ii\pi_p \op{p}/2\hbar}\rho\bigr] \nonumber \\
+  &= \int_{-\infty}^{\infty}\dd x\, \ee^{\ii\pi_x x/\hbar}\bra{x}\ee^{\ii\pi_p \op{p}/2\hbar}\rho\ee^{\ii\pi_p \op{p}/2\hbar}\ket{x} \nonumber \\
+  &= \int_{-\infty}^{\infty}\dd x\, \ee^{\ii\pi_x x/\hbar}\bra{x + \pi_p/2}\rho\ket{x - \pi_p/2},
+\end{align}
+最后一步用到了平移性质 $\ee^{\ii\op{p}x_0/\hbar}\ket{x} = \ket{x - x_0}$。对上式作逆傅里叶变换，再对 $\pi_p$ 作傅里叶变换，就能用特征函数写出维格纳函数：
+\begin{equation}
+  W(x, p) = \frac{1}{(2\pi\hbar)^2}\int_{-\infty}^{\infty}\dd\pi_x \int_{-\infty}^{\infty}\dd\pi_p\, M(\pi_x, \pi_p)\,\ee^{-\ii(\pi_x x + \pi_p p)/\hbar}. \qquad \text{（等价定义）}
+\end{equation}
+也就是说，维格纳函数（除常数因子外）正是特征函数的傅里叶变换。把它代回期望值表达式，立即可得
+\begin{equation}
+  \expval{\op{F}(\op{x}, \op{p})} = \int_{-\infty}^{\infty}\dd x \int_{-\infty}^{\infty}\dd p\, F(x, p)\,W(x, p). \qquad \text{（算符期望值）}
+\end{equation}
+算符的期望值居然就等于对应相空间函数与维格纳分布的交叠积分！这进一步坐实了维格纳分布与经典联合概率密度的类比。当然，这里的算符期望值默认采用外尔规则隐含的对称排序。
+
+\subsubsection{外尔对应的逆形式}
+
+把期望值写成坐标表象的积分：
+\begin{align}
+  \expval{\op{F}(\op{x}, \op{p})} = \Tr[\op{F}\rho] &= \int \dd x\,\dd x'\, \bra{x}\op{F}\ket{x'}\bra{x'}\rho\ket{x} \nonumber \\
+  &= \int \dd x\,\dd x'\, \bra{x - x'/2}\op{F}\ket{x + x'/2}\bra{x + x'/2}\rho\ket{x - x'/2}.
+\end{align}
+与 $\int \dd x\,\dd p\, F(x,p)W(x,p)$ 对比，由于等式对任意 $\rho$ 成立，比较被积函数并作逆傅里叶变换（令 $x' \to -x'$），即得从算符反求相空间函数的逆外尔对应公式：
+\begin{equation}
+  F(x, p) = \int_{-\infty}^{\infty}\dd x'\, \bra{x + x'/2}\op{F}(\op{x}, \op{p})\ket{x - x'/2}\,\ee^{-\ii p x'/\hbar}. \qquad \text{（外尔对应）}
+\end{equation}
+
+\subsubsection{外尔排序}
+
+由 BCH 公式，外尔对应给出 $\ee^{\ii(\pi_x x + \pi_p p)/\hbar} \to \ee^{\ii\pi_x \op{x}/2\hbar}\ee^{\ii\pi_p \op{p}/\hbar}\ee^{\ii\pi_x \op{x}/2\hbar}$。两边按 $\pi_x, \pi_p$ 幂级数展开，比较 $\pi_x^k \pi_p^l$ 的系数，即得显式的\textbf{外尔排序规则}（Weyl ordering rule）：
+\begin{equation}
+  x^k p^l \longrightarrow \frac{1}{2^k}\sum_{m=0}^{k}\binom{k}{m}\op{x}^m \op{p}^l \op{x}^{k-m}. \qquad \text{（外尔排序规则）}
+\end{equation}
+它的对称性一目了然。特别地，特征函数直接给出所有对称排序矩：
+\begin{equation}
+  \expval{(\op{x}^k \op{p}^l)_\mathrm{W}} = \left.(-\ii\hbar)^{k+l}\partial_{\pi_x}^k \partial_{\pi_p}^l M(\pi_x, \pi_p)\right|_{\pi_x=0,\,\pi_p=0}. \qquad \text{（矩公式）}
+\end{equation}
+对于一般函数，使用\textbf{麦考伊公式}（McCoy's formula）更省事：若 $\op{F}_\mathrm{std}(\op{x}, \op{p})$ 采用“标准排序”（所有 $\op{x}$ 在左、所有 $\op{p}$ 在右），则对应的外尔排序算符 $\op{F}_\mathrm{W}(\op{x}, \op{p})$ 为
+\begin{equation}
+  \op{F}_\mathrm{W}(\op{x}, \op{p}) = \exp\!\left(-\frac{\ii\hbar}{2}\frac{\partial^2}{\partial\op{x}\partial\op{p}}\right)\op{F}_\mathrm{std}(\op{x}, \op{p}), \qquad \text{（麦考伊公式）}
+\end{equation}
+求导时显然要保持算符因子的排列顺序不动。
+
+\subsection{算符乘积与对易子}
+
+考虑算符乘积 $\op{A} = \op{B}\op{C}$。利用外尔对应公式，可证它在维格纳表象中对应
+\begin{equation}
+  A(x, p) = B(x, p)\exp\!\left[\frac{\hbar}{2\ii}\bigl(\overleftarrow{\partial_p}\overrightarrow{\partial_x} - \overleftarrow{\partial_x}\overrightarrow{\partial_p}\bigr)\right]C(x, p), \qquad \text{（外尔乘积对应）}
+\end{equation}
+导数算符上的箭头指示作用方向。等价写法为
+\begin{equation}
+  A(x, p) = B\!\left(x - \frac{\hbar}{2\ii}\partial_p,\, p + \frac{\hbar}{2\ii}\partial_x\right)C(x, p) = C\!\left(x + \frac{\hbar}{2\ii}\partial_p,\, p - \frac{\hbar}{2\ii}\partial_x\right)B(x, p).
+\end{equation}
+由此立刻写出对易子的外尔对应：
+\begin{equation}
+  [\op{A}, \op{B}] \longrightarrow \frac{2}{\ii}A(x, p)\sin\!\left[\frac{\hbar}{2}\bigl(\overleftarrow{\partial_p}\overrightarrow{\partial_x} - \overleftarrow{\partial_x}\overrightarrow{\partial_p}\bigr)\right]B(x, p), \qquad \text{（外尔对易子对应）}
+\end{equation}
+或者写成
+\begin{equation}
+  [\op{A}, \op{B}] \longrightarrow \left[A\!\left(x - \frac{\hbar}{2\ii}\partial_p,\, p + \frac{\hbar}{2\ii}\partial_x\right) - A\!\left(x + \frac{\hbar}{2\ii}\partial_p,\, p - \frac{\hbar}{2\ii}\partial_x\right)\right]B(x, p).
+\end{equation}
+可见，维格纳函数虽在其他方面直观优美，但一碰到算符乘积，式子就会迅速变复杂。
+
+\subsection{莫亚尔括号}
+
+有了这些工具，维格纳函数的运动方程就能直接写出来。对比维格纳函数定义与外尔对应公式，可知密度算符的外尔对应正是
+\begin{equation}
+  \frac{1}{2\pi\hbar}\rho \longrightarrow W(x, p). \qquad \text{（量子态的外尔对应）}
+\end{equation}
+把对易子对应代入薛定谔–冯·诺依曼方程，得到
+\begin{equation}
+  \partial_t W(x, p) = -\frac{2}{\hbar}H(x, p)\sin\!\left[\frac{\hbar}{2}\bigl(\overleftarrow{\partial_p}\overrightarrow{\partial_x} - \overleftarrow{\partial_x}\overrightarrow{\partial_p}\bigr)\right]W(x, p) =: \{H, W\}_\mathrm{M}. \qquad \text{（莫亚尔括号）}
+\end{equation}
+这里的 $\{A, B\}_\mathrm{M}$ 称为\textbf{莫亚尔括号}（Moyal bracket），意在强调它与经典\textbf{泊松括号}（Poisson bracket）
+\begin{equation}
+  \{A, B\}_\mathrm{P} := (\partial_x A)(\partial_p B) - (\partial_p A)(\partial_x B)
+\end{equation}
+之间的深刻联系。对标准粒子哈密顿量 $H = p^2/(2m) + V(x)$，莫亚尔括号可展开为泊松括号加上一串量子“修正”项：
+\begin{equation}
+  \partial_t W = \{H, W\}_\mathrm{P} + \sum_{n=1}^{\infty} \frac{(-1)^n \hbar^{2n}}{2^{2n}(2n+1)!}\bigl(\partial_x^{2n+1} V\bigr)\bigl(\partial_p^{2n+1} W\bigr). \qquad \text{（粒子哈密顿量的莫亚尔括号）}
+\end{equation}
+这个方程极适合与经典刘维尔分布 $\rho_\mathrm{L}$ 的演化——\textbf{刘维尔方程}（Liouville equation）
+\begin{equation}
+  \partial_t \rho_\mathrm{L}(x, p) = \{H, \rho_\mathrm{L}\}_\mathrm{P}
+\end{equation}
+作对比（后者由全导数 $\dd f/\dd t = \{f, H\}_\mathrm{P} + \partial_t f$ 和刘维尔定理 $\dd\rho_\mathrm{L}/\dd t = 0$ 直接得出）。于是，量子力学与经典力学之间著名的对应关系
+\begin{equation}
+  \frac{1}{\ii\hbar}[\op{A}, \op{B}] \longrightarrow \{A, B\}_\mathrm{P}
+\end{equation}
+通过莫亚尔括号变得一目了然。
+
+形式上令 $\hbar = 0$ 就能回到刘维尔方程；但千万记住，量子系统取 $\hbar \to 0$ 极限并不简单——它是奇异极限，一般并不良定义。从莫亚尔括号展开式还能直接看出：对线性系统（如自由粒子和谐振子），所有高阶量子修正项都严格为零，量子和经典的演化方程完全一致！这一点非常关键：谐振子里的所有量子效应其实都只藏在初始条件里，唯有在非线性势中，动力学演化本身才会催生新的量子效应。
+
+\subsection{小结：维格纳分布的定义性质}
+
+下面五条性质足以唯一确定维格纳函数 $W(x, p)$：
+\begin{enumerate}
+  \item $W(x, p)$ 是态矢量 $\ket{\psi}$ 的厄米双线性形式，即 $W(x, p) = \bra{\psi}\op{W}(x, p)\ket{\psi}$，其中 $\op{W}$ 是依赖 $x$ 和 $p$ 的厄米算符，保证 $W(x, p)$ 为实值。
+  \item $W(x, p)$ 归一化，并给出正确的 $x$ 与 $p$ 边缘概率密度。
+  \item $W(x, p)$ 满足伽利略不变性：空间平移 $\psi(x) \to \psi(x + x_0)$ 对应 $W(x, p) \to W(x + x_0, p)$；动量推移 $\psi(x) \to \ee^{\ii p_0 x/\hbar}\psi(x)$ 对应 $W(x, p) \to W(x, p + p_0)$。
+  \item $W(x, p)$ 在空间反演（$x \to -x$）和时间反演（$t \to -t$）下不变：$\psi(x) \to \psi(-x)$ 对应 $W(x, p) \to W(-x, p)$；$\psi(x) \to \psi^*(x)$ 对应 $W(x, p) \to W(x, -p)$。
+  \item 对于自由粒子，$W(x, p)$ 的运动方程与经典方程相同。
+\end{enumerate}
+把第 5 条换成“交叠积分性质”（两态交叠的模平方等于对应维格纳函数相空间交叠积分的 $2\pi\hbar$ 倍），也同样能唯一确定维格纳函数。
+
+\subsection{其他相空间表象}
+
+对相空间分布提出不同的要求，就会得到其他分布函数。下面简要介绍量子光学里常用的几种。
+
+\subsubsection{伏见分布或 $Q$ 函数}
+
+取以原点为中心、协方差 $C_{xp} = 0$（故 $V_x V_p = \hbar^2/4$）的纯高斯态维格纳函数：
+\begin{equation}
+  W_{V_x, V_p}(x, p) = \frac{1}{2\pi\sqrt{V_x V_p}}\exp\!\left[-\left(\frac{x^2}{2V_x} + \frac{p^2}{2V_p}\right)\right].
+\end{equation}
+任意态 $\rho$ 的\textbf{伏见分布}（Husimi distribution）定义为它的维格纳函数与上述高斯函数的卷积：
+\begin{equation}
+  W_\mathrm{H}(x, p) := (W * W_{V_x, V_p})(x, p) = \int_{-\infty}^{\infty}\dd x' \int_{-\infty}^{\infty}\dd p'\, W(x', p')\,W_{V_x, V_p}(x - x', p - p'). \qquad \text{（伏见分布）}
+\end{equation}
+由交叠积分公式可知，除常数因子 $2\pi\hbar$ 外，$W_\mathrm{H}(x, p)$ 正是 $\rho$ 在以 $(x, p)$ 为中心的高斯态（即过完备的平移高斯态基）上的投影。因此它处处非负，相当于把维格纳函数“抹平”了——干涉条纹太密时拿它来画图很方便，但代价是会掩盖部分量子特性，既不给出正确边缘分布，也没有简洁的运动方程。
+
+在算符排序上，伏见分布对应\textbf{反正则排序}（anti-normal ordering，所有湮灭算符 $\op{a}$ 都在产生算符 $\op{a}^\dagger$ 左边）。当卷积核方差取谐振子基态值（即平移基态为相干态）时，它就变成\textbf{$Q$ 函数}，对应规则为
+\begin{equation}
+  \ee^{z\alpha^* - z^*\alpha} \longrightarrow \ee^{-z^*\op{a}}\ee^{z\op{a}^\dagger},
+\end{equation}
+其中 $\alpha$ 是湮灭算符 $\op{a}$ 的本征值。
+
+\subsubsection{$P$ 函数}
+
+\textbf{格劳伯–苏达山 $P$ 函数}（Glauber–Sudarshan $P$ function）对应\textbf{正则排序}（normal ordering，所有湮灭算符都在产生算符右边），对应规则为
+\begin{equation}
+  \ee^{z\alpha^* - z^*\alpha} \longrightarrow \ee^{z\op{a}^\dagger}\ee^{-z^*\op{a}}.
+\end{equation}
+
+\subsubsection{标准排序分布}
+
+\textbf{标准排序}对应 $\ee^{\ii(\pi_x x + \pi_p p)/\hbar} \to \ee^{\ii\pi_x \op{x}/\hbar}\ee^{\ii\pi_p \op{p}/\hbar}$，导出的分布为
+\begin{equation}
+  W_\mathrm{S}(x, p) := \frac{1}{2\pi\hbar}\int_{-\infty}^{\infty}\dd x'\, \ee^{-\ii p x'/\hbar}\bra{x + x'}\rho\ket{x}.
+\end{equation}
+
+\subsubsection{反标准排序分布}
+
+\textbf{反标准排序}对应 $\ee^{\ii(\pi_x x + \pi_p p)/\hbar} \to \ee^{\ii\pi_p \op{p}/\hbar}\ee^{\ii\pi_x \op{x}/\hbar}$，导出的分布也叫柯克伍德分布（Kirkwood distribution）或里哈切克分布（Rihaczek distribution）：
+\begin{equation}
+  W_\mathrm{A}(x, p) := \frac{1}{2\pi\hbar}\int_{-\infty}^{\infty}\dd x'\, \ee^{-\ii p x'/\hbar}\bra{x}\rho\ket{x - x'},
+\end{equation}
+它正好是标准排序分布的复共轭。
+
+\section{多自由度系统}
+
+\subsection{希尔伯特空间的合并}
+
+假设两个自由度各自独立制备（姑且叫粒子 A 和粒子 B，其实也可以是同一系统的不同自由度，比如原子的自旋和质心位置）。若单个粒子的态分别为 $\ket{\psi}_\mathrm{A}$ 和 $\ket{\psi}_\mathrm{B}$，复合态就写成两者的\textbf{张量积}（tensor product，或直积）：
+\begin{equation}
+  \ket{\psi} = \ket{\psi}_\mathrm{A} \otimes \ket{\psi}_\mathrm{B} \equiv \ket{\psi}_\mathrm{A}\ket{\psi}_\mathrm{B} \equiv \ket{\psi_\mathrm{A}\psi_\mathrm{B}}.
+\end{equation}
+写成展开式：若 $\ket{\psi}_\mathrm{A} = \sum_\alpha c_\alpha^{(\mathrm{A})}\ket{\alpha}_\mathrm{A}$、$\ket{\psi}_\mathrm{B} = \sum_\beta c_\beta^{(\mathrm{B})}\ket{\beta}_\mathrm{B}$，则复合态为
+\begin{equation}
+  \ket{\psi} = \sum_{\alpha\beta} c_{\alpha\beta}\ket{\alpha_\mathrm{A}\beta_\mathrm{B}}, \qquad c_{\alpha\beta} = c_\alpha^{(\mathrm{A})} c_\beta^{(\mathrm{B})}.
+\end{equation}
+同理，两个独立粒子的密度算符也是张量积 $\rho = \rho^{(\mathrm{A})} \otimes \rho^{(\mathrm{B})}$，矩阵元为 $\rho_{\alpha\mu\beta\nu} = \rho_{\alpha\beta}^{(\mathrm{A})}\rho_{\mu\nu}^{(\mathrm{B})}$。希尔伯特空间沿用同样记号：$\ket{\psi_\mathrm{A}\psi_\mathrm{B}} \in \mathcal{H}_\mathrm{A} \otimes \mathcal{H}_\mathrm{B}$。
+
+\subsection{纠缠}
+
+能写成张量积的复合态叫\textbf{可分态}（separable state），写不成的叫\textbf{纠缠态}（entangled state）。某种意义上，纠缠堪称所有量子现象里“最量子”的那个。
+
+对纯态来说，$\ket{\psi}$ 纠缠当且仅当它不能写成 $\ket{\psi} = \ket{\psi}_\mathrm{A} \otimes \ket{\psi}_\mathrm{B}$。对一般密度算符，可分态当且仅当它可以写成
+\begin{equation}
+  \rho = \sum_\alpha P_\alpha \rho_\alpha^{(\mathrm{A})} \otimes \rho_\alpha^{(\mathrm{B})}.
+\end{equation}
+遗憾的是，随便给一个混合态密度算符，判断它到底纠缠还是可分通常极难——事实上这是一个 NP 难问题。
+
+纠缠的要害在于：两个纠缠子系统不存在可以各自独立描述的局域状态。这直接撞上了看似天经地义的\textbf{局域实在论}（local realism）。著名的贝尔不等式及其实验检验早已证明，局域实在论与量子力学水火不容，局域性和实在性必须放弃一个。多数现代物理学家选择放弃实在性、保住局域性（而玻姆力学则是实在但非局域的代表）。
+
+\subsubsection{不可克隆定理}
+
+用纠缠的语言，几行就能证明\textbf{不可克隆定理}（no-cloning theorem）：单个未知量子态无法被复制到另一个粒子上。这只是幺正演化的直接推论。
+
+考虑把二能级粒子 A 的态克隆到粒子 B 上。设 B 初始处于 $\ket{0}_\mathrm{B}$，为了复制 A 的两个基态，必须存在幺正变换 $U$ 满足
+\begin{equation}
+  U\ket{0}_\mathrm{A}\ket{0}_\mathrm{B} = \ket{0}_\mathrm{A}\ket{0}_\mathrm{B}, \qquad
+  U\ket{1}_\mathrm{A}\ket{0}_\mathrm{B} = \ket{1}_\mathrm{A}\ket{1}_\mathrm{B}.
+\end{equation}
+可一旦 A 处于叠加态 $\ket{\psi}_\mathrm{A} = (\ket{0}_\mathrm{A} + \ket{1}_\mathrm{A})/\sqrt{2}$，线性幺正演化给出的却是
+\begin{equation}
+  U\ket{\psi}_\mathrm{A}\ket{0}_\mathrm{B} = \frac{1}{\sqrt{2}}\bigl(\ket{0}_\mathrm{A}\ket{0}_\mathrm{B} + \ket{1}_\mathrm{A}\ket{1}_\mathrm{B}\bigr),
+\end{equation}
+这是一个纠缠的薛定谔猫态，而不是克隆想要的 $\frac{1}{2}(\ket{0}_\mathrm{A}+\ket{1}_\mathrm{A})(\ket{0}_\mathrm{B}+\ket{1}_\mathrm{B})$！（顺便一提，这里的 $U$ 正是量子受控非门 CNOT。）当然，如果你已经完全掌握该态的经典信息、手头有无穷多份拷贝，或者已知它必属于某组正交基之一，那还是可以复制的。
+
+\subsection{佩雷斯–霍罗德茨基判据}
+
+给定任意密度算符，怎么判断它是否纠缠？一个有力工具是\textbf{佩雷斯–霍罗德茨基判据}（Peres–Horodecki criterion），也叫\textbf{正部分转置判据}（positive partial transpose, PPT）。对可分态 $\rho = \rho^{(\mathrm{A})} \otimes \rho^{(\mathrm{B})}$，只对子系统 B 取转置，得到
+\begin{equation}
+  \tilde{\rho} = \rho^{(\mathrm{A})} \otimes \bigl(\rho^{(\mathrm{B})}\bigr)^\mathrm{T}.
+\end{equation}
+厄米算符成为合法密度算符的充要条件是迹为 1 且半正定（所有本征值非负）。转置不改变本征值，所以 $\bigl(\rho^{(\mathrm{B})}\bigr)^\mathrm{T}$ 仍是合法密度算符，$\tilde{\rho}$ 也必然半正定——这对任意可分混合态都成立。写成矩阵元，部分转置就是交换子系统 B 的指标 $\mu$ 和 $\nu$：
+\begin{equation}
+  \tilde{\rho}_{\alpha\mu\beta\nu} = \rho_{\alpha\nu\beta\mu} \ge 0. \qquad \text{（正部分转置判据）}
+\end{equation}
+因此，$\tilde{\rho}$ 半正定是可分态的必要条件。
+
+看个例子：纠缠态 $\ket{\psi} = (\ket{0_\mathrm{A}0_\mathrm{B}} + \ket{1_\mathrm{A}1_\mathrm{B}})/\sqrt{2}$ 的密度算符是 $\rho = \frac{1}{2}(\ketbra{00}{00} + \ketbra{11}{11} + \ketbra{00}{11} + \ketbra{11}{00})$。对子系统 B 做部分转置，得
+\begin{equation}
+  \tilde{\rho} = \frac{1}{2}\bigl(\ketbra{00}{00} + \ketbra{11}{11} + \ketbra{01}{10} + \ketbra{10}{01}\bigr).
+\end{equation}
+在基 $(00, 01, 10, 11)$ 下写成矩阵：
+\begin{equation}
+  (\tilde{\rho}_{\alpha\beta}) = \frac{1}{2}\begin{pmatrix}
+    1 & 0 & 0 & 0 \\
+    0 & 0 & 1 & 0 \\
+    0 & 1 & 0 & 0 \\
+    0 & 0 & 0 & 1
+  \end{pmatrix},
+\end{equation}
+它的本征值是 $1/2$（三重简并）和 $-1/2$（一重）。既然出现了负本征值，$\tilde{\rho}$ 就不是合法密度矩阵，原态必定纠缠。霍罗德茨基等人进一步证明，对 $\mathcal{H}_2 \otimes \mathcal{H}_2$ 和 $\mathcal{H}_2 \otimes \mathcal{H}_3$ 系统，PPT 判据同时也是充分条件；更高维空间里则只是必要条件。
+
+\subsubsection{维格纳表象}
+
+在维格纳表象中，转置等价于复共轭，而复共轭对应时间反演 $W(x, p) \to W(x, -p)$。于是对两体系统的维格纳函数 $W(x_1, x_2, p_1, p_2)$，PPT 判据表现为：可分态要求
+\begin{equation}
+  \tilde{W}(x_1, x_2, p_1, p_2) := W(x_1, x_2, p_1, -p_2) \qquad \text{（正部分转置）}
+\end{equation}
+仍是一个合法的维格纳函数。西蒙（Simon）证明，对两体高斯态，这一形式的 PPT 判据同样既是必要也是充分条件。
+
+对 $N$ 自由度高斯态，用广义坐标 $z_\alpha := (x_1, \dots, x_N, p_1, \dots, p_N)$ 和协方差矩阵 $S_{\alpha\beta} := \frac{1}{2}\expval{[\op{z}_\alpha, \op{z}_\beta]_+}$，面积定理给出 $\det(S_{\alpha\beta}) \ge (\hbar^2/4)^N$。不过部分转置只把 $p_2$ 变号，$\det(S_{\alpha\beta})$ 保持不变，所以单靠面积定理看不出 PPT 到底在什么地方出了问题。
+
+\subsubsection{广义不确定性关系}
+
+正则坐标的对易关系可以紧凑地写成
+\begin{equation}
+  [z_\alpha, z_\beta] = \ii\hbar\,\Omega_{\alpha\beta}, \qquad (\Omega_{\alpha\beta}) := \begin{pmatrix} 0_n & I_n \\ -I_n & 0_n \end{pmatrix}, \qquad \text{（正则余辛形式）}
+\end{equation}
+$I_n$ 是 $n\times n$ 单位矩阵，$0_n$ 是零矩阵，满足 $-\Omega = \Omega^\mathrm{T} = \Omega^{-1}$。用余辛形式，经典泊松括号和哈密顿方程简写为 $\{f, g\}_\mathrm{P} = (\partial_{z_\alpha} f)\Omega_{\alpha\beta}(\partial_{z_\beta} g)$ 与 $\partial_t z_\alpha = \Omega_{\alpha\beta}\partial_{z_\beta} H = \{z_\alpha, H\}_\mathrm{P}$。
+
+借助它就能写出多自由度系统的\textbf{广义不确定性关系}：
+\begin{equation}
+  (S_{\alpha\beta}) + \frac{\ii\hbar}{2}(\Omega_{\alpha\beta}) \ge 0. \qquad \text{（广义不确定性关系）}
+\end{equation}
+单自由度下，这个矩阵半正定条件直接化简为 $V_x V_p - C_{xp}^2 \ge \hbar^2/4$。在线性正则变换 $\tilde{z}_\alpha = A_{\alpha\beta} z_\beta$（辛矩阵条件 $A\Omega A^\mathrm{T} = \Omega$）下，协方差矩阵变为 $\tilde{S} = A S A^\mathrm{T}$，广义不确定性关系形式不变。由威廉姆森定理（Williamson's theorem），任何协方差矩阵都能通过线性辛变换对角化，把上式拆成 $N$ 个独立的单自由度不等式 $V_{x_\alpha} V_{p_\alpha} \ge \hbar^2/4$，由此证明广义不确定性关系对任意态恒成立。
+
+\subsubsection{高斯态的充分性}
+
+对任意复矢量 $c_\alpha = a_\alpha + \ii b_\alpha$（$a_\alpha, b_\alpha$ 为实矢量），半正定条件 $c_\alpha^*(S_{\alpha\beta} + \frac{\ii\hbar}{2}\Omega_{\alpha\beta})c_\beta \ge 0$ 化为
+\begin{equation}
+  a_\alpha S_{\alpha\beta} a_\beta + b_\alpha S_{\alpha\beta} b_\beta \ge \hbar\,|a_\alpha \Omega_{\alpha\beta} b_\beta|.
+\end{equation}
+两自由度下，部分转置 $p_2 \to -p_2$ 由矩阵 $\Lambda = \operatorname{diag}(1, 1, 1, -1)$ 实现，即 $S' = \Lambda S \Lambda$。注意 $\Lambda$ 不是辛矩阵，它把 $\Omega$ 变成
+\begin{equation}
+  \Omega' = \Lambda\Omega\Lambda = \begin{pmatrix} 0 & J \\ -J & 0 \end{pmatrix}, \qquad J = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\end{equation}
+PPT 判据要求可分态的部分转置仍满足 $(S'_{\alpha\beta}) + \frac{\ii\hbar}{2}(\Omega_{\alpha\beta}) \ge 0$；因为 $\Lambda = \Lambda^{-1}$，这等价于
+\begin{equation}
+  (S_{\alpha\beta}) + \frac{\ii\hbar}{2}(\Omega'_{\alpha\beta}) \ge 0.
+\end{equation}
+重走一遍前面的推导，有 $a_\alpha \Omega'_{\alpha\beta} b_\beta = (a_1 b_3 - b_1 a_3) - (a_2 b_4 - b_2 a_4)$。对实数 $u, v, w$，$w \ge |u+v|$ 与 $w \ge |u-v|$ 合起来蕴含 $w \ge |u| + |v|$，于是可分态必须满足更强的不确定性关系：
+\begin{equation}
+  a_\alpha S_{\alpha\beta} a_\beta + b_\alpha S_{\alpha\beta} b_\beta \ge \hbar\,|a_1 b_3 - b_1 a_3| + \hbar\,|a_2 b_4 - b_2 a_4|.
+\end{equation}
+
+看个具体例子：取 $(a_\alpha) = x_0^{-1}(1, 1, 0, 0)^\mathrm{T}$、$(b_\alpha) = p_0^{-1}(0, 0, 1, -1)^\mathrm{T}$，定义标度变量 $x'_\alpha := x_\alpha/x_0$、$p'_\alpha := p_\alpha/p_0$（取 $x_0 p_0 = \hbar$），普通不确定性关系和可分性条件分别给出
+\begin{align}
+  \expval{(x'_1 + x'_2)^2} + \expval{(p'_1 - p'_2)^2} &\ge 0 \qquad \text{（不确定性关系）}, \nonumber \\
+  \expval{(x'_1 + x'_2)^2} + \expval{(p'_1 - p'_2)^2} &\ge 2 \qquad \text{（可分性条件）}.
+\end{align}
+显然有些高斯态能打破第二个条件——这就是表征两粒子纠缠的\textbf{双模压缩态}（two-mode squeezed state）。有意思的是，$(x_1 + x_2)$ 与 $(p_1 - p_2)$ 彼此对易（$[x_1 + x_2, p_1 - p_2] = 0$），本来可以同时压缩；但部分转置（$p_2 \to -p_2$）把它映射成了对不对易算符 $(x_1 + x_2)$ 与 $(p_1 + p_2)$（对易子为 $2\ii\hbar$）的压缩，从而撞上不确定性红线 $\expval{(x'_1 + x'_2)^2} + \expval{(p'_1 + p'_2)^2} \ge 2$。原来可分性甚至会给相互对易的可观测量套上“不确定性紧箍咒”！对两模连续变量高斯态而言，这个判据既是必要也是充分的。
+
+\subsection{全同性}
+
+全同玻色子或费米子在原则上也是不可区分的。设两个粒子分别处于态 $\ket{\psi_1}$ 和 $\ket{\psi_2}$。可区分粒子的复合态是 $\ket{\psi} = \ket{(\psi_1)_\mathrm{A}(\psi_2)_\mathrm{B}}$；全同粒子交换标签后物理态不能变（至多差一个整体相位），因此必须显式对称化或反对称化：
+\begin{equation}
+  \ket{\psi}_\pm = \frac{1}{\sqrt{2}}\Bigl(\ket{(\psi_1)_\mathrm{A}(\psi_2)_\mathrm{B}} \pm \ket{(\psi_2)_\mathrm{A}(\psi_1)_\mathrm{B}}\Bigr),
+\end{equation}
+正号对应\textbf{玻色子}（bosons），负号对应\textbf{费米子}（fermions）。因为 $\frac{1}{\sqrt{2}}(\ket{\psi}_+ + \ket{\psi}_-) = \ket{(\psi_1)_\mathrm{A}(\psi_2)_\mathrm{B}}$ 不满足交换对称性，不同对称性的态不能叠加（等价于交换算符与哈密顿量对易）。$\ket{\psi}_\pm$ 看上去像纠缠态，但只是形式上的——给全同粒子贴独立标签本来就没有物理意义。
+
+\subsubsection{交换“力”}
+
+全同性会带来一种酷似有效相互作用力的干涉效应，称为\textbf{交换力}（exchange force），在原子分子结构、凝聚态物理、量子简并气体以及白矮星和中子星的简并压中都举足轻重。
+
+设 $\ket{\psi_1}$ 与 $\ket{\psi_2}$ 正交归一。可区分粒子在位置 $x$ 和 $x'$ 处各被发现一个的概率密度为
+\begin{equation}
+  P(x, x') = |\psi_1(x)|^2 |\psi_2(x')|^2 + |\psi_1(x')|^2 |\psi_2(x)|^2. \qquad \text{（可区分粒子）}
+\end{equation}
+全同玻色子或费米子则多出一个\textbf{交换干涉项}：
+\begin{equation}
+  P(x, x') = |\psi_1(x)|^2 |\psi_2(x')|^2 + |\psi_2(x)|^2 |\psi_1(x')|^2 \pm 2\RePart\!\bigl[\psi_1^*(x)\psi_2^*(x')\psi_2(x)\psi_1(x')\bigr]. \qquad \text{（玻色子/费米子）}
+\end{equation}
+取 $x = x'$，可区分粒子的概率密度是 $2|\psi_1(x)|^2 |\psi_2(x)|^2$，全同粒子则是
+\begin{equation}
+  P(\text{两者均在 } x) = \begin{cases}
+    4|\psi_1(x)|^2 |\psi_2(x)|^2, & \text{（玻色子）} \\
+    0. & \text{（费米子）}
+  \end{cases}
+\end{equation}
+玻色子出现在同一位置的概率翻倍，像是有有效吸引；费米子则完全避开同处一点，像是有有效排斥。但千万别误会：这根本不是真正的力，纯属交换对称性造成的干涉——两个无相互作用的全同粒子擦肩而过，既不会散射，也不会产生净相移。
+
+算一算两粒子间距平方的期望值 $\expval{(x_\mathrm{A} - x_\mathrm{B})^2}$ 也能看出这一点。可区分粒子给出
+\begin{equation}
+  \expval{(x_\mathrm{A} - x_\mathrm{B})^2} = \expval{x^2}_1 + \expval{x^2}_2 - 2\expval{x}_1\expval{x}_2;
+\end{equation}
+全同粒子则由交叉项 $\expval{x_\mathrm{A} x_\mathrm{B}}$ 贡献额外项 $\pm |\bra{\psi_1}x\ket{\psi_2}|^2 =: \pm |\expval{x}_{12}|^2$，变成
+\begin{equation}
+  \expval{(x_\mathrm{A} - x_\mathrm{B})^2} = \expval{x^2}_1 + \expval{x^2}_2 - 2\expval{x}_1\expval{x}_2 \mp 2|\expval{x}_{12}|^2. \qquad \text{（玻色子/费米子）}
+\end{equation}
+平均而言，玻色子靠得比可区分粒子更近，费米子则离得更远。
+
+对电子这类自旋 $1/2$ 费米子，只要保证\textbf{总态矢量}反对称即可。两电子的自旋态分为反对称的\textbf{自旋单态}（singlet）：
+\begin{equation}
+  \ket{0\,0} = \frac{1}{\sqrt{2}}\bigl(\ket{\uparrow_\mathrm{A}\downarrow_\mathrm{B}} - \ket{\downarrow_\mathrm{A}\uparrow_\mathrm{B}}\bigr),
+\end{equation}
+和对称的\textbf{自旋三重态}（triplet）：
+\begin{equation}
+  \ket{1\,1} = \ket{\uparrow_\mathrm{A}\uparrow_\mathrm{B}}, \qquad
+  \ket{1\,0} = \frac{1}{\sqrt{2}}\bigl(\ket{\uparrow_\mathrm{A}\downarrow_\mathrm{B}} + \ket{\downarrow_\mathrm{A}\uparrow_\mathrm{B}}\bigr), \qquad
+  \ket{1\,{-1}} = \ket{\downarrow_\mathrm{A}\downarrow_\mathrm{B}}.
+\end{equation}
+因此，自旋单态配对称的空间波函数（有效吸引），自旋三重态配反对称的空间波函数（有效排斥）。
+
+\subsection{开放系统：更大希尔伯特空间教会}
+
+密度算符的一大用武之地是描述\textbf{开放量子系统}——与我们无法观测的环境或热库相互作用的系统。回到两个 qubit 的纠缠态 $\ket{\psi} = (\ket{0_\mathrm{A}}\ket{0_\mathrm{B}} + \ket{1_\mathrm{A}}\ket{1_\mathrm{B}})/\sqrt{2}$。如果我们只看得到粒子 A、对粒子 B 一无所知，描述 A 的\textbf{约化密度算符}（reduced density operator）就要对 B 求\textbf{偏迹}（partial trace）：
+\begin{equation}
+  \rho_\mathrm{A} = \Tr_\mathrm{B}[\rho] := \sum_\alpha \bra{\alpha_\mathrm{B}}\rho\ket{\alpha_\mathrm{B}} = \frac{1}{2}\Bigl(\ketbra{0_\mathrm{A}}{0_\mathrm{A}} + \ketbra{1_\mathrm{A}}{1_\mathrm{A}}\Bigr). \qquad \text{（约化密度算符）}
+\end{equation}
+你看，虽然复合系统处于完全相干的纯态，粒子 A 自己的约化态却是彻底非相干的混合态。这就是\textbf{退相干}（decoherence）的极简模型：系统与环境纠缠后，对不可观测的环境求偏迹会拉低约化密度算符的纯度、抹去量子相干性，宏观世界也就顺理成章地表现出经典行为。
+
+反过来，任何混合态 $\rho = \sum_\alpha P_\alpha \ketbra{\psi_\alpha}{\psi_\alpha}$ 也总能看作某个更大纯态的一部分：只要引入虚构环境（辅助系统 ancilla）的正交归一基 $\{\ket{\alpha_\mathrm{E}}\}$，构造复合纯态
+\begin{equation}
+  \ket{\psi_\mathrm{total}} = \sum_\alpha \sqrt{P_\alpha}\ket{\psi_\alpha}\ket{\alpha_\mathrm{E}}, \qquad \text{（混合态的纯化）}
+\end{equation}
+对环境求偏迹就能还原出 $\rho$。这一操作叫\textbf{纯化}（purification），业内也常戏称为“更大希尔伯特空间教会”（Church of the larger Hilbert space）的教义，在量子信息里非常实用。
+
+\section{主方程}
+
+密度算符形式体系最核心的威力，在于处理非幺正演化。下面考虑系统（哈密顿量 $H_\mathrm{S}$）与\textbf{热库}（reservoir / heat bath / environment，哈密顿量 $H_\mathrm{R}$）通过弱相互作用 $H_\mathrm{SR}$ 耦合的演化。总哈密顿量为
+\begin{equation}
+  H = H_\mathrm{S} + H_\mathrm{R} + H_\mathrm{SR},
+\end{equation}
+总密度算符 $\rho_\mathrm{SR}$ 服从幺正演化 $\partial_t \rho_\mathrm{SR} = -\frac{\ii}{\hbar}[H, \rho_\mathrm{SR}]$。我们的目标是求出系统约化密度算符 $\rho := \Tr_\mathrm{R}[\rho_\mathrm{SR}]$ 的运动方程。
+
+\subsection{相互作用表象}
+
+先转到相互作用绘景，把未耦合系统与热库的快演化剥离掉：
+\begin{align}
+  \tilde{\rho}_\mathrm{SR}(t) &= \ee^{\ii(H_\mathrm{S}+H_\mathrm{R})t/\hbar}\rho_\mathrm{SR}(t)\ee^{-\ii(H_\mathrm{S}+H_\mathrm{R})t/\hbar}, \nonumber \\
+  \tilde{H}_\mathrm{SR}(t) &= \ee^{\ii(H_\mathrm{S}+H_\mathrm{R})t/\hbar}H_\mathrm{SR}\ee^{-\ii(H_\mathrm{S}+H_\mathrm{R})t/\hbar}.
+\end{align}
+运动方程变成 $\partial_t \tilde{\rho}_\mathrm{SR}(t) = -\frac{\ii}{\hbar}[\tilde{H}_\mathrm{SR}(t), \tilde{\rho}_\mathrm{SR}(t)]$。从 $t$ 积分到 $t + \Delta t$ 并迭代一次，得
+\begin{equation}
+  \tilde{\rho}_\mathrm{SR}(t+\Delta t) - \tilde{\rho}_\mathrm{SR}(t) = -\frac{\ii}{\hbar}\int_t^{t+\Delta t}\dd t'\,[\tilde{H}_\mathrm{SR}(t'), \tilde{\rho}_\mathrm{SR}(t)] - \frac{1}{\hbar^2}\int_t^{t+\Delta t}\dd t'\int_t^{t'}\dd t''\,[\tilde{H}_\mathrm{SR}(t'), [\tilde{H}_\mathrm{SR}(t''), \tilde{\rho}_\mathrm{SR}(t'')]].
+\end{equation}
+假定热库庞大且复杂、耦合微弱，在粗粒化时间尺度 $\Delta t \gg \tau_\mathrm{c}$（$\tau_\mathrm{c}$ 为热库关联时间）上，总态近似因子化为 $\tilde{\rho}_\mathrm{SR}(t) \approx \tilde{\rho}(t) \otimes \tilde{\rho}_\mathrm{R}$（$\tilde{\rho}_\mathrm{R}$ 为热库稳态）。同时假定耦合没有直流分量，即 $\Tr_\mathrm{R}[\tilde{H}_\mathrm{SR}(t')\tilde{\rho}_\mathrm{R}] = 0$（任何非零均值都可以吸收进 $H_\mathrm{S}$）。于是右端第一项在求偏迹 $\Tr_\mathrm{R}$ 后直接为零。
+
+\subsection{玻恩–马尔可夫近似}
+
+对上式求偏迹，记 $\Delta\tilde{\rho}(t) := \tilde{\rho}(t+\Delta t) - \tilde{\rho}(t)$，得
+\begin{equation}
+  \Delta\tilde{\rho}(t) \approx -\frac{1}{\hbar^2}\int_t^{t+\Delta t}\dd t'\int_t^{t'}\dd t''\,\Tr_\mathrm{R}\bigl[\tilde{H}_\mathrm{SR}(t'), [\tilde{H}_\mathrm{SR}(t''), \tilde{\rho}_\mathrm{SR}(t'')]\bigr].
+\end{equation}
+引入\textbf{玻恩–马尔可夫近似}（Born–Markov approximation），令
+\begin{equation}
+  \tilde{\rho}_\mathrm{SR}(t'') \approx \tilde{\rho}(t) \otimes \tilde{\rho}_\mathrm{R}.
+\end{equation}
+其中\textbf{玻恩近似}指忽略系统对热库的反作用而做因子化；\textbf{马尔可夫近似}指把 $\tilde{\rho}(t'')$ 换成 $\tilde{\rho}(t)$，让演化只依赖当前态而没有记忆效应。作变量替换 $\tau := t' - t''$，因为热库关联函数在 $\tau_\mathrm{c} \ll \Delta t$ 尺度上迅速衰减，积分限可近似为
+\begin{equation}
+  \int_t^{t+\Delta t}\dd t'\int_t^{t'}\dd t'' = \int_0^{\Delta t}\dd\tau\int_{t+\tau}^{t+\Delta t}\dd t' \approx \int_0^{\infty}\dd\tau\int_t^{t+\Delta t}\dd t'.
+\end{equation}
+
+\subsection{相互作用形式与 Lindblad 主方程}
+
+设相互作用哈密顿量写成系统算符与热库算符乘积之和（重复指标求和）：
+\begin{equation}
+  H_\mathrm{SR} = \hbar S_\alpha R_\alpha.
+\end{equation}
+若 $S_\alpha$ 厄米，对应环境对可观测量的监测（如位置测量）；若非厄米（如 $H_\mathrm{SR} = S R^\dagger + S^\dagger R$），则对应系统与热库之间的能量量子交换（如自发辐射和腔衰变）。定义稳态热库关联函数
+\begin{equation}
+  G_{\alpha\beta}(\tau) := \Tr_\mathrm{R}\bigl[\tilde{R}_\alpha(t')\tilde{R}_\beta(t'-\tau)\tilde{\rho}_\mathrm{R}\bigr] = \expval{\tilde{R}_\alpha(\tau)\tilde{R}_\beta(0)}_\mathrm{R},
+\end{equation}
+并设相互作用绘景中的系统算符按本征频率演化 $\tilde{S}_\alpha(t) = S_\alpha \ee^{\ii\omega_\alpha t}$。代入 $\Delta\tilde{\rho}(t)$ 并定义
+\begin{equation}
+  I(\omega_\alpha+\omega_\beta) := \int_t^{t+\Delta t}\dd t'\,\ee^{\ii(\omega_\alpha+\omega_\beta)t'}, \qquad
+  w_{\alpha\beta}^+ := \int_0^\infty\dd\tau\,\ee^{-\ii\omega_\beta\tau}G_{\alpha\beta}(\tau), \qquad
+  w_{\beta\alpha}^- := \int_0^\infty\dd\tau\,\ee^{-\ii\omega_\beta\tau}G_{\beta\alpha}(-\tau).
+\end{equation}
+在快振荡近似 $\Delta t \gg (\omega_\alpha + \omega_\beta)^{-1}$ 下，$I(\omega_\alpha + \omega_\beta) \approx \Delta t\,\delta(\omega_\alpha, -\omega_\beta)$。取粗粒化微商 $\partial_t\tilde{\rho} \approx \Delta\tilde{\rho}/\Delta t$ 并变回薛定谔绘景，利用 $H_\mathrm{SR}$ 的厄米性把共轭对 $(S_\alpha, S_\alpha^\dagger)$ 并入单一求和，得
+\begin{equation}
+  \partial_t \rho(t) = -\frac{\ii}{\hbar}[H_\mathrm{S}, \rho(t)] + \sum_\alpha \Bigl\{\bigl[S_\alpha\rho(t)S_\alpha^\dagger - S_\alpha^\dagger S_\alpha\rho(t)\bigr]w_\alpha^+ + \bigl[S_\alpha\rho(t)S_\alpha^\dagger - \rho(t)S_\alpha^\dagger S_\alpha\bigr]w_\alpha^-\Bigr\},
+\end{equation}
+其中
+\begin{equation}
+  w_\alpha^+ := \int_0^\infty\dd\tau\,\ee^{-\ii\omega_\alpha\tau}\expval{\tilde{R}_\alpha^\dagger(\tau)\tilde{R}_\alpha(0)}_\mathrm{R}, \qquad
+  w_\alpha^- := \int_0^\infty\dd\tau\,\ee^{\ii\omega_\alpha\tau}\expval{\tilde{R}_\alpha^\dagger(0)\tilde{R}_\alpha(\tau)}_\mathrm{R} = (w_\alpha^+)^*.
+\end{equation}
+分离 $w_\alpha^+$ 的实部和虚部，就得到玻恩–马尔可夫近似下的 \textbf{Lindblad 形式主方程}：
+\begin{equation}
+  \partial_t \rho(t) = -\frac{\ii}{\hbar}[H_\mathrm{S} + H_\mathrm{eff}, \rho(t)] + \sum_\alpha k_\alpha \mathcal{D}[S_\alpha]\rho(t), \qquad \text{（玻恩–马尔可夫主方程）}
+\end{equation}
+有效哈密顿量给出“广义 Lamb 频移”：
+\begin{equation}
+  H_\mathrm{eff} := \hbar\sum_\alpha \ImPart[w_\alpha^+]\,S_\alpha^\dagger S_\alpha,
+\end{equation}
+\textbf{Lindblad 超算符}定义为
+\begin{equation}
+  \mathcal{D}[c]\rho := c\rho c^\dagger - \frac{1}{2}\bigl(c^\dagger c\rho + \rho c^\dagger c\bigr), \qquad \text{（Lindblad 超算符）}
+\end{equation}
+耗散/扩散耦合系数为 $k_\alpha := 2\RePart[w_\alpha^+]$。系统算符 $S_\alpha$ 代表耦合通道：例如 $S_\alpha \to x$ 对应位置测量主方程，$S_\alpha \to a$（谐振子湮灭算符）则对应量子谐振子的能量耗散与阻尼。
+
+\section{习题}
+
+\begin{enumerate}
+  \item[\textbf{4.1}]
+  (a) 利用纯态维格纳函数的表达式，说明维格纳函数对应于两个波函数的交叠积分，从而导出其幅值上界 $|W(x, p)| \le \frac{1}{\pi\hbar}$。\\
+  (b) 对伏见分布 $W_\mathrm{H}(x, p)$ 导出类似的上界。
+
+  \item[\textbf{4.2}]
+  对于频率为 $\omega$、质量为 $m$ 的谐振子，温度为 $T$ 的热态密度算符为
+  \[
+    \rho = \bigl(1 - \ee^{-\hbar\omega/k_\mathrm{B} T}\bigr)\sum_{n=0}^{\infty} \ee^{-n\hbar\omega/k_\mathrm{B} T}\ketbra{n}{n}.
+  \]
+  对谐振子本征态的维格纳函数求和，证明热态是高斯态，并求其方差。验证方差表达式在低温与高温极限下的合理性。（提示：可先用数学归纳法证明 $\sum_{j=0}^{\infty} \ee^{-jx}\frac{(n+j)!}{j!} = n!(1-\ee^{-x})^{-(1+n)}$。）
+
+  \item[\textbf{4.3}]
+  对算符乘积 $\op{A} = \op{B}\op{C}$，推导外尔对应公式：
+  \[
+    A(x, p) = B(x, p)\exp\!\left[\frac{\hbar}{2\ii}\bigl(\overleftarrow{\partial_p}\overrightarrow{\partial_x} - \overleftarrow{\partial_x}\overrightarrow{\partial_p}\bigr)\right]C(x, p)
+  \]
+  以及
+  \[
+    A(x, p) = B\!\left(x - \frac{\hbar}{2\ii}\partial_p,\, p + \frac{\hbar}{2\ii}\partial_x\right)C(x, p) = C\!\left(x + \frac{\hbar}{2\ii}\partial_p,\, p - \frac{\hbar}{2\ii}\partial_x\right)B(x, p).
+  \]
+
+  \item[\textbf{4.4}]
+  设 $A$ 为辛矩阵（满足 $A\Omega A^\mathrm{T} = \Omega$）。(a) 证明 $A^{-1} = -\Omega A^\mathrm{T}\Omega$；(b) 证明 $A^\mathrm{T}$ 也是辛矩阵。
+
+  \item[\textbf{4.5}]
+  设 $A$ 为辛矩阵。(a) 证明若 $\lambda$ 是 $A$ 的本征值，则 $1/\lambda$ 也是 $A$ 的本征值；(b) 求 $\det A$；(c) 给出 $A$ 的本征值与行列式的物理解释。
+
+  \item[\textbf{4.6}]
+  考虑一对无相互作用、无自旋的全同粒子，各自处于谐振子哈密顿量 $H = \frac{p^2}{2m} + \frac{1}{2}m\omega_0^2 x^2$ 的不同本征态中。分别计算在可区分粒子、全同玻色子和全同费米子三种情形下的均方间距 $\expval{(x_\mathrm{A} - x_\mathrm{B})^2}$。
+
+  \item[\textbf{4.7}]
+  证明在哈密顿演化 $\partial_t \rho = -\frac{\ii}{\hbar}[H, \rho]$ 下，纯度 $\Tr[\rho^2]$ 是运动常量。
+
+  \item[\textbf{4.8}]
+  (a) 证明在余弦势 $V(x) = -\alpha\cos(kx)$ 中，单粒子维格纳函数的运动方程可写为
+  \[
+    \partial_t W(x, p) = -\frac{p}{m}\partial_x W(x, p) + \frac{\alpha}{\hbar}\sin(kx)\left[W\!\left(x, p + \frac{\hbar k}{2}\right) - W\!\left(x, p - \frac{\hbar k}{2}\right)\right].
+  \]
+  (b) 通过刘维尔型方程 $\partial_t W = -\frac{p}{m}\partial_x W + (\partial_x V_\mathrm{eff})\partial_p W$ 定义维格纳有效势，写出 $\partial_x V_\mathrm{eff}$ 的表达式，并证明对无协方差的最小不确定性高斯态，有效势可写为
+  \[
+    V_\mathrm{eff} = -\alpha\cos(kx)\exp\!\left(-\frac{k^2 V_x}{2}\right)\frac{\sinh\bigl[\frac{2k V_x}{\hbar}(p - \expval{p})\bigr]}{\frac{2k V_x}{\hbar}(p - \expval{p})}.
+  \]
+  (c) 说明对局域波包最后一项可忽略，并证明在此极限下它近似等于埃伦费斯特有效势 $V_\mathrm{eff}^{(\mathrm{E})} := \expval{V(x)}$。
+
+  \item[\textbf{4.9}]
+  与真空热库耦合的阻尼谐振子主方程为 $\partial_t \rho = -\frac{\ii}{\hbar}[H, \rho] + \kappa\mathcal{D}[a]\rho$。对于阻尼非谐振子，如果简单地将 $H$ 替换为非谐势哈密顿量而保持阻尼项不变，请解释为何玻恩–马尔可夫主方程形式体系并不会导出该方程，并讨论阻尼非谐振子主方程的最一般形式。
+\end{enumerate}

@@ -1,0 +1,2494 @@
+
+--- [PDF PAGE 643] ---
+Chapter 15
+Resolvent Operator
+We will now develop a method of calculation based on the resolvent operator.1 This method is quite formal
+but also quite powerful, especially in scattering problems and problems involving transitions to continua.
+15.1
+Deﬁnition
+The resolvent operator is deﬁned in the complex plane in terms of the time-independent Hamiltonian H
+by
+G(z) :=
+1
+z −H .
+(15.1)
+(resolvent operator)
+Expanding into a basis |α⟩of eigenstates of H (i.e., multiplying by the identity in this basis on either side
+of the resolvent), we see that
+G(z) =
+X
+α
+|α⟩⟨α|
+z −Eα
+.
+(15.2)
+Thus, we see that G(z) has a simple pole at each eigenvalue Eα of H. In the case of a continuum of states,
+where the eigenvalues cluster together into a continuous interval along the real line, G(z) has instead a
+branch cut. For example, for a bound system with ionized states, G(z) has poles at each bound-state energy,
+but a branch cut beginning at the smallest ionization energy and extending to +∞along the real axis. There
+are some subtleties in dealing with branch cuts in G(z) that we will return to later. However, away from the
+real axis, the resolvent operator is analytic (in the sense that all its matrix elements are analytic functions
+oﬀthe real axis).
+15.2
+Green Functions for the Schrödinger Equation
+15.2.1
+Energy-Space Green Functions
+Consider the following function, deﬁned by the integral expression
+G+(E) := −lim
+δ→0+
+i
+ℏ
+Z ∞
+0
+dτ ei(E−H)τ/ℏe−τδ/ℏ,
+(15.3)
+1The oft-cited canonical references are Marvin L. Goldberger and Kenneth M. Watson, Collision Theory (Wiley, 1964); and
+Albert Messiah, Quantum Mechanics (Wiley, 1958). However, a detailed description with many examples appears in Claude
+Cohen-Tannoudji, Jacques Dupont-Roc, and Gilbert Grynberg, Atom–Photon Interactions: Basic Processes and Applications
+(Wiley, 1992), Chapter III. Also, in the context of spontaneous emission, see the section on the “Goldberger–Watson method”
+in G. S. Agarwal, “Quantum Statistical Theories of Spontaneous Emission and their Relation to Other Approaches,” Springer
+Tracts Modern Physics 70, 1 (1974) (doi: 10.1007/BFb0042382). Another nice, more general introduction is given by Doron
+Cohen, “Lecture Notes in Quantum Mechanics,” arXiv.org preprint quant-ph/0605180v3 (2008).
+For the resolvent method
+applied to the master equation, see P. Lambropoulos, “Spectral Line Shape in the Presence of Weak Collisions and Intense
+Fields,” Physical Review 164, 84 (1967) (doi: 10.1103/PhysRev.164.84).
+
+
+--- [PDF PAGE 644] ---
+644
+Chapter 15. Resolvent Operator
+where the δ factor is inserted to guarantee convergence of the integral. Carrying out this integral,
+G+(E) = −lim
+δ→0+
+i
+ℏ
+Z ∞
+0
+dτ ei(E−H+iδ)τ/ℏ
+= −lim
+δ→0+
+ei(E−H+iδ)τ/ℏ
+E −H + iδ
+
+∞
+0
+= lim
+δ→0+
+1
+E −H + iδ
+=
+1
+E −H + i0+
+= G(E + i0+).
+(15.4)
+Similarly, we can deﬁne the function
+G−(E) := lim
+δ→0+
+i
+ℏ
+Z 0
+−∞
+dτ ei(E−H)τ/ℏe+δτ/ℏ,
+(15.5)
+which becomes
+G−(E) = lim
+δ→0+
+i
+ℏ
+Z 0
+−∞
+dτ ei(E−H−iδ)τ/ℏ
+=
+1
+E −H −i0+
+= G(E −i0+).
+(15.6)
+For reasons we will see, G+(E) is called the retarded Green function, in energy (frequency) space, while
+G−(E) is called the advanced Green function in energy space. We have thus shown that both Green
+functions are related to the resolvent via
+G±(E) = G(E ± i0+) =
+1
+E −H ± i0+ .
+(retarded and advanced Green functions)
+(15.7)
+That is, they are essentially the resolvent along the line displaced inﬁnitesimally above and below the real
+axis. These diﬀer due to the singular nature of the resolvent along the real axis.
+15.2.2
+Time-Dependent Green Functions and Propagators
+Now note that the deﬁnition (15.3) can be rewritten
+G+(E) = 1
+iℏ
+Z ∞
+−∞
+dτ ei(E+i0+)τ/ℏU(τ, 0) Θ(τ),
+(15.8)
+where Θ(τ) is the Heaviside step function and U(τ, 0) = e−iHτ/ℏis the unitary time-evolution operator
+from time 0 to τ for evolution under the time-independent Hamiltonian H. That is, G+(E) is (within a
+speciﬁc normalization convention) the Fourier transform of “half” of the time-evolution operator, U(τ, 0)Θ(τ).
+Similarly, from the deﬁnition (15.5), we see that
+G−(E) = 1
+iℏ
+Z ∞
+−∞
+dτ ei(E−i0+)τ/ℏ[−U(τ, 0) Θ(−τ)],
+(15.9)
+so that up to a minus sign, G−(E) is the Fourier transform of the “other half” of the time-evolution operator,
+U(τ, 0) Θ(−τ). Thus, deﬁning the time-dependent Green functions
+G±(t, t0) := ±U(t, t0) Θ[±(t −t0)],
+(retarded and advanced Green functions)
+(15.10)
+
+
+--- [PDF PAGE 645] ---
+15.2 Green Functions for the Schrödinger Equation
+645
+these are related by the above Green functions by a Fourier transform:
+G±(E) = 1
+iℏ
+Z ∞
+−∞
+dτ ei[E+(sgnτ)i0+]τ/ℏG±(τ, 0).
+(Green-function Fourier transform)
+(15.11)
+Since the energy-space Green function G±(E) is the Fourier transform of the time-domain function G±(τ, 0),
+the former is commonly written ˜G±(E). However, since we will usually be in the energy domain, here we
+will just use the argument of the Green function to determine in which space it lives. Note that since we are
+dealing with time-independent systems, G±(t, t0) only depends on t −t0.
+Why the terminology of advanced and retarded Green functions? First, recall [Eq. (4.36)] that the
+time-evolution operator satisﬁes the Schrödinger equation,
+iℏ∂tU(t, t0) = HU(t, t0).
+(15.12)
+We can use this relation and ∂τΘ(τ) = δ(τ) to diﬀerentiate the Green functions:
+iℏ∂tG±(t, t0) = ±iℏ∂t
+
+U(t, t0)Θ[±(t −t0)]
+	
+= ±HU(t, t0)Θ[±(t −t0)] ± iℏU(t, t0)
+
+± δ(t −t0)
+
+= HG±(t, t0) + iℏδ(t −t0).
+(15.13)
+In the last step, we used U(t0, t0) = 1. Thus, we have shown that
+(iℏ∂t −H)G±(t, t0) = iℏδ(t −t0).
+(Green functions for the Schrödinger equation)
+(15.14)
+Thus, G±(t, t0) is the solution to the Schrödinger equation, “driven” by a delta-function impulse at t = t0. In
+particular, G+(t, t0) is the “retarded” Green function, because the “source” is in the past, and the response
+follows after the impulse, t > t0. Similarly, G−(t, t0) is the “advanced” Green function, because the source
+is in the future, and the response comes before the impulse, t < t0. Both Green functions obey the same
+equation, but correspond to diﬀerent boundary conditions.
+Inverting the Fourier-transform relation (15.11) gives
+G±(τ, 0) = −1
+2πi
+Z ∞
+−∞
+dE e−iEτ/ℏG±(E).
+(Green-function inverse Fourier transform)
+(15.15)
+In particular, the case of G+(τ, 0) is important, as it gives the time-evolution operator for evolving the
+system forward from t = 0 to τ:
+U(τ, 0) = −1
+2πi
+Z ∞
+−∞
+dE e−iEτ/ℏG+(E)
+(τ > 0).
+(Green-function Fourier relation)
+(15.16)
+This relation is particularly useful in that it shows that matrix elements of the evolution operator,
+K(β, t; α, t0) := ⟨β|U(t, t0)|α⟩,
+(15.17)
+(propagator)
+collectively called the propagator, can be computed from matrix elements of the retarded Green function.
+The propagator gives the transition probability, the probability of ﬁnding the system in state β at time t,
+given that it was in state α at the (earlier) time t0. Note that in the case of forward propagation t > t0,
+the propagator can also be regarded as the collection of matrix elements of of the retarded Green function
+G+(t, t0) in view of the deﬁnition (15.10).
+
+
+--- [PDF PAGE 646] ---
+646
+Chapter 15. Resolvent Operator
+15.2.3
+Relation to Laplace Transform
+We have seen what amounts to this formalism before, when solving the optical Bloch equations via the
+Laplace-transform method. Recall (Section 5.5.2.1) that the Laplace transform of a time derivative is
+L [ ˙y(t)] = sL [y(t)] −y(0),
+(15.18)
+where the Laplace transform is deﬁned in general by
+L [y](s) :=
+Z ∞
+0
+dt e−st y(t).
+(15.19)
+The Laplace transform of ∂tU(t, t0) is then
+L [∂tU(t, t0)] = sL [U(t, t0)] −U(t0, t0) = sL [U(t, t0)] −1.
+(15.20)
+Then the Laplace transform of Eq. (15.12) reads
+iℏsL [U(t, t0)] −iℏ= HL [U(t, t0)],
+(15.21)
+or
+(iℏs −H)L [U(t, t0)] = iℏ,
+(15.22)
+so that the Laplace transform of the evolution operator becomes
+1
+iℏL [U(t, t0)] =
+1
+iℏs −H .
+(15.23)
+Comparing this to the deﬁnition (15.1) of the resolvent, we can identify z = iℏs as the rescaled coordinate,
+and G(z) is proportional to the Laplace transform of the evolution operator, but with a rescaled coordinate,
+rotated along the imaginary axis. The propagator relation (15.16) is essentially the inverse Laplace transform
+for τ > 0, representing a convenient method to algebraically solve the initial-value problem for the propagator.
+15.3
+Transitions Between Discrete States
+Consider a quantum system described by Hamiltonian
+H = H0 + V,
+(15.24)
+where H0 is the unperturbed Hamiltonian, with interaction V causing transitions among the eigenstates of
+H0. We then have two resolvents, one corresponding to the perturbed Hamiltonian and given by the original
+deﬁnition (15.1), and one corresponding to the unperturbed system,
+G0(z) :=
+1
+z −H0
+.
+(15.25)
+(unperturbed resolvent operator)
+It is convenient to relate these two operators. Starting with B = A + (B −A) for arbitrary A and B, we
+multiply on the left by B−1 and on the right by A−1 to obtain the identity
+1
+A = 1
+B + 1
+B (B −A) 1
+A.
+(15.26)
+Letting A = z −H0 −V and B = z −H0, we ﬁnd
+G(z) = G0(z) + G0(z)V G(z).
+(15.27)
+(perturbed resolvent)
+
+
+--- [PDF PAGE 647] ---
+15.3 Transitions Between Discrete States
+647
+This relation may be used directly, or it may be iterated to obtain a perturbation series in terms of the
+unperturbed resolvent:
+G = G0 + G0V G0 + G0V G0V G0 + G0V G0V G0V G0 + · · · .
+(15.28)
+(perturbed resolvent)
+In the nonperturbative case, we may take matrix elements of the relation (15.27) in the basis of eigenstates
+of H0. The diagonal matrix elements become
+⟨α|G(z)|α⟩= ⟨α|G0(z)|α⟩+ ⟨α|G0(z)V G(z)|α⟩
+=
+1
+z −Eα
++
+1
+z −Eα
+X
+j
+⟨α|V |j⟩⟨j|G(z)|α⟩,
+(15.29)
+while the oﬀ-diagonal elements become
+⟨β|G(z)|α⟩= ⟨β|G0(z)|α⟩+ ⟨β|G0(z)V G(z)|α⟩
+=
+1
+z −Eβ
+X
+j
+⟨β|V |j⟩⟨j|G(z)|α⟩,
+(15.30)
+for β̸ = α. Writing these more compactly,
+(z −Eα)Gαα(z) = 1 +
+X
+j
+VαjGjα(z)
+(z −Eβ)Gβα(z) =
+X
+j
+VβjGjα(z)
+(β̸ = α).
+(15.31)
+(resolvent matrix elements)
+The strategy then is to solve the algebraic equations, and then compute the inverse Fourier transform for
+the resolvent matrix elements to obtain the propagator.
+15.3.1
+Example: Rabi Oscillations
+As an example, we revisit the Rabi-ﬂopping problem in the two-level atom from Section 5.2.2. In the rotating
+frame of the laser ﬁeld, the free atomic Hamiltonian is
+H0 = −ℏ∆|e⟩⟨e|,
+(15.32)
+while the laser-driven interaction is
+V = ℏΩ
+2
+
+σ + σ†
+= ℏΩ
+2
+
+|g⟩⟨e| + |e⟩⟨g|
+
+.
+(15.33)
+Then the relations Eqs. (15.31) for the resolvent matrix elements become
+(z + ℏ∆)Gee = 1 + ℏΩ
+2 Gge
+zGgg = 1 + ℏΩ
+2 Geg
+(z + ℏ∆)Geg = ℏΩ
+2 Ggg
+zGge = ℏΩ
+2 Gee.
+(15.34)
+Taking the third relation and using the second relation to eliminate Ggg decouples the relations and gives a
+relation for Geg alone:
+(z + ℏ∆)Geg = ℏΩ
+2 Ggg = ℏΩ
+2z
+
+1 + ℏΩ
+2 Geg
+
+.
+(15.35)
+
+
+--- [PDF PAGE 648] ---
+648
+Chapter 15. Resolvent Operator
+Solving for Geg, we ﬁnd
+Geg(z) =
+ℏΩ/2
+z2 + ℏ∆z −ℏ2Ω2/4.
+(15.36)
+Factoring the quadratic denominator,
+Geg(z) =
+ℏΩ/2
+
+z + ℏ∆
+2 + ℏ˜Ω
+2
+ 
+z + ℏ∆
+2 −ℏ˜Ω
+2
+,
+(15.37)
+we see that this matrix element has poles at
+z = −ℏ∆
+2 ± ℏ˜Ω
+2 ,
+(15.38)
+where as before
+˜Ω:=
+p
+Ω2 + ∆2
+(15.39)
+is the generalized Rabi frequency. Now the corresponding matrix element of the retarded Green function is
+G+
+eg(E) = Geg(E + i0+) =
+ℏΩ/2
+
+E + ℏ∆
+2 + ℏ˜Ω
+2 + i0+
+ 
+E + ℏ∆
+2 −ℏ˜Ω
+2 + i0+
+.
+(15.40)
+In this expression, the i0+ terms have the eﬀect of shifting both poles inﬁnitesimally below the real axis.
+Now according to Eq. (15.16), the relevant propagator is given by the inverse Fourier transform
+⟨e|U(τ, 0)|g⟩= −1
+2πi
+Z ∞
+−∞
+dE e−iEτ/ℏG+
+eg(E)
+(τ > 0).
+(15.41)
+Due to the form of the exponential factor, in the lower complex plane E = x −iy gives a damping factor of
+the form e−yτ/ℏ. Thus to evaluate this integral, we complete the contour around the lower half-plane.
+Re[z]
+Im[z]
+The contribution from the lower great half-circle vanishes due to the exponential factor and the asymptotic
+E−2 dependence of the remaining part of the integrand. However, the contour encloses both poles, and
+the Cauchy integral formula [Eq. (14.79)] states that the integral is 2πi times the sum of the two residues;
+however, because the contour runs clockwise, we should also include another minus sign.. We thus ﬁnd
+⟨e|U(τ, 0)|g⟩= (ℏΩ/2)ei(∆+˜Ω)τ/2
+−ℏ˜Ω
++ (ℏΩ/2)ei(∆−˜Ω)τ/2
+ℏ˜Ω
+= −iΩ
+˜Ωei∆τ/2 sin
+˜Ωτ
+2 .
+(15.42)
+This gives the probability amplitude of ﬁnding the atom in the excited state at time τ, given that it was in
+the ground state at time 0. Thus, it agrees with our earlier solution in Section 5.2.2.1.
+
+
+--- [PDF PAGE 649] ---
+15.4 Level-Shift Operator
+649
+15.4
+Level-Shift Operator
+Again, let’s start with a system with Hamiltonian H = H0 + V , where H0 is the unperturbed Hamiltonian.
+Working with the eigenstates of H0, we may be interested in particular in the matrix element Gαα(z), which
+reﬂects the survival probability of state |α⟩due to the perturbation V . Now suppose we deﬁne projection
+operators for |α⟩and everything but |α⟩:2
+Pα := |α⟩⟨α|,
+Qα := 1 −Pα =
+X
+j̸=α
+|j⟩⟨j|.
+(15.43)
+Now recalling that the resolvent is deﬁned by
+(z −H)G(z) = (z −H0 −V )G(z) = 1,
+(15.44)
+we can insert a (Pα + Qα) before the resolvent, and then operate on the right with Pα:
+(z −H0 −V )(Pα + Qα)G(z)Pα = Pα.
+(15.45)
+This then becomes
+(z −H0 −V )Pα[PαG(z)Pα] + (z −H0 −V )Qα[QαG(z)Pα] = Pα.
+(15.46)
+where we used P 2
+α = Pα and Q 2
+α = Qα. Operating on the left with Pα, and using PαQα = QαPα = 0 [in
+particular, Pα(z −H0)Qα = 0],
+Pα(z −H)Pα[PαG(z)Pα] −PαV Qα[QαG(z)Pα] = Pα.
+(15.47)
+Operating on the left of Eq. (15.46) instead with Qα,
+−QαV Pα[PαG(z)Pα] + Qα(z −H)Qα[QαG(z)Pα] = 0.
+(15.48)
+Solving for QαG(z)Pα,
+QαG(z)Pα =
+Qα
+Qα(z −H)Qα
+V Pα[PαG(z)Pα],
+(15.49)
+and putting this into Eq. (15.47) to decouple these two equations,
+Pα(z −H)Pα[PαG(z)Pα] −PαV Qα
+Qα
+Qα(z −H)Qα
+V Pα[PαG(z)Pα] = Pα.
+(15.50)
+Simplifying and expanding out the Hamiltonian, we ﬁnd
+Pα
+
+z −H0 −V −V
+Qα
+z −QαH0Qα −QαV Qα
+V
+
+PαG(z)Pα = Pα.
+(15.51)
+The part of the quantity in braces involving the interaction potential is important, and is called the level-
+shift operator:
+R(z) := V + V
+Qα
+z −QαH0Qα −QαV Qα
+V.
+(15.52)
+(level-shift operator)
+Then Eq. (15.51) becomes
+Pα [z −H0 −R(z)] PαG(z)Pα = Pα,
+(15.53)
+or
+PαG(z)Pα =
+Pα
+z −PαH0Pα −PαR(z)Pα
+.
+(15.54)
+(projection of the resolvent)
+2We are essentially following the derivation of C. Cohen-Tannoudji et al., op. cit., Section III.B.2, p. 174. Essentially the
+same derivation is also given by P. Lambropoulos and P. Zoller, “Autoionizing states in strong laser ﬁelds,” Physical Review A
+24, 379 (1981) (doi: 10.1103/PhysRevA.24.379).
+
+
+--- [PDF PAGE 650] ---
+650
+Chapter 15. Resolvent Operator
+In particular, by matching the coeﬃcient of Pα, this means that the relevant matrix element of the resolvent
+is given by
+Gαα(z) =
+1
+z −Eα −Rαα(z).
+(resolvent matrix element in terms of level-shift operator)
+(15.55)
+Note that so far this is an exact expression. Furthermore, this formalism is easy to generalize to the case
+of survival among a subspace of multiple states: Pα is redeﬁned as the sum of projectors over the relevant
+states, and we still have Qα = 1 −Pα, with all the algebra so far carrying through except for the last
+expression above.
+15.4.1
+Decomposition of the Level-Shift Operator
+In analyzing the resolvent G(z), recall that we in general require the resolvent just next to the real axis,
+G(E ± i0+). We will similarly require the level-shift operator at the same locations, R(E ± i0+). Using the
+relation (Problem 14.6)
+1
+x ± i0+ = P 1
+x ∓iπδ(x),
+(15.56)
+where the “P” denotes that an integral taken over that term is interpreted as a Cauchy principal value, we
+can rewrite Eq. (15.52) just oﬀthe real axis as
+R(E ± i0+) = V + P V
+Qα
+E −QαHQα
+V ∓iπV Qαδ(E −QαHQα)QαV.
+(15.57)
+Now deﬁning the Hermitian operators
+∆(E) := P 1
+ℏV
+Qα
+E −QαHQα
+V
+(Hermitian part of level-shift operator)
+(15.58)
+and
+Γ(E) := 2π
+ℏV Qαδ(E −QαHQα)QαV,
+(anti-Hermitian part of level-shift operator)
+(15.59)
+we see that these are the Hermitian and anti-Hermitian parts of the level-shift operator, which we can now
+write as
+R(E ± i0+) = V + ℏ∆(E) ∓iℏΓ(E)
+2
+.
+(15.60)
+(level-shift operator)
+The operators ∆and Γ correspond to dispersive and dissipative eﬀects (i.e., Stark shifts and decay) due to
+the perturbation V . To see this explicitly, we can write down the retarded Green function as
+G+
+αα(E) = Gαα(E + i0+) =
+1
+E −Eα −Vαα −ℏ∆αα(E) + i[ℏΓαα(E)/2 + 0+].
+(15.61)
+In this form, the resolvent appears to have a pole where E satisﬁes
+E = Eα + Vαα + ℏ∆αα(E) −iℏΓαα(E)
+2
+,
+(15.62)
+though of course the nature of the singularities of the resolvent depends on the exact forms of ∆αα(E)
+or Γαα(E). In the pole approximation, we assume that the interaction V leads only to a very weak
+perturbation and thus we can replace E by Eα on the right-hand side of this expression:
+E ≈Eα + Vαα + ℏ∆αα(Eα) −iℏΓαα(Eα)
+2
+.
+(15.63)
+
+
+--- [PDF PAGE 651] ---
+15.4 Level-Shift Operator
+651
+Then the propagator from Eq. (15.16) becomes
+Uαα(τ, 0) = −1
+2πi
+Z ∞
+−∞
+dE e−iEτ/ℏG+(E)
+(τ > 0)
+= e−i(Eα+Vαα)τ/ℏe−i∆αα(Eα)τ e−Γαα(Eα)τ/2.
+(15.64)
+Thus, we see that the energy of the state |α⟩has been shifted by the ﬁrst-order shift Vαα as well as the
+higher-order shift ∆αα(Eα). The population of the state |α⟩also decays at the rate Γαα(Eα).
+15.4.2
+Perturbation Expansion
+Though exact, the expression we have is not yet so illuminating, particularly in the form of the level-shift
+operator (15.52). However, we can ﬁrst note that
+Qα
+z −QαH0Qα
+=
+Qα
+z −H0
+.
+(15.65)
+That is, since Qα is a sum of projectors of eigenstates of H0, the operators Qα and (z −H0)−1 commute,
+and (z −H0)−1 acts as a scalar when multiplied by each of the projectors in Qα. Then we can rewrite the
+level-shift operator as
+R(z) = V + V
+Qα
+(z −QαH0Qα)
+
+1 −
+QαV Qα
+z −QαH0Qα
+V = V + V
+Qα
+z −H0
+1
+1 −QαV
+Qα
+z −H0
+V.
+(15.66)
+Expanding the largest factor in a series, we have
+R(z) = V + V
+Qα
+z −H0
+V + V
+Qα
+z −H0
+V
+Qα
+z −H0
+V + · · · .
+(series expansion of level-shift operator)
+(15.67)
+Then the matrix element we need for Eq. (15.55) is
+Rαα(z) = Vαα +
+X
+β̸=α
+VαβVβα
+z −Eβ
++
+X
+β̸=α
+γ̸=α
+VαβVβγVγα
+(z −Eβ)(z −Eγ) + · · · .
+(series expansion of level-shift matrix element)
+(15.68)
+This series can be truncated at any order in V . Note that, at least up to the second-order term, setting
+z = Eα gives the energy shift of the unperturbed level α in time-independent perturbation theory.
+To gain a bit more insight into this perturbation expansion, note that Eq. (15.55) can be expanded as
+Gαα(z) =
+1
+z −Eα
+
+1 + Rαα(z)
+z −Eα
++
+R 2
+αα(z)
+(z −Eα)2 + · · ·
+
+.
+(15.69)
+Thus, even when Rαα(z) is truncated to some order in the perturbation, Gαα(z) in the form (15.55) still
+contains contributions at all orders in V , and so corresponds to some nonperturbative expansion of the
+resolvent. We can compare this to the direct series expansion (15.28) of the resolvent, which gives
+Gαα(z) =
+1
+z −Eα
+
+1 +
+Vαα
+z −Eα
++
+X
+β
+VαβVβα
+(z −Eα)(z −Eβ) +
+X
+βγ
+VαβVβγVγα
+(z −Eα)(z −Eβ)(z −Eγ) + · · ·
+
+. (15.70)
+[Note that the summation indices are not restricted as in Eq. (15.68).] The two series expansions (15.68) and
+(15.70) have exactly the same terms, but correspond to diﬀerent orderings of the term. The direct expansion
+(15.70) is strictly in powers of the perturbation V . However, in the expression (15.68), we note that Rαα
+
+
+--- [PDF PAGE 652] ---
+652
+Chapter 15. Resolvent Operator
+never contains (z −Eα) in any denominator. Thus, the expansion (15.69) for Gαα(z) corresponds to a power
+series (Laurent series) in (z −Eα)−1. This focus on the pole at Eα is sensible if we are interested in the
+eﬀects of the perturbation on the state |α⟩, whose properties are determined by the resolvent in the vicinity
+of the perturbed energy of state |α⟩. Given a small perturbation, the pole should not have shifted too much,
+so we are still maintaining accuracy in the relevant region.3 (For example, the residue of the shifted pole
+gives the perturbed dynamics, and thus accuracy in this neighborhood is important.)
+It is also convenient to give the series expansion in terms of the Hermitian and anti-Hermitian parts
+of R(E ± i0+). The Hermitian part ∆(E) from Eq. (15.58) expands in the same way as the resolvent in
+Eq. (15.68):
+∆(E) = V + V
+Qα
+E −H0
+V + V
+Qα
+E −H0
+V
+Qα
+E −H0
+V + · · · .
+(expansion of level-shift operator, Hermitian part)
+(15.71)
+The diagonal matrix elements are then
+ℏ∆αα(E) = Vαα +
+X
+β̸=α
+VαβVβα
+E −Eβ
++
+X
+β̸=α
+γ̸=α
+VαβVβγVγα
+(E −Eβ)(E −Eγ) + · · · .
+(matrix-element expansion of level-shift operator, Hermitian part)
+(15.72)
+The same matrix element of the anti-Hermitian part, from Eq. (15.59), is
+Γαα(E) = 2π
+ℏ
+X
+β̸=α
+γ̸=α
+VαβVγαδ(E −δβγEβ −Vβγ),
+(anti-Hermitian part of level-shift operator)
+(15.73)
+Notice the similarity to Fermi’s Golden Rule [Eq. (11.51)], except here we are summing over all possible
+decay paths.
+15.5
+Spontaneous Decay
+15.5.1
+Pole Approximation
+As in our previous analysis of spontaneous emission in Chapter 11, we take the state |e⟩to be coupled to
+|g, 1k,ζ⟩, with the relevant matrix element of the interaction Hamiltonian reading [Eq. (11.56)]
+⟨e|HAF|g, 1k,ζ⟩=
+r
+ℏωk
+2ǫ0V (ˆεk,ζ · dge) eik·r.
+(15.74)
+Since we wish to examine the survival probability, we consider the diagonal matrix element of the resolvent,
+which from Eq. (15.55) we can write in terms of the level-shift operator as
+Gee(z) =
+1
+z −Ee −Ree(z).
+(15.75)
+Near the real axis, we can use Eq. (15.60) to write
+Gee(E ± i0+) =
+1
+E −Ee −ℏ∆ee(E) ± iℏΓee(E)/2,
+(15.76)
+where we have used (HAF)ee = 0. We showed in Section 15.4.1 that in the pole approximation, Γee(Ee) is
+the decay rate of the excited state, and ∆ee(Ee) is the energy (Stark) shift of the excited state. We now
+3This point is discussed in detail by Claude Cohen-Tannoudji, Jacques Dupont-Roc, and Gilbert Grynberg, op. cit., Section
+III.B.1, p. 172.
+
+
+--- [PDF PAGE 653] ---
+15.5 Spontaneous Decay
+653
+must evaluate the dispersive matrix element from Eqs. (15.71),
+ℏ∆ee(E) =
+X
+β̸=e
+(HAF)eβ(HAF)βe
+E −Eβ
++
+X
+β̸=e
+γ̸=e
+(HAF)eβ(HAF)βγ(HAF)γe
+(E −Eβ)(E −Eγ)
++ · · · .
+(15.77)
+Truncating this expression to lowest order and making the pole approximation (E ≈Ee), we have
+ℏ∆ee(E) ≈
+X
+β̸=e
+(HAF)eβ(HAF)βe
+Ee −Eβ
+,
+(15.78)
+which is just the Lamb shift of the excited state |e⟩in second-order perturbation theory (evaluated in
+Section 13.12). Evidently, solving the full expansion (15.77) self-consistently for E leads to the exact Lamb-
+shifted energy
+˜Ee = Ee + ℏ∆ee( ˜Ee).
+(15.79)
+We also need the absorptive matrix element
+Γee(E) = 2π
+ℏ
+X
+β̸=e
+γ̸=e
+(HAF)eβ(HAF)γeδ(E −δβγEβ −(HAF)βγ).
+(15.80)
+Note that in the pole approximation, we can drop the oﬀ-diagonal terms where β̸ = γ, since the interaction
+HAF is assumed to be weak enough to justify perturbation theory, and thus the delta function can never
+reach resonance without the presence of the Eβ term in the argument. Thus,
+Γee(Ee) ≈2π
+ℏ
+X
+β̸=e
+|(HAF)eβ|2 δ(Ee −Eβ −(HAF)ββ).
+(15.81)
+But there is no ﬁrst-order shift due to the dipole interaction HAF, so
+Γee(Ee) ≈2π
+ℏ
+X
+β̸=e
+|(HAF)eβ|2 δ(Ee −Eβ).
+(15.82)
+This expression is equivalent to Fermi’s Golden Rule, as in Eq. (11.51), explicitly summed over the continuum
+of ﬁnal states |g, 1k,ζ⟩, and we know from Section 11.6.1 that this leads to the correct spontaneous decay rate
+in free space. Again, not making any perturbative expansion would yield the same expression for the decay
+rate, but with Ee replaced by ˜Ee (i.e., the transition frequency ω0 in the decay-rate formula (11.61) is the
+exact value, including the Lamb shift computed to all orders). Henceforth, we will simply absorb the Lamb
+shift into the bare-state energy Eα, since we will assume that when applying the results of any calculation,
+we will use the observed atomic energies, which already include the correct Lamb shift.
+15.5.2
+Line Shape of Spontaneous Decay
+To compute the line shape of spontaneous decay, we will use the matrix element ⟨g, 1k,ζ|G(z)|e⟩of the
+resolvent operator, which will give the rate to create a photon in mode (k, ζ), of frequency ωk = ck. Starting
+with the second identity in Eqs. (15.31), we have
+⟨g, 1k,ζ|G(z)|e⟩=
+1
+z −ℏωk
+⟨g, 1k,ζ|HAF|e⟩⟨e|G(z)|e⟩.
+(15.83)
+The excited-state matrix element of the resolvent is given by Eq. (15.61), with the shift and decay rate
+determined in the last section:
+⟨e|G+(E)|e⟩=
+1
+E −ℏω0 −ℏ∆ee + iℏΓ/2 + i0+ .
+(15.84)
+
+
+--- [PDF PAGE 654] ---
+654
+Chapter 15. Resolvent Operator
+In the pole approximation, recall that Γ is the usual decay rate of |e⟩, and ∆ee is the Lamb shift of the
+excited state, which we will absorb into the excited-state energy ℏω0:
+⟨e|G+(E)|e⟩=
+1
+E −ℏω0 + iℏΓ/2 + i0+ .
+(15.85)
+Thus, from (15.83) and (15.85), we can write down the Green function
+⟨g, 1k,ζ|G+(E)|e⟩=
+⟨g, 1k,ζ|HAF|e⟩
+(E −ℏωk + i0+)(E −ℏω0 + iℏΓ/2 + i0+).
+(15.86)
+Transforming to ﬁnd the propagator,
+⟨g, 1k,ζ|U(τ, 0)|e⟩= −1
+2πi
+Z ∞
+−∞
+dE e−iEτ/ℏ⟨g, 1k,ζ|G+(E)|e⟩
+= −⟨g, 1k,ζ|HAF|e⟩
+2πi
+Z ∞
+−∞
+dE
+e−iEτ/ℏ
+(E −ℏωk + i0+)(E −ℏω0 + iℏΓ/2 + i0+).
+(15.87)
+We carry out this integral as in Section 15.3.1 by completing the contour around the lower half-plane. The
+result is
+⟨g, 1k,ζ|U(τ, 0)|e⟩= ⟨g, 1k,ζ|HAF|e⟩
+
+e−iωkτ
+ℏ(ωk −ω0) + iℏΓ/2 +
+e−iω0τe−Γτ/2
+−ℏ(ωk −ω0) −iℏΓ/2
+
+,
+(15.88)
+where the ﬁrst term is the residue of the pole at E = ℏωk and the second term is the residue of the pole at
+E = ℏω0 −iℏΓ/2. Simplifying this expression, we ﬁnd
+⟨g, 1k,ζ|U(τ, 0)|e⟩=
+⟨g, 1k,ζ|HAF|e⟩
+ℏ(ωk −ω0 + iΓ/2)
+h
+e−iωkτ −e−iω0τe−Γτ/2i
+.
+(15.89)
+Therefore, the probability to decay into mode (k, ζ) is the squared modulus of this amplitude:
+P(k, ζ, τ) = |⟨g, 1k,ζ|U(τ, 0)|e⟩|2 =
+|⟨g, 1k,ζ|HAF|e⟩|2
+ℏ2[(ωk −ω0)2 + Γ2/4]
+h
+1 + e−Γτ −2e−Γτ/2 cos(ωk −ω0)τ
+i
+.
+(15.90)
+Let’s expand out the matrix element, using Eq. (15.74), which becomes
+|⟨g, 1k,ζ|HAF|e⟩|2 = ℏωk
+6ǫ0V |dge|2
+(15.91)
+for an isotropic atom in quantization volume V . In passing to the continuum limit, recall that we make the
+replacement
+X
+k
+−→
+V
+(2π)3
+Z
+d3k.
+(15.92)
+Converting to spherical coordinates, in free space this is isotropic, so we may carry out the angular integral,
+and change variables ω = ck, with the result
+X
+k
+−→
+V
+2π2c3
+Z ∞
+0
+dω ω2.
+(15.93)
+Since the summations are implicit in a later calculation of a probability, for now we can let
+V −1 −→
+ω2
+2π2c3 dω
+(15.94)
+so that
+|⟨g, 1k,ζ|HAF|e⟩|2 =
+ℏω 3
+12π2ǫ0c3 |dge|2dω = ℏ2Γ
+4π dω,
+(15.95)
+
+
+--- [PDF PAGE 655] ---
+15.5 Spontaneous Decay
+655
+where
+Γ := ω 3
+0 |dge|2
+3πǫ0ℏc3
+(15.96)
+is the usual free-space decay rate, and we have taken ω ≈ω0. The we can rewrite Eq. (15.90) as a continuous
+probability density for emission after changing variables: at frequency ω = ωk and polarization ζ at time τ:
+P(ω, ζ, τ) dω =
+Γ
+4π[(ω −ω0)2 + Γ2/4]
+h
+1 + e−Γτ −2e−Γτ/2 cos(ω −ω0)τ
+i
+dω.
+(15.97)
+If we don’t care about the polarization of the emitted light, we can sum over the two orthogonal polarizations
+to ﬁnd
+P(ω, τ) dω =
+Γ
+2π[(ω −ω0)2 + Γ2/4]
+h
+1 + e−Γτ −2e−Γτ/2 cos(ω −ω0)τ
+i
+dω.
+(time-dependent spontaneous-emission line shape)
+(15.98)
+In the long-time limit, when a photon has certainly been emitted, this becomes
+P(ω) dω =
+Γ
+2π[(ω −ω0)2 + Γ2/4] dω,
+(15.99)
+(spontaneous-emission line shape)
+which is a properly normalized Lorentzian line shape of full width at half maximum of Γ.
+Alternately,
+integrating the transition probability density over all frequencies gives
+P(τ) =
+Z ∞
+0
+dω P(ω, τ) ≈
+Z ∞
+−∞
+dω P(ω, τ) = 1 −e−Γτ,
+(15.100)
+which is the expected exponential behavior.
+Of course, the above treatment predicts some nontrivial time dependence to the line shape, including
+an oscillatory component. The line shape is shown here for several interaction times.
+Gtoáo"
+Gto=o4
+Gto=o3
+Gto=o2
+Gto=o1
+(w-w0)/G
+-5
+5
+0
+pPoo(w)/2
+1
+0
+Of course, the departures from the long-time Lorentzian only occur if Γτ is not too large. However, to
+resolve any such diﬀerence would require a measurement time much longer than Γ−1, so these diﬀerences
+would be diﬃcult to detect experimentally. Intuitively, the oscillations arise here when the exponential decay
+is “interrupted” at time τ. The spectral response should thus be the convolution of the long-time Lorentzian
+with a sinc function that becomes increasingly narrow in time. Unless, of course, there is a way to “freeze”
+the interaction after some short time. This is not normally possible in spontaneous emission, but is possible
+in the spontaneous Raman problem we consider below.
+
+
+--- [PDF PAGE 656] ---
+656
+Chapter 15. Resolvent Operator
+15.5.3
+Branches of the Resolvent
+In the previous section, we found the following situation: an atom in the excited state |e⟩decays to the ground
+state |g⟩an energy ℏω0 lower, but the energy photon emitted has an uncertainty that doesn’t necessarily
+match, as it can be emitted in a range of width ℏΓ around the transition energy ℏω0. Clearly, energy is
+conserved on average, but we have a time-independent Hamiltonian for the coupled quantum atom–ﬁeld
+system, so energy should be conserved in each process individually. So what gives? Well, ﬁrst of all, we
+will see below that the coupled state |e⟩no longer has a well-deﬁned energy. We might expect this: since it
+decays, it is not an eigenstate of the full Hamiltonian, so it should not have a deﬁnite energy. Furthermore,
+the energy that goes into preparing the atom in |e⟩must be yet more uncertain, since in view of the unstable
+nature of the state, the preparation must take place on a time scale much shorter than 1/Γ. Thus, the
+uncertainty in the energy of the emitted photon is easily accounted for by the uncertainty in the energy of
+setting up the problem.
+But now let’s explore the idea that the coupled state |e⟩has no well-deﬁned energy. The matrix element
+⟨e|G0(z)|e⟩=
+1
+z −ℏω0
+(15.101)
+of the unperturbed resolvent has a single pole at the excited-state energy ℏω0. However, in Eq. (15.76) we
+wrote an expression for the same matrix element of the coupled resolvent
+⟨e|G(E ± i0+)|e⟩=
+1
+E −ℏ[ω0 + ∆ee(E)] ± iℏΓee(E)/2,
+(15.102)
+in the vicinity of the real axis, where we see that the value of G(z) jumps as we cross the real axis. In
+coupling the atom to the continuum, the pole at the bare atomic energy appears to have changed into
+a branch cut, reﬂecting the unstable nature of the state, and the fact that it has no well-deﬁned energy.
+Note that this was not the case in the Rabi-ﬂopping example in Eq. (15.35)—rather, it is a consequence
+of coupling the excited state to a continuum. In particular, note from Eq. (15.76) that the retarded Green
+function G+
+ee(E) = Gee(E + i0+) appears to have a pole at E = ℏ[ω0 + ∆ee(E)] −iℏΓee(E)/2, below the real
+axis. However, G+
+ee(E) is only deﬁned above the real axis; just below the real axis, the resolvent is given by
+the diﬀerent value G−
+ee(E) = Gee(E −i0+). So while the pole appears to have changed into a branch cut,
+we can view it as having “disappeared” behind the branch cut that formed. That is, we may still ﬁnd the
+pole if we analytically continue G+
+ee(E) = Gee(E + i0+) into the lower half plane. In this case, rather than
+suﬀer the discontinuity in the resolvent in crossing the branch cut, one can think of crossing continuously
+through the real axis, but ending up in a diﬀerent Riemann sheet, or the second Riemann sheet, since
+the function value in the lower half plane deﬁned in this way diﬀers from the function value given with the
+branch cut. Then we have the function
+G
+II
+ee(z) =
+1
+z −ℏ[ω0 + ∆ee(z)] + iℏΓee(z)/2,
+(15.103)
+which has the same functional form as G+
+ee(E) = Gee(E +i0+), but unlike Gee(z), it is deﬁned in this way in
+the lower half of the complex plane Im[z] < 0, and thus corresponds to the function extended to the second
+Riemann sheet.
+The usual example for extending through branch cuts is log(z), which, when deﬁned as a function, has
+a branch cut along the negative real axis. Thus, log(−x±iδ) = log(x)±i(π+δ) if x > 0, which is a diﬀerence
+of 2πi + 2δ that does not vanish as δ −→0. This preserves the continuity (analyticity) and single-valued
+nature of log z, basically by excluding the discontinuity from the function’s domain to | arg z| < π (i.e., such
+that the discontinuity is never “detected” along a continuous path). Of course, adding any integer multiple of
+2πi to log z is still valid as a logarithm, since when inverted, exp(log z + 2πin) = z. Each n thus corresponds
+to an “extension” of the logarithm function to a diﬀerent Riemann sheet.
+15.5.4
+Nonexponential Decay
+Thus, in making the pole approximation in Section 15.5.1 to arrive at the rate Γ of exponential decay of
+the excited state, it appears that we were somewhat sloppy. Implicitly, we solved an integral by closing a
+
+
+--- [PDF PAGE 657] ---
+15.5 Spontaneous Decay
+657
+contour around the lower half-plane as in Section 15.3.1. But to do so, we needed to cross a branch cut, and
+we need to be more careful about this.
+To locate the branch cut in the resolvent, recall Eq. (15.82) for Γee(E). There we can see that the
+branch cut exists anywhere that Γee(E) is nonzero, since it represents the discontinuity across the branch
+cut. This function is in fact nonzero for any energy where there exists a possible decay energy Eβ. But since
+the decay is to state |g, 1k,ζ⟩, where the atomic ground state has zero energy, the possible decay energies
+are ℏωk, that is to say, any positive real number. So the branch cut extends from the origin, and along the
+entire positive real axis. When we close the contour, including the branch cut, we can do so as shown here.
+Re[z]
+Im[z]
+Eo=o0
+The contour starts into the lower half of the complex plane, but in crossing the branch cut, we enter the
+second Riemann sheet (where the contour is shown by a dotted line). To compensate for this, we return
+along the negative real axis, turn around the branch point at the origin, and then continue along the great
+semicircle. This contour still encloses the pole, which is again in the second Riemann sheet (and thus shown
+as a grey dot), and the residue here results in the exponential decay that we have already derived. The
+extra contribution is due to the two portions along the negative imaginary axis, which comes from extending
+Eq. (15.16) to these portions, along with the Eqs. (15.102) and (15.103) for the appropriate Green-function
+expressions, with the result
+⟨e|U ∥(τ, 0)|e⟩= −1
+2πi
+Z 0
+−∞
+d(iy) eyτ/ℏ[G
+II
+ee(iy) −Gee(iy)]
+= −1
+2π
+Z 0
+−∞
+dy eyτ/ℏ
+
+1
+iy −ℏω0 + iℏΓ/2 −
+1
+iy −ℏω0 −iℏΓ/2
+
+=
+1
+2πi
+Z ∞
+0
+dy e−yτ/ℏ
+
+1
+y −iℏω0 −ℏΓ/2 −
+1
+y −iℏω0 + ℏΓ/2
+
+,
+(15.104)
+where we have absorbed the Lamb shift into ω0. To compute the integral here, ﬁrst note that the exponential
+integral (Problem 13.2) E1(z) is deﬁned by
+E1(z) :=
+Z ∞
+z
+dy e−y
+y .
+(15.105)
+Letting y −→αy (with Re[α] > 0 to guarantee convergence),
+E1(z) =
+Z ∞
+z/α
+dy e−αy
+y
+,
+(15.106)
+and letting y −→y + β (β not on the negative real axis, and β̸ = 0, as we will see from the expansion for
+E1(z) later on),
+E1(z) = e−αβ
+Z ∞
+z/α−β
+dy e−αy
+y + β .
+(15.107)
+Now taking z = αβ, we ﬁnd the integral formula
+Z ∞
+0
+e−αy
+y + β dy = eαβE1(αβ)
+(Re[α] > 0, β /∈R−, β̸ = 0).
+(15.108)
+
+
+--- [PDF PAGE 658] ---
+658
+Chapter 15. Resolvent Operator
+Then Eq. (15.104) becomes
+⟨e|U ∥(τ, 0)|e⟩= e−iω0τ
+2πi
+h
+e−Γτ/2E1(−iω0τ −Γτ/2) −eΓτ/2E1(−iω0τ + Γτ/2)
+i
+(15.109)
+Using the asymptotic expansion (Problem 15.3)
+E1(z) = e−z
+z
+
+1 −1
+z + 2
+z2 −3!
+z3 + · · · +
+n!
+(−z)n + · · ·
+
+(15.110)
+to lowest order,
+⟨e|U ∥(τ, 0)|e⟩=
+1
+2πi
+
+1
+−iω0τ −Γτ/2 −
+1
+−iω0τ + Γτ/2
+
++ O(τ −2)
+=
+iΓ
+2π(ω 2
+0 + Γ2/4)τ + O(τ −2).
+(15.111)
+Thus, we see that at long times, this calculation predicts a slow power-law decay of the excited-state pop-
+ulation as t−2, which dominates the exponential decay at long times. Unfortunately, this calculation is not
+quite right, as we have ignored the dependence of Γee(E) on E, replacing it by its pole-approximation value
+of Γ.
+15.5.5
+Frequency-Dependent Decay Rate
+To derive an improved expression for Γee(E), we return to Eq. (15.82), but without making the pole approx-
+imation:
+Γee(E) ≈2π
+ℏ
+X
+β̸=e
+|(HAF)eβ|2 δ(E −Eβ).
+(15.112)
+In our treatment of spontaneous emission using Fermi’s Golden rule (Section 11.6), we showed that the sum
+over the continuum modes and the delta function are replaced by the density of states ρ(E), so that
+Γee(E) = 2π
+ℏ|(HAF)eβ|2 ρ(E).
+(15.113)
+The density of states is [Eq. (11.59)]
+ρ(E) = E 2V
+π2ℏ3c3 ,
+(15.114)
+and we have the usual matrix element [Eq. (11.56)]
+|(HAF)eβ|2 = |⟨e|HAF|g, 1k,ζ⟩|2 = ℏωkd 2
+ge
+6ǫ0V
+= Ed 2
+ge
+6ǫ0V ,
+(15.115)
+upon identifying the initial and ﬁnal-state energies as the same (due to the delta function), so that E = ℏωk.
+Combining Eqs. (15.112)-(15.115), we ﬁnd
+Γee(E) =
+E 3d 2
+ge
+3πǫ0ℏ4c3 = Γ
+E 3
+(ℏω0)3 ,
+(15.116)
+after using the usual expression
+Γ =
+ω 3
+0 d 2
+ge
+3πǫ0ℏc3 .
+(15.117)
+This is, in fact, not the answer we want.
+This result comes from using the electric-dipole Hamiltonian
+HAF = −d · E.
+On the other hand, we can use the alternative Coulomb-gauge interaction Hamiltonian
+HAF = (e/me)pe · A from Section 9.3. As we discussed before in Section 9.3.2, the ratio of the dipole to the
+
+
+--- [PDF PAGE 659] ---
+15.5 Spontaneous Decay
+659
+Coulomb Hamiltonians is ω/ω0, or in this case E/ℏω0. Since the square of the matrix element enters our
+calculation, Eq. (15.116) instead becomes
+Γee(E) =
+Γ
+ℏω0
+E
+(15.118)
+(decay-function matrix element)
+in the Coulomb gauge. Of course, in the pole approximation none of this matters, since we identify ω ≈ω0
+anyway.
+Why prefer the Coulomb gauge to the dipole gauge now? Recall that they should give the same result,
+but provided that all atomic levels are included in the interaction, which we are not doing. But in a practical
+sense, putting the cubic expression (15.116) into Eq. (15.104) in place of Γ means we have to factor a cubic
+polynomial to ﬁnd the poles and thus carry out the contour integration, and frankly, who wants to do that?
+The other reason comes from the origin of Γ(E) as the singular part of ∆(E), as in the factorization starting
+with Eq. (15.56). To see this, we can start with the second-order truncation of Eq. (15.67)
+Ree(z) = Vee +
+X
+β̸=e
+VeβVβe
+z −Eβ
+=
+X
+β̸=e
+VeβVβe
+z −Eβ
+,
+(15.119)
+where we have dropped the ﬁrst-order term, which we will comment on in a bit. The usual mode sum
+becomes
+X
+β̸=e
+|Veβ|2 −→ℏ2Γ
+2πω 3
+0
+Z ∞
+0
+dω ω3,
+(15.120)
+with Eβ −→ℏω, so that
+Ree(z) = ℏ2Γ
+2πω 3
+0
+Z ∞
+0
+dω
+ω3
+z −ℏω .
+(15.121)
+This is the (divergent) expression for the Lamb shift in the rotating-wave approximation (before separating
+out the decay). Then applying Eq. (15.56),
+Ree(E ± i0+) = ℏ2Γ
+2πω 3
+0
+–
+Z ∞
+0
+dω
+ω3
+E −ℏω ∓i ℏ2Γ
+2ω 3
+0
+Z ∞
+0
+dω ω3δ(E −ℏω)
+= ℏ2Γ
+2πω 3
+0
+–
+Z ∞
+0
+dω
+ω3
+E −ℏω ∓i ℏΓE3
+2(ℏω0)3 ,
+(15.122)
+where we identify the last term as (∓iℏ/2)Γee(E), gives us the result (15.116). But recall that the ﬁrst (Lamb-
+shift) term here, which diverges as ω2, must be renormalized by adding the dipole self-energy contribution
+[Eq. (13.153), Section 13.12.2.1]
+HP⊥=
+1
+2ǫ0
+Z
+d3r P ⊥2(r),
+(15.123)
+which comes in at ﬁrst order here, and then the result must be mass-renormalized. The result then agrees
+with the Coulomb-gauge calculation, which is only linearly divergent:
+Ree(E ± i0+) = ℏ2Γ
+2πω0
+–
+Z ∞
+0
+dω
+ω
+E −ℏω ∓i ℏΓE
+2ℏω0
+.
+(15.124)
+Since the renormalization is necessary to get a physical answer anyway, here we will prefer the Coulomb
+gauge (particularly in that the renormalization is not straightforward when z is not ﬁxed to ω0).
+
+
+--- [PDF PAGE 660] ---
+660
+Chapter 15. Resolvent Operator
+15.5.6
+Branch Contribution
+Now we return to calculating corrections to exponential decay, using our improved expression (15.118) for
+Γee(E). Retracing the derivation above, starting with Eq. (15.104), we ﬁnd
+⟨e|U ∥(τ, 0)|e⟩= −1
+2πi
+Z 0
+−∞
+d(iy) eyτ/ℏ[G
+II
+ee(iy) −Gee(iy)]
+= −1
+2π
+Z 0
+−∞
+dy eyτ/ℏ
+
+1
+iy −ℏω0 + iℏΓ(iy)/2 −
+1
+iy −ℏω0 −iℏΓ(iy)/2
+
+=
+1
+2πi
+Z ∞
+0
+dy e−yτ/ℏ
+
+1
+y −iℏω0 −iyΓ/2ω0
+−
+1
+y −iℏω0 + iyΓ/2ω0
+
+= β−
+2πi
+Z ∞
+0
+dy
+e−yτ/ℏ
+y −iℏω0β−
+−β+
+2πi
+Z ∞
+0
+dy
+e−yτ/ℏ
+y −iℏω0β+
+=
+1
+2πi
+h
+β−eiβ−ω0τE1(iβ−ω0τ) −β+eiβ+ω0τE1(iβ+ω0τ)
+i
+,
+(15.125)
+where we have introduced the notation
+β± :=
+1
+1 ± i Γ
+2ω0
+= ω0(ω0 ∓iΓ/2)
+ω 2
+0 + Γ2/4
+,
+(15.126)
+where β± ≈1 for the typical case of ω0 ≫Γ. The asymptotic expansion to lowest order vanishes,
+⟨e|U ∥(τ, 0)|e⟩=
+1
+2πi
+
+β−
+iβ−ω0τ −
+β+
+iβ+ω0τ
+
++ O(τ −2) = O(τ −2),
+(15.127)
+so keeping the second-order term in the expansion (15.110), we ﬁnd
+⟨e|U ∥(τ, 0)|e⟩=
+1
+2πi
+
+−
+β−
+(iβ−ω0τ)2 +
+β+
+(iβ+ω0τ)2
+
++ O(τ −3)
+=
+1
+2πiω 2
+0 τ 2
+ 1
+β−
+−1
+β+
+
++ O(τ −3)
+= −
+Γ
+2πω 3
+0 τ 2 + O(τ −3).
+(15.128)
+Thus, this dominates the exponential decay at long times, so the probability amplitude for long times
+decreases as t−4. That is, the survival probability P(t) eventually becomes4
+P(t) ∼
+
+Γ
+2πω 3
+0
+2 1
+t4 ,
+(15.129)
+but for typical transitions where ω0 ≫Γ, the crossover from exponential to this power-law behavior happens
+only at extremely long times, where the survival probability is essentially undetectably small.
+15.5.7
+Pole Contribution
+Returning to Eq. (15.76) for the retarded Green function,
+G+
+ee(E) =
+1
+E −Ee + iℏΓee(E)/2,
+(15.130)
+4 J. Mostowski and K. Wódkiewicz, “On the Decay Law of Unstable States,” Bulletin L’Académie Polonaise des Science,
+Série des Sciences Mathématiques, Astronomiques et Physiques 21, 1027 (1973); P. L. Knight and P. W. Milonni, “Long-
+Time Deviations from Exponential Decay in Atomic Spontaneous Emission Theory,” Physics Letters 56A 275 (1976) (doi:
+10.1016/0375-9601(76)90306-6).
+
+
+--- [PDF PAGE 661] ---
+15.5 Spontaneous Decay
+661
+we can use the expression (15.118) for the function Γee(E) to go beyond the pole approximation for the
+contribution of the pole, which previously just gave exponential decay at rate Γ. We now have
+G+
+ee(E) =
+1
+E −ℏω0 + iΓE/2ω0
+=
+β+
+E −β+ℏω0
+,
+(15.131)
+and thus, with Eq. (15.16), the pole contribution to the propagator becomes
+⟨e|U •(τ, 0)|e⟩= −1
+2πi
+Z ∞
+−∞
+dE e−iEτ/ℏG+
+ee(E)
+= β+e−iβ+ω0τ
+= ω0(ω0 −iΓ/2)
+ω 2
+0 + Γ2/4
+e−i˜ω0τe−˜Γτ/2 = (˜ω0 −i˜Γ/2)
+ω0
+e−i˜ω0τe−˜Γτ/2,
+(15.132)
+where the contour completed around the lower half-plane encloses the single pole at β+, and we have deﬁned
+the shifted resonance frequency
+˜ω0 :=
+ω 3
+0
+ω 2
+0 + Γ2/4 =
+ω0
+1 + (Γ/2ω0)2
+(15.133)
+(shifted resonance frequency)
+and the shifted decay rate
+˜Γ :=
+Γ
+1 + (Γ/2ω0)2 ,
+(15.134)
+(shifted decay rate)
+both of which have very small corrections of order (Γ/ω0)2 (typically ∼10−16 for alkali dipole transitions)
+as a result of the more precise treatment of the pole, accounting for the frequency dependence of the decay
+rate (15.118).
+15.5.8
+Short Times
+To focus on short times, we will need the series expansion of the exponential integral around z = 0 (see
+Problem 13.2),
+E1(x) = −γ −log x −
+∞
+X
+j=1
+(−1)jxj
+jj!
+,
+(15.135)
+where γ ≈0.577 215 664 901 532 860 607 is the Euler–Mascheroni constant. From Eq. (15.125), we had the
+branch contribution
+⟨e|U ∥(τ, 0)|e⟩=
+1
+2πi
+h
+β−eiβ−ω0τE1(iβ−ω0τ) −β+eiβ+ω0τE1(iβ+ω0τ)
+i
+(15.136)
+to the propagator, where
+β± :=
+1
+1 ± i Γ
+2ω0
+= ω0(ω0 ∓iΓ/2)
+ω 2
+0 + Γ2/4
+= ˜ω0 ∓i˜Γ/2
+ω0
+.
+(15.137)
+Sadly, this expression diverges at short times.
+Namely, the logarithmic term in Eq. (15.135) leads to a
+short-time scaling of
+⟨e|U ∥(τ, 0)|e⟩= −1
+2πi
+h
+β−log(iβ−ω0τ) −β+ log(iβ+ω0τ)
+i
+.
+(15.138)
+Since the terms do not exactly cancel, there is a logarithmic divergence at short times. Evidently, there is a
+problem at short times with taking the integral over all frequencies.
+
+
+--- [PDF PAGE 662] ---
+662
+Chapter 15. Resolvent Operator
+15.5.8.1
+Hard Cutoff
+To handle this, we can introduce a high-energy cutoﬀΛ for the integrals. This echoes the strategy in the
+Lamb shift (Section 13.12), where the argument was that the logarithmically divergent integral should be
+cut oﬀat the large energy Λ = mec2, where relativistic eﬀects should take over and naturally cut oﬀthe
+integral.5 To evaluate the integral with the frequency cutoﬀ,
+Z Λ
+0
+e−αy
+y + β dy =
+Z ∞
+0
+e−αy
+y + β dy −
+Z ∞
+Λ
+e−αy
+y + β dy
+=
+Z ∞
+0
+e−αy
+y + β dy −e−αΛ
+Z ∞
+0
+e−αy
+y + β + Λ dy
+(15.139)
+where we have let y −→y + Λ in the second step. Then using Eq. (15.139), we have the integral formula
+Z Λ
+0
+e−αy
+y + β dy = eαβE1(αβ) −eα(β+Λ)E1[α(β + Λ)]
+(Re[α] > 0, β /∈R−, β + Λ /∈R−, β̸ = 0, β + Λ̸ = 0).
+(15.140)
+Then retracing the derivation of Eq. (15.125), but cutting oﬀthe integral at energy Λ,
+⟨e|U ∥(τ, 0)|e⟩= β−
+2πi
+Z Λ
+0
+dy
+e−yτ/ℏ
+y −iℏω0β−
+−β+
+2πi
+Z Λ
+0
+dy
+e−yτ/ℏ
+y −iℏω0β+
+=
+1
+2πi
+h
+β−eiβ−ω0τE1(iβ−ω0τ) −β+eiβ+ω0τE1(iβ+ω0τ)
+i
+−
+1
+2πi
+h
+β−e(iβ−ω0−Λ/ℏ)τE1[(iβ−ω0 −Λ/ℏ)τ] −β+e(iβ+ω0−Λ/ℏ)τE1[(iβ+ω0 −Λ/ℏ)τ]
+i
+.
+(15.141)
+at short times, using the expansion (15.135), this becomes
+⟨e|U ∥(τ, 0)|e⟩=
+1
+2πi
+h
+β−log (1 −Λ/iβ−ℏω0) −β+ log (1 −Λ/iβ+ℏω0)
+i
++ O(τ),
+(15.142)
+which is ﬁnite. Notice that even for large Λ, the logarithms are still comparatively of order unity and almost
+the same because the β± are both close to unity. The two terms then nearly cancel, with the diﬀerence of
+order
+β−−β+ =
+ω0Γ
+ω 2
+0 + Γ2/4 ≈Γ
+ω0
+,
+(15.143)
+which is much smaller than unity.
+Thus, the contribution at τ = 0 is negligible compared to the pole
+contribution. In principle, the decay rate should vanish at τ = 0 (Section 11.7.1), but this does not appear
+to be the case here with this cutoﬀor the soft cutoﬀbelow.
+The problem with this cutoﬀprocedure is that it modiﬁes the long-time scaling.
+The asymptotic
+calculation to O(τ −1) from Eq. (15.127) should now have the extra contribution
+⟨e|U ∥Λ(τ, 0)|e⟩=
+1
+2πi
+
+β−
+iβ−ω0τ −Λ/ℏ−
+β+
+iβ+ω0τ −Λ/ℏ
+
++ O(τ −2)
+(15.144)
+from the new cutoﬀterms. However, due to the presence of Λ, these terms no longer cancel, but
+⟨e|U ∥Λ(τ, 0)|e⟩=
+χ
+π[χ2 + (1 −iξ2)](Λ/ℏ)τ + O(τ −2)
+≈
+χ
+π(Λ/ℏ)τ + O(τ −2),
+(15.145)
+5For issues regarding this hard cutoﬀand the dipole approximation in this calculation, see J. Seke and W. N. Herfort,
+“Deviations from exponential decay in the case of spontaneous emission from a two-level atom,” Physical Review A 38, 833
+(1988) (doi: 10.1103/PhysRevA.38.833); J. Seke and W. Herfort, “Finite-time deviations from exponential decay in the case of
+spontaneous emission from a two-level hydrogenic atom,” Physical Review A 40, 1926 (1989) (doi: 10.1103/PhysRevA.40.1926).
+Note that they obtain a slightly diﬀerent, cutoﬀ-dependent asymptotic scaling.
+
+
+--- [PDF PAGE 663] ---
+15.5 Spontaneous Decay
+663
+where χ := Γ/2ω0 ≪1 and ξ := ℏω0/Λ ≪1. Thus, the long-time scaling behavior is
+P(t) ∼
+χ2
+π2(Λ/ℏ)2τ 2 =
+Γ2
+4π2ω 2
+0 (Λ/ℏ)2τ 2 ,
+(15.146)
+which is not the τ −4 behavior we expect from Eq. (15.129). Note that there was no divergence problem at
+long times before, so this new scaling is a symptom that indicates this cutoﬀprocedure is not quite right:
+the long-time scaling behavior should be cutoﬀ-independent. Since it scales as Λ−2, we might expect the
+numerical coeﬃcient to be small, but it will still eventually dominate.
+15.5.8.2
+Soft Cutoff
+A diﬀerent scenario for cutting oﬀthe integral is to smoothly bring the integral to zero at large frequencies.
+Physically, this represents the fact that the eﬀects of short wavelengths should be attenuated by the ﬁnite
+size of the atom, since the atom “smooths” out the wave on this length scale. Thus, it is appropriate to take
+a cutoﬀenergy of Λ ∼2πc/a, where a is the atomic radius (Bohr radius). We explicitly miss this eﬀect in
+the dipole approximation, which treats the atom as a point. A simple functional form for the cutoﬀis an
+exponential of the form e−y/Λ to cut oﬀlarge energies y. This corresponds to assuming a Lorentzian shape
+for the atom, with the cutoﬀmodeling the convolution of the atomic proﬁle with the ﬁeld modes of diﬀerent
+frequencies. Thus, Eq. (15.125) becomes
+⟨e|U ∥(τ, 0)|e⟩=
+1
+2πi
+Z ∞
+0
+dy e−yτ/ℏ
+
+1
+y −iℏω0 −iyΓ/2ω0
+−
+1
+y −iℏω0 + iyΓ/2ω0
+
+e−y/Λ
+=
+1
+2πi
+Z ∞
+0
+dy e−y(τ+ℏ/Λ)/ℏ
+
+1
+y −iℏω0 −iyΓ/2ω0
+−
+1
+y −iℏω0 + iyΓ/2ω0
+
+=
+1
+2πi
+n
+β−eiβ−ω0(τ+ℏ/Λ)E1[iβ−ω0(τ + ℏ/Λ)] −β+eiβ+ω0(τ+ℏ/Λ)E1[iβ+ω0(τ + ℏ/Λ)]
+o
+,
+(15.147)
+which is exactly the same as the result without any cutoﬀ, but with the time displaced forward τ −→τ +ℏ/Λ.
+This avoids the singularity at τ = 0 since there
+⟨e|U ∥(τ = 0, 0)|e⟩= −1
+2πi
+h
+β−log[iβ−ℏω0/Λ] −β+ log[iβ+ℏω0/Λ]
+i
+,
+(15.148)
+which is again ﬁnite and negligible compared to unity. At long times, τ + ℏ/Λ ≈τ, so we obtain the correct
+τ −4 scaling at long times.
+15.5.9
+Intermediate Times
+The total survival probability is then given by combining the pole amplitude from Eq. (15.132) and the
+branch amplitude from Eq. (15.147):
+P(τ) = |⟨e|U(τ, 0)|e⟩|2 =
+⟨e|U •(τ, 0)|e⟩+ ⟨e|U ∥(τ, 0)|e⟩
+2
+=
+β+e−iβ+ω0τ +
+1
+2πi
+n
+β−eiβ−ω0(τ+ℏ/Λ)E1[iβ−ω0(τ + ℏ/Λ)] −β+eiβ+ω0(τ+ℏ/Λ)E1[iβ+ω0(τ + ℏ/Λ)]
+o
+2
+.
+(15.149)
+We have seen that for short times, the pole contribution dominates, and thus the decay is exponential. For
+long times, the branch contribution dominates, and the decay crosses over to a power law. At intermediate
+times, when both contributions are important, the behavior is somewhat more complicated. The pole contri-
+bution always oscillates at optical frequencies, but we have seen that asymptotically, the branch contribution
+does not. Thus, there can be optical-frequency beating between the two contributions. Unfortunately, it is
+diﬃcult to visualize these high-frequency beats on the long decay time scales, except for the unrealistic case
+where Γ is not too diﬀerent from ω0. This plot shows the case Γ/ω0 = 10−1, with a cutoﬀΛ/ℏΓ = 102, along
+with the exponential pole decay alone and the asymptotic τ −4 decay from Eq. (15.129). The oscillations at
+the crossover are clear here.
+
+
+--- [PDF PAGE 664] ---
+664
+Chapter 15. Resolvent Operator
+asymptotic
+pole
+combined
+Gt
+0
+100
+20
+40
+60
+80
+survival probability Po(t)
+100
+10-20
+10-4
+10-8
+10-12
+10-16
+This next plot shows the case Γ/ω0 = 10−2, with a cutoﬀΛ/ℏΓ = 103, again, along with the exponential pole
+decay alone and the asymptotic τ −4 decay from Eq. (15.129). Here, the oscillations are already too rapid to
+meaningfully plot, so we instead plot the envelope of the oscillations (calculated from the sum and diﬀerence
+of the absolute values of the two contributions). The increases in both parameters shift the crossover to a
+later time and smaller survival probability.
+asymptotic
+pole
+combined
+Gt
+0
+100
+20
+40
+60
+80
+survival probability Poo(t)
+100
+10-25
+10-5
+10-10
+10-15
+10-20
+For the realistic case of 87Rb on the 780 nm D2 transition, we have Γ/2π = 6.07 MHz and ω0/2π =
+384.23 THz.
+We can also take Λ = hc/a, where the atomic radius a = 2.99 a0 comes from the dipole
+moment of 2.99 ea0 for the |F = 2, mF = 2⟩−→|F ′ = 3, m′
+F = 3⟩stretched-state hyperﬁne transition, and
+a0 ≈0.529 Å is the Bohr radius. Thus, the parameters we need are Γ/ω0 = 1.58×10−8 and Λ/ℏΓ = 5×1010.
+Note that to obtain the correct asymptotic behavior numerically, a cancellation between the diﬀerent terms
+is necessary to get a smaller number, so arbitrary-precision arithmetic is required in this regime (standard
+double-precision, ﬂoating-point arithmetic gives an error-dominated asymptotic scaling as τ −2.) Also, note
+that had we instead used the hard cutoﬀ, the asymptotic scaling (15.146) makes a substantial diﬀerence in
+the long-time region of this plot, even with the relativistic cutoﬀ.
+
+
+--- [PDF PAGE 665] ---
+15.6 Spontaneous Raman Scattering
+665
+asymptotic
+pole
+combined
+Gt
+0
+300
+50
+100
+150
+200
+250
+survival probability Po(t)
+100
+10-70
+10-10
+10-20
+10-30
+10-40
+10-50
+10-60
+The crossover occurs after some 130 lifetimes, with a survival probability well below 10−50.
+Long-time
+nonexponential decay of atomic spontaneous emission is unlikely to ever be seen in an experiment. This is
+the way the numbers work out in this problem but keep in mind that long-time nonexponential decay is a
+generic phenomenon, and the method here is a good way to get the full time dependence of the decay.
+15.5.10
+Interpretation of Nonexponential Decay
+What is the meaning of this long, nonexponential tail of the decay curve? First of all recall that exponential
+decay follows from having a constant rate of decay,
+∂tP = −ΓP(t)
+−→
+P(t) = P(0) e−Γt.
+(15.150)
+This fundamentally means that the system decays in exactly the same way at each instant in time, inde-
+pendent of its past history. This solution is unique, so any deviation from exponential decay points to a
+“memory” in the system, or a breakdown of the Markov approximation (the Born–Markov master equation
+of Section 4.5, or equivalently the Lindblad master equation of Section 19.1 assume the Markov approxima-
+tion and thus cannot predict this kind of nonexponential decay). The “memory” of the atom of the emitted
+photon is somewhat counterintuitive, however: evidently the photon-emission amplitude, even though it
+propagates rapidly away from the atom to inﬁnity, has some long tail that interacts with the atom and
+interferes with the remaining decay amplitude.
+15.6
+Spontaneous Raman Scattering
+As another example of the resolvent method, consider spontaneous Raman scattering in a three-level Λ atom,
+where the transition |g⟩−→|e⟩is coupled by a laser ﬁeld with detuning ∆, and spontaneous decay occurs
+on the |e⟩−→|f⟩transition at rate Γ.
+D
+W
+G
+|og‚
+|oe‚
+|ofo‚
+
+
+--- [PDF PAGE 666] ---
+666
+Chapter 15. Resolvent Operator
+Technically, |e⟩must also decay to |g⟩if the transition can be coupled by the laser, but we assume that this
+decay route is much slower than the decay to |f⟩(see Problem 15.5). This model also describes quenching
+of a metastable state by coupling to a quickly decaying state, or inﬂuence on the metastability of a state by
+coupling to another decaying level.6
+The free Hamiltonian is
+H0 = ℏ∆|g⟩⟨g| −ℏωef|f⟩⟨f|
+(15.151)
+in the rotating frame of the laser ﬁeld (Section 5.1.5), taking the energy Ee of |e⟩to be zero, and where
+ωef = (Ee −Ef)/ℏ. The atom–ﬁeld coupling is given in the rotating-wave approximation by
+V = ℏΩ
+2
+ σ + σ†
++
+X
+k,ζ
+ℏ
+h
+gk,ζ(r)σ†
+f ak,ζ + H.c.
+i
+,
+(15.152)
+where σ := |g⟩⟨e|, σf := |f⟩⟨e|, Ωis the usual Rabi frequency for the laser ﬁeld, and gk,ζ are the free-space
+coupling coeﬃcients for the vacuum ﬁeld [Eq. (11.7)].
+Now we can focus on the coupling between |g⟩and |e⟩. Deﬁning the projector P := |g⟩⟨g| + |e⟩⟨e| and
+the orthogonal projector Q := 1 −P, we can use the result (15.54) in terms of the level-shift operator,
+PG(z)P =
+P
+z −PH0P −PR(z)P .
+(15.153)
+The resolvent in the subspace of |g⟩and |e⟩can then be written in matrix form as
+ Gee(z)
+Geg(z)
+Gge(z)
+Ggg(z)
+
+=
+ z −Ee −Ree(z)
+−Reg(z)
+−Rge(z)
+z −Eg −Rgg(z)
+−1
+.
+(15.154)
+Since we want to analyze the survival probability of |g⟩, we can use the inversion formula
+
+a
+b
+c
+d
+−1
+=
+1
+ad −bc
+
+d
+−b
+−c
+a
+
+(15.155)
+to write
+Ggg(z) =
+z −Ee −Ree(z)
+[z −Ee −Ree(z)][z −Eg −Rgg(z)] −Rge(z)Reg(z),
+(15.156)
+which we will now evaluate.
+Using Eq. (15.60) for the level-shift operator, we can compute the matrix element
+Ree(E + i0+) = Vee + ℏ∆ee(E) −iℏΓee(E)
+2
+.
+(15.157)
+In the pole approximation, we take E = Ee, and then ℏ∆ee(Ee) is the Lamb shift—which we absorb into
+the excited-state energy—of |e⟩due to the coupling to the vacuum continuum, and Γ = Γee(Ee) represents
+the spontaneous decay of |e⟩−→|f⟩due to the vacuum coupling, and thus
+Ree(E + i0+) = −iℏΓ
+2 .
+(15.158)
+Similarly,
+Rgg(E + i0+) = 0,
+(15.159)
+since |g⟩is not coupled to the vacuum continuum. To get the oﬀ-diagonal matrix elements, we can use the
+perturbative expansion (15.67) up to second order,
+R(z) = V + V
+Q
+z −H0
+V,
+(15.160)
+6Claude Cohen-Tannoudji, Jacques Dupont-Roc, and Gilbert Grynberg, Atom–Photon Interactions: Basic Processes and
+Applications (Wiley, 1992), Section III.C.3.
+
+
+--- [PDF PAGE 667] ---
+15.6 Spontaneous Raman Scattering
+667
+so that to second order
+Reg(z) = Veg = ℏΩ
+2 ,
+(15.161)
+with the same result for Rge(z), since
+⟨e|V QV |g⟩=
+X
+k,ζ
+⟨e|V |f, 1k,ζ⟩⟨f, 1k,ζ|V |g⟩= 0,
+(15.162)
+again since |g⟩is not coupled to the vacuum.
+Now that we have the level-shift operator in the subspace of |g⟩and |e⟩, we note that a nice interpre-
+tation of Eq. (15.153) is that PG(z)P is the resolvent operator of the eﬀective subspace Hamiltonian
+P[H0 −R(z)]P =
+ Ee −iℏΓ/2
+ℏΩ/2
+ℏΩ/2
+Eg
+
+,
+(15.163)
+which is now no longer Hermitian due to the decay. Returning now to the resolvent matrix element (15.156),
+which now becomes
+G+
+gg(E) = Ggg(E + i0+) =
+E −Ee + iℏΓ/2
+(E −Ee + iℏΓ/2)(E −Eg) −(ℏΩ/2)2 ,
+(15.164)
+which has poles
+E± = 1
+2
+
+Ee + Eg −iℏΓ
+2
+±
+s
+Ee −Eg −iℏΓ
+2
+2
++ (ℏΩ)2
+
+
+(15.165)
+(shifted energies)
+corresponding to the eigenvalues of the eﬀective Hamiltonian (15.163).
+Thus, the propagator from the inversion formula (15.16) gives the survival amplitude
+⟨g|U(τ, 0)|g⟩= −1
+2πi
+Z ∞
+−∞
+dE e−iEτ/ℏG+
+gg(E).
+(15.166)
+We can do this integral via a contour around the lower half-plane, which encloses both poles, since the square
+root of Eq. (15.165) always has an imaginary part smaller in magnitude than iℏΓ/2 (this is apparent when
+visualizing the squaring and square root operations as respectively doubling and halving the complex angle).
+Then with
+G+
+gg(E) =
+E −Ee + iℏΓ/2
+(E −E+)(E −E−),
+(15.167)
+the propagator becomes
+⟨g|U(τ, 0)|g⟩=
+1
+E+ −E−
+
+E+ −Ee + iℏΓ
+2
+
+e−iE+τ/ℏ−
+
+E−−Ee + iℏΓ
+2
+
+e−iE−τ/ℏ
+
+,
+(survival amplitude)
+(15.168)
+which is a fairly complicated expression, which we can analyze more intuitively in the the limits of weak and
+strong pumping.
+15.6.1
+Weak Pumping
+For weak pumping, Ωis small, and thus we can expand the square root in Eq. (15.165) to lowest order in Ω:
+E± ≈1
+2
+
+Ee + Eg −iℏΓ
+2
+±
+
+Ee −Eg −iℏΓ
+2
+
+
+
+
+
+1 +
+(ℏΩ)2
+2
+
+Ee −Eg −iℏΓ
+2
+2
+
+
+
+
+
+
+,
+(15.169)
+
+
+--- [PDF PAGE 668] ---
+668
+Chapter 15. Resolvent Operator
+or
+E+ ≈Ee −iℏΓ
+2
++
+(ℏΩ)2
+4
+
+Ee −Eg −iℏΓ
+2
+
+E−≈Eg −
+(ℏΩ)2
+4
+
+Ee −Eg −iℏΓ
+2
+.
+(15.170)
+Note that the eigenvalues here are only small corrections to the original eigenvalues. Recalling that Ee = 0
+and Eg = ℏ∆,
+E+
+ℏ
+≈−iΓ
+2 −
+Ω2
+4
+
+∆+ iΓ
+2
+ = −iΓ
+2 −Ω2 (∆−iΓ/2)
+4
+ ∆2 + Γ2/4
+ = −iΓ
+2 −˜∆+ i˜Γ
+2
+E−
+ℏ
+≈∆+
+Ω2
+4
+
+∆+ iΓ
+2
+ = ∆+ Ω2 (∆−iΓ/2)
+4
+ ∆2 + Γ2/4
+ = ∆+ ˜∆−i˜Γ
+2 ,
+(15.171)
+where we have deﬁned
+˜∆:=
+"
+Ω2
+4
+ ∆2 + Γ2/4
+
+#
+∆
+(15.172)
+(shift of |g⟩)
+and
+˜Γ :=
+"
+Ω2
+4
+ ∆2 + Γ2/4
+
+#
+Γ.
+(15.173)
+(decay rate of |g⟩)
+Thus, the survival amplitude (15.168) becomes
+⟨g|U(τ, 0)|g⟩=
+
+˜∆−i˜Γ
+2
+
+ei ˜∆τe−(Γ−˜Γ)τ/2 +
+
+∆+ ˜∆+ i(Γ −˜Γ)
+2
+
+e−i(∆+ ˜∆)τe−˜Γτ/2
+(∆+ iΓ/2) + 2( ˜∆−i˜Γ/2)
+,
+(15.174)
+or noting that ˜Γ ≪Γ and ˜∆≪∆,
+⟨g|U(τ, 0)|g⟩≈e−i(∆+ ˜∆)τe−˜Γτ/2,
+(15.175)
+(weak-pumping survival amplitude)
+This expression shows that the survival amplitude rotates at the natural (unperturbed) frequency of ∆, plus
+an ac Stark shift ˜∆due to the pumping laser. There is also the slow decay of |g⟩at rate ˜Γ. Note that in the
+full expression (15.174) there is also a fast-decaying term, decaying at rate Γ −˜Γ, and shifted by −˜∆from
+zero energy. This is because the weak ﬁeld mixes the ground and excited states slightly, so the part of |e⟩
+mixed into |g⟩decays essentially at the decay rate for |e⟩, and has the opposite Stark shift as expected for a
+two-level system.
+One curious eﬀect is that ˜Γ −→0 as Γ −→∞. Since a decay from |e⟩to |f⟩is a measurement of
+whether or not the atom is in |e⟩(indicated by the detection of an emitted photon), Γ is essentially the rate
+at which the measurement is taking place. If this measurement is strong enough, the atom can never be
+promoted from |g⟩to |e⟩in the ﬁrst place—an example of the quantum Zeno eﬀect.
+15.6.2
+Strong Pumping
+In the limit of strong pumping (Ω≫Γ), the eigenvalues/poles from Eq. (15.165) become
+E± ≈1
+2
+
+Ee + Eg −iℏΓ
+2
+± ℏ˜Ω
+
+= ℏ
+2
+
+∆−iΓ
+2 ± ˜Ω
+
+,
+(15.176)
+
+
+--- [PDF PAGE 669] ---
+15.6 Spontaneous Raman Scattering
+669
+where
+˜Ω:=
+p
+Ω2 + ∆2
+(15.177)
+is the usual generalized Rabi frequency. Then the survival amplitude (15.168) becomes
+⟨g|U(τ, 0)|g⟩= 1
+˜Ω
+h ∆+ ˜Ω
+
+e−i∆τ/2e−Γτ/4e−i˜Ωτ −
+ ∆−˜Ω
+
+e−i∆τ/2e−Γτ/4ei˜Ωτi
+,
+(15.178)
+or
+⟨g|U(τ, 0)|g⟩= e−i∆τ/2e−Γτ/4
+
+cos
+˜Ωτ
+2 −i∆
+˜Ωsin
+˜Ωτ
+2
+
+.
+(strong-pumping survival amplitude)
+(15.179)
+These are the usual generalized Rabi oscillations [cf. Eq. (5.59)], noting the sign diﬀerence in ∆], but now
+damped at rate Γ/2. Here the ﬁeld mixes |g⟩and |e⟩together in equal parts, so |g⟩decays at half the decay
+rate of |e⟩.
+15.6.3
+General Case
+The general case interpolates between simple exponential decay and damped Rabi oscillations in a reasonable
+obvious way, as shown here for the on-resonance case ∆= 0.
+Do=o0
+W/Go=o0.1
+W/Go=o0.2
+W/Go=o0.5
+W/Go=o1
+W/Go=o2
+W/Go=o5
+Gt
+0
+10
+survival probability Pgoo(t)
+1
+0
+Even for relatively weak pumping Ω/Γ = 0.1, when the decay is essentially exponential, the one obvious
+feature is the nonexponential decay at short times, since the whole process must start via a part of a Rabi
+oscillation from |g⟩to |e⟩. Of course, we already know that the decay must be nonexponential at short times
+in any case (Section 11.7.1).
+
+
+--- [PDF PAGE 670] ---
+670
+Chapter 15. Resolvent Operator
+Do=o0
+W/Go=o0.05
+W/Go=o0.1
+W/Go=o0.2
+W/Go=o0.5
+W/Go=o1
+Gt
+0
+200
+survival probability Pgo(t)
+1
+0
+For the oﬀ-resonance case (with Ω= 1), the Rabi oscillations are incomplete, and become more rapid, since
+the oscillations occur around the generalized Rabi frequency. Obviously, the decay becomes slower for larger
+detunings, but also note that the fast oscillations damp out before a smooth decay takes over.
+Wo=o1
+D/Go=o0.1
+D/Go=o0.5
+D/Go=o1
+D/Go=o5
+D/Go=o20
+Gt
+0
+200
+survival probability Pgoo(t)
+1
+0
+
+
+--- [PDF PAGE 671] ---
+15.7 Exercises
+671
+15.7
+Exercises
+Problem 15.1
+Show that the resolvent operator
+G(z) :=
+1
+z −H
+(15.180)
+for the Hamiltonian H is analytic oﬀthe real axis, in the sense that every matrix element ⟨ψ|G(z)|ψ′⟩
+for arbitrary states |ψ⟩, |ψ′⟩is an analytic function anywhere away from the real axis. State explicitly
+your criteria for analyticity.
+Problem 15.2
+The inhomogeneous Helmholtz equation
+ ∇2 + k2
+ψ(r) = −f(r),
+(15.181)
+where f(r) is an arbitrary source function, has a Green function (resolvent) deﬁned by [see Eq. (14.57),
+noting that we are ditching the ǫ0 but keeping the minus sign]
+ −∇2 −k2
+G(r, r′; k2) = δd(r −r′)
+(15.182)
+in d spatial dimensions.
+(a) If we assume the Helmholtz equation to be deﬁned on a compact domain, show that the retarded
+“energy-space” Green function G(r, r′; k2) can be written in the form7
+G+(r, r′; k2) =
+X
+n
+ψn(r)ψ∗
+n(r′)
+k 2
+n −k2 −i0+ ,
+(15.183)
+where ψn(x) are the eigenfunctions of the homogeneous version of Eq. (15.181) with (discrete) eigen-
+values k = kn. Be careful with the sign of the imaginary deformation here!
+(b) Show that in the continuum limit where kn −→p, the (retarded) Green function may be written
+as
+G+(r, r′; k2) =
+1
+(2π)d
+Z
+ddp ψp(r)ψ∗
+p(r′)
+p2 −k2 −i0+
+(15.184)
+in d spatial dimensions.
+Problem 15.3
+Derive the asymptotic expansion
+E1(z) = e−z
+z
+
+1 −1
+z + 2
+z2 −3!
+z3 + · · · +
+n!
+(−z)n + · · ·
+
+.
+(15.185)
+Problem 15.4
+Work out a formula for the inverse Laplace transform, using the integral formula for the propagator in
+terms of the resolvent operator. State any restrictions on the validity of your formula.
+Problem 15.5
+In analyzing the spontaneous Raman problem, we ignored any decay back to the initial (ground) state
+|g⟩. Suppose we modify the setup to explicitly include a decay rate of Γ′ from |e⟩−→|g⟩.
+7see, e.g., Marco Schäfer, Idrish Huet, and Holger Gies, “Energy-momentum tensors with worldline numerics,” International
+Journal of Modern Physics Conference Series 14, 511 (2012) (doi: 10.1142/S2010194512007647), arXiv.org preprint quant-
+ph/0605180v3.
+
+
+--- [PDF PAGE 672] ---
+672
+Chapter 15. Resolvent Operator
+D
+W
+G
+Goo'
+|og‚
+|oe‚
+|ofo‚
+(a) Why is the resolvent method not a natural approach to handle this new problem?
+(b) Derive a corrected formula for the decay rate of |g⟩in the weak pumping limit, accounting for the
+new decay path. Hint: set up and solve Einstein-type rate equations for this system, generalizing the
+results from the resolvent approach as appropriate (e.g., introducing an auxiliary decay path). You
+need not retrace the derivation using the resolvent method if you can just indicate the appropriate
+changes.
+Problem 15.6
+Consider an atom at a ﬁxed location in an optical cavity. The optical cavity is initially in the vacuum
+state, and its resonance frequency ω does not necessarily coincide with the atomic resonance frequency
+ω0. The atom starts in the excited state.
+(a) Compute the decay rate for the atom, assuming the “bad-cavity” limit of large κ. Ignore decay
+into non-cavity modes. Hint: what is the level structure of this problem?
+(b) The enhancement of the atomic spontaneous emission rate by a cavity is called the Purcell eﬀect.
+What is now known as the Purcell factor was given by Purcell8 as
+ηP = 3Qλ3
+4π2V ,
+(15.186)
+where Q is the quality factor of the cavity, λ is the emission wavelength, and V is the cavity volume.
+Purcell’s result was that multiplying the atomic decay rate by this factor gives the cavity-modiﬁed decay
+rate. Show that your result is consistent with Purcell’s for a cavity whose resonance matches that of
+the atom, under the assumption that the atomic dipole is aligned with the cavity-mode polarization
+(ˆε · dge = dge, without the factor of
+√
+3).
+Problem 15.7
+Suppose the intensity of an optical cavity of resonant frequency ω decays exponentially at rate κ. The
+cavity spectrum is bounded from below, and thus should decay nonexponentially at long times. For
+example, given that the cavity begins with exactly one photon, the photon’s survival probability should
+become nonexponential at long times.
+(a) Treating the cavity decay rate as approximately independent of frequency, give an expression for
+the asymptotic survival probability for long times.
+(b) Estimate the scaled time κt of crossover to nonexponential decay for a linear, two-mirror cavity
+of length 10 cm, assuming identical mirrors with 99% intensity reﬂection coeﬃcients and a resonance
+wavelength of 532 nm. Also, estimate the survival probability at this crossover time.
+Problem 15.8
+Consider the spontaneous-Raman problem, for which we derived the survival probability of |g⟩in
+Section 15.6.
+8E. M. Purcell, “Spontaneous Emission Probabilities at Radio Frequencies,” Physical Review 69, 681 (1946) (doi:
+10.1103/PhysRev.69.674.2).
+
+
+--- [PDF PAGE 673] ---
+15.7 Exercises
+673
+D
+W
+G
+|og‚
+|oe‚
+|ofo‚
+Under the condition of weak excitation (small Ωor large |∆|), derive an expression for the spectral
+lineshape of the emitted light (assuming the long-time limit). Interpret your solution.
+
+
+--- [PDF PAGE 674] ---

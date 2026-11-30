@@ -1,0 +1,509 @@
+\chapter{自发辐射}
+\label{ch:spontaneous_emission}
+
+\section{原子–场耦合}
+\label{sec:se_atom_field_coupling}
+
+本章我们按照 Weisskopf 和 Wigner 的处理方法\footnote{V. Weisskopf and E. Wigner, ``Berechnung der nat\"urlichen Linienbreite auf Grund der Diracschen Lichttheorie,'' \textit{Zeitschrift f\"ur Physik} \textbf{63}, 54 (1930)。另见 Marlan O. Scully and M. Suhail Zubairy, \textit{Quantum Optics} (Cambridge, 1997), p.~206；或 Peter W. Milonni, \textit{The Quantum Vacuum} (Academic Press, 1993), p.~204。}，研究原子激发能级因与真空场耦合而发生的自发衰变。我们还将讨论该结果的修正与推广，以及这一处理对自发辐射主方程的意义。二能级原子与电磁场（对所有场模求和）的无耦合哈密顿量为
+\begin{equation}
+  H_0 = \hbar\omega_0 \ketbra{e}{e} + \sum_{\vb{k},\zeta} \hbar\omega_k \left( a_{\vb{k},\zeta}^\dagger a_{\vb{k},\zeta} + \frac{1}{2} \right),
+\end{equation}
+其中基态能量取为零，$\omega_0$ 为原子跃迁频率，波矢 $\vb{k}$ 标记不同频率与方向的场模，指标 $\zeta$ 标记两个独立的偏振方向，$a_{\vb{k},\zeta}$ 为 $(\vb{k},\zeta)$ 模式的湮灭算符。我们将所需的自由哈密顿量本征态记作 $\ket{\alpha, n_{\vb{k},\zeta}}$，表示原子处于态 $\ket{\alpha}$，而场模 $(\vb{k},\zeta)$ 中有 $n$ 个光子（未显式标出的其他模式均处于真空态）。采用电偶极形式的原子–场相互作用哈密顿量：
+\begin{equation}
+  H_{\mathrm{AF}} = -\vb{d} \cdot \vb{E},
+\end{equation}
+其中偶极算符与前文相同，为
+\begin{equation}
+  \vb{d} = \bra{g}\vb{d}\ket{e} \left( \ketbra{g}{e} + \ketbra{e}{g} \right) =: \vb{d}_{ge} \left( \sigma + \sigma^\dagger \right).
+\end{equation}
+这里 $\sigma := \ketbra{g}{e}$ 为原子下降算符，$\vb{d}_{ge} := \bra{g}\vb{d}\ket{e}$ 为原子跃迁的偶极矩阵元。电场模式可写为
+\begin{equation}
+  \vb{E}_{\vb{k},\zeta}(\vb{r}) = \sqrt{\frac{\hbar\omega_k}{2\varepsilon_0}}\, \vb{f}_{\vb{k},\zeta}(\vb{r})\, a_{\vb{k},\zeta} + \text{H.c.},
+\end{equation}
+其中 $\vb{f}_{\vb{k},\zeta}(\vb{r})$ 为归一化的（经典）模函数。于是相互作用哈密顿量变为
+\begin{equation}
+  H_{\mathrm{AF}} = -\sum_{\vb{k},\zeta} \sqrt{\frac{\hbar\omega_k}{2\varepsilon_0}} \left( \sigma + \sigma^\dagger \right) \vb{d}_{ge} \cdot \left[ \vb{f}_{\vb{k},\zeta}(\vb{r})\, a_{\vb{k},\zeta} + \vb{f}_{\vb{k},\zeta}^*(\vb{r})\, a_{\vb{k},\zeta}^\dagger \right].
+\end{equation}
+在旋波近似（RWA）下，略去能量不守恒项，可得
+\begin{equation}
+  H_{\mathrm{AF}} = -\sum_{\vb{k},\zeta} \sqrt{\frac{\hbar\omega_k}{2\varepsilon_0}}\, \vb{d}_{ge} \cdot \left[ \sigma^\dagger a_{\vb{k},\zeta} \vb{f}_{\vb{k},\zeta}(\vb{r}) + \sigma a_{\vb{k},\zeta}^\dagger \vb{f}_{\vb{k},\zeta}^*(\vb{r}) \right]
+  = \sum_{\vb{k},\zeta} \hbar \left( g_{\vb{k},\zeta} \sigma^\dagger a_{\vb{k},\zeta} + g_{\vb{k},\zeta}^* \sigma a_{\vb{k},\zeta}^\dagger \right),
+\end{equation}
+其中每个模式的耦合因子（单光子 Rabi 频率）定义为
+\begin{equation}
+  g_{\vb{k},\zeta}(\vb{r}) := -\sqrt{\frac{\omega_k}{2\varepsilon_0 \hbar}}\, \vb{d}_{ge} \cdot \vb{f}_{\vb{k},\zeta}(\vb{r}).
+\end{equation}
+
+\section{时间演化}
+\label{sec:se_evolution}
+
+同样地，我们将所需的自由哈密顿量本征态记作 $\ket{\alpha, n_{\vb{k},\zeta}}$，表示原子处于态 $\ket{\alpha}$，场模 $(\vb{k},\zeta)$ 有 $n$ 个光子（其余模式均处于真空态）。假设初始时原子处于激发态，光场处于真空态。根据 RWA 下的相互作用哈密顿量，唯一与初态耦合的是原子处于基态且场中存在一个光子的态。因此，原子–场复合系统的状态可写为
+\begin{equation}
+  \ket{\psi} = c_e \ket{e} + \sum_{\vb{k},\zeta} c_{\vb{k},\zeta} \ket{g, 1_{\vb{k},\zeta}}.
+\end{equation}
+系统演化由薛定谔方程给出：
+\begin{equation}
+  \partial_t \ket{\psi} = -\frac{\ii}{\hbar} \left( H_0 + H_{\mathrm{AF}} \right) \ket{\psi},
+\end{equation}
+由此得到概率振幅的耦合方程组：
+\begin{equation}
+  \begin{aligned}
+    \partial_t c_e &= -\ii\omega_0 c_e - \ii \sum_{\vb{k},\zeta} g_{\vb{k},\zeta} c_{\vb{k},\zeta}, \\
+    \partial_t c_{\vb{k},\zeta} &= -\ii\omega_k c_{\vb{k},\zeta} - \ii g_{\vb{k},\zeta}^* c_e.
+  \end{aligned}
+\end{equation}
+引入慢变振幅
+\begin{equation}
+  \tilde{c}_e := c_e \ee^{\ii\omega_0 t}, \qquad \tilde{c}_{\vb{k},\zeta} := c_{\vb{k},\zeta} \ee^{\ii\omega_k t},
+\end{equation}
+则运动方程化为
+\begin{equation}
+  \begin{aligned}
+    \partial_t \tilde{c}_e &= -\ii \sum_{\vb{k},\zeta} g_{\vb{k},\zeta} \tilde{c}_{\vb{k},\zeta} \ee^{-\ii(\omega_k - \omega_0)t}, \\
+    \partial_t \tilde{c}_{\vb{k},\zeta} &= -\ii g_{\vb{k},\zeta}^* \tilde{c}_e \ee^{\ii(\omega_k - \omega_0)t}.
+  \end{aligned}
+\end{equation}
+对第二个方程积分，得到
+\begin{equation}
+  \tilde{c}_{\vb{k},\zeta}(t) = -\ii g_{\vb{k},\zeta}^* \int_0^t \dd t'\, \tilde{c}_e(t') \ee^{\ii(\omega_k - \omega_0)t'}.
+\end{equation}
+将其代入第一个方程以消去场模振幅，可得
+\begin{equation}
+  \partial_t \tilde{c}_e = -\sum_{\vb{k},\zeta} |g_{\vb{k},\zeta}|^2 \int_0^t \dd t'\, \tilde{c}_e(t') \ee^{-\ii(\omega_k - \omega_0)(t - t')}.
+\end{equation}
+接下来只需算出这个式子，自发衰变就水落石出了。
+
+\section{大箱极限}
+\label{sec:large_box_limit}
+
+将耦合因子的显式表达式代入上式：
+\begin{equation}
+  \partial_t \tilde{c}_e = -\frac{1}{2\varepsilon_0 \hbar} \sum_{\vb{k},\zeta} |\vu{\varepsilon}_{\vb{k},\zeta} \cdot \vb{d}_{ge}|^2 \omega_k |\vb{f}_{\vb{k},\zeta}(\vb{r})|^2 \int_0^t \dd t'\, \tilde{c}_e(t') \ee^{-\ii(\omega_k - \omega_0)(t - t')},
+\end{equation}
+其中我们使用了
+\begin{equation}
+  |\vb{d}_{ge} \cdot \vb{f}_{\vb{k},\zeta}(\vb{r})|^2 = |\vu{\varepsilon}_{\vb{k},\zeta} \cdot \vb{d}_{ge}|^2 |\vb{f}_{\vb{k},\zeta}(\vb{r})|^2,
+\end{equation}
+$\vu{\varepsilon}_{\vb{k},\zeta}$ 为场模的局域偏振单位矢量。另外，对于球对称原子，由于 $d^2 = e^2 r^2 = e^2(x^2 + y^2 + z^2)$，有
+\begin{equation}
+  |\vu{\varepsilon}_{\vb{k},\zeta} \cdot \vb{d}_{ge}|^2 = |\vu{z} \cdot \vb{d}_{ge}|^2 = \frac{1}{3} d_{ge}^2.
+\end{equation}
+
+现在代入自由空间中 $(\vb{k},\zeta)$ 模式的显式形式。由第 8 章可知，自由空间模函数为
+\begin{equation}
+  \vb{f}_{\vb{k},\zeta}(\vb{r}) = \frac{1}{\sqrt{V}}\, \vu{\varepsilon}_{\vb{k},\zeta} \ee^{\ii\vb{k}\cdot\vb{r}},
+\end{equation}
+故
+\begin{equation}
+  |\vb{f}_{\vb{k},\zeta}(\vb{r})|^2 = \frac{1}{V},
+\end{equation}
+其中 $V$ 为量子化体积。对两个独立偏振求和仅带来一个额外的因子 $2$：
+\begin{equation}
+  \partial_t \tilde{c}_e = -\frac{d_{ge}^2}{3\varepsilon_0 \hbar V} \sum_{\vb{k}} \omega_k \int_0^t \dd t'\, \tilde{c}_e(t') \ee^{-\ii(\omega_k - \omega_0)(t - t')}.
+\end{equation}
+
+下一步是在连续极限下计算波矢求和。当量子化箱体积趋于无穷大（$V \to \infty$）时，模式间距趋于零。（我们在第 8 章计算自由空间对易关系时已经介绍过这一步骤，这里为保持自洽再作回顾。）在此极限下，函数积分等价于以模式间距加权的求和。对于任意函数 $f(\vb{k})$，有
+\begin{equation}
+  \sum_{\vb{k}} f(\vb{k})\, \Delta k_x \Delta k_y \Delta k_z \longrightarrow \int_{-\infty}^{\infty} \dd k_x \int_{-\infty}^{\infty} \dd k_y \int_{-\infty}^{\infty} \dd k_z\, f(\vb{k}).
+\end{equation}
+由于 $\Delta k_\alpha = 2\pi / L$，我们可以作形式替换
+\begin{equation}
+  \sum_{\vb{k}} \longrightarrow \frac{V}{(2\pi)^3} \int_{-\infty}^{\infty} \dd k_x \int_{-\infty}^{\infty} \dd k_y \int_{-\infty}^{\infty} \dd k_z,
+\end{equation}
+其中 $V = L^3$。于是运动方程可写为
+\begin{equation}
+  \begin{aligned}
+    \partial_t \tilde{c}_e &= -\frac{d_{ge}^2}{3\varepsilon_0 \hbar (2\pi)^3} \int \dd^3 k\, \omega_k \int_0^t \dd t'\, \tilde{c}_e(t') \ee^{-\ii(\omega_k - \omega_0)(t - t')} \\
+    &= -\frac{d_{ge}^2 c}{6\pi^2 \varepsilon_0 \hbar} \int_0^{\infty} \dd k\, k^3 \int_0^t \dd t'\, \tilde{c}_e(t') \ee^{-\ii(\omega_k - \omega_0)(t - t')} \\
+    &= -\frac{d_{ge}^2}{6\pi^2 \varepsilon_0 \hbar c^3} \int_0^{\infty} \dd\omega\, \omega^3 \int_0^t \dd t'\, \tilde{c}_e(t') \ee^{-\ii(\omega - \omega_0)(t - t')},
+  \end{aligned}
+\end{equation}
+这里我们在球坐标下完成了角度积分，并利用了 $\omega = \omega_k = ck$。注意此处出现的特征 $\omega^3$ 依赖关系：它部分源于真空态密度的频率依赖性，部分源于 $H_{\mathrm{AF}}$ 的显式频率依赖性，最终体现为自发衰变率的 $\omega_0^3$ 依赖性（参见第~\ref{subsec:free_space_decay_rate}~节中基于态密度的显式计算）。
+
+\section{衰变率}
+\label{sec:decay_rate}
+
+注意到 $\tilde{c}_e(t')$ 在光学时间尺度上变化缓慢；同时，与指数因子相比，$\omega^3$ 也是缓变函数——除了 $t \approx t'$ 且 $\omega \approx \omega_0$ 的区域外，指数因子（至少在较大时间 $t$ 时）围绕零快速振荡。因此，远离 $\omega = \omega_0$ 的频率区域对 $\omega$ 积分的贡献可以忽略，从而可以作替换 $\omega^3 \to \omega_0^3$：
+\begin{equation}
+  \partial_t \tilde{c}_e = -\frac{\omega_0^3 d_{ge}^2}{6\pi^2 \varepsilon_0 \hbar c^3} \int_0^{\infty} \dd\omega \int_0^t \dd t'\, \tilde{c}_e(t') \ee^{-\ii(\omega - \omega_0)(t - t')}.
+\end{equation}
+基于同样的论证，可将积分下限延拓至 $-\infty$：
+\begin{equation}
+  \int_0^{\infty} \dd\omega\, \ee^{-\ii(\omega - \omega_0)(t - t')} \approx \int_{-\infty}^{\infty} \dd\omega\, \ee^{-\ii(\omega - \omega_0)(t - t')} = 2\pi \delta(t - t').
+\end{equation}
+这说明刚才对指数因子的论证等价于\textbf{马尔可夫近似}（Markovian approximation）。代入后得到
+\begin{equation}
+  \partial_t \tilde{c}_e = -\frac{\omega_0^3 d_{ge}^2}{3\pi \varepsilon_0 \hbar c^3} \int_0^t \dd t'\, \tilde{c}_e(t') \delta(t - t')
+  = -\frac{\omega_0^3 d_{ge}^2}{3\pi \varepsilon_0 \hbar c^3} \frac{\tilde{c}_e(t)}{2}.
+\end{equation}
+这里由于 $t'$ 的积分上限恰好落在 $\delta$ 函数的峰值 $t$ 处（对应原积分中指数因子的峰值中心），我们对 $\delta$ 函数取了一半的权重。最终结果可改写为
+\begin{equation}
+  \partial_t \tilde{c}_e = -\frac{\Gamma}{2} \tilde{c}_e,
+\end{equation}
+其中\textbf{自发衰变率}（spontaneous decay rate）定义为
+\begin{equation}
+  \Gamma := \frac{\omega_0^3 d_{ge}^2}{3\pi \varepsilon_0 \hbar c^3}.
+  \qquad\text{（自发衰变率）}
+\end{equation}
+由此定义，激发态布居概率正好以速率 $\Gamma$ 指数衰减：
+\begin{equation}
+  \tilde{c}_e(t) = \tilde{c}_e(0)\ee^{-\Gamma t / 2}, \qquad |\tilde{c}_e(t)|^2 = |\tilde{c}_e(0)|^2 \ee^{-\Gamma t}.
+\end{equation}
+变换回原始振幅后，有
+\begin{equation}
+  \partial_t c_e = \left( -\ii\omega_0 - \frac{\Gamma}{2} \right) c_e.
+\end{equation}
+至此，我们从原子–场相互作用的全量子理论出发，用原子参数写出了自发衰变率。第 5 章曾通过对比光学 Bloch 方程与速率方程得到过同样的式子——那里的推导之所以成立，是因为速率方程对热量子态的光场确实有效。
+
+那么，自发衰变率的典型量级是多少？假设一个光学跃迁的频率为 $\omega_0 / 2\pi = 400\,\mathrm{THz}$，偶极矩阵元量级为 $d_{ge} \sim e a_0$（玻尔半径 $a_0 \approx 0.5\,\text{\AA}$），则可估算出 $\Gamma \sim 5 \times 10^6\,\mathrm{s}^{-1}$。这个估计相当合理；对于较重的碱金属原子，偶极矩阵元更大，衰变率也略大（约 $30 \times 10^6\,\mathrm{s}^{-1}$）。无论如何，这都验证了前面关于 $\tilde{c}_e$ 相对于光学频率为慢变振幅的假设。
+
+最后补充一点：上面只处理了二能级原子，真实原子要复杂得多。第 7 章已经讨论过角动量简并的情形：对于 $J_g \to J_e$ 精细结构跃迁（通常以 $J_e$ 表示激发态），从塞曼子能级 $\ket{J_e m_e} \to \ket{J_g m_g}$ 的衰变率只需将上述公式中的偶极矩阵元替换为相应矩阵元：
+\begin{equation}
+  \Gamma_{J_g, m_g; J_e, m_e} = \frac{\omega_0^3}{3\pi \varepsilon_0 \hbar c^3} |\bra{J_g m_g}\vb{d}\ket{J_e m_e}|^2.
+\end{equation}
+采用约化矩阵元的标准归一化约定，用约化偶极矩阵元表示的衰变率为
+\begin{equation}
+  \Gamma_{J_g J_e} = \frac{\omega_0^3}{3\pi \varepsilon_0 \hbar c^3} \frac{2J_g + 1}{2J_e + 1} |\bra{J_g}\|\vb{d}\|\ket{J_e}|^2.
+  \qquad\text{（精细结构跃迁自发衰变率）}
+\end{equation}
+同一公式也适用于超精细结构跃迁。
+
+\section{自发辐射的主方程}
+\label{sec:se_master_equation}
+
+为了得到原子因自发辐射而产生的常见主方程阻尼项（即光学 Bloch 方程中的阻尼部分），我们需要对光场状态求偏迹，考察原子态的约化密度算符的演化。下面我们逐一计算原子态的密度矩阵元 $\rho_{\alpha\beta} := \bra{\alpha}\rho\ket{\beta}$。
+
+最容易处理的是激发态布居：
+\begin{equation}
+  \rho_{ee} = c_e c_e^*.
+\end{equation}
+对其求导并代入 $\partial_t c_e$ 的方程，得
+\begin{equation}
+  \partial_t \rho_{ee} = -\Gamma \rho_{ee}.
+\end{equation}
+基态布居矩阵元通过对所有其他态求和得到：
+\begin{equation}
+  \rho_{gg} := \sum_{\zeta} \int \dd\vb{k}\, \tilde{c}_{\vb{k},\zeta} \tilde{c}_{\vb{k},\zeta}^*.
+\end{equation}
+注意，完整系统中 $\ket{e}$ 与 $\ket{g, 1_{\vb{k},\zeta}}$ 在能量上近似简并；消去光场后，我们希望原子激发态 $\ket{e}$ 比基态高出 $\hbar\omega_0$。实现这一点的捷径是意识到后者对应于光场的“相互作用绘景”：我们使用慢变基态振幅 $\tilde{c}_{\vb{k},\zeta}$（能量下移了 $\hbar\omega_k$，正好回到原子基态应有的能量位置），而激发态仍用常规振幅 $c_e$。这解释了为何 $\rho_{ee}$ 用常规系数而 $\rho_{gg}$ 用慢变变量。由构造可知 $\rho_{ee} + \rho_{gg} = 1$，故
+\begin{equation}
+  \partial_t \rho_{gg} = \Gamma \rho_{ee}.
+\end{equation}
+最后，相干项为
+\begin{equation}
+  \rho_{ge} := \sum_{\zeta} \int \dd\vb{k}\, \tilde{c}_{\vb{k},\zeta} c_e^*, \qquad \rho_{eg} = \rho_{ge}^*,
+\end{equation}
+其运动方程为
+\begin{equation}
+  \partial_t \rho_{ge} = \sum_{\zeta} \int \dd\vb{k}\, \tilde{c}_{\vb{k},\zeta} \left( \ii\omega_0 - \frac{\Gamma}{2} \right) c_e^*
+  = \left( \ii\omega_0 - \frac{\Gamma}{2} \right) \rho_{ge}.
+\end{equation}
+这里取了 $\tilde{c}_{\vb{k},\zeta}$ 的时间导数为零。由前文方程可知，对所有模式求和时，这些导数对应相位快速振荡的振幅之和，彼此相互抵消（不过这里略过了 $t = 0$ 附近相位平稳的极短阶段）。
+
+显然，这组矩阵元演化方程恰好等价于主方程：
+\begin{equation}
+  \partial_t \rho = -\frac{\ii}{\hbar} [H_{\mathrm{A}}, \rho] + \Gamma \mathcal{D}[\sigma]\rho,
+\end{equation}
+其中 Lindblad 超算符 $\mathcal{D}[c]\rho$ 再次定义为
+\begin{equation}
+  \mathcal{D}[c]\rho := c\rho c^\dagger - \frac{1}{2}\left( c^\dagger c \rho + \rho c^\dagger c \right),
+\end{equation}
+而原子哈密顿量为 $H_{\mathrm{A}} := \hbar\omega_0 \ketbra{e}{e}$。也就是说，这里的阻尼项正是光学 Bloch 方程中的阻尼项。
+
+\section{费米黄金定则}
+\label{sec:fermis_golden_rule}
+
+下面换一种更普适的方法重新推导自发辐射率——这套方法适用于任何量子衰变或向连续谱跃迁的问题。随后我们将重新得到自由空间自发辐射率公式；第 14 章还会用它来研究反射镜或光学腔等宏观物体对自发辐射率的调控。
+
+考虑从初态 $\ket{i}$ 到末态 $\ket{f}$ 的跃迁，其中 $\ket{i}$ 和 $\ket{f}$ 为某一背景哈密顿量 $H_0$ 的本征态。跃迁由恒定微扰哈密顿量 $H_{\mathrm{int}}$ 引起。假设系统在 $t = 0$ 时处于 $\ket{i}$，考察 $t > 0$ 时 $H_{\mathrm{int}}$ 的作用。注意到我们在第 5 章已经求解过这一问题：在 RWA 下并变换到光场旋转参考系后，与单色光场相互作用的二能级原子等价于受直流微扰作用的二态系统。因此我们可以与二能级原子问题建立形式对应。
+
+首先，将旋转参考系中的自由原子哈密顿量 $\tilde{H}_{\mathrm{A}}$ 与当前的背景哈密顿量对应：
+\begin{equation}
+  \tilde{H}_{\mathrm{A}} = -\hbar\Delta \ketbra{e}{e}
+  \longleftrightarrow
+  H_0 = \hbar\omega_{fi} \ketbra{f}{f},
+\end{equation}
+其中 $\hbar\omega_{fi} := E_f - E_i$ 为末态与初态的能量差，且取 $E_i = 0$。进一步将原子–场相互作用哈密顿量 $\tilde{H}_{\mathrm{AF}}$ 与微扰哈密顿量 $H_{\mathrm{int}}$ 对应：
+\begin{equation}
+  \tilde{H}_{\mathrm{AF}} = \frac{\hbar}{2} \left( \Omega^* \sigma + \Omega \sigma^\dagger \right)
+  \longleftrightarrow
+  H_{\mathrm{int}} = \bra{i}H_{\mathrm{int}}\ket{f} \ketbra{i}{f} + \text{H.c.},
+\end{equation}
+这里采用了推广到复 Rabi 频率 $\Omega$ 的 $\tilde{H}_{\mathrm{AF}}$ 形式，$\sigma$ 为常规原子下降算符。注意我们忽略了 $H_{\mathrm{int}}$ 的对角矩阵元，这对偶极相互作用哈密顿量是恰当的（任何对角矩阵元均可吸收进 $H_0$ 中）。
+
+我们已经知道二能级原子问题的解（初始处于基态时的激发概率）为
+\begin{equation}
+  P_e(t) = \frac{|\Omega|^2}{|\Omega|^2 + \Delta^2} \sin^2\left( \frac{1}{2}\sqrt{|\Omega|^2 + \Delta^2}\, t \right).
+\end{equation}
+作替换 $\ket{g} \to \ket{i}$、$\ket{e} \to \ket{f}$、$\Delta \to \omega_{if}$ 以及 $\hbar\Omega \to 2\bra{f}H_{\mathrm{int}}\ket{i}$，并注意我们将相互作用视为弱微扰（即 $|\Omega| \ll |\Delta|$），即可得到跃迁到末态 $\ket{f}$ 的概率：
+\begin{equation}
+  P_f(t) = \frac{4|\bra{i}H_{\mathrm{int}}\ket{f}|^2}{\hbar^2 \omega_{if}^2} \sin^2\left( \frac{\omega_{if} t}{2} \right)
+  \qquad (t \ge 0).
+\end{equation}
+
+考察上式中依赖 $\omega_{if}$ 的部分。它满足归一化积分
+\begin{equation}
+  \int_{-\infty}^{\infty} \dd\omega_{if}\, \frac{1}{\omega_{if}^2} \sin^2\left( \frac{\omega_{if} t}{2} \right) = \frac{\pi t}{2},
+\end{equation}
+且被积函数在 $\omega_{if} = 0$ 附近局域化，宽度按 $1/t$ 标度。因此，当 $t$ 很大、被积函数在频率上变得极窄时，可用 $\delta$ 函数替代：
+\begin{equation}
+  \frac{1}{\omega_{if}^2} \sin^2\left( \frac{\omega_{if} t}{2} \right) \longrightarrow \frac{\pi t}{2} \delta(\omega_{if}).
+\end{equation}
+于是跃迁概率变为
+\begin{equation}
+  P_f(t) = \frac{2\pi t}{\hbar^2} |\bra{i}H_{\mathrm{int}}\ket{f}|^2 \delta(\omega_{if})
+  = \frac{2\pi t}{\hbar} |\bra{i}H_{\mathrm{int}}\ket{f}|^2 \delta(\hbar\omega_{if}).
+\end{equation}
+可见在长时间极限下，跃迁概率随时间线性增长。当然，这只适用于“弱”微扰且跃迁概率还很小的短时间；另一方面，要让 $\delta$ 函数近似成立，时间又不能太短。这些限制条件我们马上回来细究。总之，从 $\ket{i}$ 到 $\ket{f}$ 的跃迁速率就是跃迁概率对时间的导数：
+\begin{equation}
+  \Gamma_{i \to f} = \frac{2\pi}{\hbar} |\bra{i}H_{\mathrm{int}}\ket{f}|^2 \delta(E_i - E_f).
+  \qquad\text{（费米黄金定则）}
+\end{equation}
+在这一中间时间区域内，跃迁速率不随时间变化，该表达式即著名的\textbf{费米黄金定则}（Fermi's Golden Rule）。它也可以看作能量守恒的陈述：只有当初态与末态能量匹配时才发生跃迁。
+
+表达式中的 $\delta$ 函数实际上只有在对能量积分时才有意义，因为它代表了在一段能量范围内求和后的跃迁概率。这是一个关键点：正是连续能谱的存在导致了不随时间变化的跃迁速率；否则，向离散态的跃迁速率会因相干 Rabi 振荡而随时间振荡。因此，考虑从 $\ket{i}$ 向连续末态集合 $F$ 的跃迁时，必须对所有末态 $\ket{f} \in F$ 的跃迁速率求和。我们只需在窄能量区间 $(E_i - \varepsilon/2, E_i + \varepsilon/2)$ 内求和，其中 $\varepsilon$ 为 $H_{\mathrm{int}}$ 保持近似常数的能量范围。记 $n(E)$ 为能量小于 $E$ 的态的数目，则总跃迁速率为
+\begin{equation}
+  \begin{aligned}
+    \Gamma_{i \to F} &= \frac{2\pi}{\hbar} \int_{n(E_i - \varepsilon/2)}^{n(E_i + \varepsilon/2)} \dd n(E')\, |\bra{i}H_{\mathrm{int}}\ket{f}|^2 \delta(E_i - E') \\
+    &= \frac{2\pi}{\hbar} \int_{E_i - \varepsilon/2}^{E_i + \varepsilon/2} \dd E'\, \rho(E') |\bra{i}H_{\mathrm{int}}\ket{f}|^2 \delta(E_i - E'),
+  \end{aligned}
+\end{equation}
+其中 $\rho(E) := \dd n / \dd E$ 为\textbf{态密度}（density of states），即单位能量间隔内的态数目。完成积分并取 $E_f = E_i$，得到费米黄金定则的另一种形式：
+\begin{equation}
+  \Gamma_{i \to F} = \frac{2\pi}{\hbar} |\bra{i}H_{\mathrm{int}}\ket{f}|^2 \rho(E_f).
+  \qquad\text{（费米黄金定则）}
+\end{equation}
+推导中还假设态密度在积分区间内近似为常数，这给 $\varepsilon$ 设了另一个上限。要让 $\delta$ 函数近似成立，频率宽度必须远小于 $\varepsilon / \hbar$，即 $t \gg \hbar / \varepsilon$，这就是刚才说的“长时间”条件。至于“短时间”条件 $\Gamma_{i \to F} t \ll 1$，只要显式计入初态 $\ket{i}$ 的消耗，公式在更长的时间内依然适用——前提是衰变到末态集合 $F$ 中的布居不会反过来影响衰变率。
+
+\subsection{自由空间衰变率}
+\label{subsec:free_space_decay_rate}
+
+下面我们证明费米黄金定则能够给出正确的自由空间自发辐射率。由 Weisskopf–Wigner 处理可知，电偶极相互作用哈密顿量为
+\begin{equation}
+  H_{\mathrm{AF}} = -\sum_{\vb{k},\zeta} \sqrt{\frac{\hbar\omega_k}{2\varepsilon_0}} \left( \sigma + \sigma^\dagger \right) \vb{d}_{ge} \cdot \left[ \vb{f}_{\vb{k},\zeta}(\vb{r})\, a_{\vb{k},\zeta} + \vb{f}_{\vb{k},\zeta}^*(\vb{r})\, a_{\vb{k},\zeta}^\dagger \right],
+\end{equation}
+其中自由空间在虚拟量子化体积 $V$ 中的模函数为
+\begin{equation}
+  \vb{f}_{\vb{k},\zeta}(\vb{r}) = \frac{1}{\sqrt{V}}\, \vu{\varepsilon}_{\vb{k},\zeta} \ee^{\ii\vb{k}\cdot\vb{r}}.
+\end{equation}
+考虑从初态 $\ket{e}$ 到末态集合 $\ket{g, 1_{\vb{k},\zeta}}$ 的跃迁，其跃迁矩阵元为
+\begin{equation}
+  \bra{e}H_{\mathrm{AF}}\ket{g, 1_{\vb{k},\zeta}} = -\sqrt{\frac{\hbar\omega_k}{2\varepsilon_0 V}} \left( \vu{\varepsilon}_{\vb{k},\zeta} \cdot \vb{d}_{ge} \right) \ee^{\ii\vb{k}\cdot\vb{r}}.
+\end{equation}
+
+接着计算末态的态密度——这些末态中原子处于基态，且某一模式里有一个光子。假设立方体量子化体积 $V = L^3$，由周期性边界条件，波矢满足
+\begin{equation}
+  k_{x,y,z} = \frac{2\pi n_{x,y,z}}{L} = \frac{2\pi n_{x,y,z}}{\sqrt[3]{V}},
+\end{equation}
+其中 $n_{x,y,z}$ 为任意整数。因此，在 $\vb{k}$ 空间中，各模式构成间距为 $2\pi / \sqrt[3]{V}$ 的立方晶格，每个态占据体积 $(2\pi)^3 / V$。能量小于 $E$ 的所有态对应于 $\vb{k}$ 空间中以原点为中心、半径为 $k_E = E / (\hbar c)$ 的球体内的所有格点。该球体体积为 $4\pi k_E^3 / 3$，除以单个态的体积 $(2\pi)^3 / V$ 并乘以 $2$（计入两个独立偏振），即得态数目：
+\begin{equation}
+  n(E) = 2 \cdot \frac{4\pi k_E^3}{3} \cdot \frac{V}{(2\pi)^3} = \frac{E^3 V}{3\pi^2 \hbar^3 c^3}.
+\end{equation}
+于是态密度为
+\begin{equation}
+  \rho(E) = \frac{\dd n}{\dd E} = \frac{E^2 V}{\pi^2 \hbar^3 c^3}.
+\end{equation}
+本问题中相关的初末态能量为 $E = \hbar\omega_0$（即初始激发原子的能量），故
+\begin{equation}
+  \rho(E_f) = \frac{\omega_0^2 V}{\pi^2 \hbar c^3}.
+\end{equation}
+把这些结果代回费米黄金定则，取 $\omega_k \approx \omega_0$，并对球对称原子取 $|\vu{\varepsilon}_{\vb{k},\zeta} \cdot \vb{d}_{ge}|^2 = |\bra{g}\vb{d}\ket{e}|^2 / 3$，即得自由空间自发辐射率：
+\begin{equation}
+  \Gamma = \frac{\omega_0^3 |\bra{g}\vb{d}\ket{e}|^2}{3\pi \varepsilon_0 \hbar c^3}.
+  \qquad\text{（自由空间自发衰变率）}
+\end{equation}
+这与前面 Weisskopf–Wigner 计算的结果完全一致。
+
+\section{指数衰变的修正}
+\label{sec:corrections_to_exponential_decay}
+
+激发态的指数衰变是不稳定量子系统的普遍规律，但本质上仍是近似：在很自然的物理假设下，指数律在极短和极长时间都会失效。这一点最早由 Khalfin 在极为一般的基础上指出\footnote{L. A. Khalfin, ``Contribution to the Decay Theory of a Quasi-Stationary State,'' \textit{Soviet Physics JETP} \textbf{6}, 1053 (1958).}；Fonda、Ghirardi 与 Rimini 对此作了全面综述，下面我们遵循他们的处理讨论短时偏离指数衰变的行为。\footnote{L. Fonda, G. C. Ghirardi, and A. Rimini, ``Decay theory of unstable quantum systems,'' \textit{Reports on Progress in Physics} \textbf{41}, 587 (1978).}
+
+\subsection{短时行为}
+\label{subsec:short_times}
+
+对于极短时间，我们将证明衰变率实际上趋于零。这一结论具有高度普适性，甚至超越了原子能级衰变的范畴。记存活概率（survival probability）为
+\begin{equation}
+  P(t) = |c(t)|^2,
+\end{equation}
+其中 $c(t)$ 为初态的振幅（在自发辐射问题中即 $\ket{e}$ 的振幅），满足 $P(0) = c(0) = 1$。
+
+考虑哈密顿量 $H$ 的本征态。对于多自由度系统，给定能量一般存在多个简并本征态，我们用额外指标 $a$ 加以标记（若系统对称性允许，$a$ 可代表一组彼此对易且与 $H$ 对易的完备力学量本征值，但此处并不要求其存在）。本征方程与完备性关系分别为
+\begin{equation}
+  H\ket{E,a} = E\ket{E,a}, \qquad \int \dd E \int \dd a\, \ketbra{E,a}{E,a} = 1.
+\end{equation}
+利用含时幺正演化算符（假设系统不含时），振幅 $c(t)$ 可写为
+\begin{equation}
+  c(t) = \bra{\psi(0)}\ee^{-\ii H t / \hbar}\ket{\psi(0)}
+  = \int_{-\infty}^{\infty} \dd E \int \dd a\, \bra{\psi(0)}\ee^{-\ii H t / \hbar}\ket{E,a}\braket{E,a}{\psi(0)}
+  = \int_{-\infty}^{\infty} \dd E\, \omega(E) \ee^{-\ii E t / \hbar},
+\end{equation}
+其中
+\begin{equation}
+  \omega(E) := \int \dd a\, |\braket{E,a}{\psi(0)}|^2
+\end{equation}
+是 $c(t)$ 的傅里叶变换。现在作出合理的物理假设：能量 $E$ 有下界（例如系统存在基态），于是
+\begin{equation}
+  c(t) = \int_{E_{\min}}^{\infty} \dd E\, \omega(E) \ee^{-\ii E t / \hbar}.
+\end{equation}
+注意，由于 $\omega(E) \ge 0$ 且积分在 $t = 0$ 处收敛，积分 $\int_{E_{\min}}^{\infty} \dd E\, |\omega(E)|$ 收敛，因此 $c(t)$ 的积分对所有 $t \in \mathbb{R}$ 绝对且一致收敛，从而可以延拓至负时间。对 $c(t)$ 求导得
+\begin{equation}
+  \frac{\dd c(t)}{\dd t} = -\frac{\ii}{\hbar} \int_{E_{\min}}^{\infty} \dd E\, \omega(E)\, E\, \ee^{-\ii E t / \hbar}.
+\end{equation}
+假设初态的平均能量有限，即
+\begin{equation}
+  \int_{E_{\min}}^{\infty} \dd E\, \omega(E)\, E < \infty,
+\end{equation}
+则 $\dd c(t)/\dd t$ 存在且连续，特别是在 $t = 0$ 处连续。又因 $\omega(E)$ 为实数，由傅里叶变换性质有 $c(-t) = c^*(t)$。对 $P(t) = c(t)c(-t)$ 求导，得
+\begin{equation}
+  \frac{\dd P(t)}{\dd t} = \frac{\dd c(t)}{\dd t} c(-t) + c(t) \frac{\dd c(-t)}{\dd t}.
+\end{equation}
+利用 $\lim_{t \to 0} c(t) = 1$，可得
+\begin{equation}
+  \lim_{t \to 0^+} \frac{\dd P(t)}{\dd t}
+  = \lim_{t \to 0^+} \left[ \frac{\dd c(t)}{\dd t} c(-t) + c(t) \frac{\dd c(-t)}{\dd t} \right]
+  = \lim_{t \to 0^+} \left[ \frac{\dd c(t)}{\dd t} - \frac{\dd c(t)}{\dd t} \right] = 0.
+  \qquad\text{（短时非指数衰变）}
+\end{equation}
+这样就证明了 $P(t)$ 在 $t = 0$ 处的斜率为零。同时 $P(t)$ 关于 $t = 0$ 对称，因此在 $t = 0$ 附近有 $1 - P(t) = O(t^2)$。相比之下，指数衰变规律要求 $t = 0$ 处斜率为负，故真实衰变在极短时间内总是慢于指数衰变。
+
+\subsubsection{量子芝诺效应}
+\label{subsubsec:quantum_zeno_effect}
+
+这种慢于指数的短时衰变会导致一个有趣的现象：如果通过能够区分初态与末态的量子测量来“打断”衰变，系统的演化就会被“重置”到 $t = 0$。在持续、快速的测量下，系统永远无法进入通常的指数衰变阶段，被观测系统的衰变率将低于无观测时的衰变率。这正是\textbf{量子芝诺效应}（quantum Zeno effect）的本质。\footnote{B. Misra and E. C. G. Sudarshan, ``The Zeno's paradox in quantum theory,'' \textit{Journal of Mathematical Physics} \textbf{18}, 756 (1977)；C. B. Chiu, E. C. G. Sudarshan, and B. Misra, ``Time evolution of unstable quantum states and a resolution of Zeno's paradox,'' \textit{Physical Review D} \textbf{16}, 520 (1977)。}
+
+为更明确地看出这一点，假设在短时间内存活概率可写为
+\begin{equation}
+  P(t) \approx 1 - a t^2,
+\end{equation}
+其中 $a > 0$ 为常数。假设我们在时刻 $\Delta t$ 进行一次测量：单个量子系统以概率 $P(\Delta t)$ 被投影回初态；由全同制备系统组成的系综在测量后有比例 $P(\Delta t)$ 仍处于初态。无论哪种情形，系统都回到同一初态，随后可以以间隔 $\Delta t$ 重复测量。经过 $n$ 次测量后，存活概率为
+\begin{equation}
+  P(n\Delta t) \approx \left[ 1 - a(\Delta t)^2 \right]^n \approx 1 - n a (\Delta t)^2.
+\end{equation}
+记总时间为 $t = n\Delta t$，则上式可写为
+\begin{equation}
+  P(t) \approx 1 - (a\Delta t)\, t.
+\end{equation}
+也就是说，有测量时有效衰变率变成了 $a\Delta t$。测量越频繁，$\Delta t \to 0$，衰变率就越趋近于零。换句话说，只要测得够勤，几乎能把衰变完全“冻住”。
+
+那么指数衰变规律在什么时间尺度上失效？相关时间尺度由衰变释放的能量决定：
+\begin{equation}
+  \tau_{\mathrm{nonexp}} \sim \frac{h}{\Delta E}.
+\end{equation}
+这设定了激发态与基态无法被“分辨”的时间尺度。对于光学跃迁，该时间尺度为 $2\pi / \omega_0$，即光周期量级；对于可见光跃迁，仅约为几飞秒（fs）。因此这类非指数衰变极难观测（至今尚未在原子自发辐射中直接观测到），因为光学探测器通常远远不够快。
+
+\subsection{长时行为}
+\label{subsec:long_times}
+
+在极长时间下，衰变同样是非指数的。一个极为普适的论证\footnote{L. A. Khalfin, op.\ cit.; L. Fonda et al., op.\ cit.} 借助了 Paley–Wiener 定理：如果 $c(t)$ 的频谱在某一最低频率 $\omega_{\min}$ 以下截断（对应能量有下界），则 $c(t)$ 必然满足
+\begin{equation}
+  \int_{-\infty}^{\infty} \dd t\, \frac{\big|\log |c(t)|\big|}{1 + t^2} < \infty.
+\end{equation}
+特别地，为使该积分收敛，在 $t$ 很大时必须有
+\begin{equation}
+  \big|\log |c(t)|\big| \sim t^q \qquad (q < 1),
+\end{equation}
+即
+\begin{equation}
+  P(t) = |c(t)|^2 \sim \ee^{-\alpha t^q} \qquad (\alpha > 0).
+\end{equation}
+因此，在极长时间下，存活概率的衰减必然慢于指数衰减。具体到二能级原子，对 Weisskopf–Wigner 计算的推广\footnote{P. L. Knight and P. W. Milonni, ``Long-Time Deviations from Exponential Decay in Atomic Spontaneous Emission Theory,'' \textit{Physics Letters A} \textbf{56}, 275 (1976).} 表明，当指数衰变部分衰减殆尽后，长时存活概率按幂律衰减：
+\begin{equation}
+  P(t) \sim \left( \frac{\Gamma}{2\pi \omega_0^3} \right)^2 \frac{1}{t^4}.
+  \qquad\text{（长时非指数衰变）}
+\end{equation}
+（具体计算留待第 15 章进行。）由于光学跃迁满足 $\Gamma / \omega_0 \ll 1$，这一修正极其微小。通过令
+\begin{equation}
+  \left( \frac{\Gamma}{2\pi \omega_0^3} \right)^2 \frac{1}{t^4} \sim \ee^{-\Gamma t},
+\end{equation}
+可以估算过渡时间：对于典型比值 $\Gamma / \omega_0 \approx 1.2 \times 10^{-8}$，可得 $\Gamma t \sim 130$。可见这个长时修正微弱到几乎可以忽略。
+
+\section{习题}
+\label{sec:ch11_exercises}
+
+\begin{enumerate}[label=\textbf{习题 11.\arabic*}, leftmargin=*, align=left]
+  \item \textbf{Lamb–Dicke 效应}\footnote{R. H. Dicke, ``The Effect of Collisions upon the Doppler width of Spectral Lines,'' \textit{Physical Review} \textbf{89}, 472 (1953).} 是指当原子被束缚在极小体积内时（如离子阱中的离子或光晶格中的中性原子），其辐射光谱发生窄化的现象；它与固体中束缚原子散射的 \textbf{M\"ossbauer 效应}\footnote{Rudolf L. M\"ossbauer, ``Kernresonanzfluoreszenz von Gammastrahlung in $\mathrm{Ir}^{191}$,'' \textit{Zeitschrift f\"ur Physik} \textbf{151}, 124 (1958).} 密切相关。本题将建立该效应的一个简单模型。
+  \begin{enumerate}[label=(\alph*)]
+    \item 假设粒子的质心运动由哈密顿量
+    \begin{equation}
+      H_{\mathrm{CM}} = \frac{\vb{p}^2}{2m} + V(\vb{r})
+    \end{equation}
+    描述，其中 $V(\vb{r})$ 为俘获势。为模拟辐射过程，设二能级原子初始处于激发态，光场初始处于真空态。向 $(\vb{k},\zeta)$ 模式发射光子的过程对应跃迁
+    \begin{equation}
+      \ket{e, \psi_n} \longrightarrow \ket{g, \psi_l, 1_{\vb{k},\zeta}},
+    \end{equation}
+    其中 $\ket{\psi_n}$ 为 $H_{\mathrm{CM}}$ 的能量本征态（本征值 $E_n$），且假设原子振动能级在跃迁中由 $n \to l$（始终假设振动能量远小于光学跃迁能量）。假设光场在自由空间中量子化，证明相应的跃迁振幅为
+    \begin{equation}
+      \bra{i}H_{\mathrm{AF}}\ket{f} = -\sqrt{\frac{\hbar\omega_k}{2\varepsilon_0 V}}\, \vu{\varepsilon}_{\vb{k},\zeta} \cdot \vb{d}_{ge} \bra{\psi_n}\ee^{\ii\vb{k}\cdot\vb{r}}\ket{\psi_l},
+    \end{equation}
+    其中 $\ket{i}$ 和 $\ket{f}$ 分别为初态和末态。
+    \item 辐射光谱中可能出现哪些不同的频率？
+    \item 由上述论证，跃迁 $n \to l$ 的强度正比于跃迁振幅的模平方：
+    \begin{equation}
+      S_{nl} := \left|\bra{\psi_n}\ee^{\ii\vb{k}\cdot\vb{r}}\ket{\psi_l}\right|^2.
+    \end{equation}
+    证明从初态出发的所有可能跃迁的谱线强度之和与位置无关。由此即证明了总衰变率与势阱 $V(\vb{r})$ 无关，因而等于自由空间中的值。
+    \item 证明如果原子波包在每个方向上都被束缚在远小于共振波长 $\lambda_0$ 的区域内，则占主导地位的辐射谱线对应于 $n \to n$ 的无振动跃迁。
+  \end{enumerate}
+
+  \item 修改自发辐射率的 Weisskopf–Wigner 推导，导出距离理想平面反射镜 $z$ 处的球对称原子的自发衰变率表达式。为此需使用第 8 章中的半空间模函数；同时在取连续极限时需小心确定 $\vb{k}$ 空间积分前的正确系数。
+
+  \item 量子芝诺效应的一个光学类比出现在光通过理想偏振片的传播过程中。光子可视为一个二态量子系统，其状态为 $\ket{\psi} = c_{\mathrm{V}}\ket{\mathrm{V}} + c_{\mathrm{H}}\ket{\mathrm{H}}$，其中 $\ket{\mathrm{V}}$ 表示竖直线偏振，$\ket{\mathrm{H}}$ 表示水平线偏振。理想竖直偏振片和水平偏振片的作用可分别用投影算符 $\ketbra{\mathrm{V}}{\mathrm{V}}$ 和 $\ketbra{\mathrm{H}}{\mathrm{H}}$ 建模。
+
+  光子透过两个正交偏振片的概率为零；但如果在两者之间插入另一块成 $45^\circ$ 角的偏振片，透射概率则变为非零。在两块正交偏振片之间插入 $N$ 块偏振片，推导其透射概率表达式，其中第 $n$ 块偏振片与最前端偏振片的夹角为 $n\pi / [2(N+1)]$ 弧度（即中间偏振片均匀、平缓地将偏振方向旋转 $90^\circ$）。假设光子已透过最前端的偏振片，证明当 $N \to \infty$ 时透射概率收敛于 $1$。这可以解释为通过多次略有不同的测量将偏振方向“拖曳”了 $90^\circ$。
+
+  \item 本题将推导温度为 $T$ 的热电磁场存在时的自发辐射理论。
+  \begin{enumerate}[label=(\alph*)]
+    \item 将第 4 章中的一般玻恩–马尔可夫主方程形式体系应用于 RWA 下的原子–场相互作用（如同 Weisskopf–Wigner 推导），推导出原子与温度为 $T$ 的电磁场相互作用的主方程：
+    \begin{equation}
+      \partial_t \rho = -\frac{\ii}{\hbar}[H_{\mathrm{A}} + H_{\mathrm{eff}}, \rho] + \Gamma[\bar{n}(\omega_0) + 1]\mathcal{D}[\sigma]\rho + \Gamma\bar{n}(\omega_0)\mathcal{D}[\sigma^\dagger]\rho,
+    \end{equation}
+    其中
+    \begin{equation}
+      H_{\mathrm{eff}} = \hbar\left[\Delta_0 + \Delta(T)\right]\sigma^\dagger\sigma
+    \end{equation}
+    表示原子跃迁的能量频移（已将频移后的基态能量平移至零），发散的、与温度无关的 Lamb 频移为
+    \begin{equation}
+      \Delta_0 = \frac{\Gamma}{2\pi\omega_0^3}\, \mathcal{P}\int_0^{\infty} \dd\omega\, \frac{\omega^3}{\omega_0 - \omega},
+    \end{equation}
+    而与温度相关的频移为
+    \begin{equation}
+      \Delta(T) = \frac{\Gamma}{\pi\omega_0^3}\, \mathcal{P}\int_0^{\infty} \dd\omega\, \frac{\omega^3 \bar{n}(\omega)}{\omega_0 - \omega},
+    \end{equation}
+    其中 $\mathcal{P}\int$ 表示柯西主值积分，$\bar{n}(\omega)$ 为频率 $\omega$ 模式的平均光子数。
+    \item 解释主方程中各项的物理意义（如有需要，写出密度矩阵元的方程）。
+    \item 写出 $\bar{n}(\omega)$ 的表达式（只需基本的统计力学与玻尔兹曼统计）。
+    \item 论证在低温下 $\Delta(T)$ 按 $T^4$ 标度。
+    \item 如果不做 RWA，衰变项、$\Delta_0$ 以及 $\Delta(T)$ 会如何变化？给出定性解释，并说明 $\Delta(T)$ 的低温标度律是否改变。
+    \item 估算室温下 ${}^{87}\mathrm{Rb}$ 的 $780\,\mathrm{nm}$ 跃迁（粗略近似为二能级原子）的温度相关频移。
+  \end{enumerate}
+
+  \item 在本章介绍的自发辐射率 Weisskopf–Wigner 推导中，我们考虑了原子与真空场的相互作用，却没有出现 Lamb 频移（它本应如习题 11.4 那样源于此相互作用）。指出推导中 Lamb 频移消失的精确步骤并加以解释，同时说明如何修改推导以得到 Lamb 频移的表达式。
+
+  \item \begin{enumerate}[label=(\alph*)]
+    \item 将球对称原子置于两块间距为 $L$ 的无限大理想反射平面镜正中。当 $L$ 很小时，腔等效于二维光学波导；用自由空间衰变率 $\Gamma$ 表示此时的衰变率。显然，任何物理上正确的处理都必须是三维的，因此本题的一部分任务是弄清此语境下“二维”的含义。
+
+    \begin{center}
+      \includegraphics[width=0.48\textwidth]{figures/ch11_fig1.png}
+    \end{center}
+
+    \item 若原子位于一根很长的理想反射矩形腔（截面尺寸为 $L_x \times L_y$）的中心，推导在腔充当一维光学波导区域内的衰变率表达式。同样需要明确此语境下“一维”的含义。
+
+    \begin{center}
+      \includegraphics[width=0.26\textwidth]{figures/ch11_fig2.png}
+    \end{center}
+  \end{enumerate}
+
+  \item 将原子置于间距为 $L$ 的一对平行无限大理想导体板之间、距其中一板 $a$ 处，推导其自发辐射率（爱因斯坦 $A$ 系数）。可采用任意（量子力学）形式体系。用自由空间衰变率 $\Gamma_0$ 表示你的结果，并画出 $a = L/2$ 时衰变率随 $L$ 变化的曲线。
+
+  \item \begin{enumerate}[label=(\alph*)]
+    \item 计算 ${}^{87}\mathrm{Rb}$ 的 $6.8\,\mathrm{GHz}$ 基态超精细“钟”跃迁 $5^2\mathrm{S}_{1/2},\, F'=2 \to F=1$（$L=L'=0,\, S=S'=1/2,\, I=I'=3/2$）由磁偶极跃迁引起的衰变率。做法是将磁偶极哈密顿量 $H_{\mathrm{AF}} = -\bm{\mu}\cdot\vb{B}$ 映射到电偶极哈密顿量，然后相应改写本章的自发辐射结果，得到磁偶极衰变率：
+    \begin{equation}
+      \Gamma = \frac{\omega_0^3 \mu_{ge}^2}{3\pi \varepsilon_0 \hbar c^5}.
+    \end{equation}
+    对于相关的磁偶极矩矩阵元，可用玻尔磁子 $\mu_{\mathrm{B}}$ 作为估计，或者更好地利用第 7 章习题 7.6 的结果进行更精确的估计（注意 $g_S \gg g_I$）。
+    \item 当周围环境处于室温（$298\,\mathrm{K}$）时，自发辐射率会如何修正？利用习题 11.4 的结果完成此计算。
+  \end{enumerate}
+
+  \item 考虑一个原子与单模光学腔以耦合系数 $g$ 耦合。假设（空）腔的光强以速率 $\kappa$ 指数衰减。忽略原子与其他（非腔）模式的耦合，且不假设原子共振与腔共振一定重合。利用费米黄金定则推导在“坏腔”（bad-cavity）极限 $\kappa \gg g$ 下原子的衰变率表达式。（提示：在此极限下，可将原子衰变直接视为向连续谱的衰变，而光学腔改变了真空态密度。）
+\end{enumerate}

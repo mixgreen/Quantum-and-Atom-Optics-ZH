@@ -1,0 +1,807 @@
+\chapter{电磁场的量子化}
+
+从本章开始，我们正式进入完全量子力学的模型。前面我们对原子做了量子处理，也多次提到过光子的概念；现在，我们要给出量子电磁场的严格描述。
+
+\section{经典电磁场}
+
+先回顾自由空间无源的麦克斯韦方程组：
+\begin{align}
+\nabla \cdot \vb{E} &= 0, \nonumber\\
+\nabla \cdot \vb{B} &= 0, \nonumber\\
+\nabla \times \vb{E} &= -\partial_t \vb{B}, \nonumber\\
+\nabla \times \vb{B} &= \frac{1}{c^2}\partial_t \vb{E}.
+\end{align}
+除了直接用场量，我们也可以引入电磁势 $\vb{A}$ 和 $\phi$。做真空中的非相对论计算时，最顺手的是\textbf{库仑规范}（Coulomb gauge），即 $\nabla \cdot \vb{A} = 0$。\footnote{库仑规范在量子光学中极其常见，因为相关计算通常是非相对论性的；而相对论场论学者更偏爱 Lorenz 规范。参见 L. Lorenz, ``On the Identity of the Vibrations of Light with Electrical Currents,'' \textit{Philosophical Magazine} \textbf{34}, 287 (1867)。} 没有电荷时，这一规范下 $\phi = 0$（后面讨论原子–场相互作用时再把源放回来），电磁场直接由矢势给出：
+\begin{equation}
+\vb{E} = -\partial_t \vb{A}, \qquad \vb{B} = \nabla \times \vb{A}.
+\end{equation}
+代入最后一条麦克斯韦方程，再用上库仑规范条件和矢量恒等式 $\nabla \times (\nabla \times \vb{A}) = \nabla(\nabla \cdot \vb{A}) - \nabla^2 \vb{A}$，便得到矢势的波动方程：
+\begin{equation}
+\nabla^2 \vb{A} - \frac{1}{c^2}\partial_t^2 \vb{A} = 0.
+\end{equation}
+在这个规范下，这一条方程几乎囊括了麦克斯韦方程组的全部信息——其余三条都可以直接推出来：第一条来自 $\nabla \cdot \vb{E} = -\partial_t(\nabla \cdot \vb{A}) = 0$，第二条来自 $\nabla \cdot \vb{B} = \nabla \cdot (\nabla \times \vb{A}) = 0$，第三条来自 $\nabla \times \vb{E} = -\partial_t(\nabla \times \vb{A}) = -\partial_t \vb{B}$。可见，矢势 $\vb{A}$ 不仅紧凑地刻画了电磁场，而且在保证粒子–场相互作用的量子力学局域性方面至关重要，因此我们常直接拿它做文章。
+
+\section{经典电磁场的哈密顿结构}
+
+要对电磁场做量子化，标准路线是先写出拉格朗日量（以及作用量原理），从中认出场的正则坐标和哈密顿量，再把正则坐标提升为算符。\footnote{狄拉克在 \textit{Lectures on Quantum Mechanics} 中讨论了这一基本的“量子化方案”及其相对于其他方法的优势。} 在此之前，我们先简短回顾一下哈密顿力学背后的变分原理。
+
+\subsection{变分法}
+
+实值\textbf{泛函}（functional）是函数空间 $\mathcal{F}$ 到实数 $\mathbb{R}$ 的映射 $F : \mathcal{F} \to \mathbb{R}$，通常通过积分把一个函数“压缩”成一个标量（比如马上要用的作用量泛函）。对函数 $x(t) \in \mathcal{F}$，$F[x]$ 是一个实数，它的\textbf{一阶变分}定义为
+\begin{equation}
+\delta F[x; \delta x] := \lim_{\epsilon \to 0} \frac{F[x + \epsilon \delta x] - F[x]}{\epsilon} = \left.\frac{\dd}{\dd\epsilon} F[x + \epsilon \delta x]\right|_{\epsilon=0},
+\end{equation}
+其中 $\epsilon$ 和 $\delta x$ 满足 $x + \epsilon \delta x \in \mathcal{F}$。一阶变分说白了就是 $F[x]$ 对微小扰动 $x(t) \to x(t) + \epsilon \delta x(t)$ 的“线性响应”。
+
+接着定义\textbf{泛函导数}（functional derivative）$\delta F / \delta x$，使其满足
+\begin{equation}
+\left\langle \frac{\delta F}{\delta x}, \delta x \right\rangle := \int_{t_1}^{t_2} \frac{\delta F}{\delta x} \delta x \,\dd t := \delta F[x; \delta x].
+\end{equation}
+尖括号代表函数空间里的内积（两个函数乘积的积分）。换句话说，把一阶变分里的积分号和变分 $\delta x$ 剥掉，剩下的就是泛函导数。
+
+泛函导数有两个直接的推广。第一，泛函可以依赖于函数的各阶导数：设
+\begin{equation}
+F[x, x_t, x_{tt}, \dots; t] = \int_{t_1}^{t_2} f(t, x, x_t, x_{tt}, \dots)\,\dd t,
+\end{equation}
+其中 $x_t \equiv \partial x/\partial t$。一阶变分为
+\begin{equation}
+\delta F[x, x_t, x_{tt}, \dots; t] = \int_{t_1}^{t_2} \left( \frac{\partial f}{\partial x}\delta x + \frac{\partial f}{\partial x_t}\delta x_t + \frac{\partial f}{\partial x_{tt}}\delta x_{tt} + \cdots \right) \dd t.
+\end{equation}
+分部积分后得到
+\begin{equation}
+\delta F[x, x_t, x_{tt}, \dots; t] = \int_{t_1}^{t_2} \left( \frac{\partial f}{\partial x} - \frac{\dd}{\dd t}\frac{\partial f}{\partial x_t} + \frac{\dd^2}{\dd t^2}\frac{\partial f}{\partial x_{tt}} + \cdots \right) \delta x \,\dd t + \left[ \frac{\partial f}{\partial x_t}\delta x + \cdots \right]_{t_1}^{t_2}.
+\end{equation}
+通常取固定端点变分 $\delta x(t_1) = \delta x(t_2) = 0$，边界项随之消失，直接读出泛函导数：
+\begin{equation}
+\frac{\delta F}{\delta x} = \frac{\partial f}{\partial x} - \frac{\dd}{\dd t}\frac{\partial f}{\partial x_t} + \frac{\dd^2}{\dd t^2}\frac{\partial f}{\partial x_{tt}} + \cdots.
+\end{equation}
+第二，泛函导数同样适用于多函数与多维区域：
+\begin{equation}
+\left\langle \frac{\delta F}{\delta \vb{y}}, \delta \vb{y} \right\rangle := \int_{D} \frac{\delta F}{\delta y_\alpha} \delta y_\alpha \,\dd^n x := \delta F[\vb{y}; \delta \vb{y}],
+\end{equation}
+其中 $D$ 为积分区域，重复指标 $\alpha$ 默认求和。
+
+\subsection{作用量原理}
+
+在物理中，变分法用来构建作用量原理——让运动方程作为某个泛函的驻点出现。举个几何例子，两点 $p_1$ 与 $p_2$ 之间曲线 $y(x)$ 的弧长泛函为
+\begin{equation}
+\ell[y] = \int_{x_1}^{x_2} \sqrt{1 + \left(\frac{\dd y}{\dd x}\right)^2}\,\dd x.
+\end{equation}
+固定端点变分下，$\delta \ell = 0$ 给出 $\int_{x_1}^{x_2} \left[-\frac{\dd}{\dd x}\frac{y_x}{\sqrt{1+y_x^2}}\right]\delta y\,\dd x = 0$，解得 $y = \alpha x + \beta$——两点之间直线最短。
+
+\subsubsection*{拉格朗日量}
+一般地，用标量拉格朗日函数 $L(\vb{q}, \dot{\vb{q}}; t)$ 定义作用量泛函：
+\begin{equation}
+S[L] := \int_{t_1}^{t_2} L(\vb{q}, \dot{\vb{q}}; t)\,\dd t.
+\end{equation}
+在固定端点条件 $\delta \vb{q}(t_1) = \delta \vb{q}(t_2) = 0$ 下，\textbf{哈密顿原理} $\delta S[L] = 0$ 给出\textbf{欧拉–拉格朗日方程}：
+\begin{equation}
+\frac{\partial L}{\partial q_\alpha} - \frac{\dd}{\dd t}\frac{\partial L}{\partial \dot{q}_\alpha} = 0.
+\end{equation}
+对粒子拉格朗日量 $L = \frac{1}{2}m\dot{\vb{q}}^2 - V(\vb{q})$，这就给出牛顿第二定律 $m\ddot{\vb{q}} = -\partial_{\vb{q}} V$。
+
+\subsubsection*{哈密顿量}
+哈密顿量由拉格朗日量经勒让德变换得到：
+\begin{equation}
+H(\vb{q}, \vb{p}; t) := \dot{q}_\alpha p_\alpha - L(\vb{q}, \dot{\vb{q}}; t),
+\end{equation}
+其中广义坐标 $q_\alpha$ 的\textbf{共轭动量}为
+\begin{equation}
+p_\alpha := \frac{\partial L}{\partial \dot{q}_\alpha}.
+\end{equation}
+相空间作用量
+\begin{equation}
+S[\vb{q}, \vb{p}] := \int_{t_1}^{t_2} \left[ \dot{q}_\alpha p_\alpha - H(\vb{q}, \vb{p}; t) \right] \dd t
+\end{equation}
+在固定位置端点 $\delta \vb{q}(t_1) = \delta \vb{q}(t_2) = 0$（允许 $\vb{p}$ 自由变分）时，由 $\delta S / \delta q_\alpha = 0$ 和 $\delta S / \delta p_\alpha = 0$ 给出\textbf{哈密顿方程}：
+\begin{equation}
+\partial_t p_\alpha = -\frac{\partial H}{\partial q_\alpha}, \qquad \partial_t q_\alpha = \frac{\partial H}{\partial p_\alpha}.
+\end{equation}
+对上面的粒子系统，$p = m\dot{q}$，$H = p^2/(2m) + V(q)$，两条方程分别为 $\partial_t p = -\partial_q V$ 与 $\partial_t q = p/m$。
+
+\subsection{电磁场的拉格朗日量与哈密顿量}
+
+现在把这套框架用到电磁场上。用矢势写出电磁场拉格朗日量：
+\begin{equation}
+L = \frac{\epsilon_0}{2} \int \dd^3 r \left[ (\partial_t \vb{A})^2 - c^2 (\nabla \times \vb{A})^2 \right].
+\end{equation}
+既然广义坐标变成了场量 $\vb{A}$，欧拉–拉格朗日方程就用泛函导数来写：
+\begin{equation}
+\frac{\delta L}{\delta \vb{A}} - \partial_t \frac{\delta L}{\delta (\partial_t \vb{A})} = 0.
+\end{equation}
+算出泛函导数（推导见下文），得到
+\begin{equation}
+-\epsilon_0 c^2 \nabla \times (\nabla \times \vb{A}) - \partial_t (\epsilon_0 \partial_t \vb{A}) = 0,
+\end{equation}
+正是矢势的波动方程。
+
+从“动能”项 $(\partial_t \vb{A})^2$ 可以看出，$\vb{A}$ 扮演“位置”坐标，它的共轭动量为
+\begin{equation}
+\vb{\Pi} := \frac{\delta L}{\delta (\partial_t \vb{A})} = \epsilon_0 \partial_t \vb{A} = -\epsilon_0 \vb{E}.
+\end{equation}
+做勒让德变换，得到电磁场哈密顿量：
+\begin{align}
+H &:= \int \dd^3 r\, (\vb{\Pi} \cdot \partial_t \vb{A}) - L
+= \epsilon_0 \int \dd^3 r\, (\partial_t \vb{A})^2 - L \nonumber\\
+&= \frac{\epsilon_0}{2} \int \dd^3 r \left[ (\partial_t \vb{A})^2 + c^2 (\nabla \times \vb{A})^2 \right]
+= \frac{\epsilon_0}{2} \int \dd^3 r \left[ \vb{E}^2 + c^2 (\nabla \times \vb{A})^2 \right].
+\end{align}
+用正则变量写出来是
+\begin{equation}
+H = \int \dd^3 r \left[ \frac{\vb{\Pi}^2}{2\epsilon_0} + \frac{1}{2}\epsilon_0 c^2 (\nabla \times \vb{A})^2 \right],
+\end{equation}
+用电磁场写出来则是
+\begin{equation}
+H = \frac{\epsilon_0}{2} \int \dd^3 r \left( \vb{E}^2 + c^2 \vb{B}^2 \right),
+\end{equation}
+显然就是电磁场的总能量。
+
+哈密顿方程也会自动还原麦克斯韦方程组。第一条方程
+\begin{equation}
+\partial_t \vb{\Pi} = -\frac{\delta H}{\delta \vb{A}}
+\end{equation}
+给出 $-\epsilon_0 \partial_t \vb{E} = -\epsilon_0 c^2 \nabla \times (\nabla \times \vb{A}) = -\epsilon_0 c^2 \nabla \times \vb{B}$，正是最后一条麦克斯韦方程；另一条方程 $\partial_t \vb{A} = \delta H / \delta \vb{\Pi}$ 给出 $-\epsilon_0 \vb{E} = \delta H / (-\delta \vb{E})$，是个恒等式。其余三条麦克斯韦方程则直接来自场与矢势的定义。至此，库仑规范下电磁场的哈密顿结构已经完备，随时可以量子化。
+
+\subsubsection*{电磁泛函导数的计算}
+拉格朗日量的一阶变分为
+\begin{align}
+\delta L(\vb{A}, \partial_t \vb{A}) &:= \left.\frac{\dd}{\dd\epsilon} L(\vb{A} + \epsilon \delta\vb{A}, \partial_t\vb{A} + \epsilon \delta(\partial_t\vb{A}))\right|_{\epsilon=0} \nonumber\\
+&= \epsilon_0 \int \dd^3 r \left[ (\partial_t \vb{A}) \cdot \delta(\partial_t \vb{A}) - c^2 (\nabla \times \vb{A}) \cdot (\nabla \times \delta\vb{A}) \right].
+\end{align}
+利用矢量恒等式 $\nabla \cdot (\delta\vb{A} \times (\nabla \times \vb{A})) = (\nabla \times \vb{A}) \cdot (\nabla \times \delta\vb{A}) - \delta\vb{A} \cdot (\nabla \times (\nabla \times \vb{A}))$ 与散度定理分部积分，得
+\begin{equation}
+\delta L(\vb{A}, \partial_t \vb{A}) = \epsilon_0 \int \dd^3 r \left[ (\partial_t \vb{A}) \cdot \delta(\partial_t \vb{A}) - c^2 (\nabla \times (\nabla \times \vb{A})) \cdot \delta\vb{A} \right] + \epsilon_0 c^2 \int_{\text{表面}} (\delta\vb{A} \times \vb{B}) \cdot \dd\vb{a}.
+\end{equation}
+取固定边界变分（积分边界上 $\delta\vb{A} = 0$），表面项为零。对照内积定义 $\delta L = \langle \delta L/\delta(\partial_t\vb{A}), \delta(\partial_t\vb{A})\rangle + \langle \delta L/\delta\vb{A}, \delta\vb{A}\rangle$，直接读出
+\begin{equation}
+\frac{\delta L}{\delta(\partial_t \vb{A})} = \epsilon_0 \partial_t \vb{A}, \qquad \frac{\delta L}{\delta \vb{A}} = -\epsilon_0 c^2 \nabla \times (\nabla \times \vb{A}).
+\end{equation}
+从哈密顿量的形式立刻看出，$H$ 对 $\vb{A}$ 的泛函导数只差一个负号。
+
+\section{单模电磁场的量子化}
+
+我们先从单个场模入手。\footnote{延伸阅读可参见 Peter W. Milonni, \textit{The Quantum Vacuum} (Academic Press, 1993), Section 2.4。电磁场的首次量子处理由 Born、Heisenberg 与 Jordan (1926) 完成，随后 Dirac (1927)、Heisenberg 与 Pauli (1929) 以及 Fermi (1930) 做出了奠基性工作。} 电磁场是线性场论（哈密顿量关于 $\vb{\Pi}$ 和 $\vb{A}$ 为二次型），可以做分离变量，把场拆成互不耦合的简正模。考虑频率为 $\omega$ 的单色解：
+\begin{equation}
+\vb{A}(\vb{r}, t) = \alpha(t)\vb{f}(\vb{r}) + \text{c.c.} = \alpha(0)\ee^{-\ii\omega t}\vb{f}(\vb{r}) + \text{c.c.},
+\end{equation}
+其中 $\vb{f}(\vb{r})$ 是承载全部空间依赖的\textbf{模式函数}（mode function），且满足归一化条件
+\begin{equation}
+\int \dd^3 r\, |\vb{f}(\vb{r})|^2 = 1.
+\end{equation}
+波动方程要求模式函数满足亥姆霍兹方程：
+\begin{equation}
+(\nabla^2 + k^2)\vb{f}(\vb{r}) = 0,
+\end{equation}
+其中 $k = \omega / c$。
+
+分部积分（略去表面项）并利用 $\vb{A}$ 满足亥姆霍兹方程，有
+\begin{equation}
+\int \dd^3 r\, (\nabla \times \vb{A})^2 = \int \dd^3 r\, \vb{A} \cdot [\nabla \times (\nabla \times \vb{A})] = -\int \dd^3 r\, \vb{A} \cdot (\nabla^2 \vb{A}) = k^2 \int \dd^3 r\, \vb{A}^2,
+\end{equation}
+于是单模哈密顿量化简为
+\begin{equation}
+H = \int \dd^3 r \left( \frac{\vb{\Pi}^2}{2\epsilon_0} + \frac{1}{2}\epsilon_0 \omega^2 \vb{A}^2 \right).
+\end{equation}
+这已经酷似频率为 $\omega$、质量为 $\epsilon_0$ 的谐振子哈密顿量了。既然空间分布已固定，空间积分可以直接算出来。电场为
+\begin{equation}
+\vb{E} = -\partial_t \vb{A} = -\ii\omega \alpha(t)\vb{f}(\vb{r}) + \text{c.c.},
+\end{equation}
+适当选取 $\alpha(0)$ 的相位，定义时间坐标形式的正则动量与位置：
+\begin{equation}
+p := -\omega\epsilon_0[\alpha(t) + \text{c.c.}], \qquad q := -[\ii\alpha(t) + \text{c.c.}],
+\end{equation}
+它们满足 $p = \epsilon_0 \partial_t q$。于是哈密顿量写为
+\begin{align}
+H &= \frac{\epsilon_0}{2} \int \dd^3 r \left( \vb{E}^2 + \omega^2 \vb{A}^2 \right)
+= \frac{\epsilon_0}{2} \int \dd^3 r \left( 4\omega^2 |\alpha(t)|^2 |\vb{f}(\vb{r})|^2 \right) \nonumber\\
+&= \frac{\epsilon_0}{2} \left( 4\omega^2 |\alpha(t)|^2 \right)
+= \frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2,
+\end{align}
+其中 $m = \epsilon_0$。单模电磁场与谐振子的对应关系至此一目了然，$p$ 和 $q$ 正是正则共轭变量。
+
+在量子力学里，谐振子坐标算符和产生、湮灭算符的关系是
+\begin{equation}
+q = \sqrt{\frac{\hbar}{2m\omega}}\left(a + a^\dagger\right), \qquad p = \sqrt{\frac{m\hbar\omega}{2}}\left(\frac{a - a^\dagger}{\ii}\right),
+\end{equation}
+且 $[a, a^\dagger] = 1$。对照上面的经典关系，直接读出单模场的\textbf{量子化替换规则}：
+\begin{equation}
+\alpha(t) \longrightarrow \ii\sqrt{\frac{\hbar}{2\omega\epsilon_0}}\, a(t).
+\end{equation}
+代入即可写出量子化的单模场算符：
+\begin{align}
+\vb{A}(\vb{r}, t) &= \ii\sqrt{\frac{\hbar}{2\omega\epsilon_0}}\, \vb{f}(\vb{r})\, a(t) + \text{H.c.}, \nonumber\\
+\vb{E}(\vb{r}, t) &= -\sqrt{\frac{\hbar\omega}{2\epsilon_0}}\, \vb{f}(\vb{r})\, a(t) + \text{H.c.}, \nonumber\\
+\vb{B}(\vb{r}, t) &= \ii\sqrt{\frac{\hbar}{2\omega\epsilon_0}}\, [\nabla \times \vb{f}(\vb{r})]\, a(t) + \text{H.c.}
+\end{align}
+注意，模式函数完全是经典的，场的量子性全部落在“含时”算符 $a(t)$ 上。同时，单模哈密顿量变成
+\begin{equation}
+H = \frac{\hbar\omega}{2}\left(a^\dagger a + a a^\dagger\right) = \hbar\omega\left(a^\dagger a + \frac{1}{2}\right).
+\end{equation}
+这正是标准的量子谐振子哈密顿量：能级 $\ket{n}$ 代表场里的“光子数”，$a(t)$ 则从场中湮灭一个光子。
+
+\section{多模电磁场的量子化}
+
+在经典电磁理论中，不同波矢 $\vb{k}$ 对应彼此正交的模式：波矢大小 $|\vb{k}|$ 决定频率，同一频率下不同方向对应不同的空间分布。又因为 $\vb{A}$ 是三维矢量且受库仑规范 $\nabla \cdot \vb{A} = 0$ 约束，每个波矢还有两个独立偏振态 $\zeta \in \{1, 2\}$。正交归一的模式函数 $\vb{f}_{\vb{k},\zeta}(\vb{r})$ 满足
+\begin{equation}
+\int_V \dd^3 r\, \vb{f}_{\vb{k},\zeta}(\vb{r}) \cdot \vb{f}^*_{\vb{k}',\zeta'}(\vb{r}) = \delta^3_{\vb{k},\vb{k}'}\delta_{\zeta,\zeta'},
+\end{equation}
+其中 $V$ 为包含模式函数的腔体体积（\textbf{量子化体积}）。各模式完全独立，直接把单模结果推广过来，多模哈密顿量就是
+\begin{equation}
+H = \sum_{\vb{k},\zeta} \hbar\omega_{\vb{k}} \left( a^\dagger_{\vb{k},\zeta} a_{\vb{k},\zeta} + \frac{1}{2} \right),
+\end{equation}
+其中 $\omega_{\vb{k}} = c|\vb{k}|$，场算符满足玻色对易关系
+\begin{equation}
+\left[a_{\vb{k},\zeta}, a^\dagger_{\vb{k}',\zeta'}\right] = \delta^3_{\vb{k},\vb{k}'}\delta_{\zeta,\zeta'}.
+\end{equation}
+把所有模式叠加起来，量子化电磁场算符为
+\begin{align}
+\vb{A}(\vb{r}, t) &= \sum_{\vb{k},\zeta} \ii\sqrt{\frac{\hbar}{2\omega_{\vb{k}}\epsilon_0}}\, \vb{f}_{\vb{k},\zeta}(\vb{r})\, a_{\vb{k},\zeta}(t) + \text{H.c.}, \nonumber\\
+\vb{E}(\vb{r}, t) &= \sum_{\vb{k},\zeta} -\sqrt{\frac{\hbar\omega_{\vb{k}}}{2\epsilon_0}}\, \vb{f}_{\vb{k},\zeta}(\vb{r})\, a_{\vb{k},\zeta}(t) + \text{H.c.}, \nonumber\\
+\vb{B}(\vb{r}, t) &= \sum_{\vb{k},\zeta} \ii\sqrt{\frac{\hbar}{2\omega_{\vb{k}}\epsilon_0}}\, [\nabla \times \vb{f}_{\vb{k},\zeta}(\vb{r})]\, a_{\vb{k},\zeta}(t) + \text{H.c.}
+\end{align}
+由于这一过程完整保留了经典场论的哈密顿结构，通常称为电磁场的\textbf{正则量子化}（canonical quantization）或\textbf{二次量子化}（second quantization）。
+
+\subsection{示例：理想导电盒中的量子化}
+
+对边长为 $L_x, L_y, L_z$（一角在原点）的理想导电盒，电场切向分量在壁上必须为零，模式函数为
+\begin{align}
+\vb{f}_{\vb{k},\zeta}(\vb{r}) = \sqrt{\frac{8}{V}} \Big[ & \vu{x}(\vu{\varepsilon}_{\vb{k},\zeta}\cdot\vu{x})\cos(k_x x)\sin(k_y y)\sin(k_z z) \nonumber\\
+&+ \vu{y}(\vu{\varepsilon}_{\vb{k},\zeta}\cdot\vu{y})\sin(k_x x)\cos(k_y y)\sin(k_z z) \nonumber\\
+&+ \vu{z}(\vu{\varepsilon}_{\vb{k},\zeta}\cdot\vu{z})\sin(k_x x)\sin(k_y y)\cos(k_z z) \Big],
+\end{align}
+其中 $V := L_x L_y L_z$，$\vu{\varepsilon}_{\vb{k},\zeta}$ 为单位偏振矢量。波矢分量为
+\begin{equation}
+k_x = \frac{\pi n_x}{L_x}, \qquad k_y = \frac{\pi n_y}{L_y}, \qquad k_z = \frac{\pi n_z}{L_z},
+\end{equation}
+$n_\alpha$ 为非负整数（且不全为零）。由 $\nabla \cdot \vb{E} = 0$ 得
+\begin{equation}
+\frac{n_x E_x}{L_x} + \frac{n_y E_y}{L_y} + \frac{n_z E_z}{L_z} = 0,
+\end{equation}
+将每组 $(n_x, n_y, n_z)$ 的独立偏振数限制为至多 2 个。
+
+\subsection{示例：自由空间中的量子化}
+
+自由空间中的量子化其实可以当作盒腔在 $V \to \infty$ 下的极限，但直接用振幅均匀的行波模式函数在形式上更干净。为了避免归一化发散，先用体积为 $V = L^3$ 的虚构立方盒阵列铺满全空间，并对矢势施加周期性边界条件：
+\begin{equation}
+\vb{A}(x+L, y, z, t) = \vb{A}(x, y+L, z, t) = \vb{A}(x, y, z+L, t) = \vb{A}(x, y, z, t).
+\end{equation}
+满足条件的模式函数是
+\begin{equation}
+\vb{f}_{\vb{k},\zeta}(\vb{r}) = \frac{1}{\sqrt{V}}\, \vu{\varepsilon}_{\vb{k},\zeta}\, \ee^{\ii\vb{k}\cdot\vb{r}},
+\end{equation}
+波矢分量为 $k_{x,y,z} = 2\pi n_{x,y,z}/L = 2\pi n_{x,y,z}/V^{1/3}$（$n_{x_j}$ 为任意整数）。单模矢势与电场于是显式写为
+\begin{align}
+\vb{A}_{\vb{k},\zeta}(\vb{r}, t) &= \ii\sqrt{\frac{\hbar}{2\omega\epsilon_0 V}}\, \vu{\varepsilon}_{\vb{k},\zeta}\, \ee^{\ii\vb{k}\cdot\vb{r}} a_{\vb{k},\zeta}(t) + \text{H.c.} = \ii\sqrt{\frac{\hbar}{2\omega\epsilon_0 V}}\, \vu{\varepsilon}_{\vb{k},\zeta}\, \ee^{\ii(\vb{k}\cdot\vb{r}-\omega t)} a_{\vb{k},\zeta}(0) + \text{H.c.}, \nonumber\\
+\vb{E}_{\vb{k},\zeta}(\vb{r}, t) &= \sqrt{\frac{\hbar\omega}{2\epsilon_0 V}}\, \vu{\varepsilon}_{\vb{k},\zeta}\, \ee^{\ii\vb{k}\cdot\vb{r}} a_{\vb{k},\zeta}(t) + \text{H.c.} = \sqrt{\frac{\hbar\omega}{2\epsilon_0 V}}\, \vu{\varepsilon}_{\vb{k},\zeta}\, \ee^{\ii(\vb{k}\cdot\vb{r}-\omega t)} a_{\vb{k},\zeta}(0) + \text{H.c.}
+\end{align}
+严格来说，在自由空间计算结束时总应取 $V \to \infty$ 极限，此时 $\delta^3_{\vb{k},\vb{k}'} \to \delta^3(\vb{k}-\vb{k}')$，模式求和转为积分。
+
+\subsection{示例：半空间中的量子化}
+
+介于两者之间的是 $z=0$ 处存在理想导电平面的半空间 $z > 0$。平面上电场的切向分量必须为零，因此取
+\begin{equation}
+\vb{f}_{\vb{k},\zeta}(\vb{r}) = \sqrt{\frac{2}{V}} \left( \vu{\varepsilon}_{\vb{k},\zeta,\parallel}\sin k_z z - \ii\vu{\varepsilon}_{\vb{k},\zeta,z}\cos k_z z \right) \ee^{\ii\vb{k}_\parallel \cdot \vb{r}},
+\end{equation}
+下标 $\parallel$ 表示平行于表面的分量 $\vb{v}_\parallel = \vu{x}(\vu{x}\cdot\vb{v}) + \vu{y}(\vu{y}\cdot\vb{v})$，下标 $z$ 表示垂直分量 $\vb{v}_z = \vu{z}(\vu{z}\cdot\vb{v})$。在边长 $L = V^{1/3}$ 的立方体中，$x, y$ 方向取周期性边界条件，$z$ 方向取导电边界条件，有
+\begin{equation}
+k_x = \frac{2\pi n_x}{L}, \qquad k_y = \frac{2\pi n_y}{L}, \qquad k_z = \frac{\pi n_z}{L},
+\end{equation}
+其中 $n_x, n_y$ 为任意整数，$n_z$ 为非负整数。横波条件 $\nabla \cdot \vb{E} = 0$ 给出 $n_x(\vu{x}\cdot\vu{\varepsilon}_{\vb{k},\zeta}) + n_y(\vu{y}\cdot\vu{\varepsilon}_{\vb{k},\zeta}) + n_z(\vu{z}\cdot\vu{\varepsilon}_{\vb{k},\zeta}) = 0$，同样把独立偏振数限制为 2。
+
+这个模式函数也可以改写成两列波的干涉：
+\begin{equation}
+\vb{f}_{\vb{k},\zeta}(\vb{r}) = -\frac{\ii}{\sqrt{2V}}\left( \vu{\varepsilon}_{\vb{k},\zeta}\ee^{\ii\vb{k}\cdot\vb{r}} - \vu{\varepsilon}_{\vb{k}_-,\zeta}\ee^{\ii\vb{k}_-\cdot\vb{r}} \right),
+\end{equation}
+其中 $\vb{k}_- = k_x\vu{x} + k_y\vu{y} - k_z\vu{z}$ 是经导电平面反射后的波矢，$\vu{\varepsilon}_{\vb{k}_-,\zeta} = \varepsilon_{\vb{k},\zeta,x}\vu{x} + \varepsilon_{\vb{k},\zeta,y}\vu{y} - \varepsilon_{\vb{k},\zeta,z}\vu{z}$ 是反射偏振矢量——每个模式都是入射平面波与镜面反射波的叠加。习惯上，两个偏振分别选为平行于镜面的\textbf{横电（TE）偏振}（又称 S 偏振，垂直于入射面）和正交于 TE 偏振与 $\vb{k}$ 的\textbf{横磁（TM）偏振}（又称 P 偏振，平行于入射面）：
+\begin{align}
+\vb{f}_{\vb{k}}^{(\text{TE})}(\vb{r}) &= \sqrt{\frac{2}{V}}\left( \vu{k}_\parallel \times \vu{z}\, \sin k_z z \right)\ee^{\ii\vb{k}_\parallel\cdot\vb{r}}, \\
+\vb{f}_{\vb{k}}^{(\text{TM})}(\vb{r}) &= \sqrt{\frac{2}{V}}\left( \vu{k}_\parallel \frac{k_z}{k}\sin k_z z + \ii\vu{z}\frac{k_\parallel}{k}\cos k_z z \right)\ee^{\ii\vb{k}_\parallel\cdot\vb{r}},
+\end{align}
+其中 $\vu{k}_\parallel$ 为 $\vb{k}$ 在导电平面内投影的单位矢量。因此总可以认为单位偏振矢量 $\vu{\varepsilon}_{\vb{k},\zeta}$ 是实矢量。
+
+\subsection{示例：球形腔中的量子化}
+
+球形腔在实际中很重要，但推导比矩形腔复杂得多。球坐标下拉普拉斯算符为
+\begin{equation}
+\nabla^2 = \frac{1}{r^2}\partial_r(r^2\partial_r) + \frac{1}{r^2\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta) + \frac{1}{r^2\sin^2\theta}\partial_\varphi^2 = \frac{1}{r}\partial_r^2 r + \frac{1}{r^2\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta) + \frac{1}{r^2\sin^2\theta}\partial_\varphi^2.
+\end{equation}
+
+\subsubsection*{标量场}
+先看标量场：令 $\psi(\vb{r}) = R(r)\Theta(\theta)\Phi(\varphi)$ 代入标量亥姆霍兹方程 $(\nabla^2 + k^2)\psi = 0$，分离变量得
+\begin{align}
+r^2\partial_r^2 R + 2r\partial_r R + (k^2 r^2 - c_1^2)R &= 0, \nonumber\\
+\frac{1}{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta\Theta) + \left(c_1^2 - \frac{c_2^2}{\sin^2\theta}\right)\Theta &= 0, \nonumber\\
+\partial_\varphi^2\Phi + c_2^2\Phi &= 0,
+\end{align}
+$c_1, c_2$ 为分离常数。由 $\Phi(\varphi)$ 的 $2\pi$ 周期性得 $c_2 = m \in \mathbb{Z}$，$\Phi_m(\varphi) = \ee^{\ii m\varphi}$。令 $x = \cos\theta$ 并取 $c_1^2 = l(l+1)$，角向方程化为连带勒让德方程，在 $[-1,1]$ 上有界的解是连带勒让德函数 $P_l^m(x)$（$l$ 为非负整数，$|m| \le l$）。与 $\Phi_m(\varphi)$ 组合即得\textbf{球谐函数}：
+\begin{equation}
+Y_l^m(\theta, \varphi) := \sqrt{\frac{(2l+1)(l-m)!}{4\pi(l+m)!}}\, P_l^m(\cos\theta)\ee^{\ii m\varphi},
+\end{equation}
+满足 $Y_l^{m*}(\theta,\varphi) = (-1)^m Y_l^{-m}(\theta,\varphi)$、正交归一性 $\int \dd\Omega\, Y_l^{m*} Y_{l'}^{m'} = \delta_{ll'}\delta_{mm'}$ 以及求和规则 $\sum_{m=-l}^l |Y_l^m(\theta,\varphi)|^2 = (2l+1)/(4\pi)$。最低阶的几个球谐函数是 $Y_0^0 = 1/\sqrt{4\pi}$、$Y_1^0 = \sqrt{3/(4\pi)}\cos\theta$、$Y_1^{\pm 1} = \mp\sqrt{3/(8\pi)}\sin\theta\,\ee^{\pm\ii\varphi}$。
+
+对于径向方程，令 $\chi(r) := \sqrt{kr}\,R(r)$ 可化为 $l+1/2$ 阶 Bessel 方程，解用第一类和第二类\textbf{球 Bessel 函数}表示：
+\begin{equation}
+j_l(r) := \sqrt{\frac{\pi}{2r}} J_{l+1/2}(r), \qquad y_l(r) := \sqrt{\frac{\pi}{2r}} Y_{l+1/2}(r).
+\end{equation}
+原点附近 $j_l(r) \approx r^l/(2l+1)!!$，而 $y_l(r) \approx -(2l-1)!!/r^{l+1}$ 发散，因此舍去 $y_l$，取 $R(r) = j_l(kr)$。在半径为 $R$ 的球形腔壁上要求 $j_l(k_{nl}R) = 0$，允许波数为 $k_{nl} = a_{nl}/R$（$a_{nl}$ 为 $j_l(r)$ 的第 $n$ 个正零点）。于是标量球形腔模式为
+\begin{equation}
+\psi_{nlm}(\vb{r}) = N_{nl}\, j_l(k_{nl}r)\, Y_l^m(\theta,\varphi),
+\end{equation}
+径向归一化因子满足
+\begin{equation}
+N_{nl}^{-2} = \int_0^R \dd r\, r^2 j_l^2(k_{nl}r) = \frac{R^3}{2}[j_l'(k_{nl}R)]^2 = \frac{R^3}{2}j_{l+1}^2(k_{nl}R).
+\end{equation}
+
+\subsubsection*{矢量场}
+有了标量解 $\psi(\vb{r})$，求导就能构造出矢量亥姆霍兹方程 $(\nabla^2 + k^2)\vb{f} = 0$ 的三个独立解：
+\begin{equation}
+\vb{L} = \nabla\psi, \qquad \vb{M} = \nabla \times (\vb{r}\psi), \qquad \vb{N} = \frac{1}{k}\nabla \times \vb{M}.
+\end{equation}
+$\vb{L}$ 是纵场（$\nabla \times \vb{L} = 0$），$\vb{M}$ 与 $\vb{N}$ 都是横场（$\nabla \cdot \vb{M} = \nabla \cdot \vb{N} = 0$）且满足 $\vb{M} = \frac{1}{k}\nabla \times \vb{N}$。因为只有横场能传播能量，腔模只需考虑 $\vb{M}$ 和 $\vb{N}$。
+
+利用 $\nabla \times [\vb{r}\psi(\vb{r})] = -\vb{r} \times \nabla\psi$，得
+\begin{equation}
+\vb{M}_{nlm}(\vb{r}) = N_{nl}\, j_l(k_{nl}r)\, \vb{r} \times \nabla Y_l^m(\theta,\varphi).
+\end{equation}
+定义归一化的\textbf{矢量球谐函数}（vector spherical harmonic）：
+\begin{equation}
+\vb{X}_l^m(\theta,\varphi) := -\frac{\ii}{\sqrt{l(l+1)}}\, \vb{r} \times \nabla Y_l^m(\theta,\varphi) = -\frac{\ii}{\sqrt{l(l+1)}}\left( \vu{\theta}\frac{m}{\sin\theta} + \ii\vu{\varphi}\partial_\theta \right) Y_l^m(\theta,\varphi),
+\end{equation}
+它满足正交归一关系
+\begin{equation}
+\int \dd\Omega\, \vb{X}_{l'}^{m'*} \cdot \vb{X}_l^m = \delta_{ll'}\delta_{mm'}, \qquad \int \dd\Omega\, \vb{X}_{l'}^{m'*} \cdot (\vb{r} \times \vb{X}_l^m) = 0,
+\end{equation}
+以及求和规则 $\sum_{m=-l}^l |\vb{X}_l^m(\theta,\varphi)|^2 = (2l+1)/(4\pi)$。由此写出\textbf{横电（TE）模}：
+\begin{equation}
+\vb{f}_{nlm}^{(\text{TE})}(\vb{r}) \equiv \vb{M}_{nlm}(\vb{r}) = N_{nl}\, j_l(k_{nl}r)\, \vb{X}_l^m(\theta,\varphi).
+\end{equation}
+由于电场偏振方向平行于腔壁（垂直于 $\vu{r}$），切向电场为零的边界条件给出的允许波数和归一化因子与标量情形完全一样：$j_l(k_{nl}R) = 0$，$N_{nl}^{-2} = \frac{R^3}{2}j_{l+1}^2(k_{nl}R)$。
+
+另一组解 $\vb{N}_{nlm}(\vb{r}) = \frac{1}{k_{nl}}\nabla \times \vb{M}_{nlm}(\vb{r})$ 称为\textbf{横磁（TM）模}：
+\begin{equation}
+\vb{f}_{nlm}^{(\text{TM})}(\vb{r}) \equiv \vb{N}_{nlm}(\vb{r}) = \frac{N_{nl}}{k_{nl}}\nabla \times \left[j_l(k_{nl}r)\vb{X}_l^m(\theta,\varphi)\right].
+\end{equation}
+此时磁场没有沿 $\vu{r}$ 的分量。在 $r=R$ 处切向电场（$\vu{\theta}$ 与 $\vu{\varphi}$ 分量）为零，给出 TM 模的波数条件：
+\begin{equation}
+\left.\partial_r\left[r j_l(k_{nl}r)\right]\right|_{r=R} = 0.
+\end{equation}
+分部积分（腔模没有穿过边界的能流，表面项为零）仍给出 $\int_0^R \dd r\, r^2 j_l^2(k_{nl}r) = N_{nl}^{-2}$，但因边界条件不同，解析表达式变为
+\begin{equation}
+N_{nl}^{-2} = \frac{R^3}{2}\left[1 - \frac{l(l+1)}{k_{nl}^2 R^2}\right] j_l^2(k_{nl}R).
+\end{equation}
+因为 $Y_0^0 = 1/\sqrt{4\pi}$ 是常数，对应的 $\vb{X}_0^0 = 0$，所以最低阶矢量场从 $l=1$ 开始（没有单极矢量波）。在球心附近 $j_l(r) \approx r^l/(2l+1)!!$，因此放在球心的原子只与 $l=1$ 的 TM 模有非零耦合。
+
+用标量解 $\psi_{nlm}(\vb{r})$，TE 与 TM 模可以显式写成
+\begin{align}
+\vb{f}_{nlm}^{(\text{TE})}(\vb{r}) &= \frac{N_{nl}^{(\text{TE})}}{\sqrt{l(l+1)}} j_l(k_{nl}r) \left(\vu{\theta}\frac{1}{\sin\theta}\partial_\varphi - \vu{\varphi}\partial_\theta\right) Y_l^m(\theta,\varphi), \\
+\vb{f}_{nlm}^{(\text{TM})}(\vb{r}) &= N_{nl}^{(\text{TM})} \left[ \vu{r}\frac{\sqrt{l(l+1)}\,j_l(k_{nl}r)}{kr} Y_l^m(\theta,\varphi) + \frac{\partial_r[r j_l(k_{nl}r)]}{\sqrt{l(l+1)}\,kr}\left(\vu{\theta}\partial_\theta Y_l^m + \vu{\varphi}\frac{\partial_\varphi Y_l^m}{\sin\theta}\right) \right].
+\end{align}
+
+\subsubsection*{渐近形式}
+对很大的球形腔（$k_{nl}R \gg 1$），套用球 Bessel 函数的渐近式 $j_l(z) \sim \frac{1}{z}\sin(z - l\pi/2) + O(z^{-2})$，可得 TE 与 TM 模的渐近波数条件：
+\begin{align}
+k_{nl}R &= \pi n + \frac{\pi}{2}l \qquad (\text{TE 模},\, n > 0), \\
+k_{nl}R &= \pi n + \frac{\pi}{2}(l+1) \qquad (\text{TM 模},\, n \ge 0).
+\end{align}
+在此渐近区，径向归一化因子简化为 $N_{nl} \approx k_{nl}\sqrt{2/R}$。
+
+\subsubsection*{矢量多极模}
+如果考察球形腔外部区域（或者挖掉原点邻域），就可以保留 $y_l(r)$，并引入第一类与第二类\textbf{球汉克尔函数}：
+\begin{equation}
+h_l^{(1)}(z) = j_l(z) + \ii y_l(z) = -\ii z^l\left(-\frac{1}{z}\partial_z\right)^l \frac{\ee^{\ii z}}{z}, \qquad h_l^{(2)}(z) = j_l(z) - \ii y_l(z) = \ii z^l\left(-\frac{1}{z}\partial_z\right)^l \frac{\ee^{-\ii z}}{z}.
+\end{equation}
+$h_l^{(1)}(kr)$ 与 $h_l^{(2)}(kr)$ 分别对应外行波与内行波。据此，自由空间的外行（$\to$）与内行（$\leftarrow$）TE、TM 多极模定义为
+\begin{align}
+\vb{f}_{klm}^{(\text{TE})\to}(\vb{r}) &= h_l^{(1)}(kr)\vb{X}_l^m(\theta,\varphi), & \vb{f}_{klm}^{(\text{TE})\leftarrow}(\vb{r}) &= h_l^{(2)}(kr)\vb{X}_l^m(\theta,\varphi), \\
+\vb{f}_{klm}^{(\text{TM})\to}(\vb{r}) &= \frac{1}{k}\nabla \times \left[h_l^{(1)}(kr)\vb{X}_l^m(\theta,\varphi)\right], & \vb{f}_{klm}^{(\text{TM})\leftarrow}(\vb{r}) &= \frac{1}{k}\nabla \times \left[h_l^{(2)}(kr)\vb{X}_l^m(\theta,\varphi)\right].
+\end{align}
+特别是对 $l=1, m=0$ 的外行模，有
+\begin{align}
+\vb{f}_{k10}^{(\text{TE})\to}(\vb{r}) &= \vu{\varphi}\sqrt{\frac{3}{8\pi}}\frac{\ee^{\ii kr}}{k^2}\left(\frac{1}{r^2} - \frac{\ii k}{r}\right)\sin\theta, \\
+\vb{f}_{k10}^{(\text{TM})\to}(\vb{r}) &= \sqrt{\frac{3}{8\pi}}\frac{\ee^{\ii kr}}{k^2}\left[\vu{r}\,2\left(\frac{1}{r^3} - \frac{\ii k}{r^2}\right)\cos\theta + \vu{\theta}\left(\frac{1}{r^3} - \frac{\ii k}{r^2} - \frac{k^2}{r}\right)\sin\theta\right].
+\end{align}
+与单色电偶极辐射场（取 $\vu{\varepsilon} = \vu{z}$）一比，立刻发现
+\begin{equation}
+\vb{E}^{(+)}(\vb{r}, t) = \frac{1}{\sqrt{6\pi}}\frac{\omega^2 d^{(+)}(\omega)}{\epsilon_0 c^2}\vb{f}_{k10}^{(\text{TM})\to}(\vb{r}), \qquad \vb{H}^{(+)}(\vb{r}, t) = -\frac{\ii\omega^2 d^{(+)}(\omega)}{c\sqrt{6\pi}}\vb{f}_{k10}^{(\text{TE})\to}(\vb{r}).
+\end{equation}
+一般地，$\vb{f}_{klm}^{(\text{TM})\to}$ 给出 $l$ 阶电多极子的无量纲电场分布，$\vb{f}_{klm}^{(\text{TE})\to}$ 给出其磁场分布；对磁多极子，两者的角色正好互换。在远场区，所有多极场都按 $r^{-1}$ 衰减，对应辐射场。
+
+\section{横场与纵场}
+
+\subsection{亥姆霍兹定理}
+
+在往下走之前，先把矢量场的横部与纵部区分清楚很有必要。对任意矢量场 $\vb{C}(\vb{r})$，\textbf{亥姆霍兹定理}（Helmholtz theorem）保证存在唯一分解
+\begin{equation}
+\vb{C}(\vb{r}) = \vb{C}^\perp(\vb{r}) + \vb{C}^\parallel(\vb{r}),
+\end{equation}
+其中\textbf{横场}（transverse field）无散，$\nabla \cdot \vb{C}^\perp(\vb{r}) = 0$，而\textbf{纵场}（longitudinal field）无旋，$\nabla \times \vb{C}^\parallel(\vb{r}) = 0$。
+
+利用恒等式 $\nabla^2 \frac{1}{|\vb{r}-\vb{r}'|} = -4\pi\delta^3(\vb{r}-\vb{r}')$ 和 $\nabla^2\vb{C} = \nabla(\nabla\cdot\vb{C}) - \nabla\times(\nabla\times\vb{C})$，可以显式写出（略去无穷远边界项）：
+\begin{align}
+\vb{C}^\perp(\vb{r}) &:= \frac{1}{4\pi}\nabla \times \nabla \times \int \dd^3 r'\, \frac{\vb{C}(\vb{r}')}{|\vb{r}-\vb{r}'|}, \nonumber\\
+\vb{C}^\parallel(\vb{r}) &:= -\frac{1}{4\pi}\nabla \int \dd^3 r'\, \frac{\nabla'\cdot\vb{C}(\vb{r}')}{|\vb{r}-\vb{r}'|}.
+\end{align}
+如果两个矢量场 $\vb{C}_1, \vb{C}_2$ 具有相同的散度、旋度和边界法向分量，它们的差满足 $\vb{C}_2 - \vb{C}_1 = \nabla h$ 且 $\nabla^2 h = 0$。由散度定理可证 $\int_V \dd^3 r\, (\nabla h)^2 = 0$，因此 $\vb{C}_1 = \vb{C}_2$——亥姆霍兹分解是唯一的。
+
+\subsubsection*{库仑规范}
+在库仑规范下，电磁场的横部与纵部分得一清二楚：矢势 $\vb{A}$ 纯粹是横场（$\nabla \cdot \vb{A} = 0$），磁场 $\vb{B}$ 同样恒为横场（$\nabla \cdot \vb{B} = 0$）；只有电场拆成两部分——无源部分 $\vb{E}^\perp = -\partial_t\vb{A}$ 是横场，源电荷产生的部分 $\vb{E}^\parallel = -\nabla\phi$ 是纵场。
+
+\subsection{横向与纵向狄拉克 $\delta$ 函数}
+
+仿照 $C_\alpha(\vb{r}) = \int \dd^3 r'\, \delta_{\alpha\beta}\delta^3(\vb{r}-\vb{r}') C_\beta(\vb{r}')$，定义投影出横部与纵部的\textbf{横向 $\delta$ 函数} $\delta_{\alpha\beta}^\perp$ 与\textbf{纵向 $\delta$ 函数} $\delta_{\alpha\beta}^\parallel$：
+\begin{equation}
+C_\alpha^\perp(\vb{r}) = \int \dd^3 r'\, \delta_{\alpha\beta}^\perp(\vb{r}-\vb{r}') C_\beta(\vb{r}'), \qquad C_\alpha^\parallel(\vb{r}) = \int \dd^3 r'\, \delta_{\alpha\beta}^\parallel(\vb{r}-\vb{r}') C_\beta(\vb{r}').
+\end{equation}
+
+\subsubsection*{动量表象}
+采用傅里叶变换约定 $\tilde{\vb{C}}(\vb{k}) = (2\pi)^{-3/2}\int \dd^3 r\, \vb{C}(\vb{r})\ee^{-\ii\vb{k}\cdot\vb{r}}$，在 $\vb{k}$ 空间中亥姆霍兹分解为 $\tilde{\vb{C}}(\vb{k}) = \tilde{\vb{C}}^\perp(\vb{k}) + \tilde{\vb{C}}^\parallel(\vb{k})$，满足 $\vb{k}\cdot\tilde{\vb{C}}^\perp(\vb{k}) = 0$ 与 $\vb{k}\times\tilde{\vb{C}}^\parallel(\vb{k}) = 0$，其中 $\tilde{\vb{C}}^\parallel(\vb{k}) = \frac{1}{k^2}\vb{k}[\vb{k}\cdot\tilde{\vb{C}}(\vb{k})]$。做逆傅里叶变换就得到动量表象下的纵向与横向 $\delta$ 函数：
+\begin{align}
+\delta_{\alpha\beta}^\parallel(\vb{r}) &= \frac{1}{(2\pi)^3}\int \dd^3 k\, \frac{k_\alpha k_\beta}{k^2}\ee^{\ii\vb{k}\cdot\vb{r}}, \\
+\delta_{\alpha\beta}^\perp(\vb{r}) &= \frac{1}{(2\pi)^3}\int \dd^3 k\, \left(\delta_{\alpha\beta} - \frac{k_\alpha k_\beta}{k^2}\right)\ee^{\ii\vb{k}\cdot\vb{r}},
+\end{align}
+它们满足 $\delta_{\alpha\beta}\delta^3(\vb{r}) = \delta_{\alpha\beta}^\perp(\vb{r}) + \delta_{\alpha\beta}^\parallel(\vb{r})$。
+
+\subsubsection*{坐标表象}
+引入收敛因子 $\ee^{-k\lambda}$（最后令 $\lambda \to 0$）把积分算出来，得
+\begin{equation}
+\delta_{\alpha\beta}^\perp(\vb{r}) = \frac{1}{4\pi}\left(\partial_\alpha\partial_\beta - \delta_{\alpha\beta}\nabla^2\right)\frac{1}{r}.
+\end{equation}
+代入 $\nabla^2(1/r) = -4\pi\delta^3(\vb{r})$ 与 $\partial_\alpha\partial_\beta(1/r) = -\frac{4\pi}{3}\delta_{\alpha\beta}\delta^3(\vb{r}) - \frac{\delta_{\alpha\beta}}{r^3} + \frac{3r_\alpha r_\beta}{r^5}$，最终得到坐标表象表达式：
+\begin{align}
+\delta_{\alpha\beta}^\perp(\vb{r}) &= \frac{2}{3}\delta_{\alpha\beta}\delta^3(\vb{r}) - \frac{1}{4\pi r^3}\left(\delta_{\alpha\beta} - \frac{3r_\alpha r_\beta}{r^2}\right), \\
+\delta_{\alpha\beta}^\parallel(\vb{r}) &= \frac{1}{3}\delta_{\alpha\beta}\delta^3(\vb{r}) + \frac{1}{4\pi r^3}\left(\delta_{\alpha\beta} - \frac{3r_\alpha r_\beta}{r^2}\right).
+\end{align}
+
+\section{场算符的对易关系}
+
+由于玻色对易关系 $[a_{\vb{k},\zeta}, a^\dagger_{\vb{k}',\zeta'}] = \delta^3_{\vb{k},\vb{k}'}\delta_{\zeta,\zeta'}$，不同场算符一般互不对易。直接从量子化场算符表达式即可算出：
+\begin{align}
+[A_\alpha(\vb{r}, t), A_\beta(\vb{r}', t')] &= \frac{\ii\hbar}{\epsilon_0}\sum_{\vb{k},\zeta}\frac{1}{\omega_{\vb{k}}}\operatorname{Im}\!\left[f_{\vb{k},\zeta,\alpha}(\vb{r})f^*_{\vb{k},\zeta,\beta}(\vb{r}')\ee^{-\ii\omega_{\vb{k}}(t-t')}\right], \nonumber\\
+[E_\alpha(\vb{r}, t), E_\beta(\vb{r}', t')] &= \frac{\ii\hbar}{\epsilon_0}\sum_{\vb{k},\zeta}\omega_{\vb{k}}\operatorname{Im}\!\left[f_{\vb{k},\zeta,\alpha}(\vb{r})f^*_{\vb{k},\zeta,\beta}(\vb{r}')\ee^{-\ii\omega_{\vb{k}}(t-t')}\right], \nonumber\\
+[B_\alpha(\vb{r}, t), B_\beta(\vb{r}', t')] &= -\frac{\ii\hbar}{\epsilon_0}\sum_{\vb{k},\zeta}\frac{1}{\omega_{\vb{k}}}\varepsilon_{\alpha\mu\nu}\varepsilon_{\beta\sigma\tau}\operatorname{Im}\!\left[(\partial_\mu f_{\vb{k},\zeta,\nu}(\vb{r}))(\partial'_\sigma f^*_{\vb{k},\zeta,\tau}(\vb{r}'))\ee^{-\ii\omega_{\vb{k}}(t-t')}\right], \nonumber\\
+[A_\alpha(\vb{r}, t), E_\beta(\vb{r}', t')] &= -\frac{\ii\hbar}{\epsilon_0}\sum_{\vb{k},\zeta}\operatorname{Re}\!\left[f_{\vb{k},\zeta,\alpha}(\vb{r})f^*_{\vb{k},\zeta,\beta}(\vb{r}')\ee^{-\ii\omega_{\vb{k}}(t-t')}\right], \nonumber\\
+[E_\alpha(\vb{r}, t), B_\beta(\vb{r}', t')] &= -\frac{\ii\hbar}{\epsilon_0}\sum_{\vb{k},\zeta}\operatorname{Re}\!\left[f_{\vb{k},\zeta,\alpha}(\vb{r})\varepsilon_{\beta\mu\nu}\partial'_\mu f^*_{\vb{k},\zeta,\nu}(\vb{r}')\ee^{-\ii\omega_{\vb{k}}(t-t')}\right].
+\end{align}
+
+\subsection{自由空间对易关系}
+
+代入自由空间模式函数 $\vb{f}_{\vb{k},\zeta}(\vb{r}) = V^{-1/2}\vu{\varepsilon}_{\vb{k},\zeta}\ee^{\ii\vb{k}\cdot\vb{r}}$。由于 $\vu{\varepsilon}_{\vb{k},1}, \vu{\varepsilon}_{\vb{k},2}, \vu{k}$ 构成正交归一基，利用方向余弦的正交性得到一个极其好用的偏振求和恒等式：
+\begin{equation}
+\sum_{\zeta} (\vu{\varepsilon}_{\vb{k},\zeta}\cdot\vu{r}_\alpha)(\vu{\varepsilon}_{\vb{k},\zeta}\cdot\vu{r}_\beta) = \delta_{\alpha\beta} - \frac{k_\alpha k_\beta}{k^2}.
+\end{equation}
+在自由空间极限 $V \to \infty$ 下，把求和换成积分 $\sum_{\vb{k}} \to \frac{V}{(2\pi)^3}\int \dd^3 k$，得矢势与电场的对易子：
+\begin{align}
+[A_\alpha(\vb{r}, t), A_\beta(\vb{r}', t')] &= -\frac{\ii\hbar}{c\epsilon_0}\frac{1}{(2\pi)^3}\int \dd^3 k\, \frac{1}{k}\ee^{\ii\vb{k}\cdot(\vb{r}-\vb{r}')}\sin[\omega_{\vb{k}}(t-t')]\left(\delta_{\alpha\beta} - \frac{k_\alpha k_\beta}{k^2}\right), \\
+[E_\alpha(\vb{r}, t), E_\beta(\vb{r}', t')] &= -\frac{\ii\hbar c}{\epsilon_0}\frac{1}{(2\pi)^3}\int \dd^3 k\, k\ee^{\ii\vb{k}\cdot(\vb{r}-\vb{r}')}\sin[\omega_{\vb{k}}(t-t')]\left(\delta_{\alpha\beta} - \frac{k_\alpha k_\beta}{k^2}\right).
+\end{align}
+引入奇异 $D$ 函数：
+\begin{equation}
+D(\vb{r}, t) := -\frac{1}{(2\pi)^3}\int \dd^3 k\, \frac{1}{k}\ee^{\ii\vb{k}\cdot\vb{r}}\sin(\omega_{\vb{k}} t) = \frac{1}{4\pi r}\left[\delta(r+ct) - \delta(r-ct)\right].
+\end{equation}
+注意 $D(\vb{r}, t)$ 只在光锥 $r = \pm ct$ 上非零。于是电场与磁场的\textbf{约当–泡利对易关系}（Jordan–Pauli commutators）写为
+\begin{align}
+[E_\alpha(\vb{r}, t), E_\beta(\vb{r}', t')] &= \frac{\ii\hbar c}{\epsilon_0}\left(\frac{\delta_{\alpha\beta}}{c^2}\partial_t\partial_{t'} - \partial_\alpha\partial'_\beta\right) D(\vb{r}-\vb{r}', t-t'), \\
+[B_\alpha(\vb{r}, t), B_\beta(\vb{r}', t')] &= \frac{\ii\hbar}{\epsilon_0 c}\left(\frac{\delta_{\alpha\beta}}{c^2}\partial_t\partial_{t'} - \partial_\alpha\partial'_\beta\right) D(\vb{r}-\vb{r}', t-t').
+\end{align}
+物理意义再清楚不过：只要两个时空点不在同一光锥上，就能同时精确测量电场（或磁场）；在 $(\vb{r}, t)$ 处测量电场产生的扰动，会以光速沿未来光锥 $|\vb{r}'-\vb{r}| = c(t'-t)$ 传播，干扰光锥上的测量。
+
+对电场与磁场的混合对易关系，同理算出
+\begin{equation}
+[E_\alpha(\vb{r}, t), B_\beta(\vb{r}', t')] = -\frac{\ii\hbar}{\epsilon_0}\varepsilon_{\alpha\beta\mu}\partial_t\partial_\mu D(\vb{r}-\vb{r}', t-t')
+\end{equation}
+（$\alpha = \beta$ 时为零），同样只在光锥上非零。而共轭场 $\vb{A}$ 与 $\vb{E}$ 的对易关系为
+\begin{equation}
+[A_\alpha(\vb{r}, t), E_\beta(\vb{r}', t')] = -\frac{\ii\hbar}{\epsilon_0}\frac{1}{(2\pi)^3}\int \dd^3 k\, \operatorname{Re}\!\left[\ee^{\ii\vb{k}\cdot(\vb{r}-\vb{r}')}\ee^{-\ii\omega_{\vb{k}}(t-t')}\right]\left(\delta_{\alpha\beta} - \frac{k_\alpha k_\beta}{k^2}\right).
+\end{equation}
+
+\subsubsection*{自由空间的等时对易关系}
+取等时（$t' = t$），有
+\begin{align}
+[E_\alpha(\vb{r}, t), E_\beta(\vb{r}', t)] &= 0, \nonumber\\
+[B_\alpha(\vb{r}, t), B_\beta(\vb{r}', t)] &= 0, \nonumber\\
+[A_\alpha(\vb{r}, t), A_\beta(\vb{r}', t)] &= 0, \nonumber\\
+[A_\alpha(\vb{r}, t), B_\beta(\vb{r}', t)] &= 0.
+\end{align}
+但同一时刻、同一位置的电场和磁场不能同时精确测量：
+\begin{equation}
+[E_\alpha(\vb{r}, t), B_\beta(\vb{r}', t)] = -\frac{\ii\hbar}{\epsilon_0}\varepsilon_{\alpha\beta\mu}\partial_\mu\delta^3(\vb{r}-\vb{r}').
+\end{equation}
+至于矢势与电场的等时对易关系，则为
+\begin{equation}
+[A_\alpha(\vb{r}, t), E_\beta(\vb{r}', t)] = -\frac{\ii\hbar}{\epsilon_0}\delta_{\alpha\beta}^\perp(\vb{r}-\vb{r}'),
+\end{equation}
+它在光锥之外依然非零，说明矢势不像电场和磁场那样是局域场（阿哈罗诺夫–玻姆效应中还会再见到这一点）。
+
+\subsection{半空间对易关系}
+
+场对易关系通过模式函数敏感地依赖于边界条件。代入半空间模式函数 $\vb{f}_{\vb{k},\zeta}(\vb{r})$，令 $\vb{r}_- := x\vu{x} + y\vu{y} - z\vu{z}$，并用 $\delta_{\alpha\beta}^-$ 表示除 $\delta_{zz}^- = -1$ 外与克罗内克 $\delta_{\alpha\beta}$ 相同的张量。定义“反射”横向 $\delta$ 函数
+\begin{equation}
+\delta_{\alpha\beta}^\top(\vb{r}) := \frac{1}{(2\pi)^3}\int \dd^3 k\, \left(\delta_{\alpha\beta}^- - \frac{k_\alpha^- k_\beta}{k^2}\right)\ee^{\ii\vb{k}\cdot\vb{r}},
+\end{equation}
+半空间中矢势与电场的等时对易关系便化简为
+\begin{equation}
+[A_\alpha(\vb{r}, t), E_\beta(\vb{r}', t)] = -\frac{\ii\hbar}{\epsilon_0}\left[\delta_{\alpha\beta}^\perp(\vb{r}-\vb{r}') - \delta_{\alpha\beta}^\top(\vb{r}_--\vb{r}')\right].
+\end{equation}
+同样地，半空间中电场的异时对易关系为
+\begin{equation}
+[E_\alpha(\vb{r}, t), E_\beta(\vb{r}', t')] = \frac{\ii\hbar c}{\epsilon_0}\left(\frac{\delta_{\alpha\beta}}{c^2}\partial_t\partial_{t'} - \partial_\alpha\partial'_\beta\right)D(\vb{r}-\vb{r}', t-t') - \frac{\ii\hbar c}{\epsilon_0}\left(\frac{\delta_{\alpha\beta}^-}{c^2}\partial_t\partial_{t'} - \partial_\alpha\partial'_\beta\right)D(\vb{r}_--\vb{r}', t-t').
+\end{equation}
+除了直接传播路径 $\vb{r}-\vb{r}'$ 的光锥，还多出了经导电镜面反射一次的路径 $\vb{r}_--\vb{r}'$ 所对应的光锥，且 $z$ 分量反号（对应镜像偶极子的取向反转）。
+
+\section{无界模式函数}
+
+在没有物理腔体的计算中（如自由空间自发辐射的 Weisskopf–Wigner 理论），量子化体积 $V$ 纯属虚构，最终总会在物理量里消掉。与其每次都带着 $V$ 再取极限，不如直接令 $V \to \infty$ 来定义\textbf{无界模式函数}（unconfined mode functions）。利用 $\delta^3_{\vb{k},\vb{k}'} \to \frac{(2\pi)^3}{V}\delta^3(\vb{k}-\vb{k}')$，把因子 $\sqrt{V}$ 吸收进模式函数（$\vb{f}_{\vb{k},\zeta} \to V^{-1/2}\vb{f}_{\vb{k},\zeta}$），归一化条件变为
+\begin{equation}
+\int \dd^3 r\, \vb{f}_{\vb{k},\zeta}(\vb{r})\cdot\vb{f}^*_{\vb{k}',\zeta'}(\vb{r}) = (2\pi)^3\delta^3(\vb{k}-\vb{k}')\delta_{\zeta,\zeta'},
+\end{equation}
+相应的模式求和换成 $\sum_{\vb{k}} \to \frac{1}{(2\pi)^3}\int \dd^3 k$。自由空间无界模式函数就是 $\vb{f}_{\vb{k},\zeta}(\vb{r}) = \vu{\varepsilon}_{\vb{k},\zeta}\ee^{\ii\vb{k}\cdot\vb{r}}$（$\vb{k}$ 为连续指标）；一般情形下，只要在有限体积模式函数里直接令 $V \to 1$ 即可。
+
+\section{电磁规范自由度的哈密顿观点}
+
+现在我们回到电磁场的哈密顿结构，仔细审视前面靠选取特定规范而绕过去的\textbf{规范自由度}（gauge freedom）。\footnote{这本质上是狄拉克处理约束哈密顿动力学的方法。} 从同时包含矢势 $\vb{A}$ 与标势 $\phi$ 的含源电磁场拉格朗日量出发：
+\begin{align}
+L &= L_{\text{free}} + L_{\text{source}}, \nonumber\\
+L_{\text{free}} &= \frac{\epsilon_0}{2}\int \dd^3 r \left[(\nabla\phi + \partial_t\vb{A})^2 - c^2(\nabla \times \vb{A})^2\right] = \frac{\epsilon_0}{2}\int \dd^3 r \left(\vb{E}^2 - c^2\vb{B}^2\right), \nonumber\\
+L_{\text{source}} &= -\int \dd^3 r \left(\rho\phi - \vb{j}\cdot\vb{A}\right),
+\end{align}
+其中 $\vb{E} := -\nabla\phi - \partial_t\vb{A}$，$\vb{B} := \nabla \times \vb{A}$。
+
+\subsection{哈密顿量}
+
+求泛函导数得到共轭动量：
+\begin{equation}
+\Pi_0 := \frac{\delta L}{\delta\dot{\phi}} = 0, \qquad \vb{\Pi} := \frac{\delta L}{\delta\dot{\vb{A}}} = \epsilon_0(\nabla\phi + \dot{\vb{A}}) = -\epsilon_0\vb{E}.
+\end{equation}
+标势 $\phi$ 的共轭动量 $\Pi_0$ 恒为零——这正是约束与规范自由度的根源。构造哈密顿量 $H = \int \dd^3 r\,(\Pi_0\dot{\phi} + \vb{\Pi}\cdot\dot{\vb{A}}) - L$。既然受制于约束 $\Pi_0 = 0$，哈密顿量里就可以任意加上正比于 $\Pi_0$ 的规范项：
+\begin{align}
+H &= H_{\text{free}} + H_{\text{source}} + H_{\text{gauge}}, \nonumber\\
+H_{\text{free}} &= \int \dd^3 r \left[\frac{\vb{\Pi}^2}{2\epsilon_0} - \vb{\Pi}\cdot\nabla\phi + \frac{1}{2}\epsilon_0 c^2(\nabla\times\vb{A})^2\right], \nonumber\\
+H_{\text{source}} &= \int \dd^3 r \left(\rho\phi - \vb{j}\cdot\vb{A}\right), \nonumber\\
+H_{\text{gauge}} &= \Pi_0 g,
+\end{align}
+其中 $g(\Pi_0, \vb{\Pi}, \phi, \vb{A}; \vb{r}, t)$ 为任意函数。
+
+\subsection{哈密顿方程与规范自由度}
+
+由标量动量的哈密顿方程 $\dot{\Pi}_0 = -\delta H/\delta\phi = -\nabla\cdot\vb{\Pi} - \rho$ 和约束 $\Pi_0 = 0$，立得高斯定律：
+\begin{equation}
+\nabla \cdot \vb{E} = \frac{\rho}{\epsilon_0}.
+\end{equation}
+这是一条约束方程，而非演化方程。既然 $(\nabla\cdot\vb{\Pi} + \rho) = 0$ 守恒，我们还可以把规范哈密顿量进一步推广为
+\begin{equation}
+H_{\text{gauge}} = \Pi_0 g + (\nabla\cdot\vb{\Pi} + \rho)h,
+\end{equation}
+$h$ 为另一任意函数。$\vb{\Pi}$ 的哈密顿方程 $\dot{\vb{\Pi}} = -\delta H/\delta\vb{A} = -\epsilon_0 c^2\nabla\times\nabla\times\vb{A} + \vb{j}$ 给出安培–麦克斯韦定律：
+\begin{equation}
+\nabla \times \vb{B} = \frac{1}{c^2}\dot{\vb{E}} + \mu_0\vb{j}.
+\end{equation}
+而 $\vb{A}$ 的运动方程是 $\dot{\vb{A}} = \delta H/\delta\vb{\Pi} = \vb{\Pi}/\epsilon_0 - \nabla\phi - \nabla h$（注：原书此处符号约定为 $\dot{\vb{A}} = \vb{\Pi}/\epsilon_0 - \nabla\phi - \nabla h$）。若令 $\dot{f} = h$，那么除了能任意改写 $\phi$（第一规范自由度）外，还能对矢势作变换 $\vb{A} \to \vb{A} + \nabla f$（第二规范自由度）。
+
+清点一下自由度：最初有 4 个坐标场 $(\phi, \vb{A})$ 和 4 个动量场 $(\Pi_0, \vb{\Pi})$；两个约束 $\Pi_0 = 0$ 与 $\nabla\cdot\vb{\Pi} = -\rho$ 消掉 2 个动量自由度，两个任意规范场 $\phi$ 与 $f$ 消掉 2 个坐标自由度，最终只剩下 2 个独立正则自由度——恰好对应横场的两个独立偏振。如果要求动量场 $\vb{\Pi}$ 保持不变（与拉格朗日绘景一致），就得令 $\phi \to \phi - h$ 来抵消 $\nabla h$，从而还原标准的拉格朗日规范变换：
+\begin{equation}
+\vb{A} \longrightarrow \vb{A} + \nabla f, \qquad \phi \longrightarrow \phi - \partial_t f.
+\end{equation}
+
+\subsection{连续性约束}
+
+对约束量 $\nabla\cdot\vb{\Pi} + \rho = 0$ 求时间导数并代入 $\dot{\vb{\Pi}}$ 的运动方程，直接得到电荷守恒的连续性方程：
+\begin{equation}
+\partial_t \rho + \nabla \cdot \vb{j} = 0.
+\end{equation}
+
+\section{电介质中的场量子化}
+
+前面的讨论都局限于自由空间（含理想边界条件）。现在我们把场量子化推广到由介电常数 $\epsilon(\vb{r})$ 描述的非均匀电介质中（暂不考虑色散；色散留到第 14 章在线性响应框架中处理）。
+
+\subsection{菲涅耳系数：平面电介质界面的模式}
+
+从无源介质中的麦克斯韦方程组出发：
+\begin{equation}
+\nabla \cdot \vb{D} = 0, \qquad \nabla \cdot \vb{B} = 0, \qquad \nabla \times \vb{E} = -\partial_t \vb{B}, \qquad \nabla \times \vb{H} = \partial_t \vb{D}.
+\end{equation}
+忽略磁效应，取 $\vb{B} = \mu_0\vb{H}$、$\vb{D} = \epsilon\vb{E}$，其中 $\epsilon(\vb{r}) = \epsilon_0[1 + \chi(\vb{r})]$，$\chi(\vb{r})$ 为电极化率。消去磁场，得电场波动方程：
+\begin{equation}
+\nabla \times (\nabla \times \vb{E}) = -\mu_0\epsilon\partial_t^2 \vb{E}.
+\end{equation}
+在均匀介质中它化简为 $\nabla^2\vb{E} = \mu_0\epsilon\partial_t^2\vb{E}$，具有平面波解 $\vb{E}^{(+)}(\vb{r},t) = \vb{E}_0\ee^{\ii(\vb{k}\cdot\vb{r}-\omega t)}$，相速度 $\omega/k = 1/\sqrt{\mu_0\epsilon} = c/n$，折射率 $n := \sqrt{\epsilon/\epsilon_0}$。
+
+在 $z=0$ 的平面介质界面上，沿 $z$ 方向跨越界面对波动方程积分，即得边界条件：平行于界面的电场分量 $\vb{E}_\parallel$ 与 $(\nabla \times \vb{E})_\parallel$（即 $\vb{H}_\parallel$）在界面处连续。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.28\textwidth]{figures/ch08_fig1.png}
+  \caption{平面电介质界面处用于推导电磁场切向边界条件的矩形积分回路示意图。}
+  \label{fig:ch08-fig1}
+\end{figure}
+
+对 TE（S）偏振（电场平行于界面），设波从真空侧（$z>0$）入射、部分反射、部分透射进介质侧（$z<0$），单色模式为
+\begin{equation}
+\vb{E}_{\vb{k},\text{TE}}^{(+)} = E_{0i}^{(+)}\vu{\varepsilon}_{\vb{k},\text{TE}}\left[\ee^{\ii\vb{k}\cdot\vb{r}}\Theta(z) + r_{\text{TE}}\ee^{\ii\vb{k}_r\cdot\vb{r}}\Theta(z) + t_{\text{TE}}\ee^{\ii\vb{k}_t\cdot\vb{r}}\Theta(-z)\right].
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.45\textwidth]{figures/ch08_fig2.png}
+  \caption{TE（S）偏振平面波在平面电介质界面（$z=0$）处的入射、反射与透射几何及场矢量方向示意图。}
+  \label{fig:ch08-fig2}
+\end{figure}
+界面相位匹配要求 $\vb{k}_\parallel = \vb{k}_{r\parallel} = \vb{k}_{t\parallel}$，由此导出反射定律 $\theta_i = \theta_r$ 与斯涅耳定律 $n_i\sin\theta_i = n_t\sin\theta_t$。再由 $\vb{E}_\parallel$ 和 $(\nabla\times\vb{E})_\parallel$ 连续，得到 $1 + r_{\text{TE}} = t_{\text{TE}}$ 和 $k_z(1 - r_{\text{TE}}) = k_{t,z} t_{\text{TE}}$，解出\textbf{TE 菲涅耳系数}：
+\begin{equation}
+r_{\text{TE}} = \frac{k_z - k_{t,z}}{k_z + k_{t,z}} = \frac{\xi - \sqrt{\chi + \xi^2}}{\xi + \sqrt{\chi + \xi^2}} = \frac{n_1\cos\theta_i - n_2\cos\theta_t}{n_1\cos\theta_i + n_2\cos\theta_t}, \qquad
+t_{\text{TE}} = \frac{2k_z}{k_z + k_{t,z}} = \frac{2\xi}{\xi + \sqrt{\chi + \xi^2}} = \frac{2n_1\cos\theta_i}{n_1\cos\theta_i + n_2\cos\theta_t},
+\end{equation}
+其中 $\xi = \cos\theta_i$。归一化模式函数为 $\vb{f}_{\vb{k},\text{TE}} = \vu{\varepsilon}_{\vb{k},\text{TE}}[\ee^{\ii\vb{k}\cdot\vb{r}}\Theta(z) + r_{\text{TE}}\ee^{\ii\vb{k}_r\cdot\vb{r}}\Theta(z) + t_{\text{TE}}\ee^{\ii\vb{k}_t\cdot\vb{r}}\Theta(-z)]$。
+
+借助能量守恒 $R_{\text{TE}} + T_{\text{TE}} = r_{\text{TE}}^2 + \frac{k_{t,z}}{k_z}t_{\text{TE}}^2 = 1$（全内反射时透射波为倏逝波，可归一化，不贡献 $\delta$ 函数项），可以证明 TE 模式函数满足带介电常数权重的正交归一关系：
+\begin{equation}
+\int \dd^3 r\, \frac{\epsilon(\vb{r})}{\epsilon_0}\vb{f}^*_{\vb{k},\text{TE}}(\vb{r})\cdot\vb{f}_{\vb{k}',\text{TE}}(\vb{r}) = (2\pi)^3\delta^3(\vb{k}-\vb{k}'),
+\end{equation}
+且来自界面两侧反向入射的模式彼此正交。
+
+同理，对 TM（P）偏振（磁场平行于界面），单色模式函数为
+\begin{equation}
+\vb{f}_{\vb{k},\text{TM}} = (\vu{\varepsilon}_{\vb{k},\text{TE}}\times\vu{k})\ee^{\ii\vb{k}\cdot\vb{r}}\Theta(z) + (\vu{\varepsilon}_{\vb{k},\text{TE}}\times\vu{k}_-)r_{\text{TM}}\ee^{\ii\vb{k}_r\cdot\vb{r}}\Theta(z) + (\vu{\varepsilon}_{\vb{k},\text{TE}}\times\vu{k}_t)t_{\text{TM}}\ee^{\ii\vb{k}_t\cdot\vb{r}}\Theta(-z).
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.45\textwidth]{figures/ch08_fig3.png}
+  \caption{TM（P）偏振平面波在平面电介质界面（$z=0$）处的入射、反射与透射几何及场矢量方向示意图。}
+  \label{fig:ch08-fig3}
+\end{figure}
+边界条件 $\frac{k_z}{k}(1+r_{\text{TM}}) = \frac{k_{t,z}}{k_t}t_{\text{TM}}$ 与 $1-r_{\text{TM}} = \frac{k_t}{k}t_{\text{TM}}$ 给出\textbf{TM 菲涅耳系数}：
+\begin{equation}
+r_{\text{TM}} = \frac{k^2 k_{t,z} - k_t^2 k_z}{k^2 k_{t,z} + k_t^2 k_z} = \frac{\sqrt{\chi+\xi^2}-(1+\chi)\xi}{\sqrt{\chi+\xi^2}+(1+\chi)\xi} = \frac{n_1\cos\theta_t - n_2\cos\theta_i}{n_1\cos\theta_t + n_2\cos\theta_i},
+\end{equation}
+\begin{equation}
+t_{\text{TM}} = \frac{2k k_t k_z}{k^2 k_{t,z} + k_t^2 k_z} = \frac{2\sqrt{1+\chi}\,\xi}{\sqrt{\chi+\xi^2}+(1+\chi)\xi} = \frac{2n_1\cos\theta_i}{n_1\cos\theta_t + n_2\cos\theta_i}.
+\end{equation}
+同样满足 $R_{\text{TM}} + T_{\text{TM}} = r_{\text{TM}}^2 + \frac{k_{t,z}}{k_z}t_{\text{TM}}^2 = 1$，综合 TE 与 TM 偏振有统一的正交归一关系：
+\begin{equation}
+\int \dd^3 r\, \frac{\epsilon(\vb{r})}{\epsilon_0}\vb{f}^*_{\vb{k},\zeta}(\vb{r})\cdot\vb{f}_{\vb{k}',\zeta'}(\vb{r}) = (2\pi)^3\delta_{\zeta\zeta'}\delta^3(\vb{k}-\vb{k}').
+\end{equation}
+
+\subsection{平面电介质界面处的量子场}
+
+\subsubsection*{哈密顿结构}
+在电介质中，电磁场的拉格朗日量推广为
+\begin{equation}
+L = \frac{1}{2}\int \dd^3 r \left[\epsilon(\vb{r})\vb{E}^2 - \frac{1}{\mu_0}\vb{B}^2\right].
+\end{equation}
+仍以 $\vb{A}$ 为广义坐标，共轭动量是 $\vb{\Pi} := \frac{\delta L}{\delta(\partial_t\vb{A})} = \epsilon(\vb{r})\partial_t\vb{A} = -\epsilon(\vb{r})\vb{E} = -\vb{D}$，哈密顿量为
+\begin{equation}
+H = \int \dd^3 r \left[\frac{\vb{\Pi}^2}{2\epsilon(\vb{r})} + \frac{1}{2\mu_0}(\nabla\times\vb{A})^2\right] = \frac{1}{2}\int \dd^3 r \left[\epsilon(\vb{r})\vb{E}^2 + \frac{1}{\mu_0}\vb{B}^2\right].
+\end{equation}
+由哈密顿方程导出矢势波动方程 $\nabla\times(\nabla\times\vb{A}) + \frac{\epsilon(\vb{r})}{\epsilon_0 c^2}\partial_t^2\vb{A} = 0$，广义库仑规范条件为 $\nabla\cdot[\epsilon(\vb{r})\vb{A}] = 0$（即 $\nabla\cdot\vb{\Pi} = -\nabla\cdot\vb{D} = 0$）。
+
+\subsubsection*{模式函数与量子化}
+分离变量后，模式函数满足广义亥姆霍兹方程和横向约束：
+\begin{equation}
+\nabla\times\nabla\times\vb{f}(\vb{r}) = \frac{\epsilon(\vb{r})}{\epsilon_0 c^2}\omega^2\vb{f}(\vb{r}), \qquad \nabla\cdot[\epsilon(\vb{r})\vb{f}(\vb{r})] = 0.
+\end{equation}
+令 $\vb{f}(\vb{r}) = \vb{g}(\vb{r})/\sqrt{\epsilon(\vb{r})}$，则 $\vb{g}(\vb{r})$ 是厄米算符 $\epsilon^{-1/2}\nabla\times\nabla\times\epsilon^{-1/2}$ 的本征函数，从而保证带权正交归一性 $\int \dd^3 r\,\frac{\epsilon(\vb{r})}{\epsilon_0}\vb{f}_{\vb{k},\zeta}\cdot\vb{f}^*_{\vb{k}',\zeta'} = \delta_{\zeta\zeta'}\delta^3_{\vb{k}\vb{k}'}$。将场按模式展开：
+\begin{equation}
+\vb{A}(\vb{r}, t) = \frac{1}{\sqrt{\epsilon_0}}\sum_{\vb{k},\zeta} q_{\vb{k},\zeta}(t)\vb{f}_{\vb{k},\zeta}(\vb{r}), \qquad
+\vb{\Pi}(\vb{r}, t) = \frac{\epsilon(\vb{r})}{\sqrt{\epsilon_0}}\sum_{\vb{k},\zeta} p_{\vb{k},\zeta}(t)\vb{f}_{\vb{k},\zeta}(\vb{r}),
+\end{equation}
+哈密顿量直接化为一堆互不耦合的单位质量谐振子之和：
+\begin{equation}
+H = \sum_{\vb{k},\zeta}\left(\frac{p_{\vb{k},\zeta}^2}{2} + \frac{1}{2}\omega_{\vb{k}}^2 q_{\vb{k},\zeta}^2\right).
+\end{equation}
+把正则简正坐标提升为算符 $q_{\vb{k},\zeta} = \sqrt{\frac{\hbar}{2\omega_{\vb{k}}}}(a_{\vb{k},\zeta} + a^\dagger_{\vb{k},\zeta})$、$p_{\vb{k},\zeta} = \sqrt{\frac{\hbar\omega_{\vb{k}}}{2}}\frac{a_{\vb{k},\zeta} - a^\dagger_{\vb{k},\zeta}}{\ii}$，就完成了电介质中的场量子化。
+
+调整一下相位约定（$a_{\vb{k},\zeta} \to \ii a_{\vb{k},\zeta}$）并利用场算符的厄米性，非均匀电介质中的量子化场算符写出来与自由空间一模一样：
+\begin{align}
+\vb{A}(\vb{r}, t) &= \sum_{\vb{k},\zeta} \ii\sqrt{\frac{\hbar}{2\omega_{\vb{k}}\epsilon_0}}\, \vb{f}_{\vb{k},\zeta}(\vb{r})\, a_{\vb{k},\zeta}(t) + \text{H.c.}, \nonumber\\
+\vb{E}(\vb{r}, t) &= \sum_{\vb{k},\zeta} -\sqrt{\frac{\hbar\omega_{\vb{k}}}{2\epsilon_0}}\, \vb{f}_{\vb{k},\zeta}(\vb{r})\, a_{\vb{k},\zeta}(t) + \text{H.c.}, \nonumber\\
+\vb{B}(\vb{r}, t) &= \sum_{\vb{k},\zeta} \ii\sqrt{\frac{\hbar}{2\omega_{\vb{k}}\epsilon_0}}\, [\nabla\times\vb{f}_{\vb{k},\zeta}(\vb{r})]\, a_{\vb{k},\zeta}(t) + \text{H.c.},
+\end{align}
+唯一的区别在于模式函数 $\vb{f}_{\vb{k},\zeta}(\vb{r})$ 已经把电介质的调制吸收进去了。
+
+\subsection{电介质中的横场与纵场}
+
+在非均匀电介质中，横场与纵场的概念同样可以推广。自由空间标量格林函数 $G_0(\vb{r},\vb{r}') = \frac{1}{4\pi|\vb{r}-\vb{r}'|}$ 满足 $\nabla^2 G_0(\vb{r},\vb{r}') = -\delta^3(\vb{r}-\vb{r}')$；在非均匀电介质中，广义标量格林函数 $G(\vb{r},\vb{r}')$ 满足
+\begin{equation}
+\nabla \cdot \left[\epsilon(\vb{r})\nabla G(\vb{r},\vb{r}')\right] = -\epsilon_0\delta^3(\vb{r}-\vb{r}').
+\end{equation}
+配合广义库仑规范 $\nabla\cdot(\epsilon\vb{A}) = 0$，任意矢量场都可以唯一分解为 $\vb{A}(\vb{r}) = \vb{A}^{\epsilon\perp}(\vb{r}) + \vb{A}^{\epsilon\parallel}(\vb{r})$，满足 $\nabla\cdot(\epsilon\vb{A}^{\epsilon\perp}) = 0$ 与 $\nabla\times(\epsilon\vb{A}^{\epsilon\parallel}) = 0$。对应的 $\epsilon$-纵向与 $\epsilon$-横向 $\delta$ 函数定义为
+\begin{align}
+\delta_{\alpha\beta}^{\epsilon\parallel}(\vb{r},\vb{r}') &:= \partial_\alpha\partial'_\beta G(\vb{r},\vb{r}'), \\
+\delta_{\alpha\beta}^{\epsilon\perp}(\vb{r},\vb{r}') &:= \frac{\epsilon_0}{\epsilon(\vb{r})}\delta_{\alpha\beta}\delta^3(\vb{r}-\vb{r}') - \partial_\alpha\partial'_\beta G(\vb{r},\vb{r}'),
+\end{align}
+通过带权积分实现投影：
+\begin{equation}
+A_\alpha^{\epsilon\parallel}(\vb{r}) = \int \dd^3 r'\,\frac{\epsilon(\vb{r}')}{\epsilon_0}\delta_{\alpha\beta}^{\epsilon\parallel}(\vb{r},\vb{r}')A_\beta(\vb{r}'), \qquad
+A_\alpha^{\epsilon\perp}(\vb{r}) = \int \dd^3 r'\,\frac{\epsilon(\vb{r}')}{\epsilon_0}\delta_{\alpha\beta}^{\epsilon\perp}(\vb{r},\vb{r}')A_\beta(\vb{r}').
+\end{equation}
+令 $\epsilon \to \epsilon_0$，这些式子自然退化回自由空间形式。在满足 $\nabla\cdot[\epsilon\vb{f}(\vb{r})] = 0$ 的子空间上，模式函数还满足完备性关系：
+\begin{equation}
+\delta_{\alpha\beta}^{\epsilon\perp}(\vb{r},\vb{r}') = \sum_{\vb{k},\zeta} f_{\vb{k},\zeta,\alpha}(\vb{r}) f^*_{\vb{k},\zeta,\beta}(\vb{r}').
+\end{equation}
+
+\section{习题}
+
+\begin{enumerate}[label=\textbf{习题 8.\arabic*}]
+\item 几何光学（光线光学）可由作用量原理（费马原理）表述：$\delta \int n(x, y, z)\,\dd s = 0$，其中 $\dd s^2 = \dd x^2 + \dd y^2 + \dd z^2$，$n(x, y, z)$ 为折射率分布。取坐标 $z$ 为“时间”变量，$y$ 为位置坐标，并仅考虑二维情形（忽略 $x$）。
+\begin{enumerate}[label=(\alph*)]
+    \item 类比经典力学，写出光线光学的拉格朗日量；证明广义坐标 $y$ 的共轭动量为 $p = n\,\dd y/\dd s$；最后用正则坐标 $p$ 与 $y$（不含 $y'$）写出光线光学的哈密顿量。
+    \item 作傍轴近似（$p$ 与 $y$ 均小），并设折射率为 $n = n_0 + \delta n$（$\delta n/n_0 \ll 1$）。仅保留 $p, y, \delta n$ 的最低阶项，证明哈密顿量具有经典粒子哈密顿量的形式，有效质量为 $n_0$，势能为 $-\delta n$。
+\end{enumerate}
+
+\item 标准欧拉–拉格朗日方程 $\frac{\partial L}{\partial q} - \frac{\dd}{\dd t}\frac{\partial L}{\partial\dot{q}} = 0$ 适用于 $L(q, \dot{q}; t)$。
+\begin{enumerate}[label=(\alph*)]
+    \item 将欧拉–拉格朗日方程推广至 $L(q, \dot{q}, \ddot{q}, \dddot{q}; t)$，并说明对变分端点施加的条件。
+    \item 考虑拉格朗日量 $L = \frac{1}{2}m\dot{q}^2 - V(q) + \beta q\dddot{q}$（用于尝试构造亚伯拉罕–洛伦兹力 $F \propto \dddot{x}$），利用 (a) 的结果写出其运动方程。
+\end{enumerate}
+
+\item 考虑线质量密度为 $\mu$、张力为 $T_0$、沿 $x$ 轴在 $[x_1, x_2]$ 间张紧的细弦，仅考虑小振幅线性振动 $y(x, t)$。
+\begin{enumerate}[label=(\alph*)]
+    \item 通过计算微元动能与弦长变化引起的势能，推导弦的拉格朗日量：
+    \[
+    L(y, y_t, y_x) = \frac{1}{2}\int_{x_1}^{x_2} \left(\mu y_t^2 - T_0 y_x^2\right)\dd x.
+    \]
+    \item 对形如 $L = \int_{x_1}^{x_2} f(y, y_t, y_x)\,\dd x$ 的拉格朗日量，由 $\delta S = 0$ 推导广义欧拉–拉格朗日方程，并由此得出弦的波动方程。
+\end{enumerate}
+
+\item 忽略表面项，计算泛函
+\[
+S = \int \dd^3 r \int \dd t \left(\ii\hbar\varphi^*\varphi_t - \frac{\hbar^2}{2m}\nabla\varphi^*\cdot\nabla\varphi - \varphi^* V(\vb{r}, t)\varphi\right)
+\]
+对 $\varphi^*(\vb{r}, t)$ 和 $\varphi(\vb{r}, t)$ 的泛函导数。由 $\delta S/\delta\varphi = 0$ 和 $\delta S/\delta\varphi^* = 0$ 得到什么运动方程？$\varphi$ 与 $\varphi^*$ 各自的正则共轭动量场是什么？
+
+\item 忽略表面项，计算下列泛函对 $f(t)$ 的泛函导数（$f^{(n)}$ 表示 $n$ 阶导数）：
+\begin{enumerate}[label=(\alph*)]
+    \item $S = \int \dd t\, f(t) f^{(201)}(t)$；
+    \item $S = \int \dd t\, f^{(199)}(t) f^{(201)}(t)$。
+\end{enumerate}
+
+\item 考虑泛函 $F[a, b] = \int_{-1}^{1} \dd x\, f(a, b)$，其中当 $a=b=0$ 时 $f(a,b)=0$，否则 $f(a,b) = ab^2/(a^2+b^2)$。计算变分 $\delta F[a=0, b=0; \delta a, \delta b]$，并指出该泛函存在什么病态性质？
+
+\item 证明横向 $\delta$ 函数满足：(a) $\delta_{\alpha\beta}^\perp(\vb{r}) = \delta_{\beta\alpha}^\perp(\vb{r})$；(b) $\delta_{\alpha\beta}^\perp(-\vb{r}) = \delta_{\alpha\beta}^\perp(\vb{r})$；(c) $\partial_\alpha \delta_{\alpha\beta}^\perp(\vb{r}) = \partial_\beta \delta_{\alpha\beta}^\perp(\vb{r}) = 0$。
+
+\item 频率为 $\omega = ck$ 的振荡偶极子产生的电场为
+\[
+\vb{E}^{(+)}(\vb{r}, \omega) = \frac{1}{4\pi\epsilon_0}\left\{[3(\vu{\varepsilon}\cdot\vu{r})\vu{r} - \vu{\varepsilon}]\left(\frac{1}{r^3} - \frac{\ii k}{r^2}\right) - [(\vu{\varepsilon}\cdot\vu{r})\vu{r} - \vu{\varepsilon}]\frac{k^2}{r}\right\} d^{(+)}(\omega)\ee^{\ii kr}.
+\]
+若天真地猜测辐射场为 $\vb{E}_{\text{guess}}^{(+)}(\vb{r}, \omega) = \frac{1}{4\pi\epsilon_0}\frac{\vb{d}^{(+)}(\omega)\ee^{\ii kr}}{r}$，证明将横向投影算符 $(k^2\delta_{\alpha\beta} + \partial_\alpha\partial_\beta)$ 作用在其上即可得到精确的偶极场：$E_\alpha^{(+)} = (k^2\delta_{\alpha\beta} + \partial_\alpha\partial_\beta)E_{\text{guess},\beta}^{(+)}$。
+
+\item 参照正文步骤，证明动量表象下的横向与纵向 $\delta$ 函数在坐标表象下可表示为
+\[
+\delta_{\alpha\beta}^\perp(\vb{r}) = \frac{2}{3}\delta_{\alpha\beta}\delta^3(\vb{r}) - \frac{1}{4\pi r^3}\left(\delta_{\alpha\beta} - \frac{3r_\alpha r_\beta}{r^2}\right), \qquad
+\delta_{\alpha\beta}^\parallel(\vb{r}) = \frac{1}{3}\delta_{\alpha\beta}\delta^3(\vb{r}) + \frac{1}{4\pi r^3}\left(\delta_{\alpha\beta} - \frac{3r_\alpha r_\beta}{r^2}\right).
+\]
+
+\item 从一般对易关系 $[A_\alpha(\vb{r},t), E_\beta(\vb{r}',t')] = -\frac{\ii\hbar}{\epsilon_0}\sum_{\vb{k},\zeta}\operatorname{Re}[f_{\vb{k},\zeta,\alpha}(\vb{r})f^*_{\vb{k},\zeta,\beta}(\vb{r}')\ee^{-\ii\omega_{\vb{k}}(t-t')}]$ 出发，推导半空间中的等时对易关系 $[A_\alpha(\vb{r},t), E_\beta(\vb{r}',t)] = -\frac{\ii\hbar}{\epsilon_0}[\delta_{\alpha\beta}^\perp(\vb{r}-\vb{r}') - \delta_{\alpha\beta}^\top(\vb{r}_--\vb{r}')]$。
+
+\item 利用横向 $\delta$ 函数的动量表象证明 $\int \dd^3 r\, \delta_{\alpha\beta}^\perp(\vb{r}-\vb{r}')\delta_{\beta\gamma}^\perp(\vb{r}) = \delta_{\alpha\gamma}^\perp(\vb{r}')$。
+
+\item 量子相干函数 $g^{(n)}(\tau)$ 的定义与经典情形类似，仅将经典时间平均替换为场态下的量子期望值。
+\begin{enumerate}[label=(\alph*)]
+    \item 推导单模电磁场的 $g^{(1)}(\tau)$ 与 $g^{(2)}(\tau)$ 表达式。
+    \item 对处于光子数态（福克态）$\ket{n}$ 的场求值，说明其一阶相干性可用经典理论解释，但二阶相干性是非经典的。
+\end{enumerate}
+
+\item 考虑单模谐振子的\textbf{压缩真空态} $\ket{\zeta} = S(\zeta)\ket{0}$，其中压缩算符 $S(\zeta) := \exp[\frac{1}{2}(\zeta^* a^2 - \zeta a^{\dagger 2})]$，且满足变换 $S^\dagger(\zeta) a S(\zeta) = a\cosh r - a^\dagger\ee^{\ii\theta}\sinh r$（$\zeta = r\ee^{\ii\theta}$）。计算二阶关联函数初值 $g^{(2)}(0) = \expval{a^\dagger a^\dagger a a}/\expval{a^\dagger a}^2$。由此对压缩真空态的经典性可得何结论？在 $\zeta \to 0$ 极限下结果有何物理奇特之处？
+
+\item 已知 $\psi(\vb{r})$ 满足标量亥姆霍兹方程 $(\nabla^2 + k^2)\psi = 0$，证明矢量场 $\vb{L} = \nabla\psi$、$\vb{M} = \nabla\times(\vb{r}\psi)$、$\vb{N} = \frac{1}{k}\nabla\times\vb{M}$ 均满足矢量亥姆霍兹方程 $(\nabla^2 + k^2)\vb{f} = 0$。
+
+\item 本题推导球形腔模式的径向归一化因子。
+\begin{enumerate}[label=(\alph*)]
+    \item 由 Bessel 方程 $\frac{1}{x}\partial_x[x J_n'(x)] + (1 - n^2/x^2)J_n(x) = 0$，证明
+    \[
+    \int_0^R \dd r\, r J_n^2(kr) = \frac{R^2}{2}\left\{[J_n'(kR)]^2 - J_n(kR)J_n''(kR) - \frac{1}{kR}J_n(kR)J_n'(kR)\right\}.
+    \]
+    \item 利用 (a) 证明在 TE 边界条件 $j_l(k_{nl}R) = 0$ 下，$N_{nl}^{-2} = \int_0^R \dd r\, r^2 j_l^2(k_{nl}r) = \frac{R^3}{2}[j_l'(k_{nl}R)]^2 = \frac{R^3}{2}j_{l+1}^2(k_{nl}R)$。
+    \item 证明在 TM 边界条件 $\left.\partial_r[r j_l(k_{nl}r)]\right|_{r=R} = 0$ 下，$N_{nl}^{-2} = \frac{R^3}{2}\left[1 - \frac{l(l+1)}{k_{nl}^2 R^2}\right]j_l^2(k_{nl}R)$。
+\end{enumerate}
+
+\item 仿照第 8.8 节的无质量处理，研究有质量电磁场（\textbf{普罗卡场}，Proca field）的哈密顿结构，拉格朗日量为 $L = L_{\text{free}} + L_{\text{source}} + L_{\text{mass}}$，其中 $L_{\text{mass}} = -\frac{\epsilon_0}{2}\frac{m^2 c^4}{\hbar^2}\int \dd^3 r\, (\vb{A}^2 - \phi^2/c^2)$。
+\begin{enumerate}[label=(\alph*)]
+    \item 推导正则动量与哈密顿量；
+    \item 写出哈密顿方程与广义麦克斯韦方程，讨论哈密顿结构中是否还存在规范自由度；
+    \item 证明电荷守恒仅在洛伦兹规范下成立，因此该场论并非真正规范不变；
+    \item 写出洛伦兹规范下电磁势的波动方程；
+    \item 分析纵波解 $\vb{A} = \vu{z}\alpha\ee^{\ii(kz-\omega t)}$、$\phi = \beta\ee^{\ii(kz-\omega t)}$，求色散关系，并证明在 $m \to 0$ 极限下纵场与源四维矢量正交从而退耦；
+    \item 求解位于原点的静止点电荷 $q$ 产生的标势（提示：在 $r \neq 0$ 处验证 $r\phi = C\ee^{-\mu r}$ 为解）。
+\end{enumerate}
+\end{enumerate}

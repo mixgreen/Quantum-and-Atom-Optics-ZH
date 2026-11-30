@@ -1,0 +1,7067 @@
+
+--- [PDF PAGE 575] ---
+Chapter 14
+QED with Dielectric Media
+14.1
+Classical Electrodynamics in Dielectric Media
+Our starting point will be Maxwell’s equations for the electromagnetic ﬁelds in a medium:
+∇· D = ρ
+∇· B = 0
+∇× E = −∂tB
+∇× H = ∂tD + j.
+(14.1)
+(Maxwell’s equations)
+Here, D is the electric ﬂux density or electric displacement, B is the magnetic ﬂux density, E and
+H are the usual electric and magnetic ﬁelds, respectively, ρ is the source charge density, and j is the source
+current density. We will ignore magnetic eﬀects, so that
+B = µ0H,
+(14.2)
+and the electric ﬁelds are related by
+D = ǫ0E + P,
+(14.3)
+where P is the polarization density of the medium (i.e., dipole moment per unit volume).
+14.1.1
+Effective Sources
+There are multiple ways to treat the polarization ﬁeld here. One is to treat it in terms of equivalent, eﬀective
+sources. To see this, we can put Eq. (14.3) into the ﬁrst Maxwell equation, with the result
+∇· E = 1
+ǫ0
+(ρ −∇· P) .
+(14.4)
+Deﬁning the eﬀective “bound charge density” for the polarization ﬁeld by
+ρP := −∇· P,
+(14.5)
+(bound charge density)
+we see that the ﬁrst Maxwell equation becomes
+∇· E = 1
+ǫ0
+(ρ + ρP) .
+(14.6)
+This is the form for the free-space Maxwell equation, with an extra source charge density.
+
+
+--- [PDF PAGE 576] ---
+576
+Chapter 14. QED with Dielectric Media
+Similarly, from the continuity equation
+∇· j = −∂tρ,
+(14.7)
+the existence of the bound charge density implies a “bound current density:”
+∇· (∂tP) = −∂tρP = ∇· jP.
+(14.8)
+Thus, we can deﬁne
+jP := ∂tP
+(14.9)
+(bound polarization current density)
+as the eﬀective polarization current density. We then see that the last Maxwell equation,
+∇× H = ∂tD + j,
+(14.10)
+can be written
+∇× B = µ0ǫ0∂tE + µ0(j + jP).
+(14.11)
+This is the corresponding free-space Maxwell equation, with an extra source current density jP. If we were
+not ignoring magnetic media, there would also be a second bound current associated with the magnetization.
+These eﬀective sources are useful ways to think about the medium response. In particular, one route
+to quantizing the ﬁeld in absorptive media is to realize that in quantum mechanics, absorption (dissipation)
+is always accompanied by noise (ﬂuctuations) to preserve commutation relations at all times. The noise
+can be explicitly put in via noise source ﬁelds. However, for now, we will specialize to a linear, dispersive
+medium, and instead treat the medium response by frequency-dependent response functions.
+14.1.2
+Linear, Dispersive Media
+14.1.2.1
+Frequency Domain
+To continue, we will consider the Fourier transforms of the Maxwell equations (14.1)
+∇· D(r, ω) = ρ(r, ω)
+∇· B(r, ω) = 0
+∇× E(r, ω) = iωB(r, ω)
+∇× H(r, ω) = −iωD(r, ω) + j(r, ω).
+(Maxwell’s equations, frequency domain)
+(14.12)
+We are now explicitly marking the dependence of each ﬁeld on space and frequency, with frequency ω of
+course representing an implicit time dependence of the form e−iωt. Note that in our notation here, we are
+writing ﬁelds such as E(t) and E(ω) as diﬀerent functions comprising a Fourier-transform pair:
+E(r, ω) =
+Z ∞
+−∞
+dt E(r, t) eiωt
+E(r, t) = 1
+2π
+Z ∞
+−∞
+dω E(r, ω) e−iωt.
+(14.13)
+Again ignoring magnetic eﬀects, we can write
+B(r, ω) = µ0H(r, ω),
+(14.14)
+while the electric ﬁelds are still related by
+D(r, ω) = ǫ0E(r, ω) + P(r, ω).
+(14.15)
+
+
+--- [PDF PAGE 577] ---
+14.1 Classical Electrodynamics in Dielectric Media
+577
+A linear, dispersive medium is deﬁned such that the medium polarization is given by the relation
+P(r, ω) = ǫ0χ(r, ω)E(r, ω),
+(14.16)
+where χ(r, ω) is the dimensionless, linear, frequency dependent susceptibility of the medium.
+In this
+context, “linear” means that the susceptibility is independent of the electric-ﬁeld amplitude, and “dispersive”
+means that the polarization response is a simple proportionality at each frequency. Thus, the electric ﬁelds
+are related by
+D(r, ω) = ǫ(r, ω)E(r, ω),
+(14.17)
+where
+ǫ(r, ω) := ǫ0 [1 + χ(r, ω)] ,
+(14.18)
+is the (linear) dielectric permittivity (the dimensionless ratio ǫ/ǫ0 is the dielectric constant).
+14.1.2.2
+Time Domain
+The description of dispersive media in the time domain is more complicated. According to the convolution
+theorem (Section 17.1.2), the time-domain version of Eq. (14.16) is the convolution
+P(r, t) = ǫ0
+Z ∞
+0
+dt′ gχ(r, t′) E(r, t −t′),
+(14.19)
+where the susceptibility χ(r, ω) is the Fourier transform of the correlation function gχ(r, t):
+χ(r, ω) =
+Z ∞
+0
+dt gχ(r, t) eiωt.
+(14.20)
+Note that in writing down Eqs. (14.19) and (14.20), we are only integrating over positive times, where
+normally the integration should extend over the entire real axis. We do this to avoid an unphysical feature:
+otherwise, the medium response P(r, t) would depend on the input ﬁeld E(r, t′), even for future times t′ > t.
+It is thus physically reasonable to impose the causality requirement that the polarization ﬁeld only depends
+on the electric ﬁeld in the present or in the past. We can also just as well write the causality requirement as
+gχ(r, t) = gχ(r, t) Θ(t),
+(14.21)
+where Θ(t) is the Heaviside step function. Based on these relations, we see that the electric ﬁelds are related
+by
+D(r, t) = ǫ0E(r, t) + ǫ0
+Z ∞
+0
+dt′ gχ(r, t′) E(r, t −t′).
+(14.22)
+Of course, we could also write this relation down in terms of a permittivity kernel
+ǫ(r, t) = ǫ0δ(t) + ǫ0gχ(r, t′),
+(14.23)
+so that
+D(r, t) =
+Z ∞
+0−dt′ ǫ(r, t′) E(r, t −t′).
+(14.24)
+Here, the integration limit 0−denotes a limit of δ, where the limit δ −→0 is taken from below.
+14.1.3
+Classical Green Tensor
+Now we can ask, what are the decoupled wave equations corresponding to the above Maxwell equations in
+linear, dispersive media? It is most convenient to stick to the frequency domain, as we have seen above.
+First, taking the curl of the third Maxwell equation in (14.12), and using B = µ0H,
+∇× [∇× E(r, ω)] = iωµ0∇× H(r, ω).
+(14.25)
+
+
+--- [PDF PAGE 578] ---
+578
+Chapter 14. QED with Dielectric Media
+Then using Eq. (14.17) and the last Maxwell equation, we arrive at the wave equation for the electric ﬁeld:
+∇× [∇× E(r, ω)] −ω2µ0ǫ(r, ω)E(r, ω) = iµ0ωj(r, ω).
+(wave equation in dielectric media)
+(14.26)
+In free space, it is conventional to continue by using the vector identity ∇× (∇× A) = ∇(∇· A) −∇2A to
+replace the iterated curl in terms of the Laplacian. However, this doesn’t help much here because ∇· E̸ = 0
+in general for a dielectric, even without a source charge. Note that this wave equation in this form hides
+the source charge density ρ. In general, this is not a concern because any time-dependent charge (such
+as a dipole) will generate a ﬁeld through the current density j, which is tied to the charge density by the
+continuity constraint. Unfortunately the magnetic ﬁeld H does not decouple as cleanly into its own wave
+equation, so we will stick to analyzing the electric ﬁeld E as the primary object.
+Now as a general solution of the wave equation (14.26), we will introduce the classical Green tensor
+G(r, r′, ω). Speciﬁcally, we will deﬁne the Green tensor component Gαβ(r, r′, ω) to be the solution Eα(r),
+given a localized source current
+iµ0ωjµ(r′) −→µ0ω2δ3(r −r′)δµβ.
+(14.27)
+That is, it is the α component of the electric-ﬁeld solution to Eq. (14.26), assuming we replace the right-hand
+side by a delta function, with an orientation along the β direction (the factor of µ0ω2 is arbitrary, but we
+will see the reason for this choice later). The Green tensor is thus the solution of the impulse-driven wave
+equation
+∇× [∇× G(r, r′, ω)] −ω2µ0ǫ(r, ω) G(r, r′, ω) = µ0ω2δ3(r −r′),
+(Green tensor wave equation)
+(14.28)
+where the delta function on the right-hand side, being set equal to a tensor object, is understood to be
+proportional to the identity tensor. We can write this same equation in components as
+□αβGβγ(r, r′, ω) = µ0ω2δαγδ3(r −r′),
+(14.29)
+where the box operator is deﬁned by
+□:= (∇× ∇×) −ω2µ0ǫ(r, ω),
+(14.30)
+or in components,
+□αβ := εαµγεγνβ∂µ∂ν −ω2µ0ǫ(r, ω)δαβ
+= (∂α∂β −∇2δαβ) −ω2µ0ǫ(r, ω)δαβ,
+(14.31)
+where εαβγ is the Levi–Civita permutation symbol [which is zero if any two indices have the same value,
+or 1 or −1 if (αβγ) is respectively an even or odd permutation of (xyz)]. The ﬁrst form follows from the
+component representation of the vector curl as
+(∇× A)α = εαβγ∂βAγ,
+(14.32)
+while the second follows from the identity ∇× ∇× A = ∇(∇· A) −∇2A. Note that by assuming a scalar
+ﬁeld ǫ(r, ω), we are implicitly assuming an isotropic medium, without “preferred” directions. In general, to
+handle something such as a dielectric medium, we would have to make the generalization to a permittivity
+tensor
+ǫ(r, ω) δαβ −→ǫαβ(r, ω),
+(14.33)
+to give the most general linear response (in terms of direction) of the medium to the ﬁeld.
+As with any Green function, the Green tensor here is convenient to know, as it in principle represents a
+very general solution to the wave equation. Because the wave equation is linear, the solution for an arbitrary
+source iµ0ωj(r, ω) can then be written as the integral over the Green tensor and the source current,
+E(r, ω) = i
+ω
+Z
+d3r′ G(r, r′, ω) · j(r′, ω),
+(14.34)
+
+
+--- [PDF PAGE 579] ---
+14.1 Classical Electrodynamics in Dielectric Media
+579
+or to disambiguate the tensor product,
+Eα(r, ω) = i
+ω
+Z
+d3r′ Gαβ(r, r′, ω)jβ(r′, ω).
+(14.35)
+This solution follows from the fact that the source can be viewed as a weighted sum over delta functions:
+iµ0ωjα(r, ω) = i
+ω
+Z
+d3r′ 
+µ0ω2δαβδ(r −r′)
+
+jβ(r′, ω).
+(14.36)
+The Green tensor gives the solution in the case of each of the component delta functions µ0ω2δαβδ(r −r′),
+and the full solution is just a sum over the Green tensors, since the wave equation is linear.
+14.1.3.1
+Example: Green Tensor in Free Space
+As it turns out, the electromagnetic Green tensor is quite simple in the case of free space: essentially, it is
+just the electric ﬁeld due to a single dipole. To see this, consider what is the meaning of an oscillating current
+density localized to a single point. A simple model of an oscillating dipole is two opposite but equal charges,
+one ﬁxed (as in an atomic nucleus), and one oscillating in space. The moving charge, however, implies an
+oscillating current density. Furthermore, the dipole idealization involves the contraction of the distance r
+between the two charges to zero, while increasing the charge q such that the dipole moment d = qr remains
+ﬁxed. In this limit, the current density likewise becomes localized to a single point.
+To see this more formally, the multipole expansion (cf. Section 9.5.4) about the origin r = 0 comes
+from the identity
+ρ(r, ω) =
+Z
+d3r′ δ3(r′ −r) ρ(r′, ω),
+(14.37)
+along with the expansion [Eq. (9.110)]
+δ3(r −r′) = δ3(r) −(r′ · ∇) δ3(r) + 1
+2 (r′ · ∇)2 δ3(r) + · · · ,
+(14.38)
+so that
+ρ(r, ω) =
+Z
+d3r′ ρ(r′, ω)
+
+δ3(r) −
+Z
+d3r′ r′
+αρ(r′, ω)
+
+∂αδ3(r) +
+1
+2
+Z
+d3r′ r′
+αr′
+βρ(r′, ω)
+
+∂α∂βδ3(r) + · · · .
+(14.39)
+Repeated indices imply summations as usual here. The quantities in square brackets, from left to right, are
+the monopole moment (total charge), the dipole moment vector, and the quadrupole moment tensor. When
+the charge density is multiplied by another function under an integral, the moments act as coeﬃcients of a
+Taylor expansion, weighting each of the derivatives of the other function.
+Now that we have deﬁned the multipoles, we can compute the multipole expansion corresponding to
+the localized current density
+iµ0ωj = µ0ω2δ3(r −r′) ˆε,
+(14.40)
+where ε is a unit (polarization) vector. To simplify notation, we will take r′ = 0, so the expansion about the
+origin is a multipole expansion about r′. The Fourier transform of the continuity constraint (14.7) is
+∇· j(r, ω) = iωρ(r, ω),
+(14.41)
+so that the localized current implies the charge density
+ρ(r, ω) = −ˆε · ∇δ3(r).
+(14.42)
+Clearly, the monopole moment of this charge density vanishes, since the integral of the derivative of the delta
+function vanishes. This is perhaps more evident by examining the identity
+Z ∞
+−∞
+dz δ′(z)f(z) = −f ′(0),
+(14.43)
+
+
+--- [PDF PAGE 580] ---
+580
+Chapter 14. QED with Dielectric Media
+which is easy to prove via integration by parts.
+Now to compute the dipole moment:
+d(ω) =
+Z
+d3r rρ(r, ω)
+= −
+Z
+d3r rˆε · ∇δ3(r)
+= ˆε
+Z
+d3r δ3(r)
+= ˆε.
+(14.44)
+To get rid of the gradient here, we simply integrated by parts. Thus, the localized current density implied
+by the Green tensor is simply a dipole, oriented in the same direction as the source delta-function vector,
+of unit magnitude (now we see the reason for the factor of µ0ω2 in front of the delta function in the Green-
+tensor equation (14.28); without this factor, the dipole here would have amplitude 1/µ0ω2). A calculation
+analogous to this one shows that all higher-order multipoles vanish, because they involve higher powers of r.
+After integration by parts, they will leave a ﬁnal integral of the form
+R
+d3r rαrβ · · · rγδ3(r), which vanishes.
+Thus, the Green-tensor elements Gαβ(r, r′, ω) in free space are constructed simply as follows: it is the
+α component of the electric ﬁeld vector at position r, due to an oscillating dipole located at r′, which is
+oriented along ˆrβ and oscillates with unit “amplitude.” Note that the eﬀective dipole amplitude, instead of
+having the expected SI units of (C m), is in fact dimensionless, so that the resulting electric ﬁeld, normally
+of units (N/C), has units of N/C2m. Thus, the Green tensor has units of N/C2m, which agrees with what
+we ﬁnd by examining the deﬁning relation (14.28), or by noting that the product with a dipole moment
+Gαβ dβ should have the dimension of an electric ﬁeld. The units we have chosen here are rather odd, but
+they will yield a particularly simple form for the Green tensor (14.129) that will parallel other, familiar
+Green functions that we have already used but not speciﬁcally identiﬁed as such.
+We have written down the electric ﬁeld for a single dipole, located at the origin and oscillating along
+an arbitrary direction ˆε before in Eqs. (1.42) and (1.115):
+E(+)(r, ω) =
+1
+4πǫ0
+
+[3(ˆε · ˆr)ˆr −ˆε]
+ 1
+r3 −i k
+r2
+
+−[(ˆε · ˆr)ˆr −ˆε] k2
+r
+
+d(+)(ω) eikr.
+(14.45)
+Recall that ˆr is a unit vector in the r direction, and ˆε is a unit vector marking the dipole orientation. This
+completely determines the form of the present Green tensor, and evidently from our discussion above, we
+may write the free-space Green tensor as
+G(0)
+αβ(r, 0, ω) =
+1
+4πǫ0
+
+[3ˆrαˆrβ −δαβ]
+ 1
+r3 −i k
+r2
+
+−[ˆrαˆrβ −δαβ] k2
+r
+
+eikr,
+(free-space Green tensor)
+(14.46)
+where k = ω/c, ˆrα ≡rα/r is the component of the unit vector ˆr along the α direction, and the naught
+superscript indicates that this is the Green tensor for free space. To obtain this expression, we have set
+d(+)(ω) −→1, associated the index α with the ﬁeld orientation, and associated the index β with the dipole
+orientation ˆε. To obtain the general case of the Green function for a dipole located at r′ instead of the origin,
+we may clearly write
+G(0)
+αβ(r, r′, ω) = G(0)
+αβ(r −r′, 0, ω),
+(14.47)
+since the Green function here only depends on the diﬀerence between the two coordinates (i.e., free space is
+invariant under translations).
+In the presence of a material of some shape, the Green tensor is modiﬁed by reﬂections of ﬁelds at
+interfaces, changes of wavelength due to dispersion, and attenuation via absorption. In general, it will be
+quite a bit more complicated than in the simple free-space case. However, under the restrictions of our
+assumptions about the media, the Green tensor completely characterizes the response of the medium to
+external perturbations, even within quantum electrodynamics.
+
+
+--- [PDF PAGE 581] ---
+14.1 Classical Electrodynamics in Dielectric Media
+581
+14.1.3.2
+Green Tensor in Free Space: Alternate Forms
+A couple of other forms of the free-space Green tensor (14.46) will be useful later on, and they provide a bit
+more insight now, so we’ll go ahead and derive them. The ﬁrst alternate form is
+G(0)
+αβ(r, 0, ω) =
+1
+4πǫ0
+
+k2δαβ + ∂α∂β
+eikr
+r .
+(14.48)
+(free-space Green tensor)
+The equivalence of this expression to Eq. (14.46) can be veriﬁed directly by evaluating the derivatives in this
+expression (see Problem 8.8). The factor here of (δαβ + ∂α∂β/k2) is characteristic of a transverse ﬁeld, as we
+see by comparison with the momentum-representation expression for the transverse delta function δ⊥
+αβ(r),
+Eq. (8.178). In fact, this is essentially the projection operator for a transverse wave at frequency ck, so from
+this we see that the dipole ﬁeld is just the transverse part of the scalar spherical wave. This form for the
+Green tensor will be useful in deriving the Green tensor for a planar material interface (Section 14.3.5).
+To arrive at the other alternate form, we can use ∇r = ˆr and ∇· ˆr = 2/r to write
+∇2 eikr
+r
+= −4πδ3(r) + 1
+r ∇2eikr + 2
+
+∇1
+r
+
+·
+ ∇eikr
+= −4πδ3(r) + ik
+r ∇·
+ ˆreikr
++ 2
+
+−ˆr
+r2
+
+·
+ ikˆreikr
+= −4πδ3(r) +
+
+−k2 eikr
+r
++ 2ik eikr
+r2
+
++
+
+−2ik eikr
+r2
+
+= −4πδ3(r) −k2 eikr
+r ,
+(14.49)
+where we used ∇2(1/r) = −4πδ3(r). Thus, we can replace the k2 by −∇2, if we also introduce a delta-
+function term, so that we arrive at the representation
+G(0)
+αβ(r, 0, ω) =
+1
+4πǫ0
+
+∂α∂β −δαβ∇2eikr
+r
+−1
+ǫ0
+δαβδ3(r).
+(14.50)
+(free-space Green tensor)
+We will use this form in deriving the Green tensor in the presence of a second atom (Section 14.3.7).
+14.1.3.3
+Derivation of the Formula for the Dipole Radiation Field
+We derived the above forms for the free-space Green tensor based on the knowledge of the dipole radia-
+tion ﬁeld (14.45), which we simply wrote down. Now we are in a position to justify the above forms for
+G(0)(r, r′, ω) and thus for the dipole radiation ﬁeld. We start with the wave equation Eq. (14.28) with
+ǫ(r, ω) = ǫ0, which deﬁnes the Green tensor in free space. We also use µ0ǫ0 = 1/c2, and ω = ck, obtaining
+∇× [∇× G(0)(r, r′, ω)] −k2G(0)(r, r′, ω) = k2
+ǫ0
+δ3(r −r′).
+(14.51)
+Then using the vector identity ∇× (∇× A) = ∇(∇· A) −∇2A, we rearrange terms to ﬁnd
+ ∇2 + k2
+G(0)(r, r′, ω) = ∇[∇· G(0)(r, r′, ω)] −k2
+ǫ0
+δ3(r −r′).
+(14.52)
+In components, this relation reads
+ ∇2 + k2
+G(0)
+αβ(r, r′, ω) = ∂α∂γG(0)
+γβ (r, r′, ω) −k2
+ǫ0
+δαβδ3(r −r′).
+(14.53)
+Guided by our comments above, we make the ansatz that the dipole radiation ﬁeld is the transverse part of
+a scalar ﬁeld, and thus we assume
+G(0)
+αβ(r, r′, ω) =
+
+k2δαβ + ∂α∂β
+
+ψ(r −r′),
+(14.54)
+
+
+--- [PDF PAGE 582] ---
+582
+Chapter 14. QED with Dielectric Media
+where ψ(r) is a scalar function to be determined. Putting this ansatz into the wave equation for the Green
+tensor, we ﬁnd
+
+k2δαβ + ∂α∂β
+  ∇2 + k2
+ψ(r −r′) = ∂α∂γ
+
+k2δγβ + ∂γ∂β
+
+ψ(r −r′) −k2
+ǫ0
+δαβδ3(r −r′)
+= ∂α∂β
+
+k2 + ∇2
+ψ(r −r′) −k2
+ǫ0
+δαβδ3(r −r′).
+(14.55)
+Cancelling terms, we ﬁnd
+k2δαβ
+ ∇2 + k2
+ψ(r −r′) = −k2
+ǫ0
+δαβδ3(r −r′).
+(14.56)
+For nonzero k, we then ﬁnd
+ ∇2 + k2
+ψ(r) = −1
+ǫ0
+δ3(r).
+(14.57)
+Evidently, ψ(r) is essentially the Green function for the scalar wave equation (Helmholtz equation). Note
+that we already showed in Eq. (14.49) that
+ ∇2 + k2 eikr
+r
+= −4πδ3(r),
+(14.58)
+and thus it follows that
+ψ(r) =
+1
+4πǫ0
+eikr
+r .
+(14.59)
+That is, ψ(r) is a spherical wave. This result, together with the ansatz (14.54), establishes the validity of the
+form (14.48) for the Green tensor, and thus of the other associated forms (14.46) and (14.50) and the dipole
+radiation ﬁeld (14.45). Note that the scalar Green function (14.59), and thus the Green tensor (14.48), can
+correspond to outgoing or incoming waves, if k is respectively positive or negative.
+14.1.4
+Permittivity Properties
+The medium itself is described solely by the function ǫ(r, ω) (or equivalently, the susceptibility), within
+the assumptions of a medium that is: linear, dispersive, isotropic, spatially nondispersive, nonmagnetic,
+and describable in terms of macroscopic variables (i.e., where one can coarse-grain away any microscopic
+structure). It is thus worth spending some time looking at this function more carefully.1 First, since gχ(t),
+as in Eq. (14.19), relates the real ﬁelds P(r, t) and E(r, t), gχ(t) itself is a real function. This implies that
+χ(−ω) = χ∗(ω∗).
+(14.60)
+This result is implied by the relation (14.16), because for any real ﬁeld, A∗(ω) = A(−ω∗), since the frequency
+components at ω and −ω∗, being complex conjugates, must be present with the same amplitude. From the
+deﬁnition (14.18) of the permittivity, it has the same frequency constraint as the susceptibility:
+ǫ(−ω) = ǫ∗(ω∗).
+(14.61)
+In particular, this implies that Re[ǫ(ω)] is an even function of ω ∈R, while Im[ǫ(ω)] is an odd function.
+Furthermore, from the Fourier-transform relation (14.20), we can see that under the physically reason-
+able assumption that gχ(t) is bounded, χ(r, ω) is analytic in the upper half of the complex-frequency plane,
+Im[ω] > 0. This is because the Fourier integral (14.20) is always cut oﬀexponentially, and thus guaranteed
+to converge. Thus, ǫ(ω) is also analytic in the upper half-plane. But what about right on the real axis?
+For dielectrics, ǫ(ω) is analytic on the real axis, if we make the reasonable assumption that gχ(t) −→0
+as t −→∞, so that the medium response “forgets” the input ﬁeld in the distant past. In this case the
+oscillatory integral (14.20) converges because of this cutoﬀ. However, for conductors, which are also modeled
+1For further reading, see John David Jackson, Classical Electrodynamics, 3rd ed. (Wiley, 1999), section 7.10; or L. D. Landau
+and E. M. Lifshitz, Electrodynamics of Continuous Media (Pergamon, 1960), §58-62.
+
+
+--- [PDF PAGE 583] ---
+14.1 Classical Electrodynamics in Dielectric Media
+583
+by a (complex) permittivity ǫ(ω), the situation is slightly more complicated. Starting with the assumption
+of linear, dispersive conduction,
+j(ω) = σ(ω)E(ω),
+(14.62)
+where σ(ω) is the conductivity, the wave equation (14.26) becomes
+∇× [∇× E(r, ω)] −ω2µ0ǫ(r, ω)E(r, ω) = iµ0ωσ(r, ω)E(r, ω).
+(14.63)
+The source term can then be combined with the permittivity term as
+∇× [∇× E(r, ω)] −ω2µ0
+
+ǫ(r, ω) + iσ(r, ω)
+ω
+
+E(r, ω) = 0.
+(14.64)
+The bracketed quantity in the second term can then be interpreted as a complex permittivity,
+˜ǫ(r, ω) =
+
+ǫ(r, ω) + iσ(r, ω)
+ω
+
+,
+(14.65)
+(permittivity for a conductor)
+and we can henceforth regard ǫ(ω) as modeling conductors as well as dielectrics. Since the conductivity
+tends to a ﬁnite constant at zero frequency, we see that for a conductor, the permittivity ǫ(ω) (including
+conduction eﬀects) has a simple pole at the origin. Thus, except for a possible simple pole at the origin,
+ǫ(ω) is analytic for Im[ω] ≥0.2
+14.1.4.1
+Energy Loss and Poynting’s Theorem
+Before, we argued that the total energy of the ﬁeld in free space was [Eq. (8.34)]
+U = 1
+2
+Z
+d3r
+
+ǫ0E2 + µ0H2
+,
+(14.66)
+so that the ﬁeld energy density is
+u = 1
+2
+
+ǫ0E2 + µ0H2
+.
+(14.67)
+As we recall, in considering loss of transported energy, we need only consider transverse ﬁelds here, though
+we will drop the usual superscript denoting this. To generalize this expression to the dispersive-dielectric
+case, we must decompose the ﬁelds into frequency components, and then make the replacement ǫ0 −→ǫ(ω)
+at each frequency ω. We can thus write the dielectric energy spectral density as
+u(ω) = 1
+2
+Z
+d3r
+h
+E(+)(r, ω) · D(−)(r, ω) + H(+)(r, ω) · B(−)(r, ω)
+i
++ c.c.,
+(14.68)
+such that the total energy density is
+u =
+Z ∞
+0
+dω u(ω).
+(14.69)
+This comes from writing the real ﬁelds at frequency ω as, e.g., E(+)(r, ω)e−iωt + E(−)(r, ω)eiωt, and then
+discarding the fast-rotating terms to eﬀect a time average over short times corresponding to optical oscilla-
+tions. Note that the electric-ﬁeld part of the energy, represented by E · D = ǫ0E2 + P · E explicitly contains
+both the free-ﬁeld energy as well as the coupling of the medium polarization to the ﬁeld.
+In fact, for a dispersive dielectric, this energy is not constant. However, diﬀerentiating this expression
+is diﬃcult, as in the time domain we recall from Eq. (14.24) that such a diﬀerentiation will not be simple.
+Thus, we will start from a diﬀerent direction. The force on a charge q due to the electric ﬁeld is F = qE, and
+thus the rate at which the ﬁeld does work on the charge is F·v = qv·E (no work is done by the magnetic ﬁeld,
+since the force is normal to the velocity v). For a charge density ρ, the rate per unit volume at which the
+2In fact, under the assumption that Im[ǫ(ω)] > 0 on the real axis except at ω = 0, ǫ(ω) −ǫ0 also turns out to not have any
+zeroes in the upper half-plane. See L. D. Landau and E. M. Lifshitz, Statistical Physics, 3rd ed. (Pergamon, 1980), §123.
+
+
+--- [PDF PAGE 584] ---
+584
+Chapter 14. QED with Dielectric Media
+electromagnetic ﬁeld does work on the charge is ρv·E = j·E. This is the rate at which ﬁeld energy is converted
+to heat by the electromagnetic force, and thus represents an energy dissipation. Using the Maxwell equations
+∇×H = ∂tD+j and ∇×E = −∂tB, along with the vector identity ∇·(A×B) = B·(∇×A)−A·(∇×B),
+we may write
+j · E = E · (∇× H) −E · ∂tD
+= H · ∇× E −∇· (E × H) −E · ∂tD
+= −∇· (E × H) −[E · ∂tD + H · ∂tB] .
+(14.70)
+Rearranging terms and using the deﬁnition S := E × H of the Poynting vector, we arrive at Poynting’s
+theorem:
+−∇· S = j · E + [E · ∂tD + H · ∂tB] .
+(14.71)
+(Poynting’s theorem)
+To see what this means, we can integrate over a volume and use the divergence theorem to write Poynting’s
+theorem as
+−
+I
+S · da =
+Z
+d3r j · E +
+Z
+d3r [E · ∂tD + H · ∂tB] .
+(14.72)
+(Poynting’s theorem)
+Recalling that the Poynting vector represents the energy ﬂux density of the ﬁeld, the surface integral on the
+left represents the rate of energy entering the volume. The stuﬀon the right-hand side must therefore tell
+us where this incoming energy is going. We have already decided that the ﬁrst term on the right-hand side
+represents loss of energy due to motion of free charges, or equivalently conversion of electromagnetic energy
+to heat. Now the important interpretation here is that the second term also represents ﬁeld energy loss, but
+due to bound charges, in the form of the polarization of the dielectric medium (and the magnetization in the
+magnetodielectric case). Thus we may deﬁne
+r := E · ∂tD + H · ∂tB.
+(dielectric dissipation rate per unit volume)
+(14.73)
+as the rate of energy loss per unit volume due to dielectric absorption.
+For a monochromatic ﬁeld, we have, using ǫ(−ω) = ǫ∗(ω) for ω ∈R,
+E(r, ω) · ∂tD(r, ω) =
+
+E(+)e−iωt + E(−)eiωt
+·
+
+−iωǫ(ω)E(+)e−iωt + iωǫ∗(ω)E(−)eiωt
+= [−iωǫ(ω) + iωǫ∗(ω)]
+E(+)
+2
+= 2ωIm[ǫ(ω)]
+E(+)
+2
+.
+(14.74)
+Note that in the second step, we discarded terms rotating at optical frequencies, replacing them by their
+zero average values. The same calculation for the magnetic-ﬁeld term gives
+H(r, ω) · ∂tB(r, ω) = 2ωIm[µ0]
+H(+)
+2
+= 0
+(14.75)
+for a nonmagnetic medium. Thus, the dissipation rate for a ﬁeld at frequency ω is
+r(ω) = 2ωIm[ǫ(ω)]
+E(+)
+2
+.
+(dielectric dissipation rate per unit volume)
+(14.76)
+Thus, we see that Im[ǫ(ω)] controls the dielectric dissipation of energy. Assuming a passive medium (i.e.,
+one with no gain), r(ω) ≥0, and thus it follows that for positive frequencies,
+Im[ǫ(ω)] ≥0
+(ω > 0, passive medium).
+(14.77)
+Similarly, a passive medium has Im[ǫ(ω)] ≥0 for ω < 0, which is consistent with the requirement from
+Eq. (14.61) that Im[ǫ(ω)] be an odd function of ω.
+
+
+--- [PDF PAGE 585] ---
+14.1 Classical Electrodynamics in Dielectric Media
+585
+14.1.4.2
+Kramers–Kronig Relations
+At this point we will need a couple of results from complex analysis. Consider a closed, simply connected
+contour in the complex plane, and let f(z) be a function analytic everywhere inside the contour. Then an
+integral around the contour vanishes,
+I
+f(z) dz = 0,
+(14.78)
+and Cauchy’s integral formula states that on the same contour,
+f(a) =
+1
+2πi
+I
+f(z)
+z −a dz
+(14.79)
+if a is a point interior to the contour and the integration proceeds counterclockwise around the contour (a
+clockwise integration implies an extra minus sign). The common terminology is that the function f(z)/(z−a)
+has a simple pole at z = a, and f(z) is the residue of the function f(z)/(z −a) at the pole. Remarkably,
+both results are independent of the contour, so long as the above conditions hold.
+We can rewrite Cauchy’s integral formula as
+ǫ(z) −ǫ0 =
+1
+2πi
+I ǫ(ω′) −ǫ0
+ω′ −z
+dω′,
+(14.80)
+where z is a point in the upper half-plane, where the contour runs along the real axis and along a semicircle
+in the upper half-plane, with the radius of the semicircle expanding to inﬁnity.
+Re[w]
+Im[w]
+z
+Our goal will be to keep only the part of the contour on the real axis, and get rid of the semicircular part.
+If we integrate the Fourier-transform relation for χ(ω) by parts, we ﬁnd
+ǫ(ω) −ǫ0
+ǫ0
+= χ(ω) =
+Z ∞
+0
+dt gχ(t)eiωt
+= igχ(0+)
+ω
+−g′
+χ(0+)
+ω2
+−ig′′
+χ(0+)
+ω3
++ · · · .
+(14.81)
+The arguments are 0+ because the integral extends over t ≥0. But under the assumption that gχ(t) is
+continuous,
+gχ(0+) = gχ(0−) = 0,
+(14.82)
+so that the ﬁrst term in the asymptotic expansion vanishes. The continuity requirement is physically rea-
+sonable because gχ(t) represents a temporal response of the medium polarization to the input ﬁeld. This
+signal involves the displacement of electrons, which cannot happen instantaneously in response to a sudden
+change in the ﬁeld. Thus, we have the asymptotic behavior
+Re[ǫ(ω) −ǫ0] = O(ω−2)
+Im[ǫ(ω) −ǫ0] = O(ω−3).
+(14.83)
+It is evident as the semicircle is taken out to inﬁnity, its contribution to the contour integral vanishes. Thus,
+we may write the contour integral (14.80) as
+ǫ(z) −ǫ0 =
+1
+2πi
+Z ∞
+−∞
+ǫ(ω′) −ǫ0
+ω′ −z
+dω′.
+(14.84)
+
+
+--- [PDF PAGE 586] ---
+586
+Chapter 14. QED with Dielectric Media
+Now if we take the point z and move it to the real axis, z −→ω + i0+, so that
+ǫ(ω) −ǫ0 =
+1
+2πi
+Z ∞
+−∞
+ǫ(ω′) −ǫ0
+ω′ −ω −i0+ dω′.
+(14.85)
+Notice that by our contour construction, the 0+ says that the integration contour must be deformed below
+the real line to avoid the pole at the real frequency ω. If we instead deform the contour above the real line,
+the integral vanishes, because the semicircular contour no longer contains a pole:
+0 =
+1
+2πi
+Z ∞
+−∞
+ǫ(ω′) −ǫ0
+ω′ −ω −i0−dω′.
+(14.86)
+Adding together Eqs. (14.85) and (14.86), we can write
+ǫ(ω) −ǫ0 = −i
+π –
+Z ∞
+−∞
+ǫ(ω′) −ǫ0
+ω′ −ω
+dω′,
+(14.87)
+where the cut integral sign represents the Cauchy principle value integral,
+–
+Z ∞
+−∞
+f(z′)
+z′ −z dz′ := 1
+2
+Z ∞
+−∞
+f(z′)
+z′ −z −i0+ dz′ +
+Z ∞
+−∞
+f(z′)
+z′ −z −i0−dz′
+
+,
+(14.88)
+which averages the results of avoiding the pole by deforming the contour on either side of it. Note that
+the Cauchy principle value can be alternately deﬁned as a symmetric excision of the pole from the real-axis
+integral,
+–
+Z ∞
+−∞
+f(z′)
+z′ −z dz′ = lim
+δ−→0
+"Z z−δ
+−∞
+f(z′)
+z′ −z dz′ +
+Z ∞
+z+δ
+f(z′)
+z′ −z dz′
+#
+,
+(14.89)
+as can be seen from the contour deﬁnition by considering semicircular deformations of the contour around
+the pole. In either case, we may write out the real and imaginary parts of the complex relation (14.87) to
+obtain the Kramers–Kronig relations
+Re[ǫ(ω) −ǫ0] =
+1
+π –
+Z ∞
+−∞
+Im[ǫ(ω′) −ǫ0]
+ω′ −ω
+dω′
+Im[ǫ(ω) −ǫ0] = −1
+π –
+Z ∞
+−∞
+Re[ǫ(ω′) −ǫ0]
+ω′ −ω
+dω′,
+(14.90)
+(Kramers–Kronig relations)
+relating the real and imaginary parts of ǫ(ω) −ǫ0. These relations can be written more compactly in terms
+of the Hilbert transform, deﬁned as
+H [f(x)] := 1
+π –
+Z ∞
+−∞
+f(x′)
+x′ −x dx′,
+(14.91)
+so that
+ǫ(ω) −ǫ0 = −iH [ǫ(ω) −ǫ0] ,
+(14.92)
+or separated into real and imaginary parts,
+Re [ǫ(ω) −ǫ0] =
+H {Im [ǫ(ω) −ǫ0]}
+Im [ǫ(ω) −ǫ0] = −H {Re [ǫ(ω) −ǫ0]} .
+(14.93)
+Note that the we derived the Kramers–Kronig relations just on the assumption that ǫ(ω) −ǫ0 represents a
+causal response of the medium (polarization ﬁeld) to an input stimulus (electric ﬁeld). Any causal response
+function, such as the gain spectrum of an ampliﬁer circuit, must satisfy the same relations.
+
+
+--- [PDF PAGE 587] ---
+14.1 Classical Electrodynamics in Dielectric Media
+587
+From the Kramers–Kronig relations, some features of the permittivity are immediately apparent. First,
+notice that the Hilbert transform acts “something like” a derivative. To see this, note that the Hilbert
+transform of a constant vanishes:
+H [c] = c
+π –
+Z ∞
+−∞
+dx′
+x′ −x = 0.
+(14.94)
+This is because the convolution kernel 1/(x′ −x) is antisymmetric about x, and even though the integrand
+is singular the contributions to the integral on either side of x cancel. This is precisely how the Cauchy
+principle value avoids problems with the singular integrand. However, as soon as the integrand has a slope,
+the antisymmetry of the kernel “picks it out,” because it upsets the cancellation in the above integral. In
+terms of the Kramers–Kronig relations, this implies that any variation in the real part of ǫ implies a nonzero
+imaginary part, and vice versa. We can rephrase this statement as: the existence of dispersion implies the
+existence of absorption (though possibly at some other frequency). This is quite a general result, being only
+due to the causal nature of the temporal response function gχ(t) = gχ(t)Θ(t), which implied that ǫ(ω) is
+analytic in the upper half-plane, which allowed us to the whole contour-integral calculation. Of course, these
+conclusions apply to any causal, dispersive response function.
+The other obvious implication of the Kramers–Kronig relations is that for the integrals in Eqs. (14.93)
+to converge, the integrands must vanish at large frequencies, so that ǫ(ω) −→ǫ0 as ω −→∞. Physically,
+this means that any medium must behave like the vacuum (i.e., become perfectly transparent) for very large
+frequencies. This is reasonable in the context of Lorentz-type models for media, since the atom will refuse
+to respond to ﬁelds with frequencies well over the atomic resonance frequencies. But we see here that this
+property is also implied by causality.
+Finally, we note that in the above derivation, we ignored any possible pole at ω = 0. In fact, the
+Kramers–Kronig relations written above are valid only for dielectric media, and must be adapted to the case
+of conductors (Problem 14.1).
+14.1.4.3
+Imaginary Frequencies
+It turns out to be useful to know the behavior of the permittivity ǫ(ω) on the positive imaginary axis, ǫ(is)
+for s > 0. First, from the reality constraint (14.61), we can let ω −→−is to ﬁnd
+ǫ(is) = ǫ∗(is),
+(14.95)
+and thus ǫ(is) ∈R for s > 0. We can go even further along this line. Using the ﬁrst of the Kramers–Kronig
+relations (14.93) in the form (Problem 14.2),
+Re[ǫ(ω)] = ǫ0 + 2
+π –
+Z ∞
+0
+ω′Im[ǫ(ω′)]
+ω′2 −ω2
+dω′,
+(14.96)
+we can again let ω −→−is so that
+ǫ(is) = Re[ǫ(is)] = ǫ0 + 2
+π
+Z ∞
+0
+ω′Im[ǫ(ω′)]
+ω′2 + s2
+dω′.
+(permittivity for imaginary frequencies)
+(14.97)
+Since Im[ǫ(ω)] ≥0 for positive (real) frequencies in the absence of gain, as we showed above, clearly ǫ(is) ≥0,
+where the equality only holds in vacuum. Furthermore, the nonnegative integrand decreases monotonically
+with s, and thus ǫ(is) is a monotonically decreasing function of s, so long as s > 0. Finally, from this
+expression it is apparent that for any imaginary frequency is, ǫ(is) contains information about ǫ(ω) over
+the whole real axis. Speciﬁcally, the imaginary part of ǫ(ω) is involved here, although of course information
+about the real part is implicitly included as well in view of the Kramers–Kronig relations.
+As an example, consider the general permittivity for an atomic vapor corresponding to the Lorentz
+model (1.32):
+ǫ(ω) = ǫ0 + Ne2
+m
+X
+j
+f0j
+ω 2
+j0 −ω2 −iγjω .
+(14.98)
+
+
+--- [PDF PAGE 588] ---
+588
+Chapter 14. QED with Dielectric Media
+For the imaginary frequency, this expression becomes
+ǫ(is) = ǫ0 + Ne2
+m
+X
+j
+f0j
+ω 2
+j0 + s2 + γjs,
+(14.99)
+which is obviously positive, real, and monotonically decreasing with s. These same results obviously hold
+for closely related functions such as the polarizability α(is) and the susceptibility χ(is).
+Another way of thinking about the imaginary-axis permittivity comes from Eq. (14.20):
+ǫ(is) −ǫ0
+ǫ0
+= χ(is) =
+Z ∞
+0
+dt gχ(t) e−st.
+(14.100)
+Hence ǫ(is) [and of course χ(is)] is related to the Laplace transform of gχ(t). This is of course because χ(ω)
+is the Fourier transform of gχ(t), but the Laplace integral is properly cut oﬀat zero here because gχ(t) is a
+causal response function.
+14.2
+Generalized Susceptibility and Linear-Response Theory
+Recall that the usual electromagnetic susceptibility χ(r, ω) gives the dispersive response of the dielectric
+medium polarization P(r, ω) to an applied ﬁeld E(r, ω):
+P(r, ω) = ǫ0χ(r, ω)E(r, ω).
+(14.101)
+Of course, this is only the linear response, valid for small applied ﬁelds. Now we want to generalize this
+notion of the susceptibility to the quantum case, and to more general input-response situations.3
+Consider the interaction Hamiltonian
+Hint(t) = −xαFα(t),
+(14.102)
+where x is an operator coupling to a time-dependent “force” function F(t). We can write the linear response
+of the expectation value ⟨xα(t)⟩as
+δ⟨xα(t)⟩=
+Z ∞
+0
+dt′ gαβ(t′) Fβ(t −t′).
+(14.103)
+Again, the integration limits ensure a causal response to the perturbation. The Fourier transform of this
+relation is, by the convolution theorem,
+δ⟨xα(ω)⟩= χαβ(ω) Fβ(ω),
+(14.104)
+where
+χαβ(ω) =
+Z ∞
+0
+dτ gαβ(τ) eiωτ
+δ⟨xα(ω)⟩=
+Z ∞
+−∞
+dt δ⟨xα(t)⟩eiωt
+Fα(ω) =
+Z ∞
+−∞
+dt Fα(t) eiωt.
+(14.105)
+What we want to show is that the temporal response can be written as the correlation function
+gαβ(τ) = i
+ℏ⟨[xα(τ), xβ(0)]⟩Θ(τ),
+(14.106)
+3Ryogo Kubo and Kazuhisa Tomita, “A General Theory of Magnetic Resonance Absorption,” Journal of the Physical Society
+of Japan 8, 888 (1954); R. B. Stinchcombe, “Kubo and Zubarev Formulations of Response Theory,” in Correlation Functions
+and Quasiparticle Interactions in Condensed Matter, J. Woods Halley, Ed. (Plenum, 1978), p. 3; A. D. McLachlan, “Retarded
+dispersion forces between molecules,” Proceedings of the Royal Society of London. Series A, Mathematical and Physical Sciences
+271, 387 (1963).
+
+
+--- [PDF PAGE 589] ---
+14.2 Generalized Susceptibility and Linear-Response Theory
+589
+and thus that the generalized susceptibility can be written
+χαβ(ω) = i
+ℏ
+Z ∞
+0
+dτ ⟨[xα(τ), xβ(0)]⟩eiωτ.
+(14.107)
+(generalized susceptibility)
+Thus, in the linear regime, the generalized susceptibility can be written as a Fourier transform of a quantum
+correlation function.
+14.2.1
+Proof
+To prove these results, we will start by representing the quantum state by the density operator
+ρ = ρ0 + δρ,
+(14.108)
+where ρ0 represents the quantum state in the presence of only the background, time-independent Hamiltonian
+H0, and δρ is the linear-order correction due to Hint. Then the equation of motion for the quantum state is
+∂tρ = −i
+ℏ[H0 + Hint, ρ0 + δρ] .
+(14.109)
+Note that the use of Hamiltonian evolution here is generally valid even with dissipation, since we can always
+extend the system to a larger Hilbert space where the evolution is Hamiltonian. Then canceling the zeroth-
+order parts and discarding the second-order term [Hint, δρ], the equation of motion becomes
+∂tδρ = −i
+ℏ[H0, δρ] −i
+ℏ[Hint, ρ0]
+= −i
+ℏ[H0, δρ] + i
+ℏ[xα, ρ0] Fα(t).
+(14.110)
+Transforming to the interaction picture by deﬁning
+δ˜ρ(t) = eiH0t/ℏδρ(t) e−iH0t/ℏ,
+(14.111)
+this equation of motion becomes
+∂tδ˜ρ = i
+ℏeiH0t/ℏ[xα, ρ0] Fα(t) e−iH0t/ℏ.
+(14.112)
+Integrating this equation gives
+δ˜ρ(t) = i
+ℏ
+Z t
+−∞
+dt′ eiH0t′/ℏ[xα, ρ0] Fα(t′) e−iH0t′/ℏ,
+(14.113)
+and then transforming out of the interaction picture, the formal solution for the perturbed state is
+δρ(t) = i
+ℏ
+Z t
+−∞
+dt′ eiH0(t′−t)/ℏ[xα, ρ0] Fα(t′) e−iH0(t′−t)/ℏ.
+(14.114)
+Note that we have assumed δρ(t −→−∞) = 0, corresponding to a perturbation turned on adiabatically in
+the distant past.
+
+
+--- [PDF PAGE 590] ---
+590
+Chapter 14. QED with Dielectric Media
+Now the perturbation to the mean response it
+δ⟨xα(t)⟩= Tr [xα δρ(t)]
+= i
+ℏ
+Z t
+−∞
+dt′ Tr
+n
+xα eiH0(t′−t)/ℏ[xβ, ρ0] e−iH0(t′−t)/ℏo
+Fβ(t′)
+= i
+ℏ
+Z t
+−∞
+dt′ Tr {xα(t −t′) [xβ, ρ0]} Fβ(t′)
+= i
+ℏ
+Z t
+−∞
+dt′ ⟨[xα(t −t′), xβ]⟩Fβ(t′)
+= i
+ℏ
+Z 0
+−∞
+dτ ⟨[xα(−τ), xβ]⟩Fβ(t + τ)
+= i
+ℏ
+Z ∞
+0
+dτ ⟨[xα(τ), xβ]⟩Fβ(t −τ).
+(14.115)
+Here we have used t′ = τ + t, we have deﬁned the interaction-picture response operator
+xα(t) = eiH0t/ℏxα e−iH0t/ℏ,
+(14.116)
+and, to linear order, we see that the expectation value is taken with respect to the background state ρ0.
+Comparison to Eq. (14.103) thus allows us to identify
+gαβ(τ) = i
+ℏ⟨[xα(τ), xβ]⟩= i
+ℏ⟨[xα(τ), xβ(0)]⟩Θ(τ),
+(14.117)
+which is our desired result.
+14.2.2
+Atom and Field Susceptibilities
+For the atom–ﬁeld interaction, corresponding to the interaction Hamiltonian Hint = −d·E, we can work out
+two important generalized-susceptibility formulae. First thinking about the dipole moment as an operator
+coupled to a classical electric ﬁeld, we can consider the dipole response due to the ﬁeld. In fact, we already
+have treated this in detail, as the mean dipole induced by a classical ﬁeld is the atomic polarizability α(ω).
+In the general case, we can write the polarizability as a tensor,
+dµ(ω) = αµν(ω) Eν(ω),
+(14.118)
+so that we do not necessarily assume a spherically symmetric atom (molecule). Thus, Eq. (14.107) implies
+that
+αµν(ω) = i
+ℏ
+Z ∞
+0
+dτ ⟨[dµ(τ), dν(0)]⟩eiωτ.
+(polarizability in terms of dipole correlation)
+(14.119)
+It is clear from this expression that if dµ and dν represent completely independent degrees of freedom,
+then the commutator vanishes and thus the particular component αµν likewise vanishes. This happens,
+for example, when µ and ν refer to diﬀerent principal axes of the atom. In fact, if the coordinate system
+is aligned with the principal atomic axes, then it follows that αµν is a diagonal tensor. For a spherically
+symmetric atom, all orthogonal coordinate systems form principal axes, and hence
+αµν(ω) = α(ω) δµν,
+(14.120)
+(scalar polarizatibility)
+where α(ω) is the scalar polarizability.
+It is also useful to invert the Fourier transform here, so that
+⟨[dµ(τ), dν(0)]⟩Θ(τ) =
+ℏ
+2πi
+Z ∞
+−∞
+dω αµν(ω) e−iωτ.
+(14.121)
+
+
+--- [PDF PAGE 591] ---
+14.2 Generalized Susceptibility and Linear-Response Theory
+591
+To eliminate the step function here, we can write down the complex conjugate of this equation, using
+[A, B]† = −[A, B] if A and B are Hermitian operators, with the result
+⟨[dµ(τ), dν(0)]⟩Θ(τ) =
+ℏ
+2πi
+Z ∞
+−∞
+dω α∗
+µν(ω) eiωτ.
+(14.122)
+Now, letting τ −→−τ, exchanging the subscripts µ ←→ν, and using αµν = ανµ (we’ll show this in a bit),
+⟨[dν(−τ), dµ(0)]⟩Θ(−τ) =
+ℏ
+2πi
+Z ∞
+−∞
+dω α∗
+µν(ω) e−iωτ.
+(14.123)
+Now reversing the operators in the commutator and advancing the time of both operators in the commutator
+by τ (recall the correlation function only depends on time diﬀerences, since we aren’t considering transients),
+⟨[dµ(τ), dν(0)]⟩Θ(−τ) = −ℏ
+2πi
+Z ∞
+−∞
+dω α∗
+µν(ω) e−iωτ.
+(14.124)
+Now adding this equation to Eq. (14.121), we ﬁnd
+⟨[dµ(τ), dν(0)]⟩= ℏ
+π
+Z ∞
+−∞
+dω Im[αµν(ω)] e−iωτ.
+(dipole correlation in terms of polarizability)
+(14.125)
+Now, what about the symmetry of the polarization tensor?
+Recall that according to the Hamiltonian
+Hint = −d · E, the energy is the work required to adiabatically turn on the ﬁeld in the presence of the
+induced dipole:
+U = −
+Z E
+0
+d(E′) · dE′ = −1
+2αµνEµEν
+(14.126)
+This is valid at any for amplitudes of any component of frequency ω, though we will suppress the frequency
+dependence. The change in energy due to a small ﬁeld change is
+δU = −d(E) · δE = EµαµνδEν.
+(14.127)
+Of course, we can equivalently write this as
+δU = −δE · d(E) = δEµαµνEν = EµανµδEν.
+(14.128)
+For both these relations to hold for every ﬁeld Eµ and every change δEν, we must identify αµν(ω) = ανµ(ω),
+and thus the polarizability tensor is symmetric.
+Similarly, thinking of the ﬁeld at r as responding to a classical dipole at position r′, we may write
+the generalized susceptibility for the ﬁeld. Recall that the classical Green tensor was precisely this response
+function for a dipole of unit amplitude, and thus we may write the Green tensor in terms of the correlation
+function as
+Gαβ(r, r′, ω) = i
+ℏ
+Z ∞
+0
+dτ ⟨[Eα(r, τ), Eβ(r′, 0)]⟩eiωτ.
+(Green tensor in terms of ﬁeld correlation)
+(14.129)
+The inverse relation is correspondingly
+⟨[Eµ(r, τ), Eν(r′, 0)]⟩= ℏ
+π
+Z ∞
+−∞
+dω Im[Gµν(r, r′, ω)] e−iωτ.
+(ﬁeld correlation in terms of Green tensor)
+(14.130)
+As it turns out, the expressions here are very useful in treating interactions between an atom and the
+quantum electromagnetic ﬁeld.
+
+
+--- [PDF PAGE 592] ---
+592
+Chapter 14. QED with Dielectric Media
+One more note is in order here. The permittivity ǫ(ω) −ǫ0 is another generalized susceptibility. Thus,
+the properties derived in Section 14.1.4 that were not speciﬁc to the electromagnetic ﬁeld apply also to
+αµν(ω) and Gαβ(r, r′, ω). To summarize, Gαβ(r, r′, ω) is analytic in the upper half-plane,
+Gαβ(r, r′, −ω) = G∗
+αβ(r, r′, ω∗)
+Re[Gαβ(r, r′, ω)] =
+1
+π –
+Z ∞
+−∞
+Im[Gαβ(r, r′, ω)]
+ω′ −ω
+dω′
+Im[Gαβ(r, r′, ω)] = −1
+π –
+Z ∞
+−∞
+Re[Gαβ(r, r′, ω)]
+ω′ −ω
+dω′,
+(14.131)
+and Gαβ(r, r′, is) is real and monotonically decreasing with s > 0. Of course, all these properties apply to
+αµν(ω) as well.
+14.3
+Atom–Surface Potentials Near Dielectric Media
+Now we can use the above formalism to compute the energy shift for a ground-state atom due to the
+electromagnetic vacuum, modiﬁed by a dielectric medium.
+The potential shift is given by second-order
+perturbation theory as
+VCP = ⟨g|H0|g⟩+ ⟨g|HAF|g⟩+
+X
+j
+X
+k,ζ
+|⟨g|HAF|ej, 1k,ζ⟩|2
+Eg,0 −Eej,1k,ζ
+,
+(14.132)
+just as in our treatment of the Casimir–Polder potential in the conducting-plane case of Chapter 13, where
+|g⟩is the ground state, the excited states are |ej⟩, and the ﬁeld modes are labeled by the wave vector k and
+the polarization index ξ. We are again considering the usual dipole interaction Hamiltonian HAF = −d · E.
+Both the zeroth- and ﬁrst-order terms vanish, leaving
+VCP = −
+X
+j
+X
+k,ζ
+|⟨g|d|ej⟩· ⟨0|E|1k,ζ⟩|2
+ℏ(ωj0 + ωk)
+,
+(14.133)
+(second-order level shift)
+where ωj0 := (Ej −E0)/ℏ, with E0 ≡Eg the energy of the ground state. Before proceeding we will now need
+to derive expressions for the atom and ﬁeld susceptibilities up to a consistent order in perturbation theory.
+14.3.1
+Kramers–Heisenberg Formula
+Recall that the atomic dipole susceptibility (polarizability) gives the mean induced dipole from the interaction
+HAF = −d · E
+= −
+X
+j
+h
+⟨g|d|ej⟩σj + ⟨ej|d|g⟩σ†
+j
+i
+·
+h
+E(+)
+0
+e−iωt + E(−)
+0
+e−iωti
+(14.134)
+with the classical electric ﬁeld E(t), which is of the same form as the linear-response interaction (14.102).
+Here, σj := |g⟩⟨ej| is the usual atomic lowering operator for the |g⟩−→|ej⟩transition. Now we wish to
+compute the generalized susceptibility (atomic polarizability) for the mean dipole response to the applied
+classical ﬁeld. We can treat this interaction in time-dependent perturbation theory by deriving the perturbed
+ground state |g⟩+ δ|g⟩, where the state response
+δ|g⟩=
+X
+j
+
+a(+)
+j
+e−iωt + a(−)
+j
+eiωt
+e−iE0t/ℏ|ej⟩,
+(14.135)
+
+
+--- [PDF PAGE 593] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+593
+to the perturbation represents the mixing in of the excited states by the interaction (E0 is the ground-state
+energy). The coeﬃcients a(±)
+j
+remain to be determined. Putting this ansatz into the Schrödinger equation
+∂t
+h
+|g⟩+ δ|g⟩
+i
+= −i
+ℏ(H0 + HAF)
+h
+|g⟩+ δ|g⟩
+i
+,
+(14.136)
+so that to ﬁrst order
+∂t δ|g⟩= −i
+ℏH0 δ|g⟩−i
+ℏHAF|g⟩,
+(14.137)
+where |g⟩= |g(t)⟩= |g(0)⟩e−iE0t/ℏ, we ﬁnd
+X
+j
+h
+−i(ω + E0/ℏ)a(+)
+j
+e−iωt + i(ω −E0/ℏ)a(−)
+j
+eiωti
+e−iE0t/ℏ|ej⟩
+= −i
+ℏ
+X
+j
+Ej
+
+a(+)
+j
+e−iωt + a(−)
+j
+eiωt
+e−iE0t/ℏ|ej⟩
++ i
+ℏ
+X
+j
+⟨ej|d|g⟩·
+h
+E(+)
+0
+e−iωt + E(−)
+0
+e−iωti
+e−iE0t/ℏ|ej⟩.
+(14.138)
+Matching coeﬃcients of e±iωt|ej⟩,
+−i(ω + E0/ℏ)a(+)
+j
+= −i
+ℏEja(+)
+j
++ i
+ℏ⟨ej|d|g⟩· E(+)
+0
+i(ω −E0/ℏ)a(−)
+j
+= −i
+ℏEja(−)
+j
++ i
+ℏ⟨ej|d|g⟩· E(−)
+0
+,
+(14.139)
+and thus the perturbation coeﬃcients are
+a(+)
+j
+= ⟨ej|d|g⟩· E(+)
+0
+ℏ(ωj0 −ω)
+a(−)
+j
+= ⟨ej|d|g⟩· E(−)
+0
+ℏ(ωj0 + ω)
+,
+(14.140)
+where again ωj0 := (Ej −E0)/ℏ, and E0 ≡Eg is the ground-state energy. Now the mean dipole in the new
+ground state due to the perturbation is
+⟨d(t)⟩= ⟨g(t)|d|δg(t)⟩+ ⟨δg(t)|d|g(t)⟩,
+(14.141)
+to ﬁrst order in the perturbation, assuming that ⟨d⟩= 0 in the unperturbed ground state. Thus,
+⟨d(t)⟩=
+X
+j
+⟨g|d|ej⟩⟨ej|d|g⟩·
+ 
+E(+)
+0
+ℏ(ωj0 −ω)e−iωt +
+E(−)
+0
+ℏ(ωj0 + ω)eiωt
+!
++ c.c.
+=
+X
+j
+2ωj0⟨g|d|ej⟩⟨ej|d|g⟩· E(+)
+0
+ℏ(ω 2
+j0 −ω2)
+e−iωt + c.c.
+(14.142)
+Writing out only the positive-frequency amplitude,
+D
+d(+)(ω)
+E
+=
+X
+j
+2ωj0⟨g|d|ej⟩⟨ej|d|g⟩· E(+)
+0
+ℏ(ω 2
+j0 −ω2)
+(14.143)
+and then using tensor-component notation,
+D
+d(+)
+µ
+(ω)
+E
+=
+X
+j
+2ωj0⟨g|dµ|ej⟩⟨ej|dν|g⟩(E(+)
+0
+)ν
+ℏ(ω 2
+j0 −ω2)
+,
+(14.144)
+
+
+--- [PDF PAGE 594] ---
+594
+Chapter 14. QED with Dielectric Media
+we can compare this expression to the deﬁning relation
+D
+d(+)
+µ
+(ω)
+E
+= αµν(ω)(E(+)
+0
+)ν
+(14.145)
+for the polarizability tensor to arrive at the following expression for the polarizability in terms of the dipole
+matrix elements:
+αµν(ω) =
+X
+j
+2ωj0⟨g|dµ|ej⟩⟨ej|dν|g⟩
+ℏ(ω 2
+j0 −ω2)
+.
+(14.146)
+(Kramers–Heisenberg formula)
+For a spherically symmetric atom, all dipole-operator components dµ are identical, and to be consistent with
+Eq. (14.120), which says αµν = α δµν, we ﬁnd the scalar polarizability
+α(ω) =
+X
+j
+2ωj0|⟨g|dz|ej⟩|2
+ℏ(ω 2
+j0 −ω2)
+.
+(14.147)
+(scalar Kramers–Heisenberg formula)
+Either expression is referred to as a Kramers–Heisenberg formula for the atomic polarizability. We
+derived this expression for the atomic ground state, but of course it is valid for any atomic state |q⟩, by letting
+0 −→q and g −→q in the above expression, being careful to pay attention to the sign of ωjq = (Ej −Eq)/ℏ,
+which is negative for states of lower energy than |q⟩.
+Actually, we obtained the polarizability by calculating the physical dipole moment, which only involves
+the real part of αµν(ω). Thus, we have so far only computed the real part:
+Re[αµν(ω)] =
+X
+j
+2ωj0⟨g|dµ|ej⟩⟨ej|dν|g⟩
+ℏ(ω 2
+j0 −ω2)
+.
+(14.148)
+According to the Kramers–Kronig relations, variation in Re[αµν(ω)] leads to nonzero values of Im[αµν(ω)].
+Im[αµν(ω)] = −1
+π –
+Z ∞
+−∞
+Re[αµν(ω′)]
+ω′ −ω
+dω′.
+(14.149)
+However, it turns out to be easier to guess Im[αµν(ω)] from the inverse relation,
+Re[αµν(ω)] = 1
+π –
+Z ∞
+−∞
+Im[αµν(ω′)]
+ω′ −ω
+dω′,
+(14.150)
+if we compare it to Eq. (14.148) in the form
+Re[αµν(ω)] =
+X
+j
+⟨g|dµ|ej⟩⟨ej|dν|g⟩
+ℏ
+
+1
+ωj0 −ω +
+1
+ωj0 + ω
+
+.
+(14.151)
+These two expressions are consistent if
+Im[αµν(ω)] = π
+ℏ
+X
+j
+⟨g|dµ|ej⟩⟨ej|dν|g⟩
+h
+δ(ω −ωj0) −δ(ω + ωj0)
+i
+.
+(14.152)
+These expressions are equivalent to the classical polarizability expression (from Chapter 1, if we write the
+oscillator strength in terms of the dipole matrix elements)
+αµν(ω) = lim
+Γj→0
+X
+j
+⟨g|dµ|ej⟩⟨ej|dν|g⟩
+ℏ
+
+(ω 2
+j0 −ω2)2 + Γ 2
+j ω2 
+(ω 2
+j0 −ω2) + iΓjω
+
+,
+(14.153)
+if we take the limit of zero damping, being careful to note the emergence of the delta function in the imaginary
+part.
+
+
+--- [PDF PAGE 595] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+595
+14.3.2
+Green Tensor
+The interaction is symmetric with respect to the dipole and ﬁeld operators. Thus, thinking of the mean,
+linear quantum response at r of all the electromagnetic ﬁeld modes (labeled by k, ζ) to a dipole at r′, we
+may write down the analogous Kramers–Heisenberg formula for the Green tensor as
+Re[Gαβ(r, r′, ω)] =
+X
+n
+X
+k,ζ
+2nωk⟨0|Eα(r, ωk)|nk,ζ⟩⟨nk,ζ|Eβ(r′, ωk)|0⟩
+ℏ
+ n2ω 2
+k −ω2
+.
+(14.154)
+Again, the numbers here denote the number of photons in the labeled mode, and the energy of |nk,ζ⟩is
+nℏωk. Since the ﬁeld is a harmonic oscillator, the electric ﬁeld operators are eﬀectively a sum over creation
+and annihilation operators. Thus, when considering the response of the vacuum, only the one-photon states
+contribute to this sum:
+Re[Gαβ(r, r′, ω)] =
+X
+k,ζ
+2ωk⟨0|Eα(r, ωk)|1k,ζ⟩⟨1k,ζ|Eβ(r′, ωk)|0⟩
+ℏ
+ ω 2
+k −ω2
+.
+(Kramers–Heisenberg formula for Green tensor)
+(14.155)
+Correspondingly, the imaginary part of the Green tensor is
+Im[Gαβ(r, r′, ω)] = π
+ℏ
+X
+k,ζ
+⟨0|Eα(r, ωk)|1k,ζ⟩⟨1k,ζ|Eβ(r′, ωk)|0⟩
+h
+δ(ω −ωk) −δ(ω + ωk)
+i
+,
+(14.156)
+for consistency with causality.
+14.3.2.1
+Mode Expansion of the Green Tensor
+A particular application of the Kramers–Heisenberg formula is to write down a Green tensor in terms of
+electromagnetic ﬁeld modes, assuming such modes exist. This happens, for example, when quantizing in an
+enclosed domain, as in a cavity with perfectly conducting walls. Recall that in such cases, the electric-ﬁeld
+operator has the form [Eq. (8.61)]
+E(r, t) =
+X
+k,ζ
+−
+r
+ℏωk
+2ǫ0
+fk,ζ(r)ak,ζ(t) + H.c.,
+(14.157)
+where the fk,ζ(r) are the normalized classical mode functions for wave vector k and polarization ζ. Putting
+this ﬁeld operator into Eq. (14.155), we ﬁnd the general expression
+Re[Gαβ(r, r′, ω)] = 1
+ǫ0
+X
+k,ζ
+ω 2
+k
+ω 2
+k −ω2 fk,ζ,α(r)f ∗
+k,ζ,β(r′).
+(mode expansion of Green tensor)
+(14.158)
+The Green tensor is in principle a more general object, however, and simple mode functions may not exist in
+particular when the Green tensor represents dispersive (and thus absorbing) media. However, this general
+approach below to the interaction energy doesn’t depend on the existence of mode functions in this simple
+sense; in principle, when absorption is present, the system can be extended to include extra, eﬀective
+“absorbing” ﬁelds that account for absorption, while making the total, extended system Hamiltonian. Mode
+functions that span multiple ﬁelds exist in this case, and though possibly diﬃcult to write down, their
+existence allows our arguments below to go through.
+
+
+--- [PDF PAGE 596] ---
+596
+Chapter 14. QED with Dielectric Media
+14.3.3
+Interaction Energy
+We will now claim that the second-order interaction energy (14.133) may be written in the form4
+VCP(r) = −ℏ
+2π
+Z ∞
+0
+ds Tr
+h
+α(is) · G(r, r, is)
+i
+= −ℏ
+2π
+Z ∞
+0
+ds αµν(is) Gνµ(r, r, is),
+(14.159)
+(Casimir–Polder potential)
+where r denotes the location of the atom. This is a rather remarkable result, as although it assumes that both
+the atom and the ﬁeld are quantized, it does not require us to state exactly how the ﬁeld was quantized. This
+simpliﬁes things dramatically, as quantization with dissipation is not simple. This result is also remarkable
+in that it only involves the classical susceptibilities, although to derive this we restricted ourselves to a linear
+(and thus lowest-order) interaction Hamiltonian between the atom and the quantum electromagnetic ﬁeld.
+To conﬁrm this result, ﬁrst note that Im[αµν(is)] and Im[Gαβ(r, r′, is)] will vanish for s ∈R, because
+they involve delta functions of the form δ(is −ωj), which will always vanish for real ωj.
+Thus, on the
+imaginary axis, both susceptibilities are given only by their real parts, which again for any generalized
+susceptibility (Section 14.1.4.3) turn out to be real, monotonically decreasing functions of s. Now, we can
+substitute the above expressions for the susceptibilities into (14.159) to obtain
+VCP = −ℏ
+2π
+Z ∞
+0
+ds
+X
+j
+2ωj0⟨g|dµ|ej⟩⟨ej|dν|g⟩
+ℏ(ω 2
+j0 + s2)
+X
+k,ζ
+2ωk⟨0|Eν(r, ωk)|1k,ζ⟩⟨1k,ζ|Eµ(r, ωk)|0⟩
+ℏ
+ ω 2
+k + s2
+= −2
+πℏ
+X
+j
+X
+k,ζ
+|⟨g|d|ej⟩· ⟨0|E(r, ωk)|1k,ζ⟩|2
+Z ∞
+0
+ds
+ωj0 ωk
+(ω 2
+j0 + s2)(ω 2
+k + s2)
+= −
+X
+j
+X
+k,ζ
+|⟨g|d|ej⟩· ⟨0|E(r, ωk)|1k,ζ⟩|2
+ℏ(ωj0 + ωk)
+.
+(14.160)
+Here, we have used the identity
+Z ∞
+0
+dx
+ab
+(a2 + x2)(b2 + x2) =
+π
+2(a + b),
+(a, b > 0)
+(14.161)
+which follows by noting the integrand is an even function of x, changing to a contour integral over the great
+semicircle in the upper half-plane, and using the Cauchy integral formula, since the contour encloses the
+poles at x = ia and x = ib. Note that the last expression in Eqs. (14.160) is precisely the second-order
+perturbation expression (14.133) that we started oﬀwith, so we see that Eq. (14.159) gives the correct
+atom–material interaction energy. The only result that we really needed to derive Eq. (14.159), beyond the
+contour integral, was the Kramers–Heisenberg formula (applied to both the atom and ﬁeld susceptibilities).
+14.3.4
+Renormalization
+We have already considered the form for the free-space Green tensor in Section 14.1.3.1. Thus, there is an
+interaction energy associated with an atom in free space,
+V (0) = −ℏ
+2π
+Z ∞
+0
+ds Tr
+h
+α(is) · G(0)(r, r, is)
+i
+,
+(14.162)
+where G(0)(r, r, ω) is the free-space Green tensor, Eq. (14.46). We have already seen (Section 13.12) that this
+energy diverges and after renormalization gives the Lamb shift. To investigate the vacuum interaction energy
+4A. D. McLachlan, “Retarded dispersion forces between molecules,” Proceedings of the Royal Society of London. Series A,
+Mathematical and Physical Sciences 271, 387 (1963); A. D. McLachlan, “Van der Waals forces between an atom and a surface,”
+Molecular Physics 7, 381 (1963) (doi: 10.1080/00268976300101141); J. M. Wylie and J. E. Sipe, “Quantum electrodynamics
+near an interface,” Physical Review A 30, 1185 (1984) (doi: 10.1103/PhysRevA.30.1185).
+
+
+--- [PDF PAGE 597] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+597
+of an atom with a dielectric body, we will need to subtract this contribution to obtain the energy diﬀerence
+in the presence vs. the absence of the body. The correct (observed) renormalized interaction potential is
+thus V (r)
+CP = VCP −V (0), or
+VCP = −ℏ
+2π
+Z ∞
+0
+ds Tr
+h
+α(is) · G(s)(r, r, is)
+i
+,
+(renormalized Casimir–Polder potential)
+(14.163)
+after dropping the superscript, where
+G(s)(r, r′, ω) := G(r, r′, ω) −G(0)(r, r′, ω)
+(14.164)
+(scattering Green tensor)
+is the scattering part of the Green tensor, i.e., the part of the Green tensor due speciﬁcally to the
+presence of the dielectric body.
+14.3.5
+Planar Interface
+To compute the atom–surface interaction with a planar interface, we will ﬁrst start by expanding the free-
+space Green function into plane waves.5 The idea is that in a very general way, we can compute the eﬀect
+of the planar interface on a plane wave, via the usual optical reﬂection coeﬃcients. Then, summing over
+all plane-wave contributions, we can obtain the eﬀect of the surface on a dipole ﬁeld, and thus obtain the
+scattering Green tensor for the surface. We start by recalling the free-space Green tensor in the form (14.48):
+G(0)
+αβ(r, 0, ω) =
+1
+4πǫ0
+
+k2δαβ + ∂α∂β
+eikr
+r ,
+(14.165)
+The spherical-wave factor eikr/r has the plane-wave expansion6
+eikr
+r
+= i
+2π
+Z ∞
+−∞
+dkx
+Z ∞
+−∞
+dky
+1
+kz
+ei(kxx+kyy+kz|z|),
+(14.166)
+where the magnitude of the wave vector k must be simply k = ω/c, so
+kz =
+
+
+
+q
+k2 −k 2
+x −k 2
+y
+if k 2
+x + k 2
+y ≤k2
+i
+q
+k 2
+x + k 2
+y −k2
+if k2
+x + k2
+y > k2.
+(14.167)
+Note that kx and ky correspond to transverse wave numbers in a wave-vector expansion, while kz corresponds
+to the longitudinal wave number, thinking about propagation along the z direction. Small values of kx and
+ky (the upper expression for m) thus correspond to propagating waves (with a longitudinal phase factor of
+eikzz), while, large values (the lower expression for m) correspond to evanescent waves7 (with longitudinal
+exponential decay of e−kzz). Thus, we may write the expansion for the free-space Green function as
+G(0)
+αβ(r, 0, ω) =
+i
+8π2ǫ0
+Z ∞
+−∞
+dkx
+Z ∞
+−∞
+dky
+1
+kz
+
+k2δαβ + ∂α∂β
+
+ei(kxx+kyy+kz|z|).
+(free-space Green tensor, plane-wave decomposition)
+(14.168)
+5A. D. McLachlan, “Retarded dispersion forces between molecules,” Proceedings of the Royal Society of London. Series A,
+Mathematical and Physical Sciences 271, 387 (1963); J. E. Sipe, “The Dipole Antenna Problem in Surface Physics: A New
+Approach” Surface Science 105, 489 (1981) (doi: 10.1016/0039-6028(81)90014-5); T. Setälä, M. Kaivola, and A. T. Friberg,
+“Decomposition of the point-dipole ﬁeld into homogeneous and evanescent parts,” Physical Review E 59, 1200 (1999) (doi:
+10.1103/PhysRevE.59.1200).
+6This is the Weyl representation for the spherical wave; see Leonard Mandel and Emil Wolf, Optical Coherence and
+Quantum Optics (Cambridge, 1995), Eq. (3.2-61).
+7The evanescent modes are plasmonic modes in the case of a metal and polaritonic modes in the case of a dielectric.
+
+
+--- [PDF PAGE 598] ---
+598
+Chapter 14. QED with Dielectric Media
+We will generally imagine the interface to be below the dipole (i.e., smaller values of z), so that we will need
+the Green tensor in the region z < 0
+G(0)
+αβ(r, 0, ω) =
+i
+8π2ǫ0
+Z ∞
+−∞
+dkx
+Z ∞
+−∞
+dky
+1
+kz
+
+k2δαβ −k−
+α k−
+β
+
+ei(kxx+kyy−kzz),
+(14.169)
+where k−:= kxˆx + kyˆy −kzˆz, to determine the scattering from the surface. Further, we will ultimately
+need a Green tensor of the form Gαβ(0, 0, ω), so we can discard the transverse spatial dependence by setting
+x = y = 0, since the planar surface is invariant under transverse displacement. Further restoring the explicit
+coordinate z′ for the dipole,
+G(0)
+αβ(z, z′, ω) =
+i
+8π2ǫ0
+Z ∞
+−∞
+dkx
+Z ∞
+−∞
+dky
+1
+kz
+
+k2δαβ −k−
+α k−
+β
+
+e−ikz(z−z′),
+(14.170)
+where again this expression is valid for z < z′.
+14.3.5.1
+Reﬂection Coefﬁcients
+Now we will introduce the reﬂection coeﬃcients for the plane-wave ﬁeld amplitudes r⊥(θ, ω) and r∥(θ, ω).
+These are deﬁned such that in incoming and reﬂected ﬁeld amplitudes are related by Eout = rEin. The
+subscripts denote whether the incoming ﬁeld polarization is perpendicular or parallel to the plane of incidence
+(the plane containing both the surface-normal vector and the incoming wave vector), and θ is the angle
+between the surface normal and the wave vector (θ = 0 corresponds to normal incidence). The reﬂection
+coeﬃcients are in general complex, reﬂecting phase shifts from the surface reﬂection. Note that these can be
+readily calculated by matching electromagnetic boundary conditions for bodies with planar-type symmetry,
+including simple interfaces or stacks of thin ﬁlms, including conducting ﬁlms.8 For example, for plane waves
+incident from vacuum onto a planar interface to a medium of dispersive permittivity ǫ(ω), the reﬂection
+coeﬃcients are
+r⊥(θ, ω) = cos θ −
+p
+n2(ω) −sin2 θ
+cos θ +
+p
+n2(ω) −sin2 θ
+r∥(θ, ω) =
+p
+n2(ω) −sin2 θ −n2(ω) cos θ
+p
+n2(ω) −sin2 θ + n2(ω) cos θ
+,
+(14.171)
+(Fresnel reﬂection coeﬃcients)
+where the refractive index n(ω) is deﬁned by n2(ω) = ǫ(ω)/ǫ0. Note that the convention here is such that
+at normal incidence,
+r⊥(θ = 0, ω) = r∥(θ = 0, ω) = 1 −n(ω)
+1 + n(ω),
+(14.172)
+whereas a common alternate convention is to ﬂip the sign of r∥compared to what we have here. These
+coeﬃcients are then suﬃcient to determine the scattering part of the Green tensor in the presence of the
+interface, because we can now calculate how each plane-wave component of the free-space Green tensor is
+reﬂected by it.
+14.3.5.2
+Scattering Green Tensor Due to the Planar Interface
+Now let us deﬁne our coordinates such that ˆz is normal to the planar interface at z = 0, and we may assume
+the atom to be located at x = y = 0. We want the scattering Green tensor at the same location as the
+source dipole, G(s)
+αβ(z, z, ω). In this particular case, the oﬀ-diagonal components of the scattering Green
+tensor vanish: the reﬂection of an oscillating dipole in the rα-direction will be polarized in the rα-direction,
+from the point of view of the original dipole. This is just due to the symmetry of the surface, since the eﬀect
+of the reﬂection on a wave vector k is the transformation k −→k−. We can start with the dipole oscillating
+8Daniel A. Steck, Classical and Modern Optics (2006), Chapters 9-10, available online at http://steck.us/teaching/. Note
+that r⊥≡rS and r∥≡rP in the notation there.
+
+
+--- [PDF PAGE 599] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+599
+in the z-direction. The scattering part of the Green tensor is then given by multiplying the dipole ﬁeld by
+−r∥, since the z-axis is always in the plane of incidence, but the extra minus sign is present because the
+z-component of the polarization vector is always reversed upon reﬂection from the surface. The phase factor
+is given by that of a wave traveling the distance z down to the surface and back, and the result is
+G(s)
+zz (z, z, ω) = −
+i
+8π2ǫ0
+Z ∞
+−∞
+dkx
+Z ∞
+−∞
+dky
+1
+kz
+
+k2 −k 2
+z
+
+r∥(θ, ω) e2ikzz.
+(14.173)
+Switching the integration to cylindrical coordinates, we can carry out the angular integral and write
+G(s)
+zz (z, z, ω) = −
+i
+4πǫ0
+Z ∞
+0
+dkT
+k 3
+T
+kz
+r∥(θ, ω) e2ikzz,
+(14.174)
+where the transverse part of the wave vector is
+kT = kxˆx + kyˆy,
+(14.175)
+so that
+kT =
+q
+k 2
+x + k 2
+y =
+p
+k2 −k 2
+z ,
+(14.176)
+and now the incidence angle θ can be deﬁned in the integration coordinates by tan θ = kT/kz. To evaluate
+the transverse components of the Green tensor, ﬁrst pretend that kT = kTˆx. That is, choose the transverse
+part of the wave vector to point in the x-direction.
+x
+xoáo||
+yoáoπ
+k
+kT
+plane of incidence
+y
+z
+Then a dipole oscillating about x has a ﬁeld polarized parallel to the incidence plane, and a dipole in the y-
+direction produces a perpendicular polarization. Thus, the appropriate scattering Green tensor components
+are
+G(s)
+xx(z, z, ω) =
+i
+8π2ǫ0
+Z ∞
+−∞
+dkx
+Z ∞
+−∞
+dky
+1
+kz
+
+k2 −k 2
+T
+
+r∥(θ, ω) e2ikzz
+G(s)
+yy (z, z, ω) =
+i
+8π2ǫ0
+Z ∞
+−∞
+dkx
+Z ∞
+−∞
+dky
+1
+kz
+
+k2
+r⊥(θ, ω) e2ikzz.
+(14.177)
+Switching to cylindrical components and carrying out the angular integral amounts to simply replacing the
+xx and yy components by their average:
+G(s)
+xx(z, z, ω) = G(s)
+yy (z, z, ω) =
+i
+8πǫ0
+Z ∞
+0
+dkT
+kT
+kz
+
+k 2
+z r∥(θ, ω) + k2r⊥(θ, ω)
+
+e2ikzz.
+(14.178)
+These Green-tensor components are all we need to characterize the surface in terms of the atom–surface
+potential, which we now evaluate.
+
+
+--- [PDF PAGE 600] ---
+600
+Chapter 14. QED with Dielectric Media
+14.3.5.3
+Explicit Expressions for the Atom–Surface Potential
+Putting these Green-tensor components into the expression (14.163) for the atomic potential due to the
+planar surface, we ﬁnd
+VCP = −ℏ
+2π
+Z ∞
+0
+ds αµν(is) G(s)
+νµ(r, r, is)
+= −
+iℏ
+8π2ǫ0
+Z ∞
+0
+ds
+Z ∞
+0
+dkT
+kT
+kz
+[αxx(is) + αyy(is)]
+2
+
+k 2
+z r∥(θ, is) + k2r⊥(θ, is)
+
+−αzz(is)k 2
+T r∥(θ, is)
+
+e2ikzz,
+(14.179)
+where k = is/c, and kz = i
+p
+s2/c2 + k 2
+T . Deﬁning the real quantity
+κ(s, kT) := −ikz =
+p
+s2/c2 + k 2
+T ,
+(14.180)
+we may rewrite this expression as
+VCP =
+ℏ
+8π2ǫ0
+Z ∞
+0
+ds
+Z ∞
+0
+dkT
+kT
+κ
+[αxx(is) + αyy(is)]
+2
+
+κ2r∥(θ, is) + s2
+c2 r⊥(θ, is)
+
++ αzz(is)k 2
+T r∥(θ, is)
+
+e−2κz,
+(Casimir–Polder potential in terms of reﬂection coeﬃcients)
+(14.181)
+so that now the potential is written entirely in terms of the reﬂection coeﬃcients, the polarizability, real (non-
+negative) integration variables, and real functions of the integration variables. Notice that for a medium with
+n > 1, the reﬂection coeﬃcients are in fact negative at normal incidence. So long as they stay predominantly
+negative, the overall potential is negative, and thus attractive (as the contributions decay exponentially with
+distance).
+Suppose now that the atom is spherically symmetric, as is appropriate for typical ground-state atoms.
+Then the polarizability tensor becomes a scalar, and so9
+VCP =
+ℏ
+8π2ǫ0c2
+Z ∞
+0
+ds s2 α(is)
+Z ∞
+0
+dkT
+kT
+κ
+
+r⊥(θ, is) +
+
+1 + 2k 2
+T c2
+s2
+
+r∥(θ, is)
+
+e−2κz.
+(Casimir–Polder potential, spherically symmetric atom)
+(14.182)
+Note that the integrand here is rather smooth, and not oscillatory. As a function of the imaginary part s of
+the frequency, α(is) decreases monotonically owing to its function as a susceptibility. The same can be said
+of r⊥,∥(θ, is), which can also be regarded as a susceptibility (linear response) of the reﬂected-ﬁeld amplitude
+to the input ﬁeld. Similarly κ increases smoothly with s, and any explicit dependence on s is smooth.
+14.3.5.4
+Perfect-Conductor Limit
+To gain some more insight into the basic result, we can examine the potential (14.182) in various limits. The
+ﬁrst limit we can examine is that of a perfect conductor, corresponding to perfect reﬂections:
+r⊥,∥(θ, is) −→1.
+(14.183)
+In this case, the potential (14.182) becomes
+VCP =
+ℏ
+4π2ǫ0c2
+Z ∞
+0
+ds s2 α(is)
+Z ∞
+0
+dkT
+kT
+κ
+
+1 + k 2
+T c2
+s2
+
+e−2κz.
+(14.184)
+Using Eq. (14.147) for the polarizability in the form
+α(is) =
+X
+j
+2kj0|⟨g|dz|ej⟩|2
+ℏc(s2/c2 + k 2
+j0),
+(14.185)
+9cf. Werner Vogel and Dirk-Gunnar Welsch, Quantum Optics, 3rd ed. (Wiley, 2006), Eq. (10.84), noting the alternate sign
+convention for r∥. Also see A. D. McLachlan, “Van der Waals forces between an atom and a surface,” Molecular Physics 7, 381
+(1963) (doi: 10.1080/00268976300101141), Eq (3.9) for the case of a simple dielectric interface.
+
+
+--- [PDF PAGE 601] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+601
+and putting in the explicit form for κ, we ﬁnd
+VCP =
+1
+2π2ǫ0c
+X
+j
+d 2
+j,zkj0
+Z ∞
+0
+ds
+Z ∞
+0
+dkT
+kT
+p
+s2/c2 + k 2
+T
+s2/c2 + k 2
+j0
+e−2z√
+s2/c2+k 2
+T
+=
+1
+4π2ǫ0c
+X
+j
+d 2
+j,zkj0 ∂z
+Z ∞
+0
+ds
+s2/c2 + k 2
+j0
+Z ∞
+0
+dkT kT e−2z√
+s2/c2+k 2
+T
+=
+1
+8π2ǫ0c
+X
+j
+d 2
+j,zkj0 ∂z
+Z ∞
+0
+ds
+s2/c2 + k 2
+j0
+Z ∞
+0
+d(k 2
+T ) e−2z√
+s2/c2+k 2
+T ,
+(14.186)
+where again d 2
+j,z is shorthand for |⟨g|dz|ej⟩|2. We can evaluate the second integral using
+Z ∞
+0
+dx e−2z√
+s2/c2+x = 1 + 2zs/c
+2z2
+e−2zs/c,
+(14.187)
+so that
+VCP =
+1
+16π2ǫ0c
+X
+j
+d 2
+j,zkj0 ∂z
+1
+z2
+Z ∞
+0
+ds 1 + 2zs/c
+s2/c2 + k 2
+j0
+e−2zs/c
+= −
+1
+16π2ǫ0c
+X
+j
+d 2
+j,zkj0 ∂2
+z
+1
+z
+Z ∞
+0
+ds
+s2/c2 + k 2
+j0
+e−2zs/c.
+(14.188)
+Now, we can evaluate the last integral, using the integral formula (Problem 13.1)10
+Z ∞
+0
+dx
+e−µx
+β2 + x2 = f(βµ)
+β
+(Re[β] > 0, Re[µ] > 0),
+(14.189)
+where f(z) is an auxiliary function to the sine and cosine integrals [see Eq. (13.26)]. Thus, the Casimir–Polder
+potential in this case becomes
+VCP = −
+1
+16π2ǫ0
+X
+j
+d 2
+j,z ∂2
+z
+1
+z f(2kj0z),
+(Casimir–Polder potential, perfect conductor)
+(14.190)
+which of course agrees exactly with the result we computed before, Eq. (13.51).
+14.3.5.5
+Near-Field Limit
+In the near-ﬁeld limit (2kj0z ≪1 for all j), we can simplify the potential (14.182) for a spherically symmetric
+atom. First, note that due to the exponential factor in Eq. (14.182), only relatively small values of κ,
+κ2 = s2
+c2 + k 2
+T ≲
+1
+4z2 ,
+(14.191)
+will contribute in the integral to the potential. However, due to the form of the factor s2α(is)/κ, the most
+important values of s in the integral are of the order of ωj0. But then in the near-ﬁeld regime, we can
+conclude that
+s
+c ≪1
+2z .
+(14.192)
+This means that typically in the integral,
+κ ∼kT ∼1
+2z ,
+(14.193)
+10See I. S. Gradstein and I. M. Ryzhik, Table of Integrals, Series, and Products, English translation 6th ed., A. Jeﬀrey and
+D. Zwillinger, Eds. (Academic Press, 2000), Formula 3.354.1.
+
+
+--- [PDF PAGE 602] ---
+602
+Chapter 14. QED with Dielectric Media
+and these are all large compared to s/c. Physically, since |s/c| is the optical wave vector, this means that
+the evanescent-wave modes—modes that propagate along the surface, decaying exponentially away from the
+surface—dominate the atom–surface potential in this regime. This is sensible, as surface modes should be
+most important in the near ﬁeld.
+We will proceed by considering an atom in the near ﬁeld of a simple dielectric interface, so that the
+reﬂection coeﬃcients are given by the Fresnel expressions (14.171). In the near ﬁeld, we can use the relations
+above to simplify the Fresnel coeﬃcients, since we may represent the incidence angle by
+sin θ = kT
+k = −ickT
+s
+cos θ = kz
+k = cκ
+s .
+(14.194)
+In the case of transverse polarization, then, using s/c ≪kT, κ,
+r⊥(θ, is) = cos θ −
+p
+n2(is) −sin2 θ
+cos θ +
+p
+n2(is) −sin2 θ
+= κ −
+p
+s2n2/c2 + k2
+T
+κ +
+p
+s2n2/c2 + k2
+T
+≈κ −s2n2/2c2kT −kT
+κ + s2n2/2c2kT + kT
+≈
+(s2/2c2kT)(1 −n2)
+2kT + (s2/2c2kT)(1 + n2)
+≈
+s2
+4c2k2
+T
+(1 −n2),
+(14.195)
+where we have used
+κ =
+r
+s2
+c2 + k 2
+T ≈
+s2
+2c2kT
++ kT.
+(14.196)
+Thus, in the near ﬁeld, r⊥≪1, and we will in fact neglect it compared to the longitudinal reﬂection
+coeﬃcient, which is
+r∥(θ, is) =
+p
+n2(is) −sin2 θ −n2(is) cos θ
+p
+n2(is) −sin2 θ + n2(is) cos θ
+=
+p
+n2 + c2k 2
+T /s2 −n2cκ/s
+p
+n2 + c2k 2
+T /s2 + n2cκ/s
+≈1 −n2(is)
+1 + n2(is)
+= ǫ0 −ǫ(is)
+ǫ0 + ǫ(is).
+(14.197)
+Putting this coeﬃcient into Eq. (14.182) and ignoring the transverse reﬂection,
+VCP = −
+ℏ
+8π2ǫ0c2
+Z ∞
+0
+ds s2 α(is) ǫ(is) −ǫ0
+ǫ(is) + ǫ0
+Z ∞
+0
+dkT
+kT
+κ
+
+1 + 2k 2
+T c2
+s2
+
+e−2κz
+= −
+ℏ
+8π2ǫ0
+Z ∞
+0
+ds α(is) ǫ(is) −ǫ0
+ǫ(is) + ǫ0
+Z ∞
+s/c
+dκ
+s2
+c2 + 2k 2
+T
+
+e−2κz
+≈−
+ℏ
+4π2ǫ0
+Z ∞
+0
+ds α(is) ǫ(is) −ǫ0
+ǫ(is) + ǫ0
+Z ∞
+0
+dκ κ 2 e−2κz.
+(14.198)
+
+
+--- [PDF PAGE 603] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+603
+The second integral is easy to carry out, with the result11
+VCP = −
+ℏ
+16π2ǫ0z3
+Z ∞
+0
+ds α(is) ǫ(is) −ǫ0
+ǫ(is) + ǫ0
+(14.199)
+(van der Waals potential)
+for the near-ﬁeld (van der Waals) force near a dielectric surface of permittivity ǫ(ω). This is the dipole-dipole
+interaction of an atom with its image, located at distance z inside the dielectric. In the static case, the image
+charge distribution has a charge of (ǫ −ǫ0)/(ǫ + ǫ0) times the original charge.12 The expression here is the
+extension of that image concept to all frequencies, and the contribution to the atomic energy is weighted by
+the response α(ω), and then the energy is summed over all frequencies.
+14.3.5.6
+Far-Field Limit
+In the far-ﬁeld limit, where z becomes very large, the values of κ, and thus s and kT, that contribute to the
+integral are very small. In particular, we can replace α(is) by the static polarizability
+α0 = α(0) =
+X
+j
+2d 2
+j,z
+ℏωj0
+,
+(14.200)
+and we can replace the reﬂection coeﬃcients by their dc values as well. Then the potential becomes
+VCP =
+ℏα0
+8π2ǫ0c2
+Z ∞
+0
+ds s2
+Z ∞
+0
+dkT
+kT
+κ
+
+r⊥(θ, 0) +
+
+1 + 2k 2
+T c2
+s2
+
+r∥(θ, 0)
+
+e−2κz
+=
+ℏα0
+8π2ǫ0c2
+Z ∞
+0
+ds s2
+Z ∞
+s/c
+dκ
+
+r⊥(θ, 0) +
+2c2κ2
+s2
+−1
+
+r∥(θ, 0)
+
+e−2κz
+=
+ℏα0
+8π2ǫ0c3
+Z ∞
+1
+dξ
+
+r⊥(θ, 0) +
+ 2ξ2 −1
+
+r∥(θ, 0)
+ Z ∞
+0
+ds s3 e−2sξz/c,
+(14.201)
+where we have introduced ξ = cκ/s. Carrying out the s integral,
+VCP =
+3ℏcα0
+64π2ǫ0z4
+Z ∞
+1
+dξ
+ξ4
+
+r⊥(θ, 0) +
+ 2ξ2 −1
+
+r∥(θ, 0)
+
+,
+(14.202)
+where again the angle θ is determined by the relation cos θ = ξ. In the limit of a perfect conductor, the
+reﬂection coeﬃcients are replaced by −1, and thus
+VCP = −3ℏcα0
+32π2ǫ0z4
+Z ∞
+1
+dξ
+ξ2 ,
+(14.203)
+and since the integral evaluates to unity,
+VCP = −3ℏcα0
+32π2ǫ0z4 .
+(14.204)
+(far ﬁeld, perfect conductor)
+This is precisely the far-ﬁeld (retarded) Casimir–Polder potential that we obtained before in Eq. (13.60).
+Note, however, that the z−4 scaling in this regime is universal, as we see from Eq. (14.202): the distance
+scaling is independent of the material properties.
+To be a bit more general, we can write out Eq. (14.203) in the case of a simple dielectric interface, in
+which case Eqs. (14.171) gives the reﬂection coeﬃcients as
+r⊥(θ, 0) = ξ −
+p
+ǫ/ǫ0 −1 + ξ2
+ξ +
+p
+ǫ/ǫ0 −1 + ξ2
+r∥(θ, 0) =
+p
+ǫ/ǫ0 −1 + ξ2 −ξǫ/ǫ0
+p
+ǫ/ǫ0 −1 + ξ2 + ξǫ/ǫ0
+,
+(14.205)
+11A. D. McLachlan, op. cit., Eq. (3.7).
+12See John David Jackson, Classical Electrodynamics, 3rd ed. (Wiley, 1999), p. 157.
+
+
+--- [PDF PAGE 604] ---
+604
+Chapter 14. QED with Dielectric Media
+where ǫ = ǫ(0). Then Eq. (14.203) takes on the rather cumbersome form
+VCP = −3ℏcα0
+64π2ǫ0z4
+Z ∞
+1
+dξ
+ξ4
+"p
+χ + ξ2 −ξ
+p
+χ + ξ2 + ξ
++
+ 1 −2ξ2 p
+χ + ξ2 −ξ(1 + χ)
+p
+χ + ξ2 + ξ(1 + χ)
+#
+,
+(14.206)
+where χ ≡χ(ω = 0) = ǫ/ǫ0 −1 is the dc susceptibility of the material. This is the Lifshitz expression for
+the Casimir–Polder potential for a dielectric surface, and the integral can be evaluated explicitly, with the
+result13
+VCP = −3ℏcα0
+32π2ǫ0z4 η(χ),
+(14.207)
+(far ﬁeld, dielectric)
+where we have deﬁned the “eﬃciency”
+η(χ) := 4
+3 + χ + 4 −(2 + χ)√1 + χ
+2χ
+−sinh−1√χ
+2χ3/2
+
+2 + χ + 2(1 + χ)χ2
++ (1 + χ)2
+√2 + χ
+
+sinh−1p
+1 + χ −sinh−1
+1
+√1 + χ
+
+,
+(14.208)
+which ranges from 0 to 1, and measures the strength of the far-ﬁeld Casimir–Polder potential compared to the
+perfect-conductor case, Eq. (14.204). This function is plotted below, as the strength of the Casimir–Polder
+potential for a surface of dc susceptibility χ, compared to a perfectly reﬂecting surface, χ −→∞.
+c
+10-6
+106
+10-4
+10-2
+100
+102
+104
+hoo(c)
+101
+10-7
+100
+10-1
+10-2
+10-3
+10-4
+10-5
+10-6
+The function η(χ) varies smoothly with χ, and of course the potential here for ﬁnite χ is always weaker
+than for the perfect conductor. For small χ, η(χ) ≈(23/60)χ, and as χ −→∞, η(χ) −→1; both of these
+asymptotic forms are also plotted in the ﬁgure. For example, for synthetic fused silica (pure optical glass),
+the refractive index n tends to a value near 2.0 at low frequencies, so we may take χ ≈1.0 and conclude
+that the amplitude of the long-range Casimir–Polder potential is about 25% of that of the perfect conductor.
+Schott LaSFN9 glass has a refractive index tending to 4.2 near dc, so that VCP in the far ﬁeld is about
+47% of the perfect-conductor amplitude. Note that in view of the zero-frequency pole in the permittivity
+for a conductor, Eq. (14.65), the limit χ −→i∞, where η(χ) −→1, is appropriate even for an imperfect
+conductor.
+The eﬃciency (14.208) can also be separated into the relative contributions by the TE (⊥) and TM
+(∥) polarizations as
+η(χ) = ηTE(χ) + ηTM(χ),
+(14.209)
+13E. M. Lifshitz, “The Theory of Molecular Attractive Forces between Solids,” Soviet Physics JETP 2, 73 (1956); for the
+explicit form, see I. E. Dzyaloshinskii, E. M. Lifshitz, L. P. Pitaevskii, “The general theory of van der Waals forces,” Advances
+in Physics 10, 165 (1961), Eqs. (4.37)-(4.38).
+
+
+--- [PDF PAGE 605] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+605
+where
+ηTE(χ) := 1
+6 + 1
+χ −
+√1 + χ
+2χ
+−sinh−1√χ
+2χ3/2
+ηTM(χ) := 7
+6 + χ + 2 −(1 + χ)√1 + χ
+2χ
+−sinh−1√χ
+2χ3/2
+
+1 + χ + 2(1 + χ)χ2
++ (1 + χ)2
+√2 + χ
+
+sinh−1p
+1 + χ −sinh−1
+1
+√1 + χ
+
+,
+(14.210)
+by integrating separately the two terms in Eq. (14.206).
+The relative contributions are plotted below,
+compared to the total.
+TE
+TM
+TE + TM
+c
+10-6
+106
+10-4
+10-2
+100
+102
+104
+hoo(c)
+101
+10-7
+100
+10-1
+10-2
+10-3
+10-4
+10-5
+10-6
+Interestingly, the contribution from the TM polarization is much larger than from the TE polarization—
+note that this is true even though the reﬂection coeﬃcient for TM polarization is always smaller for the
+same angle than for TE polarization (the reﬂection coeﬃcient for TM polarization vanishes at Brewster’s
+angle, for example). This is evidently due to the importance of the weighting factor (1 + 2k 2
+T c2/s2) for
+the TM contribution in Eq. (14.182). In the perfect-conductor limit χ −→∞, the relative contributions
+are ηTE(χ −→∞) = 1/6 and ηTM(χ −→∞) = 5/6. In the rareﬁed-dielectric limit of small χ, For small χ,
+η(χ) ≈(23/60)χ, ηTE(χ) ≈χ/40 and ηTM(χ) ≈(43/120)χ.
+14.3.5.7
+Dielectric Thin Films
+Suppose we consider the ground-state interaction of an atom with a thin dielectric ﬁlm, surrounded on either
+side by vacuum.14 The ﬁlm is described by the reﬂection coeﬃcient15
+r(∥,⊥)
+ﬁlm (θ, is) = r∥,⊥(θ, is) (1 −eiφ)
+1 −r 2
+∥,⊥(θ, is) eiφ
+(14.211)
+for the two polarizations in terms of the appropriate Fresnel coeﬃcients, where the round-trip phase φ in
+the ﬁlm is given by
+φ = 2kd
+q
+n2(is) −sin2 θ.
+(14.212)
+14The results here were derived by Yu. S. Barash, “Van der Waals interaction of thin conducting layers,” Soviet Physics—
+Solid State 30, 1578 (1988), Eqs. (25)-(26); and Fei Zhou and Larry Spruch, “van der Waals and retardation (Casimir)
+interactions of an electron or an atom with multilayered walls,” Physical Review A 52, 297 (1995), Eqs. (4.57)-(4.58) (doi:
+10.1103/PhysRevA.52.297).
+15Daniel A. Steck, Classical and Modern Optics, available online at http://steck.us/teaching.
+
+
+--- [PDF PAGE 606] ---
+606
+Chapter 14. QED with Dielectric Media
+The other parameters here are the refractive index n(θ, is) of the ﬁlm and the ﬁlm thickness d. For a very
+thin ﬁlm, we may expand the above expression to ﬁrst order in the ﬁlm thickness, with the result
+r(∥,⊥)
+ﬁlm (θ, is) = −i r∥,⊥φ
+1 −r 2
+∥,⊥
+,
+(14.213)
+assuming |r∥,⊥|̸ = 1. The Casimir–Polder potential is then given by Eq. (14.182), with the reﬂection coeﬃ-
+cients given by Eq. (14.213) for thin ﬁlms, or by by Eq. (14.211) in the more general case. Here, we will only
+consider the limit of very thin ﬁlms. Obviously, this situation is much more complicated than for a simple
+dielectric interface, and so we will again concentrate on evaluating the near- and far-ﬁeld limits.
+In the near-ﬁeld regime,
+φ = 2kd
+q
+n2(is) −sin2 θ = i2sd
+c
+r
+n2(is) + c2k 2
+T
+s2
+≈i2kTd ≈i2κd.
+(14.214)
+Recalling that κ ≲1/2z, the thin-ﬁlm approximation will be good if d ≪z. Thus, this treatment will be
+valid for atom–surface distances much smaller than any resonance wavelength, but still far enough away that
+the ﬁlm appears to be thin. Physically, because the evanescent modes are most important in the near ﬁeld,
+evanescent modes whose skin depths are of the order of the ﬁlm thickness will be modiﬁed appropriately.
+The ﬁlm reﬂection coeﬃcients scale to lowest order as r∥,⊥, so just as in the case of the simple dielectric
+interface, we will ignore the small contribution of r⊥compared to r∥. Then we arrive at the same result
+(14.198), but with the replacement
+r∥≈ǫ0 −ǫ(is)
+ǫ0 + ǫ(is) −→
+r∥
+1 −r 2
+∥
+2κd.
+(14.215)
+Explicitly, then, we have
+VCP ≈
+ℏd
+2π2ǫ0
+Z ∞
+0
+ds α(is)
+r∥(is)
+1 −r 2
+∥(is)
+Z ∞
+0
+dκ κ 3 e−2κz.
+(14.216)
+After evaluating the second integral, we have the result
+VCP ≈
+3ℏd
+16π2ǫ0z4
+Z ∞
+0
+ds α(is)
+r∥(is)
+1 −r 2
+∥(is).
+(14.217)
+Writing out the Fresnel reﬂection coeﬃcient explicitly, e.g., as in Eq. (14.215), we ﬁnally have
+VCP ≈−
+3ℏd
+64π2ǫ0z4
+Z ∞
+0
+ds α(is)
+ǫ(is)
+ǫ0
+−
+ǫ0
+ǫ(is)
+
+.
+(dielectric thin ﬁlm, near ﬁeld)
+(14.218)
+Thus, we see that the thin ﬁlm has a diﬀerent scaling of z−4 in the near ﬁeld, as compared to the z−3 scaling
+for the bulk material. The dependence on the dielectric material has been modiﬁed as well.
+In the far ﬁeld of a thin dielectric ﬁlm, we again consider the limit of ω = is −→0 in the response
+functions. However, in this limit, the thin-ﬁlm phase φ deﬁned in Eq. (14.212) also vanishes, leading to
+vanishing thin-ﬁlm reﬂection coeﬃcients, as in Eq. (14.211). Thus, for the thin-ﬁlm reﬂection coeﬃcients,
+we should keep them to lowest nonvanishing order in s:
+φ = 2kd
+q
+n2(is) −sin2 θ ≈i2sd
+c
+p
+n2(0) −1 + ξ2 = i2sd
+c
+p
+χ + ξ2.
+(14.219)
+Again, we are using the notation ξ = cκ/s = cos θ, and χ is the dc susceptibility of the ﬁlm medium. Then
+our analysis from Section 14.3.5.6 carries through with the replacements
+r∥,⊥−→−i
+r∥,⊥
+1 −r 2
+∥,⊥
+φ =
+r∥,⊥
+1 −r 2
+∥,⊥
+2sd
+c
+p
+χ + ξ2.
+(14.220)
+
+
+--- [PDF PAGE 607] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+607
+Making this replacement in Eq. (14.201), we ﬁnd
+VCP =
+ℏα0d
+4π2ǫ0c4
+Z ∞
+1
+dξ
+p
+χ + ξ2
+"
+r⊥(θ, 0)
+1 −r 2
+⊥(θ, 0) +
+ 2ξ2 −1
+
+r∥(θ, 0)
+1 −r 2
+∥(θ, 0)
+# Z ∞
+0
+ds s4 e−2sξz/c.
+(14.221)
+The ﬁnal integral is easy to evaluate, with the result
+VCP = 3ℏcα0d
+16π2ǫ0z5
+Z ∞
+1
+dξ
+p
+χ + ξ2
+ξ5
+"
+r⊥(θ, 0)
+1 −r 2
+⊥(θ, 0) +
+ 2ξ2 −1
+
+r∥(θ, 0)
+1 −r 2
+∥(θ, 0)
+#
+.
+(dielectric thin ﬁlm, far ﬁeld)
+(14.222)
+Of course, we could write the integrand out explicitly in terms of ξ, eliminating θ, using the far-ﬁeld expres-
+sions (14.205). However, we won’t be quite so masochistic right now. The important thing to notice from
+this relation is again, the diﬀerent scaling of the far-ﬁeld potential with distance due to a thin, dielectric ﬁlm
+is z−5, compared to the z−4 scaling that we derived for a bulk material, whether a perfect conductor or a
+dielectric.
+14.3.5.8
+Metallic Thin Films
+For a thin metallic ﬁlm,16 we have to modify the above calculation, because now the permittivity may
+become quite large in relevant frequency ranges due to the existence of the dc pole. Furthermore, we can
+take as an explicit model of the metal’s response the Drude–Lorentz model (Problem 1.4)
+ǫ(is)
+ǫ0
+= 1 +
+ω 2
+p
+s(s + γ),
+(14.223)
+where ωp is the plasma frequency, and γ is a material damping rate, given by γ = ǫ0ω 2
+p /σ0, where σ0 is the
+dc conductivity.
+In the near ﬁeld, we may take the limit γ −→0, as the relevant frequencies that contribute to the
+result are of the order of the atomic resonances, which are generally much larger than γ. Thus, we will in
+fact use the plasma model for the metal,
+ǫ(is)
+ǫ0
+= 1 + ω 2
+p
+s2 .
+(14.224)
+As we argued in the dielectric case, the near ﬁeld corresponds to kT ≫s/c.
+Furthermore, we will note
+that n2s2/c2 = (s2 + ω 2
+p )/c2. But we will consider the case where the plasma frequency is of comparable
+magnitude to the atomic resonance frequencies, which is reasonable for real atoms and metals, so that
+ω ∼ωp. Thus, k 2
+T ≫n2s2/c2, just as in the dielectric case. In particular, this implies that as before, we can
+write the Fresnel reﬂection coeﬃcients as r⊥≈0 and
+r∥≈ǫ0 −ǫ(is)
+ǫ0 + ǫ(is) = −
+ω 2
+p
+2s2 + ω 2
+p
+.
+(14.225)
+Then we can use Eq. (14.211) for the thin-ﬁlm reﬂection coeﬃcient to write r(⊥)
+ﬁlm = 0 and
+r(∥)
+ﬁlm(θ, is) = r∥(1 −e−2kTd)
+1 −r 2
+∥e−2kTd = −ω 2
+p (2s2 + ω 2
+p )
+ 1 −e−2kTd
+(2s2 + ω 2
+p )2 −ω 4
+p e−2kTd ,
+(14.226)
+where we used the ﬁlm round-trip phase φ = i2d
+p
+n2s2/c2 + k 2
+T ≈i2kTd, and again d is the ﬁlm thickness.
+Note that we are not yet expanding this expression in d: unlike the dielectric case, the Fresnel reﬂection
+coeﬃcient can be close to unity, leading to an unphysical divergence in the thin-ﬁlm reﬂection coeﬃcient
+unless we keep factors of e−2kTd around for now. We can put these bits into Eq. (14.182), replacing the
+16These results were derived by Yu. S. Barash, op. cit., Eqs. (28) and (30); and M. Boström and Bo E. Sernelius, “van der
+Waals energy of an atom in the proximity of thin metal ﬁlms,” Physical Review A 61, 052703 (2000), Eqs. (21) and (23) (doi:
+10.1103/PhysRevA.61.052703).
+
+
+--- [PDF PAGE 608] ---
+608
+Chapter 14. QED with Dielectric Media
+polarizability by the dc value α(is) −→α0, since for a very thin ﬁlm, the reﬂection coeﬃcient will be small
+except near zero frequency due to the dc pole in ǫ(is). We thus obtain
+VCP = −ℏω 2
+p α0
+4π2ǫ0
+Z ∞
+0
+dκ κ2e−2κz  1 −e−2κd Z ∞
+0
+ds
+2s2 + ω 2
+p
+(2s2 + ω 2
+p )2 −ω 4
+p e−2κd ,
+(14.227)
+after changing the integration variable kT to κ (with kT ≈κ as before). Recall [Eq. (14.180)] that κ and s
+are related by κ2 = s2/c2 + k 2
+T , but they are independent as far as integration variables are concerned, since
+s represents the (imaginary) optical “frequency,” whereas κ (or kT) parameterizes the (independent) wave
+vector, whose magnitude is unconstrained when we consider the entire family of propagating and evanescent
+modes. Now we can evaluate the second integral as
+Z ∞
+0
+ds
+2s2 + ω 2
+p
+(2s2 + ω 2
+p )2 −ω 4
+p e−2κd =
+π
+√
+8 ωp
+1 +
+√
+1 −e−2κd
+√
+1 −e−2κd
+√
+1 −e−κd +
+√
+1 + e−κd
+
+≈
+π
+4
+√
+2κd ωp
+,
+(14.228)
+where we have kept only the lowest-order term in d in the last expression. Thus, taking the d −→0 limit in
+the rest of Eq. (14.227), we ﬁnd
+VCP = −ℏωpα0
+√
+d
+8
+√
+2 πǫ0
+Z ∞
+0
+dκ κ5/2 e−2κz.
+(14.229)
+After evaluating the ﬁnal integral, we ﬁnd the result
+VCP = −15ℏωpα0
+√
+d
+1024√πǫ0z7/2 .
+(14.230)
+(metallic thin ﬁlm, near ﬁeld)
+Thus, for a metallic thin ﬁlm, the main diﬀerence with the case of a bulk metal or dielectric is the fractional-
+power scaling of z−7/2, which is faster than z−3 for the bulk case and slower than z−4 for the dielectric-thin-
+ﬁlm case. The other obvious diﬀerence from the case of the thin dielectric ﬁlm is the
+√
+d scaling with the
+metallic-ﬁlm thickness, as opposed to the linear scaling in the dielectric case.
+The far-ﬁeld case of a metallic ﬁlm is fairly easy, by comparison. Again, the conductivity leads to a
+dc pole in ǫ(ω), which dominates the far-ﬁeld response. Thus, in the far-ﬁeld limit of a metallic ﬁlm, the
+Casimir–Polder potential is given by the usual perfect-conductor expression (14.204):
+VCP = −3ℏcα0
+32π2ǫ0z4 .
+(14.231)
+(metallic thin ﬁlm, far ﬁeld)
+Physically, this is because as the relevant frequencies decrease to zero, so does the depth of penetration of
+the ﬁeld modes into the ﬁlm, and so the thinness of the ﬁlm becomes irrelevant.
+14.3.6
+Perfectly Conducting, Spherical Cavity
+A geometrically more challenging example of the Casimir–Polder potential is the potential felt by an atom
+within a metallic, spherical cavity. For simplicity we consider only the limit of perfect conductivity. Inside the
+spherical cavity, we can use the mode-expansion formula (14.158) for the Green tensor and the appropriate
+mode functions from Section (8.4.4) to obtain the Green tensor
+Re[Gαβ(r, r′, ω)] = 1
+ǫ0
+X
+nlm
+ω 2
+nl
+ω 2
+nl −ω2 f
+(TE)
+nlm,α(r)f
+(TE)∗
+nlm,β(r′) + 1
+ǫ0
+X
+nlm
+ω 2
+nl
+ω 2
+nl −ω2 f
+(TM)
+nlm,α(r)f
+(TM)∗
+nlm,β(r′),
+(spherical-cavity Green tensor)
+(14.232)
+
+
+--- [PDF PAGE 609] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+609
+where the TE and TM modes are given from Eqs. (8.111) and (8.118) in terms of spherical Bessel functions
+and vector spherical harmonics by
+f
+(TE)
+nlm (r) = N
+(TE)
+nl
+jl(knlr) Xm
+l (θ, φ)
+where jl(knlR) = 0,
+f
+(TM)
+nlm (r) = N
+(TM)
+nl
+knl
+∇× [jl(knlr) Xm
+l (θ, φ)] ,
+where ∂r
+
+r jl(knlr)
+
+r=R = 0,
+(spherical-cavity modes)
+(14.233)
+with normalization factors
+N
+(TE)
+nl
+=
+R3
+2 j 2
+l+1(knlR)
+−1/2
+N
+(TM)
+nl
+=
+R3
+2
+
+1 −l(l + 1)
+k 2
+nlR2
+
+j 2
+l (knlR)
+−1/2
+.
+(14.234)
+(normalization factors)
+However, this calculation in the spherical-cavity case turns out to miss a singular term −δαβδ3(r −r′)/ǫ0.17
+However, this doesn’t matter for the Casimir–Polder-type calculations below, since it corresponds to a term
+independent of the size of the cavity, which thus disappears after renormalization, as discussed below.
+In fact, for Casimir–Polder-type calculations, what we will need is the Green tensor evalutated at
+r′ = r and ω = is. Also, for spherically symmetric atoms we only need the trace of the Green tensor. For
+example, for the spherical cavity we thus need
+Gαα(r, r, is) = 1
+ǫ0
+X
+nlm
+ω 2
+nl
+ω 2
+nl + s2
+f
+(TE)
+nlm (r)
+2 + 1
+ǫ0
+X
+nlm
+ω 2
+nl
+ω 2
+nl + s2
+f
+(TM)
+nlm (r)
+2 .
+(14.235)
+We then write out the TE and TM squared modes using Eqs. (8.124), (8.124), and (8.108) as
+f
+(TE)
+nlm (r)
+2 = [N
+(TE)
+nl
+]2j 2
+l (knlr) |Xm
+l (θ, φ)|2
+f
+(TM)
+nlm (r)
+2 = [N
+(TM)
+nl
+]2
+"
+l(l + 1)
+jl(knlr)
+kr
+2
+|Y m
+l (θ, φ)|2 +
+∂r[rjl(knlr)]
+kr
+2
+|Xm
+l (θ, φ)|2
+#
+.
+(14.236)
+Now employing the sum rules (8.88) and (8.110) for the scalar and vector spherical harmonics, we can
+compute the sum over m as
+l
+X
+m=−l
+f
+(TE)
+nlm (r)
+2 = (2l + 1)
+4π
+[N
+(TE)
+nl
+]2j 2
+l (knlr)
+l
+X
+m=−l
+f
+(TM)
+nlm (r)
+2 = (2l + 1)
+4π
+[N
+(TM)
+nl
+]2
+"
+l(l + 1)
+jl(knlr)
+kr
+2
++
+∂r[rjl(knlr)]
+kr
+2#
+,
+(14.237)
+and so the Green tensor ﬁnally becomes
+Gαα(r, r, is) =
+1
+4πǫ0
+( X
+nl
+ω 2
+nl
+ω 2
+nl + s2 (2l + 1)[N
+(TE)
+nl
+]2j 2
+l (knlr)
++
+X
+nl
+ω 2
+nl
+ω 2
+nl + s2 (2l + 1)[N
+(TM)
+nl
+]2
+"
+l(l + 1)
+jl(knlr)
+kr
+2
++
+∂r[rjl(knlr)]
+kr
+2# )
+.
+(14.238)
+Recall the two summations are diﬀerent the ﬁrst referring to TE-mode boundary conditions, while the second
+refers to TM modes. The remaining sums are more cumbersome, and can be carried out numerically or by
+using simpler but approximate asymptotic forms.
+17Chen-To Tai, Dyadic Green Functions in Electromagnetic Theory, 2nd ed. (IEEE Press, 1994), Section 10-4, pp. 218-220.
+
+
+--- [PDF PAGE 610] ---
+610
+Chapter 14. QED with Dielectric Media
+To compute the potential, we will assume a spherically symmetric atom and use the Kramers–
+Heisenberg formula (14.249) and the scalar form of the polarizability αµν(ω) = δµνα(ω), where
+α(ω) =
+X
+j
+2ωj0d 2
+j,z
+ℏ(ω 2
+j0 −ω2),
+(14.239)
+where we use the shorthand dj,z := ⟨g|dµ|ej⟩for the dipole matrix elements. Now using Eq. (14.159), we can
+write
+VCP = −ℏ
+2π
+Z ∞
+0
+ds α(is) Gµµ(r, r, is)
+= −
+1
+π(4πǫ0)
+X
+j
+d 2
+j,z
+Z ∞
+0
+ds
+ωj0
+ω 2
+j0 + s2
+( X
+nl
+ω 2
+nl
+ω 2
+nl + s2 (2l + 1)[N
+(TE)
+nl
+]2j 2
+l (knlr)
++
+X
+nl
+ω 2
+nl
+ω 2
+nl + s2 (2l + 1)[N
+(TM)
+nl
+]2
+"
+l(l + 1)
+jl(knlr)
+kr
+2
++
+∂r[rjl(knlr)]
+kr
+2# )
+.
+(14.240)
+Again using the formula (14.161) to carry out the imaginary-frequency integral,
+VCP = −
+1
+2(4πǫ0)
+X
+j
+d 2
+j,z
+( X
+nl
+ωnl
+ωnl + ωj0
+(2l + 1)[N
+(TE)
+nl
+]2j 2
+l (knlr)
++
+X
+nl
+ωnl
+ωnl + ωj0
+(2l + 1)[N
+(TM)
+nl
+]2
+"
+l(l + 1)
+jl(knlr)
+kr
+2
++
+∂r[rjl(knlr)]
+kr
+2# )
+.
+(Casimir–Polder potential, spherical cavity)
+(14.241)
+In general, this sum must be performed numerically to obtain an answer. Furthermore, this expression is
+divergent; it must still be renormalized by subtracting oﬀthe same expression, but in the limit R −→∞.
+However, the potential turns out again to be negative and divergent as the atom nears the cavity surface,
+while the potential becomes weakest at the center of the sphere.18
+14.3.7
+Ground-State Atom–Atom Potentials
+This formalism can handle not only the interaction of atoms with macroscopic bodies, but also with other
+atoms. To see this, we will consider the vacuum atom–atom interaction potential in otherwise free space. We
+suppose the atoms to have polarizability tensors α(1)
+µν and α(2)
+µν , and without loss of generality we may assume
+them to be separated along the z axis at a distance r. From Eq. (14.163), we may write the interaction
+potential from the point of view of the ﬁrst atom as
+V12(r) = −ℏ
+2π
+Z ∞
+0
+ds α(1)
+µν (is) G(s)
+νµ(0, 0, is),
+(14.242)
+in terms of the scattering Green tensor describing the inﬂuence of the second atom, assuming atom 1 to be
+located at the origin.
+To compute the Green tensor, we begin with the free-space Green tensor in the form of Eq. (14.50):
+G(0)
+αβ(r, 0, ω) =
+1
+4πǫ0
+
+∂α∂β −δαβ∇2eikr
+r
+−1
+ǫ0
+δαβδ3(r).
+(14.243)
+For our purposes, this will describe the electric ﬁeld at atom 2 due to a unit dipole at the origin (i.e., atom
+1). Since we will assume a nonzero separation between the two atoms, we will henceforth drop the last
+(contact) term in this Green tensor.
+18W. Jhe and K. Jang, “Cavity quantum electrodynamics inside a hollow spherical cavity,” Physical Review A 53, 1126 (1996)
+(doi: 10.1103/PhysRevA.53.1126).
+
+
+--- [PDF PAGE 611] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+611
+Atom 2 then responds to this ﬁeld according to its polarizability, producing a dipole moment given by
+α(2)
+µγ (ω) G(0)
+γν (r, 0, ω). Another multiplication with the free-space Green tensor gives the ﬁeld back at atom 1,
+and thus we may write the scattering Green tensor as
+G(s)
+νµ(0, 0, ω) = G(0)
+νγ (0, r, ω) α(2)
+γβ (ω) G(0)
+βµ(r, 0, ω).
+(14.244)
+Thus, the interaction potential is
+V12(r) = −ℏ
+2π
+Z ∞
+0
+ds α(1)
+µν (is) G(0)
+νγ (0, r, is) α(2)
+γβ (is) G(0)
+βµ(r, 0, is),
+(14.245)
+and putting in the form (14.243) for the free-space Green tensor, we ﬁnd the resulting expression
+V12(r) = −
+ℏ
+2π(4πǫ0)2
+Z ∞
+0
+ds α(1)
+µν (is) α(2)
+γβ (is)
+
+∂ν∂γ −δνγ∇2e−sr/c
+r
+ 
+∂β∂µ −δβµ∇2e−sr/c
+r
+
+(atom–atom potential)
+(14.246)
+for the atom–atom potential.
+14.3.7.1
+Near-Field van der Waals–London Potential
+If we consider this potential in the near ﬁeld, we can set e−sr/c ≈1, so that
+
+∂α∂β −δαβ∇2e−sr/c
+r
+≈
+
+∂α∂β −δαβ∇21
+r = −∂α
+rβ
+r3 +4πδ3(r) δαβ = 3rαrβ
+r5
+−δαβ
+r3 +4πδ3(r) δαβ. (14.247)
+Dropping the contact term in this result, the near-ﬁeld potential becomes
+V12(r) = −
+ℏ
+2π(4πǫ0)2
+δνγ
+r3 −3rνrγ
+r5
+ δβµ
+r3 −3rβrµ
+r5
+ Z ∞
+0
+ds α(1)
+µν (is) α(2)
+γβ (is),
+(14.248)
+and then using the Kramers–Heisenberg formula (14.146),
+αµν(ω) =
+X
+j
+2ωj0⟨g|dµ|ej⟩⟨ej|dν|g⟩
+ℏ(ω 2
+j0 −ω2)
+,
+(14.249)
+we may write the near-ﬁeld potential as
+V12(r) = −
+2
+π(4πǫ0)2ℏ
+X
+j,j′
+
+d(1)
+j
+· d(2)∗
+j′
+r3
+−
+3
+
+d(1)
+j
+· r
+ 
+d(2)∗
+j′
+· r
+
+r5
+
+2 Z ∞
+0
+ds
+ωj0 ωj′0
+(ω 2
+j0 + s2)(ω 2
+j′0 + s2),
+(14.250)
+where dj := ⟨g|d|ej⟩. Now using the integral formula (14.161), we can evaluate the integral, with the result
+V12(r) = −
+1
+(4πǫ0)2r6
+X
+j,j′
+d(1)
+j
+· d(2)∗
+j′
+−3
+
+d(1)
+j
+· ˆr
+ 
+d(2)∗
+j′
+· ˆr
+
+2
+ℏ(ωj0 + ωj′0)
+(near-ﬁeld van der Waals–London potential)
+(14.251)
+that the near-ﬁeld potential scales at r−6. Comparing this to the classical interaction energy between two
+dipoles,
+Vdip = d1 · d2 −3(ˆr · d1)(ˆr · d2)
+(4πǫ0)r3
+,
+(14.252)
+we see a similar dependence on the dipole, but the present interaction behaves more like V 2
+dip.
+This is
+because the ground-state interaction is an interaction of atom 1 with the dipole of atom 2 induced by atom
+1’s ground-state ﬂuctuations. Hence, the much weaker interaction at long ranges. In the simpler case of
+
+
+--- [PDF PAGE 612] ---
+612
+Chapter 14. QED with Dielectric Media
+identical, isotropic atoms, where the dipole matrix elements are independent of direction, the result (14.251)
+becomes
+V12(r) = −
+1
+(4πǫ0)2r6
+X
+j,j′
+|dz,j|2|dz,j′|2
+ℏ(ωj0 + ωj′0) (δµν −3ˆrµˆrν) (δνµ −3ˆrνˆrµ) = −
+6
+(4πǫ0)2r6
+X
+j,j′
+|dz,j|2|dz,j′|2
+ℏ(ωj0 + ωj′0)
+(14.253)
+where as usual dz,j ≡ˆz · dj. If we assume that only one transition makes the dominant contribution to the
+force, then we can make a two-level-atom approximation and write the potential as19
+V12(r) = −
+3|dz|4
+(4πǫ0)2ℏω0r6 = −3ℏω0α 2
+0
+(4πǫ0)24r6 ,
+(near-ﬁeld van der Waals–London potential, identical two-level atoms)
+(14.254)
+where the two-level static polarizability is α0 = 2d 2
+z /ℏω0.
+Note that at very close separations, the dipole approximation breaks down, and the atoms should repel
+due to the overlap of their electron clouds. This is commonly modeled by the Lennard–Jones potential,20
+which is literally a kludge of adding a repulsive r−12 term (or some other high-order power, but r−12 is most
+common) to the r−6 van der Waals–London potential to model the repulsion.
+14.3.7.2
+Far-Field Potential
+The atom–atom potential is also simple in the far-ﬁeld regime where retardation eﬀects are important. As
+for the atom–mirror interaction, the exponential factors in (14.246) indicate that only modes with small
+frequencies contribute to the potential at large separations. Thus, we may replace the atomic polarizabilities
+with their dc values and pull them out of the integral:
+V12(r) = −
+ℏα(1)
+µν (0) α(2)
+γβ (0)
+2π(4πǫ0)2
+Z ∞
+0
+ds
+
+∂ν∂γ −δνγ∇2e−sr/c
+r
+ 
+∂β∂µ −δβµ∇2e−sr/c
+r
+
+(14.255)
+Then we can evaluate the integral, with the result
+V12(r) = −
+ℏc α(1)
+µν (0) α(2)
+γβ (0)
+2π(4πǫ0)2
+
+∂ν∂γ −δνγ∇2
+∂′
+β∂′
+µ −δβµ∇′2
+1
+rr′(r + r′)
+
+r′=r
+,
+(14.256)
+where the normal derivatives act on r only, the primed derivatives act on r′ only, and r′ is set to r after the
+derivatives are evaluated. To continue, we specialize to the case of scalar polarizabilities, αµν = αδµν, so
+that
+V12(r) = −ℏc α(1)
+0 α(2)
+0
+2π(4πǫ0)2
+
+∂µ∂ν −δµν∇2
+∂′
+ν∂′
+µ −δνµ∇′2
+1
+rr′(r + r′)
+
+r′=r
+= −ℏc α(1)
+0 α(2)
+0
+2π(4πǫ0)2
+
+∂µ∂′
+µ∂ν∂′
+ν + ∇2∇′2
+1
+rr′(r + r′)
+
+r′=r
+.
+(14.257)
+The derivatives are cumbersome but easy to carry out with the help of a computer, with the result21
+V12(r) = −23ℏc α(1)
+0 α(2)
+0
+(4πǫ0)24πr7 .
+(retarded atom–atom potential, spherically symmetric atoms)
+(14.258)
+Thus, in the far ﬁeld, where retardation is important, the atom–atom potential scales as r−7, compared to
+the near-ﬁeld r−6 dependence. This is similar to the case of an atom near a planar mirror, where retardation
+caused the near-ﬁeld power-law dependence to gain an extra power (there, from r−3 to r−4).
+19This result originally derived by F. London, “Über einige Eigenshaften und Anwendungen der Molekularkräfte,” Zeitschrift
+für Physikalische Chemie 11, 222 (1930), Eq. (6). For the more general short-range expression (14.251), see H. B. G. Casimir
+and D. Polder, “The Inﬂuence of Retardation on the London-van der Waals Forces,” Physical Review 73, 360 (1948) (doi:
+10.1103/PhysRev.73.360), Eq. (51); and A. D. McLachlan, “Retarded dispersion forces between molecules,” Proceedings of the
+Royal Society of London. Series A, Mathematical and Physical Sciences 271, 387 (1963), Eq. (6.6).
+20J. E. Lennard-Jones, “Cohesion,” Proceedings of the Physical Society 43, 461 (1931) (doi: 10.1088/0959-5309/43/5/301).
+21H. B. G. Casimir and D. Polder, op. cit., Eq. (56); A. D. McLachlan, op. cit., Eq. (6.10).
+
+
+--- [PDF PAGE 613] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+613
+14.3.7.3
+General Form for Scalar Polarizabilities
+To evaluate the atom–atom interaction potential more generally, we can write out Eq. (14.246) in the case
+of scalar polarizabilities,
+V12(r) = −
+ℏ
+2π(4πǫ0)2
+
+∂µ∂′
+µ∂ν∂′
+ν + ∇2∇′2 1
+rr′
+Z ∞
+0
+ds α(1)(is) α(2)(is) e−s(r+r′)/c
+
+r′=r
+= −
+2
+9πℏ(4πǫ0)2
+X
+jj′
+|d(1)
+j d(2)
+j′ |2ωj0ωj′0
+"
+∂µ∂′
+µ∂ν∂′
+ν + ∇2∇′2 1
+rr′
+Z ∞
+0
+ds
+e−s(r+r′)/c
+(s2 + ω 2
+j0)(s2 + ω 2
+j′0)
+#
+r′=r
+,
+(14.259)
+where dj = ⟨g|d|ej⟩=
+√
+3⟨g|dz|ej⟩. Thus, we need to evaluate an integral of the form
+I(ω, ω′) =
+Z ∞
+0
+ds
+e−s(r+r′)/c
+(s2 + ω2)(s2 + ω′2)
+=
+1
+ω2 −ω′2
+Z ∞
+0
+ds
+
+1
+s2 + ω′2 −
+1
+s2 + ω2
+
+e−s(r+r′)/c
+= ωf[k′(r + r′)] −ω′f[k(r + r′)]
+ωω′(ω2 −ω′2)
+,
+(14.260)
+where k = ω/c, k′ = ω′/c, and we have used the integral formula (Problem 13.1)22
+Z ∞
+0
+dx
+e−µx
+β2 + x2 = f(βµ)
+β
+(Re[β] > 0, Re[µ] > 0),
+(14.261)
+and f(z) is an auxiliary function to the sine and cosine integrals [see Eq. (13.26)]. Note that I(ω, ω′) has a
+removable singularity at ω = ω′, so that we may write
+I(ω, ω) = f[k(r + r′)] + k(r + r′) g[k(r + r′)]
+2ω3
+.
+(14.262)
+Thus, the atom–atom potential ﬁnally becomes
+V12(r) = −
+2
+9πℏ(4πǫ0)2
+X
+jj′
+|d(1)
+j d(2)
+j′ |2ωj0ωj′0
+
+∂µ∂′
+µ∂ν∂′
+ν + ∇2∇′2 1
+rr′ I(ωj0, ωj′0)
+
+r′=r
+.
+(scalar, ground-state atom–atom potential)
+(14.263)
+In principle we have obtained the full potential, in terms of analytic functions and derivatives. The derivatives
+are unfortunately cumbersome. However, we can see that we recover our former results. For example, in the
+far ﬁeld, we can use the large-z forms f(z) ∼1/z and g(z) ∼1/z2 so that
+I(ω, ω) =
+c
+ω4(r + r′).
+(14.264)
+Using this result and restricting to a single, dominant resonance while using α0 = 2d2/3ℏω0, we recover
+the far-ﬁeld result in the form (14.257) from the general form (14.263). For small separations, we can set
+r = r′ = 0 in Eq. (14.260) and use f(0) = π/2 to obtain
+I(ω, ω′) =
+π
+2ωω′(ω + ω′).
+(14.265)
+Putting this into Eq. (14.263), we recover the near-ﬁeld result (14.253) by evaluating the derivatives in the
+same way as before in the near-ﬁeld case.
+22See I. S. Gradstein and I. M. Ryzhik, Table of Integrals, Series, and Products, English translation 6th ed., A. Jeﬀrey and
+D. Zwillinger, Eds. (Academic Press, 2000), Formula 3.354.1.
+
+
+--- [PDF PAGE 614] ---
+614
+Chapter 14. QED with Dielectric Media
+14.3.8
+Temperature Dependence
+In our treatment above, we have computed energy expectation values always respect to the ground/vacuum
+state of the combined atom/ﬁeld system. However, we can also extend this formalism to cover other states,
+in particular thermal states
+ρ =
+X
+n
+P(n)|n⟩⟨n|,
+(14.266)
+where the occupation probability of each energy eigenstate |n⟩is
+P(n) = 1
+Z e−En/kBT ,
+(14.267)
+where
+Z :=
+X
+n
+e−En/kBT
+(14.268)
+is the partition function. Of course, we can compute the energy shifts for other states, but the thermal
+state is a reasonable equilibrium state that accounts to some extent for excited states, and reduces to the
+vacuum-state results that we have derived above in the limit T −→0.
+14.3.8.1
+Fluctuation–Dissipation Relation
+To look at the ﬂuctuations of a physical quantity, we can recall as motivation the optical Wiener–Khinchin
+theorem (Sections 2.2 and 5.7), and then write down the power spectral density as a Fourier transform
+of a correlation function.
+Speciﬁcally, we will write the two-sided power spectral density for the dipole
+ﬂuctuations for the system in state |n⟩in terms of a symmetrized correlation tensor as
+˜S(n)
+µν (ω) := 1
+4π
+Z ∞
+−∞
+dτ eiωτ⟨n|[dµ(0), dν(τ)]+|n⟩,
+(14.269)
+and then write the one-sided tensor spectral density as
+S(n)
+µν (ω) := ˜S(n)
+µν (ω) + ˜S(n)
+µν (−ω) = ˜S(n)
+µν (ω) + ˜S(n)
+νµ (ω).
+(14.270)
+We are as usual assuming steady state, so we suppress any explicit dependence on the absolute time t.
+This is somewhat diﬀerent from the spectrum we have written down before, but it clearly represents some
+ﬂuctuation at frequency ω, and the sum over all frequencies properly represents the total dipole ﬂuctuation
+in state |n⟩,
+Z ∞
+0
+dω S(n)
+µν (ω) =
+Z ∞
+−∞
+dω ˜S(n)
+µν (ω)
+= 1
+4π
+Z ∞
+−∞
+dτ
+Z ∞
+−∞
+dω eiωτ⟨n|[dµ(0), dν(τ)]+|n⟩
+= 1
+2
+Z ∞
+−∞
+dτ δ(τ)⟨n|[dµ(0), dν(τ)]+|n⟩
+= 1
+2⟨n|[dµ, dν]+|n⟩= ⟨n|dµdν|n⟩
+(14.271)
+where in the second step we used the fact that the correlation function is an even function of τ, if we assume
+the power spectral density S(n)
+µν (ω) to be symmetric. In particular, the trace of this relation is mostly what
+we would associate with the total ﬂuctuations,
+Z ∞
+0
+dω S(n)
+µµ (ω) = ⟨n|d2|n⟩
+(14.272)
+(with the usual implied summation). Technically speaking, the diagonal elements of the spectral tensor
+represent the ﬂuctuations, while the oﬀ-diagonal elements represent correlations (covariances) between ﬂuc-
+tuations of diﬀerent dipole-operator components.
+
+
+--- [PDF PAGE 615] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+615
+Now our goal will be to relate these ﬂuctuations to the dissipation (absorption) in the system. We will
+start by rewriting the spectral (ﬂuctuation) tensor as
+2 ˜S(n)
+µν (ω) = 1
+2π
+Z ∞
+−∞
+dτ eiωτ⟨n|
+h
+dµ(0) dν(τ) + dν(τ) dµ(0)
+i
+|n⟩
+= 1
+2π
+X
+j
+Z ∞
+−∞
+dτ eiωτh
+⟨n|dµ(0)|j⟩⟨j|dν(τ)|n⟩+ ⟨n|dν(τ)|j⟩⟨j|dµ(0)|n⟩
+i
+= 1
+2π
+X
+j
+Z ∞
+−∞
+dτ eiωτh
+⟨n|dµ(0)|j⟩⟨j|dν(0)|n⟩eiωjnτ + ⟨n|dν(0)|j⟩⟨j|dµ(0)|n⟩eiωnjτi
+=
+X
+j
+h
+⟨n|dµ|j⟩⟨j|dν|n⟩δ(ω + ωjn) + ⟨n|dν|j⟩⟨j|dµ|n⟩δ(ω + ωnj)
+i
+=
+X
+j
+⟨n|dµ|j⟩⟨j|dν|n⟩
+h
+δ(ω + ωjn) + δ(ω + ωnj)
+i
+.
+(14.273)
+Here, the frequency interval ωnj is as usual
+ωnj = En −Ej
+ℏ
+(14.274)
+in terms of the eigenstate energies.
+Now we can compute the spectral tensor in the case of a thermal state by summing over all states |n⟩,
+with each term weighted by the occupation probability (14.267).
+2 ˜Sµν(ω) =
+X
+nj
+P(n) ⟨n|dµ|j⟩⟨j|dν|n⟩
+h
+δ(ω + ωjn) + δ(ω + ωnj)
+i
+=
+X
+nj
+
+P(n) + P(j)
+
+⟨n|dµ|j⟩⟨j|dν|n⟩δ(ω + ωnj)
+=
+X
+nj
+P(n)
+h
+1 + eℏωnj/kBT i
+⟨n|dµ|j⟩⟨j|dν|n⟩δ(ω + ωnj)
+=
+X
+nj
+P(n)
+h
+1 + e−ℏω/kBT i
+⟨n|dµ|j⟩⟨j|dν|n⟩] δ(ω + ωnj).
+(14.275)
+In the second step here we interchanged (relabeled) the summation indices, and in the last step we used the
+projection property of the delta function.
+Now that we have the spectral tensor in this form, we will turn our attention to the dissipation. Recall
+from Section 14.1.4.1 that the imaginary part of a response function is responsible for the loss or dissipation
+from energy. This result certainly applies to the polarizability, and we showed explicitly this to be the case
+in its classical treatment, as in Eq. (1.85). From Eq. (14.152), the imaginary part of the atomic polarizability
+for an atom in state |n⟩is
+Im[α(n)
+µν (ω)] = π
+ℏ
+X
+j
+⟨n|dµ|j⟩⟨j|dν|n⟩
+h
+δ(ω + ωnj) −δ(ω + ωjn)
+i
+.
+(14.276)
+Similarly averaging this expression over the thermal state (14.266), we ﬁnd
+Im[αµν(ω)] = π
+ℏ
+X
+nj
+P(n) ⟨n|dµ|j⟩⟨j|dν|n⟩
+h
+δ(ω + ωnj) −δ(ω + ωjn)
+i
+= π
+ℏ
+X
+nj
+
+P(n) −P(j)
+
+⟨n|dµ|j⟩⟨j|dν|n⟩δ(ω + ωnj)
+= π
+ℏ
+X
+nj
+P(n)
+
+1 −e−ℏω/kBT 
+⟨n|dµ|j⟩⟨j|dν|n⟩δ(ω + ωnj).
+(14.277)
+
+
+--- [PDF PAGE 616] ---
+616
+Chapter 14. QED with Dielectric Media
+Comparing this result to Eq. (14.275), we can see the similarity and identify
+˜Sµν(ω) = ℏ
+2π Im[αµν(ω)] 1 + e−ℏω/kBT
+1 −e−ℏω/kBT = ℏ
+2π Im[αµν(ω)] coth
+ ℏω
+2kBT
+
+.
+(ﬂuctuation–dissipation relation)
+(14.278)
+This result is known as the ﬂuctuation–dissipation relation,23 relating the spectral density Sµν(ω) of
+ﬂuctuations at frequency ω to the dissipation part of the response function Im[αµν(ω)]. Again, summing
+Eq. (14.269) over all levels,
+˜Sµν(ω) = 1
+4π
+Z ∞
+−∞
+dτ eiωτ⟨[dµ(0), dν(τ)]+⟩,
+(14.279)
+where the expectation value here is again taken with respect to the thermal state at temperature T. Note
+that
+coth
+ ℏω
+2kBT
+
+= eℏω/kBT + 1
+eℏω/kBT −1 = 2
+1
+2 +
+1
+eℏω/kBT −1
+
+,
+(14.280)
+where the last quantity in brackets represents the mean thermal energy of a quantum harmonic oscillator
+at frequency ω, in units of ℏω—the ﬁrst term is the zero-point energy, while the second term represents the
+thermal contribution.
+We can invert the Fourier transform in the ﬂuctuation–dissipation relation (14.278) and use Eq. (14.279)
+to write the ﬂuctuations directly in terms of the dipole autocorrelation function:
+1
+2⟨[dµ(0), dν(τ)]+⟩= ℏ
+2π
+Z ∞
+−∞
+dω e−iωτ Im[αµν(ω)] coth
+ ℏω
+2kBT
+
+.
+(ﬂuctuation–dissipation relation)
+(14.281)
+Then the covariance matrix for the dipole ﬂuctuations is given by taking τ = 0 in this expression, with the
+result
+⟨dµdν⟩= ℏ
+π
+Z ∞
+0
+dω Im[αµν(ω)] coth
+ ℏω
+2kBT
+
+.
+(ﬂuctuation–dissipation relation)
+(14.282)
+As written here, the covariance matrix is obviously symmetric, so we have dropped the anticommutator.
+Thus, any absorptive character of the atomic dipole necessarily leads to dipole ﬂuctuations. Of course, any
+dispersion implies some absorption by the Kramers–Kronig relations, so dispersion also implies ﬂuctuations.
+Note that coth x −→1 as x −→∞, so ﬂuctuations persist even as T −→0.
+These zero-temperature
+ﬂuctuations are obviously quantum-mechanical in nature.
+However, for high temperatures, we can use
+coth x −→1/x for small x to write
+⟨dµdν⟩= 2kBT
+π
+Z ∞
+0
+dω
+ω Im[αµν(ω)] = kBT Re[αµν(0)],
+(14.283)
+(large T)
+which no longer involves ℏ. (We used the Kramers–Kronig relations (14.90) to evaluate the integral here.)
+In this case, the quantum ﬂuctuations are negligible compared to the (classical) thermal ﬂuctuations.
+Of course, all of these results apply as well to any observable and its linear response function, assuming
+a linear interaction Hamiltonian. In particular, for the electric ﬁeld,
+1
+2⟨[Eµ(r, 0), Eν(r′, τ)]+⟩= ℏ
+2π
+Z ∞
+−∞
+dω e−iωτ Im[Gµν(r, r′, ω)] coth
+ ℏω
+2kBT
+
+.
+(ﬂuctuation–dissipation relation)
+(14.284)
+The imaginary part of the Green tensor represents dissipation (material absorption) of the electromagnetic
+ﬁeld, which again implies ﬁeld ﬂuctuations.
+23Herbert B. Callen and Theodore A. Welton, “Irreversibility and Generalized Noise,” Physical Review 83, 34 (1951) (doi:
+10.1103/PhysRev.83.34); L. D. Landau and E. M. Lifshitz, Statistical Physics, 3rd ed. (Pergamon, 1980), §124.
+
+
+--- [PDF PAGE 617] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+617
+14.3.8.2
+Fluctuation–Dissipation Example: Johnson Noise
+As a simple example and application of the ﬂuctuation–dissipation relation, we can consider Johnson
+noise,24 the intrinsic noise in a any resistor, independent of the details of its material composition, geometry,
+and so on. The resistance obviously represents the dissipation, and we will show that it implies ﬂuctuations
+in the form of voltage noise. We start with an interaction Hamiltonian in the form of (14.102), which will
+represent the energy of electrons in a resistor:
+Hint = V
+X
+j
+qjxj
+L .
+(14.285)
+Here, V is the “voltage operator,” L is the length of the conduction path of the resistor, and qj and xj
+are respectively the charge and position of particle j. In linear-response theory, the voltage operator will
+respond to the classical “force”
+F(t) = −
+X
+j
+qjxj
+L .
+(14.286)
+The current represents the ﬂow of charge as a rate of charge per unit time, and thus
+I(t) = −˙F(t) =
+X
+j
+qj ˙xj
+L .
+(14.287)
+That is, ˙Hint = V I(t) is the power dissipated due to motion of the charges in the resistor, assuming a constant
+voltage. Expressed as a Fourier transform,
+I(ω) = iωF(ω).
+(14.288)
+The Fourier transform of Ohm’s law reads
+V (ω) = Z(ω)I(ω),
+(14.289)
+where Z(ω) is the frequency-dependent impedance of the resistor. In terms of the “force” function,
+V (ω) = iωZ(ω)F(ω),
+(14.290)
+and thus iωZ(ω) is the generalized susceptibility for the resistor. Now using the ﬂuctuation–dissipation
+relation in the high-temperature limit (14.283), we can write the variance of the voltage ﬂuctuations as
+
+V 2
+= 2kBT
+π
+Z ∞
+0
+dω Im[iωZ(ω)]
+ω
+= 2kBT
+π
+Z ∞
+0
+dω Re[Z(ω)].
+(14.291)
+The real part of the impedance is the resistance, and thus25
+
+V 2
+= 2kBT
+π
+Z ∞
+0
+dω R(ω).
+(14.292)
+(Johnson noise)
+These voltage ﬂuctuations are what are referred to as Johnson noise. The voltage noise is typically measured
+only over some bandwidth ∆ν. Changing to a “regular” frequency from the angular frequency,
+
+V 2
+= 4kBT
+Z ∆ν
+0
+dν R(ν),
+(14.293)
+24Johnson noise is named after the ﬁrst person to measure it: J. B. Johnson, “Thermal Agitation of Electricity in Conductors,”
+Physical Review Letters 32, 97 (1928) (doi: 10.1103/PhysRev.32.97). It is also called Johnson–Nyquist noise, named additionally
+after the ﬁrst to describe it theoretically: H. Nyquist, “Thermal Agitation of Electric Charge in Conductors,” Physical Review
+Letters 32, 110 (1928) (doi: 10.1103/PhysRev.32.110).
+25Herbert B. Callen and Theodore A. Welton, op. cit., Eq. (4.11).
+
+
+--- [PDF PAGE 618] ---
+618
+Chapter 14. QED with Dielectric Media
+and if the resistance is roughly constant over the measurement bandwidth, we arrive at the well-known
+expression
+
+V 2
+= 4RkBT ∆ν.
+(14.294)
+(Johnson noise, ∆ν bandwidth limit)
+The noise is proportional to temperature (in the classical limit of high temperature), and has the character
+of white noise, so long as R(ω) is constant over the range of the bandwidth limit. For example, at T = 293 K,
+a 10 kΩresistor measured over a 10 kHz bandwidth has an intrinsic, thermal rms voltage noise of 1.2 µV.
+At the same temperature, a 1 MΩresistor measured over a 1 MHz bandwidth has an rms voltage noise of
+0.12 mV, which is starting to become signiﬁcant on the scale of laboratory voltages.
+If we use the ﬂuctuation–dissipation relation in the more general form (14.282), we similarly ﬁnd the
+general result
+
+V 2
+= ℏ
+π
+Z ∞
+0
+dω ω R(ω) coth
+ ℏω
+2kBT
+
+.
+(14.295)
+(Johnson noise, arbitrary T)
+If we take the limit of small temperature, we can replace the coth by 1:
+
+V 2
+= ℏ
+π
+Z ∞
+0
+dω ω R(ω).
+(14.296)
+(Johnson noise, small T)
+The same bandwidth limit leads in this case to zero-temperature noise of
+
+V 2
+= ℏR ∆ν2
+4π3
+,
+(Johnson noise, small T, ∆ν bandwidth limit)
+(14.297)
+assuming a constant resistance over the bandwidth.
+Clearly, quantum ﬂuctuations persist even at zero
+temperature, producing “quantum Johnson noise.”26
+14.3.8.3
+Temperature-Dependent Shifts
+Now on to the level shift.27 In the zero-temperature case, we used the second-order perturbation expression
+δEn =
+X
+j
+|⟨n|Hint|j⟩|2
+En −Ej
+(14.298)
+for the shift of level |n⟩due to the interaction energy Hint, where the indices label combined states of the
+atom and ﬁeld. Now, for a thermal state, we must perform the average
+δE =
+X
+nj
+P(n) |⟨n|Hint|j⟩|2
+En −Ej
+(14.299)
+over the thermal occupation probabilities (14.267) to treat the shift at nonzero temperature. We will now
+claim that this second-order shift may be written in terms of the correlation function
+δE = i
+2ℏ
+Z 0
+−∞
+dτ ⟨[Hint(τ), Hint(0)]⟩.
+(14.300)
+(perturbative energy shift)
+This result is, of course, valid for any stationary state, not just the thermal ones, and gives a nice,
+representation-independent expression for the shift.
+Strictly speaking, this result assumes that the per-
+turbation is turned on adiabatically in the distant past, so that we may insert a convergence factor to
+26For a measurement of the coth dependence of Johnson noise at low temperature, see R. Movshovich, B. Yurke, P. G.
+Kaminsky, A. D. Smith, A. H. Silver, R. W. Simon, and M. V. Schneider, “Observation of zero-point noise squeezing via a
+Josephson-parametric ampliﬁer,” Physical Review Letters 65, 1419 (1990) (doi: 10.1103/PhysRevLett.65.1419).
+27The derivation here closely follows A. D. McLachlan, “Retarded Dispersion Forces in Dielectrics at Finite Temperatures,”
+Proceedings of the Royal Society of London. Series A, Mathematical and Physical Sciences 274, 80 (1963).
+
+
+--- [PDF PAGE 619] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+619
+guarantee a sensible result:
+δE = lim
+σ→0+
+i
+2ℏ
+Z 0
+−∞
+dτ ⟨[Hint(τ), Hint(0)]⟩eστ.
+(14.301)
+To see this, we perform algebraic steps that are similar to what we used for the ﬂuctuation–dissipation
+relation:
+δE = i
+2ℏ
+X
+n
+P(n)
+Z 0
+−∞
+dτ ⟨n|[Hint(τ), Hint(0)]|n⟩
+= i
+2ℏ
+X
+nj
+P(n)
+Z 0
+−∞
+dτ ⟨n|Hint(τ)|j⟩⟨j|Hint(0)|n⟩−⟨n|Hint(0)|j⟩⟨j|Hint(τ)
+i
+|n⟩
+= i
+2ℏ
+X
+nj
+P(n)
+Z 0
+−∞
+dτ |⟨n|Hint|j⟩|2  eiωnjτ −eiωjnτ
+= i
+2ℏ
+X
+nj
+
+P(n) −P(j)
+ Z 0
+−∞
+dτ |⟨n|Hint|j⟩|2 eiωnjτ.
+(14.302)
+As we mentioned, we should really have a convergence factor here, so
+δE = i
+2ℏ
+X
+nj
+
+P(n) −P(j)
+
+lim
+σ→0+
+Z 0
+−∞
+dτ |⟨n|Hint|j⟩|2 eiωnjτ eστ
+= 1
+2ℏ
+X
+nj
+
+P(n) −P(j)
+|⟨n|Hint|j⟩|2
+ωnj
+=
+X
+nj
+P(n)|⟨n|Hint|j⟩|2
+ℏωnj
+.
+(14.303)
+This last expression is equivalent to the second-order expression Eq. (14.299).
+Now to evaluate the commutator in Eq. (14.300) for the dipole interaction Hamiltonian Hint = −d·E =
+−dµEµ. We can then write
+[Hint(τ), Hint(0)] = [dµ(τ)Eµ(τ), dν(0)Eν(0)]
+= dµEµdνEν −dνEνdµEµ
+= dµdνEµEν −dνdµEνEµ
+= 1
+2
+h dµdνEµEν + dµdνEνEµ −dνdµEµEν −dνdµEνEµ
+
++
+ dµdνEµEν −dµdνEνEµ + dνdµEµEν −dνdµEνEµ
+i
+= 1
+2
+
+[dµ(τ), dν(0)] [Eµ(τ), Eν(0)]+ + [dµ(τ), dν(0)]+ [Eµ(τ), Eν(0)]
+
+,
+(14.304)
+where we used the shorthands dµ ≡dµ(τ), dν ≡dν(0), Eµ ≡Eµ(τ), and Eν ≡Eν(0), and we have used the
+fact that under unperturbed evolution, d(τ) and E(τ ′) commute even at diﬀerent times. We can then take
+the expectation value of the commutator [Hint(τ), Hint(0)] and then use the commutator-correlation-function
+expressions in the forms of Eqs. (14.125) and (14.130), as well as the ﬂuctuation–dissipation relations in the
+forms (14.281) and (14.284), to write
+⟨[Hint(τ), Hint(0)]⟩= 1
+2
+
+⟨[dµ(τ), dν(0)]⟩⟨[Eµ(τ), Eν(0)]+⟩+ ⟨[dµ(τ), dν(0)]+⟩⟨[Eµ(τ), Eν(0)]⟩
+
+= ℏ2
+2π2
+Z ∞
+−∞
+dω
+Z ∞
+−∞
+dω′ Im[αµν(ω)] Im[Gνµ(r, r, ω′)]
+(
+coth
+ ℏω
+2kBT
+
++ coth
+ ℏω′
+2kBT
+)
+e−i(ω+ω′)t.
+(14.305)
+
+
+--- [PDF PAGE 620] ---
+620
+Chapter 14. QED with Dielectric Media
+The energy shift (14.300) represents the ﬁnite-temperature version of the Casimir–Polder potential, and thus
+we can now write
+VCP = iℏ
+4π2
+Z 0
+−∞
+dτ
+Z ∞
+−∞
+dω
+Z ∞
+−∞
+dω′ Im[αµν(ω)] Im[Gνµ(r, r, ω′)]
+(
+coth
+ ℏω
+2kBT
+
++ coth
+ ℏω′
+2kBT
+)
+e−i(ω+ω′)τ
+= −ℏ
+4π2
+Z ∞
+−∞
+dω
+Z ∞
+−∞
+dω′ Im[αµν(ω)] Im[Gνµ(r, r, ω′)]
+ω + ω′
+(
+coth
+ ℏω
+2kBT
+
++ coth
+ ℏω′
+2kBT
+)
+,
+(14.306)
+where we implicitly used the usual convergence factor in the time integral. We can then use the Kramers–
+Kronig relations (14.90) adapted to the dipole and ﬁeld response functions,
+Re[αµν(ω)] =
+1
+π –
+Z ∞
+−∞
+Im[αµν(ω′)]
+ω′ −ω
+dω′
+Re[Gµν(r, r′, ω)] =
+1
+π –
+Z ∞
+−∞
+Im[Gµν(r, r′, ω′)]
+ω′ −ω
+dω′,
+(14.307)
+to carry out the ω′ integral (changing variables beforehand in the second term), with the result
+VCP = −ℏ
+4π
+Z ∞
+−∞
+dω
+h
+Re[αµν(−ω)] Im[Gνµ(r, r, ω)] + Im[αµν(ω)] Re[Gνµ(r, r, −ω)]
+i
+coth
+ ℏω
+2kBT
+
+= −ℏ
+4π
+Z ∞
+−∞
+dω Im[αµν(ω) Gνµ(r, r, ω)] coth
+ ℏω
+2kBT
+
+,
+(14.308)
+where we have used the fact that the real parts of the response functions are even functions of the real
+frequency ω. We may rewrite this last expression as
+VCP = −ℏ
+4πi –
+Z ∞
+−∞
+dω αµν(ω) Gνµ(r, r, ω) coth
+ ℏω
+2kBT
+
+,
+(14.309)
+if we recall that coth x has a simple pole at x = 0 and that Re[αµν(ω) Gνµ(r, r, ω)] is an even function of ω,
+so that it leads to a vanishing contribution in the principal-value integral.
+Now we will reduce this integral to a summation as follows. Since coth ix = −i cot x, coth x has simple
+poles at x = iπn for every integer n. Thus, coth(ℏω/2kBT) has poles at ω = isn, where the imaginary
+frequencies are given by
+sn = n2πkBT
+ℏ
+.
+(14.310)
+(Matsubara frequencies)
+These discrete frequencies are called the Matsubara frequencies.28
+Furthermore, the residues of the
+thermal function coth(ℏω/2kBT) at each ω = isn is simply 2kBT/ℏ. We can then change the integral in
+Eq. (14.309) to a contour integral over the great semicircle in the upper half-plane, as we did to derive the
+Kramers–Kronig relations in Eq. (14.1.4.2). The semicircular part of the contour vanishes because αµν(ω)
+decays at least as fast as 1/|ω|2 for large |ω|, as we saw in our derivation of the Kramers–Kronig relations,
+Eq. (14.83). Thus, by Cauchy’s integral formula, the integral in Eq. (14.309) changes to 2πi times the sum
+over residues at frequencies isn, with the result
+VCP = −kBT
+2 αµν(is0) Gνµ(r, r, is0) −kBT
+∞
+X
+n=1
+αµν(isn) Gνµ(r, r, isn)
+(14.311)
+Notice that the pole at ω = 0 only contributes half its residue because of the principle value that we take in
+Eq. (14.309) knocks out half the contribution of any real-axis pole. Using the original notation of Lifshitz,29
+28After Takeo Matsubara, “A New Approach to Quantum Statistical Mechanics,” Progress in Theoretical Physics 14, 351
+(1955) (doi: 10.1143/PTP.14.351).
+29E. M. Lifshitz, “The Theory of Molecular Attractive Forces between Solids,” Soviet Physics JETP 2, 73 (1956).
+
+
+--- [PDF PAGE 621] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+621
+we may write this sum as
+VCP = −kBT
+∞
+X ′
+n=0
+αµν(isn) Gνµ(r, r, isn).
+(temperature-dependent Casimir–Polder shift)
+(14.312)
+where the primed summation symbol P′ denotes that the n = 0 term is accompanied by an extra factor of
+1/2. Again, to avoid a divergence and to focus only on the interaction of the atom with a macrocopic body,
+we should remove the free-ﬁeld contribution and use only the scattering part of the Green tensor:
+VCP = −kBT
+∞
+X ′
+n=0
+αµν(isn) G(s)
+νµ(r, r, isn).
+(14.313)
+(renormalized form)
+Thus, compared to the zero-temperature expression (14.159), which involved an integral over imaginary
+frequency of the product of the dipole and ﬁeld susceptibilities, the ﬁnite-temperature case involves a discrete
+sum over the Matsubara frequencies.
+14.3.8.4
+Imaginary Time and the Low-Temperature Limit
+Recalling from Eq. (14.129) that the Green tensor is given as a correlation function as
+Gαβ(r, r′, ω) = i
+ℏ
+Z ∞
+0
+dτ ⟨[Eα(r, τ), Eβ(r′, 0)]⟩eiωτ,
+(14.314)
+we can see that for imaginary frequencies ω = is, the Green tensor amounts to a Laplace transform:
+Gαβ(r, r′, is) = i
+ℏ
+Z ∞
+0
+dτ ⟨[Eα(r, τ), Eβ(r′, 0)]⟩e−sτ.
+(14.315)
+Shifting to an imaginary time τ −→−iτ, we return to the Fourier-type integral expression
+Gαβ(r, r′, is) = 1
+ℏ
+Z ∞
+0
+dτ ⟨[Eα(r, −iτ), Eβ(r′, 0)]⟩eisτ.
+(14.316)
+However, the point of the discussion above is that the Green tensor eﬀectively vanishes everywhere except
+at the Matsubara frequencies isn,
+VCP = −ℏ
+2π
+Z ∞
+0−ds αµν(is) ˜Gνµ(r, r, is),
+(14.317)
+where
+˜Gαβ(r, r, is) := 2πkBT
+ℏ
+∞
+X ′
+n=0
+Gαβ(r, r, isn) δ(s −sn).
+(14.318)
+Thus, the ﬁnite-temperature potential takes on the same form as the zero-temperature potential (14.159),
+under the replacement Gαβ(r, r, is) −→˜Gαβ(r, r, is).
+Since the spectrum Gαβ(r, r, is) is then eﬀectively
+discrete and periodic, we may refer to our discussion of sampling and the sampling theorem (Section 25.1)
+to note that we may think of its Fourier transform as a periodic function in the imaginary time, with the
+“samples” given by
+Gαβ(r, r′, isn) = 1
+ℏ
+Z ℏ/kBT
+0
+dτ ⟨[Eα(r, −iτ), Eβ(r′, 0)]⟩eisnτ.
+(14.319)
+That is, the values (kBT/ℏ)Gαβ(r, r′, isn) are the Fourier components of the imaginary-time Green tensor
+Gαβ(r, r′, τ) := 1
+ℏ⟨[Eα(r, −iτ), Eβ(r′, 0)]⟩Θ(τ),
+(14.320)
+which we may regard as time-periodic with period ℏ/kBT. In the low-temperature limit as T −→0, the period
+diverges, and under an integral sign we see from the deﬁnition (14.318) that ˜Gαβ(r, r, is) −→Gαβ(r, r, is),
+so that we obtain the previous expression for the zero-temperature Casimir–Polder shift.
+
+
+--- [PDF PAGE 622] ---
+622
+Chapter 14. QED with Dielectric Media
+14.3.8.5
+High-Temperature Limit
+The high-temperature limit of the potential (14.313) comes by noting that the spacing between the Matsubara
+frequencies becomes very large for large T. Since the summand of Eq. (14.313) decreases monotonically with
+frequency, for suﬃciently high temperature only the dc term will make a substantial contribution. Thus, to
+leading order,
+VCP = −1
+2kBT αµν(0) G(s)
+νµ(r, r, 0).
+(14.321)
+(large T)
+This expression is evidently the classical Stark shift of the atom due to the presence of thermal photons,
+where the quantum zero-point contribution is negligible, since ℏis absent in this expression. (In the general
+time-dependent expression, ℏappears in the deﬁnition of the frequencies sn.) In the case of a nondegenerate
+ground state, the imaginary parts of the susceptibilities vanish at ω = 0, since there is no mechanism for
+dissipation. Then30
+VCP = −1
+2kBT Re[αµν(0)] Re[G(s)
+νµ(r, r, 0)] = −⟨dµdν⟩⟨EµEν⟩
+2kBT
+= −
+
+H 2
+AF
+
+2kBT ,
+(14.322)
+where we used the high-temperature ﬂuctuation–dissipation relation (14.283) and its analog for the ﬁeld.
+Again the expectation values here are relative to their values in free space, since we have discarded the
+divergent free-space contribution.
+14.3.8.6
+Planar Boundaries at Nonzero Temperature
+As an example of temperature-dependent eﬀects, we will consider an atom near a planar surface.
+For
+simplicity, we will consider the high-temperature limit in the far ﬁeld, and also a spherically symmetric
+atom. Comparing the general expression (14.163) at zero temperature to the high-temperature expression
+(14.321) we see that we can obtain the high-temperature result from the zero-temperature result by omitting
+the integral over s, setting s = 0 in the remaining integrand, and multiplying by πkBT/ℏ. Doing this in
+Eq. (14.201), we obtain
+VCP = kBTα0
+4πǫ0
+Z ∞
+0
+dκ κ2r∥(θ, 0) e−2κz,
+(14.323)
+where with s = 0, we can use kT = κ. Furthermore, for s = 0, the reﬂection coeﬃcient is replaced as in the
+far-ﬁeld limit by [ǫ0 −ǫ(0)]/[ǫ0 + ǫ(0)]. Then evaluating the remaining integral, we ﬁnd
+VCP = −kBTα0
+16πǫ0z3
+ǫ(0) −ǫ0
+ǫ(0) + ǫ0
+
+.
+(planar dielectic, high-temperature/large-distance limit)
+(14.324)
+For a conductor, ǫ(0) −→∞, and thus
+VCP = −kBTα0
+16πǫ0z3 .
+(conductor, high-temperature/large-distance limit)
+(14.325)
+When do these high-temperature expressions hold?
+Essentially, the second term in the Matsubara sum
+(14.312), at frequency s1 = 2πkBT/ℏ, must be negligible compared to the dc term. Since the Green tensor
+is damped as e−2κz ≤e−2sz/c, this will occur for
+z ≫
+c
+2s1
+=
+ℏc
+4πkBT .
+(14.326)
+(high-temperature condition)
+At room temperature, this condition amounts to z ≫0.6 µm. The low-temperature limit corresponds to
+the opposite regime z ≪ℏc/4πkBT, where the terms in the Matsubara sum are closely spaced in frequency
+and can be well approximated by the zero-temperature integral. Thus, even for normal temperatures corre-
+sponding to kBT ≪ℏω0 (i.e., T ≪10 kK for optical transitions), where the atom is essentially in the ground
+30A. D. McLachlan, op. cit.
+
+
+--- [PDF PAGE 623] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+623
+state, it is still possible to be in a regime of “high temperature” if the distance is suﬃciently large.31 Thus,
+for a ground-state atom near the planar surface of a bulk dielectric, the interaction potential scales as z−3
+in the near-ﬁeld regime, then as z−4 in the retarded regime of (2k0j)−1 ≪z ≪ℏc/4πkBT (for all integer j).
+Then, in the very long-distance regime of z ≫ℏc/4πkBT, the potential scales again as z−3.
+Comparing the general expression (14.163) at zero temperature to the temperature-dependent ex-
+pression (14.313) we can write the temperature-dependent result by adapting the zero-temperature result
+as follows: replace the integral over s by an appropriate sum over Matsubara frequencies, and multiply-
+ing by 2πkBT/ℏ. Doing this in Eq. (14.182), we ﬁnd a general expression for the temperature-dependent
+Casimir–Polder potential near a planar surface in terms of the reﬂection coeﬃcients:
+VCP =
+kBT
+4πǫ0c2
+∞
+X ′
+n=0
+s 2
+n α(isn)
+Z ∞
+0
+dkT
+kT
+κn
+
+r⊥(θ, isn) +
+
+1 + 2k 2
+T c2
+s 2n
+
+r∥(θ, isn)
+
+e−2κnz.
+(Lifshitz formula: temperature-dependent potential, planar surface)
+(14.327)
+Here κn =
+p
+s 2n/c2 + k 2
+T , and the angle θ still depends on sn and kT. This is the Lifshitz expression for
+the atom–surface potential, after the original treatment of Lifshitz for the temperature-dependent potential
+between two surfaces,32 from which this expression for the atom–surface force may be deduced.33
+Again, in the limit of small temperature, the sum goes over to an integral, and we recover the zero-
+temperature expression (14.182). Then at small temperatures, by how much does the sum diﬀer from the
+integral? To obtain a perturbative correction due to nonzero temperature, we can use the Euler–Maclaurin
+summation formula in the form34
+∞
+X ′
+j=0
+f(j∆t) = 1
+∆t
+Z ∞
+0
+dt f(t) −
+∞
+X
+j=1
+(∆t)2j−1
+(2j)!
+B2jf (2j−1)(0)
+= 1
+∆t
+Z ∞
+0
+dt f(t) −∆t
+12 f ′(0) + (∆t)3
+720 f ′′′(0) + · · ·
+(14.328)
+to look at precisely this diﬀerence, where Bn are the Bernoulli numbers. Then in the general case, we can
+approximately evaluate the Matsubara sum in Eq. (14.313) for small T by keeping only the correction terms
+shown explicitly in Eq. (14.328):
+VCP ≈−ℏ
+2π
+Z ∞
+0
+ds αµν(is) G(s)
+νµ(r, r, is)
++ 2π(kBT)2
+12ℏ
+h
+∂s
+
+αµν(is) G(s)
+νµ(r, r, is)
+i
+s=0 −(2π)3(kBT)4
+720ℏ3
+h
+∂3
+s
+
+αµν(is) G(s)
+νµ(r, r, is)
+i
+s=0 + O(T 6).
+(small T expansion)
+(14.329)
+The ﬁrst term is the usual zero-temperature expression, while the rest are eﬀectively a power series in the
+temperature. Let’s evaluate these perturbative corrections for a perfect conductor, in which case Eq. (14.327)
+becomes
+VCP =
+kBT
+2πǫ0c2
+∞
+X ′
+n=0
+s 2
+n α(isn)
+Z ∞
+0
+dkT
+kT
+κn
+
+1 + k 2
+T c2
+s 2n
+
+e−2κnz.
+(14.330)
+To expand this expression as in Eq. (14.329), we ﬁrst consider the zero-temperature formula (14.188), which
+we may write in the form
+VCP = −
+ℏ
+16π2ǫ0z3
+Z ∞
+0
+ds α(is)
+
+1 + 2sz
+c
++ 2s2z2
+c2
+
+e−2sz/c.
+(14.331)
+31For the experimental observation of the large-distance temperature-dependent corrections, but in a nonequilibrium ther-
+mal state, see J. M. Obrecht, R. J. Wild, M. Antezza, L. P. Pitaevskii, S. Stringari, and E. A. Cornell, “Measurement of
+the Temperature Dependence of the Casimir-Polder Force,” Physical Review Letters 98, 063201 (2007) (doi: 10.1103/Phys-
+RevLett.98.063201).
+32E. M. Lifshitz, op. cit.
+33See J. F. Babb, G. L. Klimchitskaya, and V. M. Mostepanenko, “Casimir–Polder interaction between an atom and a cavity
+wall under the inﬂuence of real conditions,” Physical Review A 70, 042901 (2004) (doi: 10.1103/PhysRevA.70.042901).
+34E. M. Lifshitz, op. cit.; Milton Abramowitz and Irene A. Stegun, Handbook of Mathematical Functions (Dover, 1965), p.
+806, Eq. (23.1.30).
+
+
+--- [PDF PAGE 624] ---
+624
+Chapter 14. QED with Dielectric Media
+To write the temperature expansion in Eq. (14.329), the zeroth-order term is simply given by this expression.
+The order T 2 correction is given by this same expression, if we remove the integral sign, hit the integrand with
+∂s, set s −→0, and multiply by −(2πkBT/ℏ)2/12. The order T 4 correction is given by this same expression,
+if we remove the integral sign, hit the integrand with ∂3
+s , set s −→0, and multiply by (2πkBT/ℏ)4/720.
+Noting that ∂sα(is) = 0 at s = 0, we simply need to expand the remaining integrand
+
+1 + 2sz
+c
++ 2s2z2
+c2
+
+e−2sz/c = 1 −4z3s3
+3c3
++ O(s4),
+(14.332)
+to see that the order T 2 correction vanishes. Then with the order T 4 correction the potential becomes
+VCP(z, T) = VCP(z, 0) + π2(kBT)4α0
+90ǫ0ℏ3c3
++ O(T 6),
+(14.333)
+where VCP(z, 0) is given by Eq. (14.190). The lowest-order nonvanishing temperature correction thus just
+amounts to a z-independent oﬀset. If we compare the correction to the far-ﬁeld expression (14.204), the
+temperature-dependent corrections should be negligible so long as
+z ≪
+4
+r
+135
+16
+
+ℏc
+πkBT
+
+.
+(14.334)
+(zero-temperature validity condition)
+At room temperature, this condition amounts to z ≪4 µm.
+14.3.9
+Excited-Level Shifts
+Thus far, we have mainly treated level shifts only of the ground state, but what happens to excited levels
+due to the presence of some extra body? The shift of level |n⟩is given in second-order perturbation theory
+by the same expression (14.133) as for the ground state,
+Vn = −
+X
+j
+X
+k,ζ
+|⟨j|d|n⟩· ⟨0|E|1k,ζ⟩|2
+ℏ(ωjn + ωk)
+,
+(14.335)
+but now the diﬀerence is that ωjn may be negative for states |j⟩lower in energy than |n⟩, whereas for the
+ground state this frequency was always positive. To see how the level shift changes due to this sign change,
+we can try out the ground-state expression (14.159)
+V (1)
+n
+= −ℏ
+2π
+Z ∞
+0
+ds α(n)
+µν (is) Gνµ(r, r, is),
+(“ground-state part” of level shift)
+(14.336)
+where now α(n)
+µν is the polarizability tensor for |n⟩, given by rewriting the Kramers–Heisenberg formula
+(14.146) as
+α(n)
+µν (ω) =
+X
+j
+2ωjn⟨n|dµ|j⟩⟨j|dν|n⟩
+ℏ(ω 2
+jn −ω2)
+.
+(14.337)
+Substituting this expression and also Eq. (14.155) for the Green tensor into this relation as before, we ﬁnd
+V (1)
+n
+= −ℏ
+2π
+Z ∞
+0
+ds
+X
+j
+2ωjn⟨n|dµ|j⟩⟨j|dν|n⟩
+ℏ(ω 2
+jn + s2)
+X
+k,ζ
+2ωk⟨0|Eν(r, ωk)|1k,ζ⟩⟨1k,ζ|Eµ(r′, ωk)|0⟩
+ℏ
+ ω 2
+k + s2
+= −2
+πℏ
+X
+j
+X
+k,ζ
+|⟨n|d|j⟩· ⟨0|E(r, ωk)|1k,ζ⟩|2
+Z ∞
+0
+ds
+ωjn ωk
+(ω 2
+jn + s2)(ω 2
+k + s2)
+= −
+X
+j
+X
+k,ζ
+|⟨n|d|ej⟩· ⟨0|E(r, ωk)|1k,ζ⟩|2
+ℏ(ωjn + ωk sgn ωjn)
+,
+(14.338)
+
+
+--- [PDF PAGE 625] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+625
+where we have used the generalization of the integral formula (14.161)
+Z ∞
+0
+dx
+ab
+(a2 + x2)(b2 + x2) =
+π
+2(a2 −b2)(a sgn b −b sgn a)
+(a, b ∈R, a, b̸ = 0).
+(14.339)
+(See Problem 14.5.) Thus, we don’t quite recover the perturbation expression (14.336), due to the presence
+of the extra sgn ωjn, whenever ωjn < 0. However, note that we may write the total shift as
+Vn = V (1)
+n
++ V (2)
+n
+,
+(14.340)
+(total level shift)
+where V (1)
+n
+is the expression (14.338) that describes the energy shift of |n⟩, and V (2)
+n
+is the diﬀerence between
+the full shift (14.335) and V (1)
+n
+in the form (14.338):
+V (2)
+n
+= −
+X
+j
+X
+k,ζ
+|⟨j|d|n⟩· ⟨0|E|1k,ζ⟩|2
+ℏ
+
+1
+ωjn + ωk
+−
+1
+ωjn + ωk sgn ωjn
+
+= −
+X
+j
+Θ(ωnj)
+X
+k,ζ
+|⟨j|d|n⟩· ⟨0|E|1k,ζ⟩|2
+ℏ
+
+1
+ωjn + ωk
+−
+1
+ωjn −ωk
+
+= 2
+X
+j
+Θ(ωnj)
+X
+k,ζ
+ωk |⟨j|d|n⟩· ⟨0|E|1k,ζ⟩|2
+ℏ
+ ω 2
+jn −ω 2
+k
+
+.
+(14.341)
+Notice that the Heaviside function Θ(ωnj) “activates” whenever En > Ej, that is, whenever |n⟩acts as an
+excited state with respect to |j⟩. Then we may use the Kramers–Heisenberg formula (14.155) for the Green
+tensor to eliminate the electric-ﬁeld matrix elements and the sum over modes to obtain
+V (2)
+n
+= −
+X
+j
+Θ(ωnj)⟨n|dα|j⟩⟨j|dβ|n⟩Re[Gαβ(r, r, ωjn)].
+(extra level shift for excited states)
+(14.342)
+The extra shift here is due to the interaction of the atomic dipole with ﬁelds at the atomic resonance
+frequencies for every transition where |n⟩is the excited state. In fact, we may regard this shift as the Stark
+shift of the atom due to coupling to its own ﬁeld. We have already treated this in the case of a perfectly
+conducting plane in terms of a mode sum in Section 13.7 along with the comparison to the same predictions
+of the Lorentz model in Section 1.5.1. From our previous discussion, we may conclude that this shift is a
+classical shift, which is consistent with its form: it is simply the coupling of the dipole covariance matrix
+to the Green tensor, which represents the light backscattered to the atom by the external body. We can
+see this directly from our construction of the Green tensor in Section (14.1.3). Given a classical dipole dβ
+at location r and oscillating at frequency ω, dβ Gαβ(r, r, ω) gives the electric ﬁeld at r due to the dipole
+and any other bodies that may reﬂect or otherwise inﬂuence the dipole’s radiated ﬁeld. The interaction
+energy will then be the product of the original dipole with the ﬁeld, or dα dβ Gαβ(r, r, ω). The real part is
+then taken in Eq. (14.342) since the Green tensor represents a complex ﬁeld amplitude, and the Heaviside
+function limits this mechanism to radiative (excited) states. The Green tensor is then evaluated only at
+the transition frequencies, since those are the frequencies of the dipole radiation; the radiation rates of each
+transition are given by the magnitudes of the corresponding dipole matrix elements.
+
+
+--- [PDF PAGE 626] ---
+626
+Chapter 14. QED with Dielectric Media
+Again, we must renormalize this shift to remove the divergent free-ﬁeld contribution, with the result35
+Vn = V (1)
+n
++ V (2)
+n
+V (1)
+n
+= −ℏ
+2π
+Z ∞
+0
+ds α(n)
+µν (is) G(s)
+νµ(r, r, is)
+V (2)
+n
+= −
+X
+j
+Θ(ωnj)⟨n|dα|j⟩⟨j|dβ|n⟩Re[G(s)
+αβ(r, r, ωjn)]
+(14.343)
+(renormalized level shift)
+for the shift of an arbitrary atomic level |n⟩.
+14.3.9.1
+Example: Spherically Symmetric Atom, Perfectly Conducting Plane
+As an example of applying this formalism, let’s consider a spherically symmetric atom near a perfectly
+conducting plate. The spherically symmetric atom has a scalar polarizability, and hence the shift reduces
+to
+Vn = V (1)
+n
++ V (2)
+n
+V (1)
+n
+= −ℏ
+2π
+Z ∞
+0
+ds α(n)(is) G(s)
+µµ(r, r, is)
+V (2)
+n
+= −
+X
+j
+Θ(ωnj)|⟨n|dz|j⟩|2 Re[G(s)
+αα(r, r, ωjn)]
+(spherically symmetric atom)
+(14.344)
+The V (1)
+n
+part of the shift is already given in terms of the reﬂection coeﬃcients by (14.182),
+V (1)
+n
+=
+ℏ
+8π2ǫ0c2
+Z ∞
+0
+ds s2 α(n)(is)
+Z ∞
+0
+dkT
+kT
+κ
+
+r⊥(θ, is) +
+
+1 + 2k 2
+T c2
+s2
+
+r∥(θ, is)
+
+e−2κz,
+(14.345)
+while we now must compute V (2)
+n
+. The diagonal Green-tensor components are given by Eqs. (14.174) and
+(14.178) and the trace of the Green tensor is thus given by
+G(s)
+αα(z, z, ω) =
+i
+4πǫ0
+ω2
+c2
+Z ∞
+0
+dkT
+kT
+kz
+
+r⊥(θ, ω) +
+
+1 −2k 2
+T c2
+ω2
+
+r∥(θ, ω)
+
+ei2kzz,
+(14.346)
+where kz =
+p
+ω2/c2 −k 2
+T . Then V (2)
+n
+can be written directly in terms of this form.
+For a perfect conductor, we replace the reﬂection coeﬃcients by unity, and so
+G(s)
+αα(z, z, ω) =
+i
+2πǫ0
+ω2
+c2
+Z ∞
+0
+dkT
+kT
+kz
+
+1 −k 2
+T c2
+ω2
+
+ei2kzz
+=
+1
+8πǫ0
+∂z
+Z ∞
+0
+d(k 2
+T ) ei2z√
+ω2/c2−k 2
+T
+=
+1
+16πǫ0
+∂z
+i2ωz
+c
+−1
+ ei2ωz/c
+z2
+=
+1
+16πǫ0
+∂2
+z
+ei2ωz/c
+z
+.
+(14.347)
+Putting this into (14.344), we ﬁnd
+V (2)
+n
+(z) = −
+1
+16πǫ0
+X
+j
+Θ(ωnj)|⟨n|dz|j⟩|2 ∂2
+z
+1
+z cos(2kjnz),
+(14.348)
+35cf. J. M. Wylie and J. E. Sipe, “Quantum electrodynamics near an interface. II,” Physical Review A 32, 2030 (1985) (doi:
+10.1103/PhysRevA.32.2030), Eqs. (4.3)-(4.4); also Werner Vogel and Dirk-Gunnar Welsch, Quantum Optics, 3rd ed. (Wiley,
+2006), Eqs. (10.75)-(10.77), noting the diﬀerent normalization convention there for the Green tensor.
+
+
+--- [PDF PAGE 627] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+627
+where kjn = ωjn/c. We already computed the other part of the shift in Eq. (14.190), with the result
+V (1)
+n
+(z) = −sgn ωjn
+16π2ǫ0
+X
+j
+|⟨n|dz|j⟩|2 ∂2
+z
+1
+z f(2|kjn|z),
+(14.349)
+though we have had to modify it here by introducing the factor sgn ωjn and introducing the absolute value
+of kjn in the argument of f(z). This is because due to the form (14.337) of the polarizability, the integral
+for V (1)
+n
+in Eqs. (14.344) is of the form
+Z ∞
+0
+ds ωjn h(s)
+ω 2
+jn + s2 = 1
+2
+Z ∞
+−∞
+ds
+ωjn h(s)
+(s + i|ωjn|)(s −i|ωjn|)
+= 1
+2
+2πiωjn h(i|ωjn|)
+2i|ωjn|
+= π
+2 h(i|ωjn|) sgn ωjn
+(14.350)
+for the appropriate (even) function h(s), where we have used Cauchy’s integral formula applied to the contour
+around the upper half-plane. Of course, for the ground state ωjn > 0, so the absolute value and sgn function
+were unnecessary, but they are needed now.
+Putting these parts together, the total level shift is
+Vn(z) = V (1)
+n
+(z) + V (2)
+n
+(z) = −sgn ωjn
+16π2ǫ0
+X
+j
+|⟨n|dz|j⟩|2 ∂2
+z
+1
+z
+h
+f(|2kj0|z) −Θ(ωnj)π cos(2|kjn|z)
+i
+,
+(level shift near perfectly conducting plane, spherically symmetric atom)
+(14.351)
+This agrees with the result of our previous mode-summation calculation, Eq. (13.68), if we restrict that result
+to a spherically symmetric atom. Of course, the formalism here covers the case of an anisotropic atom, with
+only a bit more work.
+14.3.10
+Lifetime Shifts
+Now we will consider the complementary problem to the body-induced level shifts: the shifts in the lifetimes
+or decay rates of atomic excited levels. In our classical treatment (Section 1.5) of this problem in the special
+cases of an atom near a planar mirror or another atom, we saw that the shifts of the decay rate and the
+transition frequency were diﬀerent aspects of the same eﬀect. Here we treat the decay-rate shifts separately
+from the level shifts, due to the additional complexity of the formalism here.
+14.3.10.1
+Decay Rate Near a Macroscopic Body
+To treat the general decay problem in the presence of a macroscopic body, we start with Fermi’s Golden
+Rule in the form (11.51)
+Γi→f = 2π
+ℏ|⟨i|Hint|f⟩|2δ(Ei −Ef).
+(14.352)
+We are interested in the decay from atomic state |i⟩to state |f⟩due to the interaction with the ﬁeld; we
+should thus also include initial and ﬁnal ﬁeld states:
+Γi→f = 2π
+ℏ
+X
+I F
+P(I) |⟨i I|Hint|f F⟩|2δ(Ei + EI −Ef −EF ).
+(14.353)
+Here, I and F are parameters labeling initial and ﬁnal ﬁeld states, respectively, and P(I) is the initial (t = 0)
+occupation probability for the ﬁeld state |I⟩. If we use the integral representation of the delta function, this
+becomes
+Γi→f = 1
+ℏ2
+X
+I F
+P(I)
+Z ∞
+−∞
+dτ |⟨i I|Hint|f F⟩|2ei(Ei+EI−Ef−EF )τ/ℏ
+= 1
+ℏ2
+X
+I F
+P(I)
+Z ∞
+−∞
+dτ |⟨i I|Hint|f F⟩|2eiωifτei(EI−EF )τ/ℏ,
+(14.354)
+
+
+--- [PDF PAGE 628] ---
+628
+Chapter 14. QED with Dielectric Media
+where ωif = (Ei −Ef)/ℏ> 0 as usual. For the dipole interaction Hamiltonian,
+Γi→f = 1
+ℏ2
+X
+I F
+P(I)
+Z ∞
+−∞
+dτ
+⟨i|d|f⟩· ⟨I|E(r)|F⟩
+2eiωifτei(EI−EF )τ/ℏ
+= 1
+ℏ2 ⟨i|dα|f⟩⟨f|dβ|i⟩
+X
+I F
+P(I)
+Z ∞
+−∞
+dτ ⟨I|Eα(r)|F⟩⟨F|Eβ(r)|F⟩eiωifτei(EI−EF )τ/ℏ
+= 1
+ℏ2 ⟨i|dα|f⟩⟨f|dβ|i⟩
+X
+I F
+P(I)
+Z ∞
+−∞
+dτ ⟨I|Eα(r, τ)|F⟩⟨F|Eβ(r, 0)|I⟩eiωifτ
+= 1
+ℏ2 ⟨i|dα|f⟩⟨f|dβ|i⟩
+X
+I
+P(I)
+Z ∞
+−∞
+dτ ⟨I|Eα(r, τ)Eβ(r, 0)|I⟩eiωifτ
+= 1
+ℏ2 ⟨i|dα|f⟩⟨f|dβ|i⟩
+Z ∞
+−∞
+dτ ⟨Eα(r, τ)Eβ(r, 0)⟩eiωifτ,
+(14.355)
+where the ﬁnal expectation value is an ensemble average over initial states, and we have transformed the
+ﬁeld operators to the Heisenberg picture (technically, the interaction picture, since they evolve as if they
+were unperturbed).
+To evaluate the ﬁeld correlation function, we will need Eq. (14.130) for the commutator correlation
+function,
+⟨[Eα(r, τ), Eβ(r′, 0)]⟩= ℏ
+π
+Z ∞
+−∞
+dω Im[Gαβ(r, r′, ω)] e−iωτ,
+(14.356)
+along with the ﬂuctuation–dissipation theorem (14.284),
+⟨[Eα(r, 0), Eβ(r′, τ)]+⟩= ℏ
+π
+Z ∞
+−∞
+dω e−iωτ Im[Gαβ(r, r′, ω)] coth
+ ℏω
+2kBT
+
+.
+(14.357)
+It follows, for example, from the Kramers–Heisenberg formulae (14.155) and (14.156) that the Green tensor
+is symmetric, Gαβ(r, r′, ω) = Gβα(r′, r, ω), and thus we may switch the order of the anticommutator and
+rewrite the ﬂuctuation–dissipation relation as
+⟨[Eα(r, τ), Eβ(r′, 0)]+⟩= ℏ
+π
+Z ∞
+−∞
+dω e−iωτ Im[Gαβ(r, r′, ω)] coth
+ ℏω
+2kBT
+
+.
+(14.358)
+We can alternately see this since the left-hand side is real, the time dependence on the right-hand side is
+of the form cos(ωτ); thus the correlation function is an even function of the time diﬀerence τ. Now adding
+Eqs. (14.356) and (14.358), we obtain
+⟨Eα(r, τ)Eβ(r′, 0)⟩= ℏ
+2π
+Z ∞
+−∞
+dω e−iωτ Im[Gαβ(r, r′, ω)]
+
+1 + coth
+ ℏω
+2kBT
+
+= ℏ
+π
+Z ∞
+−∞
+dω e−iωτ Im[Gαβ(r, r′, ω)]
+1 −exp
+
+−ℏω
+kBT
+ .
+(14.359)
+Inverting the Fourier transform leads to
+Z ∞
+−∞
+dτ ⟨Eα(r, τ)Eβ(r′, 0)⟩eiωτ = 2ℏIm[Gαβ(r, r′, ω)]
+1 −exp
+
+−ℏω
+kBT
+ ,
+(14.360)
+
+
+--- [PDF PAGE 629] ---
+14.3 Atom–Surface Potentials Near Dielectric Media
+629
+and putting this into Eq. (14.355), we ﬁnd36
+Γi→f = 2
+ℏ⟨i|dα|f⟩⟨f|dβ|i⟩Im[Gαβ(r, r, ωif)]
+1 −exp
+
+−ℏωif
+kBT
+ .
+(atomic spontaneous decay rate, ﬁnite T)
+(14.361)
+Notice that this rate diverges linearly with T when kBT ≫ℏωif. Taking the T −→0 limit, we ﬁnd
+Γi→f = 2
+ℏ⟨i|dα|f⟩⟨f|dβ|i⟩Im[Gαβ(r, r, ωif)]
+(atomic spontaneous decay rate, T = 0)
+(14.362)
+for the rate of spontaneous decay for the atomic |i⟩−→|f⟩transition. Comparing this result to the excited
+level shift V (2) from Eqs. (14.343) we see that the two expressions have the nearly same form. The obvious
+diﬀerences here are: the extra factor of 2/ℏhere because we are considering a decay rate of population
+rather than a level shift; the absence here of a level sum and a Heaviside function, although we are implicitly
+considering only transitions of unstable excited states to lower-energy states, and the total decay rate from
+any level follows from summing over all posssible decay paths; and ﬁnally, the important diﬀerence is the
+presence of the imaginary part of the Green tensor, as opposed to the real part from the level shift. We
+saw precisely this dependence on the ﬁeld quadratures before in the classical treatment of these problems
+[cf. Eq. (1.125)]. This is also what we expected from what we know about generalized susceptibilities from
+Section 14.1.4.1; the imaginary part alone leads to dissipation.
+14.3.10.2
+Free Space: Green-Tensor Example
+Now we can work out the general decay rate (14.362) for the case of free space. Recall that the free-space
+Green tensor is, from Eq. (14.46),
+G(0)
+αβ(r, 0, ω) =
+1
+4πǫ0
+
+[3ˆrαˆrβ −δαβ]
+ 1
+r3 −i k
+r2
+
+−[ˆrαˆrβ −δαβ] k2
+r
+
+eikr.
+(14.363)
+In computing the decay rate, we need a product of the form dαG(0)
+αβdβ. The ﬁrst (near-ﬁeld) term of the free-
+space Green tensor then gives a contribution of the form dα[3ˆrαˆrβ−δαβ]dβ = 3(d·ˆr)2−d2, which vanishes for a
+spherically symmetric atom. The tensor second term is of the form −dα[ˆrαˆrβ −δαβ]dβ = d2−(d·ˆr)2 = 2d2/3;
+taking the imaginary part and then letting r −→0 gives a factor
+lim
+r→0
+k2Im[eikr]
+r
+= k3.
+(14.364)
+Putting all the pieces together, we ﬁnd the free-space decay rate for a two-level atom:
+Γ0 = 2
+ℏ⟨e|dα|g⟩⟨g|dβ|e⟩Im[G(0)
+αβ(0, 0, ωeg)] = ω 3
+eg|⟨g|d|e⟩|2
+3πǫ0ℏc3
+.
+(free-space atomic spontaneous decay rate)
+(14.365)
+This is the same result that we found directly from Fermi’s Golden Rule, Eq. (11.61), and of course our
+result, Eq. (11.29), from our previous Weisskopf–Wigner calculation.
+In general, then, we can write the decay rate in the presence of a macroscopic body as
+Γ(r) = Γ0 + 2
+ℏ⟨e|dα|g⟩⟨g|dβ|e⟩Im[G(s)
+αβ(r, r, ωeg)],
+(atomic spontaneous decay rate)
+(14.366)
+so that the deviation from the free-space decay rate is given in terms of the scattering part of the Green
+tensor.
+36cf. J. M. Wylie and J. E. Sipe, “Quantum electrodynamics near an interface,” Physical Review A 30, 1185 (1984) (doi:
+10.1103/PhysRevA.30.1185), Eq. (2.5). The derivation here is essentially identical to theirs. For the zero-temperature limit,
+see also J. M. Wylie and J. E. Sipe, “Quantum electrodynamics near an interface. II,” Physical Review A 32, 2030 (1985) (doi:
+10.1103/PhysRevA.32.2030), Eq. (4.5); and Werner Vogel and Dirk-Gunnar Welsch, Quantum Optics, 3rd ed. (Wiley, 2006),
+Eq. (10.27), again noting the diﬀerent normalization convention there for the Green tensor.
+
+
+--- [PDF PAGE 630] ---
+630
+Chapter 14. QED with Dielectric Media
+14.3.10.3
+Planar Reﬂector
+As another example, we take the case of an atom near a planar interface. We recall from Eqs. (14.178) and
+(14.174) the nonvanishing Green-tensor components
+G(s)
+xx(z, z, ω) = G(s)
+yy (z, z, ω) =
+i
+8πǫ0
+Z ∞
+0
+dkT
+kT
+kz
+
+k 2
+z r∥(θ, ω) + k2r⊥(θ, ω)
+
+e2ikzz
+G(s)
+zz (z, z, ω) = −
+i
+4πǫ0
+Z ∞
+0
+dkT
+k 3
+T
+kz
+r∥(θ, ω) e2ikzz.
+(14.367)
+Taking the matrix elements to be the same in the x and y directions, the shift in the decay rate due to the
+interface is
+δΓ(z) = Γ(z) −Γ0 = 2
+ℏ⟨e|dα|g⟩⟨g|dβ|e⟩Im[G(s)
+αβ(z, z, ωeg)]
+=
+1
+2πǫ0ℏRe
+Z ∞
+0
+dkT
+kT
+kz
+h
+(d 2
+ge,∥/2)
+
+k 2
+z r∥(θ, ωeg) + k 2
+egr⊥(θ, ωeg)
+
+−d 2
+ge,z
+ k 2
+eg −k 2
+z
+
+r∥(θ, ωeg)
+i
+e2ikzz
+
+(decay-rate shift near planar interface)
+(14.368)
+where k 2
+T + k 2
+z = k 2
+eg = (ωeg/c)2. Unfortunately, we can’t go much further here without a speciﬁc assumption
+regarding the angle dependence of the reﬂection coeﬃcients.
+Near a perfectly conducting interface, we may set both reﬂection coeﬃcients to unity. Then we change
+integration variables to κ = −ikz, so that k 2
+T −κ2 = k 2
+eg, with the result
+δΓ(z) =
+k 2
+eg
+2πǫ0ℏ
+
+d 2
+ge,∥/2 −d 2
+ge,z
+
+−
+1
+4k 2
+eg
+
+d 2
+ge,∥/2 + d 2
+ge,z
+
+∂2
+z
+
+Re
+(
+i
+Z ∞
+−ikeg
+dκ e−2κz
+)
+=
+k 2
+eg
+4πǫ0ℏ
+
+d 2
+ge,∥/2 −d 2
+ge,z
+
+−
+1
+4k 2
+eg
+
+d 2
+ge,∥/2 + d 2
+ge,z
+
+∂2
+z
+ 1
+z Re
+
+ie2ikegz
+= −k 2
+eg
+4πǫ0ℏ
+
+d 2
+ge,∥/2 −d 2
+ge,z
+
+−
+1
+4k 2
+eg
+
+d 2
+ge,∥/2 + d 2
+ge,z
+
+∂2
+z
+ sin(2kegz)
+z
+= −k 3
+eg
+2πǫ0ℏ
+h
+d 2
+ge,∥/2 −d 2
+ge,z
+
+−
+
+d 2
+ge,∥/2 + d 2
+ge,z
+
+∂2
+z′
+i sin z′
+z′
+,
+(14.369)
+where we have switched to the scaled coordinate z′ := 2kegz. Now using the free-space decay rate (14.365),
+we may write the shift as
+δΓ(z) = −3
+2Γ0
+h
+ˆε 2
+∥/2 −ˆε 2
+z
+
+−
+
+ˆε 2
+∥/2 + ˆε 2
+z
+
+∂2
+z′
+i sin z′
+z′
+,
+(decay-rate shift near perfect mirror)
+(14.370)
+where ˆε 2
+∥:= d 2
+ge,∥/d 2
+ge and ˆε 2
+z := d 2
+ge,z/d 2
+ge. This result is identical to what we derived using the classical
+model, Eq. (1.132). Recall that the spatial dependence of the quantum modes is purely classical, and that’s
+what determines the spatial dependence of the shift. Evidently, all the “quantumness” in this relation is
+buried in the details of the free-space decay rate Γ0.
+14.4
+Casimir Energy
+Thus far, we have concentrated on the evaluation of Casimir–Polder energies—energies of an atom (or
+molecule or other point particle) interacting with a dielectric body or bodies.
+Here we will (relatively
+brieﬂy) consider the analogous problem of Casimir energies, or interactions involving only macroscopic
+bodies. Of course, the Casimir–Polder eﬀect is just a special case of this more general Casimir eﬀect, and
+we will take advantage of this fact.
+In the case where we neglect dispersion, it is relatively straightforward to come up with an expression
+for the Casimir energy within linear-response theory. For example, for a dispersionless medium with dielectric
+
+
+--- [PDF PAGE 631] ---
+14.4 Casimir Energy
+631
+and magnetic response, we can write the ﬁeld Hamiltonian as [see Eq. (8.309) for the dielectric case, and we
+are also appropriately generalizing the magnetic response here]
+H =
+Z
+d3r (E · D + B · H) =
+Z
+d3r
+
+ǫ(r)E2 +
+1
+µ(r)B2
+
+.
+(electromagnetic Hamiltonian)
+(14.371)
+The Casimir energy VC is then just the expectation value in the vacuum state:
+VC =
+Z
+d3r
+
+ǫ(r)E2 +
+1
+µ(r)B2
+
+.
+(14.372)
+Formally this is a divergent quantity, as in the Casimir–Polder case, where we subtracted the vacuum
+contribution to the energy in Eq. (14.163). Here, we will simply note that it is important to compute the
+diﬀerence in energy between two conﬁgurations of the dielectric bodies in order to obtain a sensible result.
+To write this energy in terms of the Green tensor, we can adapt the correlation function (14.284), with T = 0
+and at equal times, so that
+⟨[Eµ(r), Eν(r′)]+⟩= ℏ
+π
+Z ∞
+−∞
+dω Im[Gµν(r, r′, ω)] sgn(ω).
+(14.373)
+Adding this to the τ = 0 form of the anticommutator version (14.130),
+⟨[Eµ(r), Eν(r′)]⟩= ℏ
+π
+Z ∞
+−∞
+dω Im[Gµν(r, r′, ω)],
+(14.374)
+we obtain
+⟨Eµ(r) Eν(r′)⟩= ℏ
+π
+Z ∞
+0
+dω Im[Gµν(r, r′, ω)].
+(14.375)
+For the magnetic contribution, we can similarly write
+⟨∂tBµ(r) ∂tBν(r′)⟩= ∇× ∇′ ×⟨Eµ(r) Eν(r′)⟩= ℏ
+π
+Z ∞
+0
+dω ∇× ∇′ × Im[Gµν(r, r′, ω)],
+(14.376)
+or
+⟨Bµ(r) Bν(r′)⟩= −ℏ
+π
+Z ∞
+0
+dω ω2 ∇×∇′ ×Im[Gµν(r, r′, ω)] = ℏ
+π
+Z ∞
+0
+dω
+ω2 ∇×Im[Gµν(r, r′, ω)]×
+←−
+∇′. (14.377)
+In these expressions, ∇operates only on r, ∇′ operates only on r′, and the arrow on the last ∇′ indicates
+that it operates to the left on the Green tensor. Putting these expressions into Eq. (14.372), we have37
+VC = ℏ
+π
+Z
+d3r
+Z ∞
+0
+dω
+
+ǫ(r) Im[Gµµ(r, r′, ω)] +
+1
+µ(r)ω2 ∇× Im[Gµµ(r, r′, ω)] ×
+←−
+∇′
+r=r′
+
+,
+(Casimir energy, no dispersion)
+(14.378)
+where the repeated µ’s are summed.
+Although it is reasonably simple to obtain this expression in the absence of dispersion, the case where
+we include dispersion is more subtle, and must be handled with some care. For example, simply replacing
+ǫ(r) by ǫ(r, ω) does not work in either Eq. (14.372) or Eq. (14.371).
+14.4.1
+Casimir Energy of Dispersive Dielectric Bodies
+To incorporate dispersion into the Casimir energy, we will take advantage of the fact that we have already
+incorporated dispersion into the Casimir–Polder energy, which in terms of an imaginary-frequency integral
+is
+VCP = −ℏ
+2π
+Z ∞
+0
+ds Tr
+h
+α(is) · G(s)(r, r, is)
+i
+,
+(14.379)
+37A similar expression can be found in K. A. Milton, The Casimir Eﬀect: Physical Manifestations of Zero-Point Energy
+(World Scientiﬁc, 2001), p. 84, Eq. (5.27a) (ISBN: 9810243979).
+
+
+--- [PDF PAGE 632] ---
+632
+Chapter 14. QED with Dielectric Media
+from Eq. (14.163), or as a real-frequency integral from Eq. (14.308),
+VCP = −ℏ
+2π Im
+Z ∞
+0
+dω Tr[α(ω) · G(s)(r, r, ω)]
+(14.380)
+after taking the zero-temperature limit, exploiting the even nature of the integrand, and renormalizing by
+subtracting the free-space Green tensor.
+Although these corrections correctly model a dispersive interaction of an atom with a macroscopic body
+(or collection of bodies), it implicitly assumes that the eﬀect of introducing the atom has a negligible eﬀect
+on the vacuum ﬁeld (e.g., via the Green tensor). In introducing a macroscopic body in the context of the
+Casimir eﬀect, this is no longer true, and we have to be more careful with the notion of the interaction energy.
+This procedure will allow us to generalize these expressions into the correct expressions to model Casimir
+energies for dispersive objects.38 To simplify this treatment somewhat, we will only consider dielectric bodies,
+ignoring any magnetic eﬀects.
+14.4.1.1
+Induced Interaction Energies
+First, we will have a short digression to treat the general notion of an “induced” interaction energy.39 That
+is, consider the Hamiltonian
+Hλ = H0 + λV,
+(14.381)
+which is parameterized by λ, which satisﬁes 0 ≤λ ≤1. Then λ smoothly interpolates between the “unper-
+turbed” Hamiltonian H0 and the “perturbed” Hamiltonian H0 + V . Unlike perturbation theory, however,
+we will not make any assumptions about having a weak perturbation: the interaction V may be as strong
+as we like.
+We will assume we know the energy Eλ corresponding to an eigenstate |Eλ⟩, for every possible value
+of λ:
+Hλ|Eλ⟩= Eλ|Eλ⟩.
+(14.382)
+Often this technique will be useful for analyzing ground-state shifts (such as Casimir energies), but we need
+not assume this explicitly. Now diﬀerentiating the energy Eλ with respect to λ, we obtain
+∂Eλ
+∂λ = ∂
+∂λ⟨Eλ|Hλ|Eλ⟩
+=
+ ∂
+∂λ⟨Eλ|
+
+Hλ|Eλ⟩+ ⟨Eλ|Hλ
+ ∂
+∂λ|Eλ⟩
+
++ ⟨Eλ|∂Hλ
+∂λ |Eλ⟩
+= Eλ
+ ∂
+∂λ⟨Eλ|
+
+|Eλ⟩+ Eλ⟨Eλ|
+ ∂
+∂λ|Eλ⟩
+
++ ⟨Eλ|V |Eλ⟩
+= Eλ
+∂
+∂λ⟨Eλ|Eλ⟩+ ⟨Eλ|V |Eλ⟩
+= ⟨Eλ|V |Eλ⟩
+= 1
+λ⟨Eλ|λV |Eλ⟩.
+(14.383)
+Note that in the next-to-last equality, we used ⟨Eλ|Eλ⟩= 1. The result above is often called the Hellmann–
+Feynman theorem;40 we will write this in integral form here as
+E1 −E0 =
+Z 1
+0
+dλ
+λ ⟨Eλ|λV |Eλ⟩.
+(14.384)
+(Hellmann–Feynman theorem)
+38From here through Section 14.4.1.7, we are closely following the derivation of F. S. S. Rosa, D. A. R. Dalvit, and P. W.
+Milonni, “Electromagnetic energy, absorption, and Casimir forces. II. Inhomogeneous dielectric media,” Physical Review A 84,
+053813 (2011) (doi: 10.1103/PhysRevA.84.053813).
+39Alexander L. Fetter and John Dirk Walecka, Quantum Theory of Many-Particle Systems (McGraw-Hill, 1971), pp. 69-70
+(ISBN: 0070206538).
+40For a history of this theorem, see David Wallace, An Introduction To Hellmann–Feynman Theory, Master’s thesis (Univer-
+sity of Central Florida, 2005), available at http://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1412&context=etd.
+
+
+--- [PDF PAGE 633] ---
+14.4 Casimir Energy
+633
+This gives the energy diﬀerence E1 −E0 between the system in the presence and absence of the interaction
+V .
+As a simple example, consider the energy due to an induced dipole in a static electric ﬁeld. Setting
+ω = 0 in the Kramers–Heisenberg expression (14.147) for the polarizability gives the static polarizability
+α0 =
+X
+j
+2|⟨g|dz|ej⟩|2
+ℏωj0
+.
+(14.385)
+The interaction Hamiltonian for the dipole–ﬁeld interaction is V = −d·E. The perturbation-theory analysis
+of the dipole response in Section 14.3.1 gives d = α0E in the static limit. Then ⟨V ⟩= α0(λ)E2, where the
+λ-dependent polarizability is α0(λ) = λ2α0, because if we associate λ with the dipole moment, we can note
+that V ∼d but α0 ∼d2. Thus the energy shift (14.384) becomes
+∆E =
+Z 1
+0
+dλ
+λ α0(λ) E2,
+(14.386)
+and so putting in the explicit factor of λ2, we ﬁnd
+∆E =
+Z 1
+0
+dλ λ α0E2 = 1
+2α0E2.
+(14.387)
+This is exactly what we expect for the energy of an induced dipole, speciﬁcally the factor of 1/2. For example,
+we can obtain the same result by bringing the electric ﬁeld up from zero to the ﬁnal value, integrating the
+work in doing this along the way, we obtain
+∆E = −
+Z E
+0
+dE′ d(E′) = −
+Z E
+0
+dE′ α0E′ = 1
+2α0E2,
+(14.388)
+which gives the same factor of 1/2. However, Eq. (14.386) is a more general expression than (1/2)α0E2 of the
+induced dipole energy, because diﬀerent functional forms for α0(λ), due to more complicated interactions,
+can lead to diﬀerent ﬁnal expressions for the energy. This is precisely the path we will follow in adapting
+the Casimir–Polder potential to the Casimir energy.
+14.4.1.2
+Assembling a Dielectric Medium, Atom by Atom
+Now we will model the dielectric media as a collection of N atoms. Since a dipole responds to an applied
+electric ﬁeld via the tensor polarizability α as
+d = α · E,
+(14.389)
+we can write the dipole response dn(ω) at frequency ω for each atom at rn as
+dn(ω) = α(ω) · E(rn, ω).
+(14.390)
+We assume the electric ﬁeld to comprise an externally applied ﬁeld E0 as well as the induced ﬁeld from each
+dipole. The latter contribution can be written in terms of the free-space Green tensor G0, so that the total
+dipole response for the nth atom is
+dn(ω) = α(ω) · E0(rn, ω) + α(ω) ·
+N
+X
+j=1
+G(0)(rn, rj, ω) · dj(ω).
+(14.391)
+Grouping the dipole moments together, we may formally write this system of equations in matrix form as
+h
+1 −α(ω) · G(0)(ω)
+i
+· d(ω) = α(ω) · E0(ω),
+(14.392)
+
+
+--- [PDF PAGE 634] ---
+634
+Chapter 14. QED with Dielectric Media
+where the matrices encode both polarization and “which-atom” degrees of freedom. That is, the “1” in
+the left-hand matrix should be interpreted as the 3N × 3N idendity matrix I3N, and α(ω) and G0(ω) are
+similarly 3N × 3N, while d(ω) and E0(ω) are column vectors of dimension 3N. In this form, we may just
+as well introduce the freedom to assign a diﬀerent polarizability tensor to each atom, which corresponds to
+replacing α(ω) by α(n)(ω) in Eq. (14.390). Then solving for the collection of dipole moments, we obtain
+d(ω) =
+h
+1 −α(ω) · G(0)(ω)
+i−1
+· α(ω) · E0(ω).
+(14.393)
+The collective polarizability of the N atomic dipoles is just the entire matrix that acts on the ﬁeld vector
+E0(ω) on the right-hand side. Thus, to adapt the unrenormalized form of the single-atom interaction energy
+(14.380), we can replace the polarizability in that expression with the collective polarizability and the Green
+tensor with the free-space tensor, with the result
+VC = −ℏ
+π
+Z 1
+0
+dλ
+λ Im
+Z ∞
+0
+dω Tr
+h
+1 −α(ω, λ) · G(0)(ω)
+i−1
+· α(ω, λ) · G(0)(ω)
+
+,
+(14.394)
+which follows from introducing the correct integral over the interaction parameter λ as in Eq. (14.384). As in
+the induced-dipole example of Eq. (14.386), the coupled form of the polarizability tensor is α(ω, λ) = λ2α(ω),
+so that
+VC = −ℏ
+π Im
+Z ∞
+0
+dω Tr
+ Z 1
+0
+dλ λ
+h
+1 −λ2α(ω) · G(0)(ω)
+i−1
+· α(ω) · G(0)(ω)
+
+.
+(14.395)
+Note again that the trace here extends over not only the polarization degrees of freedom, but also the
+coordinates of all N atoms. Hence, this expression corresponds to a Casimir energy of the entire collection
+of atoms. Carrying out the λ integral then gives the expression
+VC = ℏ
+2π Im
+Z ∞
+0
+dω Tr log
+h
+1 −α(ω) · G0(ω)
+i
+(14.396)
+for the Casimir energy. Note that since the matrices do not commute, technically we should verify this
+by Taylor expansion, which we can do as follows. The nth term (starting with n = 0) in the expansion
+of (1 −λ2A)−1 is λ2nAn, so the nth term in the expansion of (1 −λ2A)−1λA is λ2n+1An+1. Integrating
+over λ gives An+1/2(n + 1). This matches the series expansion of (−1/2) log A. The Taylor expansion of
+Eq. (14.396) is itself interesting,
+VC = −ℏ
+2π Im
+Z ∞
+0
+dω Tr
+
+α(ω) · G(0)(ω)
++ 1
+2 α(ω) · G(0)(ω) · α(ω) · G(0)(ω)
++ 1
+3 α(ω) · G(0)(ω) · α(ω) · G(0)(ω) · α(ω) · G(0)(ω) + · · ·
+
+,
+(14.397)
+since the terms correspond to one-body, two-body, three-body, etc. interactions.
+As a simple example,
+consider a collection of N = 2 atoms, in which case the two-body term gives the two-atom interaction
+V12 = −ℏ
+4π Im
+Z ∞
+0
+dω Tr
+h
+α(ω) · G(0)(ω) · α(ω) · G(0)(ω)
+i
+= −ℏ
+4π Im
+Z ∞
+0
+dω
+2
+X
+n,k=1
+Tr
+h
+α(n)(ω) · G(0)(rn, rk, ω) · α(k)(ω) · G(0)(rk, rn, ω)
+i
+= −ℏ
+2π Im
+Z ∞
+0
+dω Tr
+h
+α(1)(ω) · G(0)(r1, r2, ω) · α(2)(ω) · G(0)(r2, r1, ω)
+i
+(14.398)
+In the second step, we wrote out the spatial part of the trace, so that the remaining trace refers only
+to polarization. In the last step, we dropped terms with n = k, corresponding to (divergent) one-body
+interactions. The result gives the Casimir–Polder potential between two atoms; this result is equivalent via
+Wick rotation to the result (14.245) that we derived directly.
+
+
+--- [PDF PAGE 635] ---
+14.4 Casimir Energy
+635
+14.4.1.3
+Conversion to Permittivity
+In going over from a collection of atoms to the continuum limit, we can, for example, take the two-body
+interaction term from Eq. (14.397) and modify it via
+Tr
+
+α(ω) · G(0)(ω) · α(ω) · G(0)(ω)
+
+−→Tr
+Z
+d3r
+Z
+d3r′ N(r) N(r′) α(r, ω) · G(0)(r, r′, ω) · α(r′, ω) · G(0)(r′, r, ω)
+= Tr
+Z
+d3r
+Z
+d3r′ ǫ 2
+0 χ(r, ω) · G(0)(r, r′, ω) · χ(r′, ω) · G(0)(r′, r, ω)
+= Tr
+
+ǫ0χ(ω) · G(0)(ω)
+2,
+(14.399)
+where note that in the middle two expressions, the overall spatial integration is written out explicitly, while
+it is buried in the the trace in the other two expressions. Also, the dielectric susceptibility tensor χ is related
+to the polarizability tensor [in a tensor generalization of Eq. (1.17)] via
+χ(r, ω) = N(r)
+ǫ0
+α(r, ω),
+(14.400)
+where N(r) is the atomic number density, and recall that the susceptibility is related to the dielectric
+permittivity tensor ǫ by χ(r, ω) = ǫ(r, ω)/ǫ0 −1. Now performing these same replacements term-by-term in
+the series expansion of the logarithm, Eq. (14.396) becomes
+VC = ℏ
+2π Im
+Z ∞
+0
+dω Tr log
+h
+1 −ǫ0χ(ω) · G(0)(ω)
+i
+,
+(dispersive Casimir energy, with free-space Green tensor)
+(14.401)
+where again the trace in this expression encompasses position integral.
+14.4.1.4
+Introduction of the Dielectric Green Tensor
+Thus far, the expression (14.401) represents the ﬁeld in terms of the vacuum Green tensor, but more it would
+be more sensible to have the Green tensor in the presence of the dielectric to represent the ﬁeld. Recall the
+deﬁning relation (14.28) for the Green tensor:
+∇× [∇× G(r, r′, ω)] −ω2µ0ǫ(r, ω) · G(r, r′, ω) = µ0ω2δ3(r −r′).
+(14.402)
+Taking the diﬀerence between the dielectric and vacuum cases gives
+∇× ∇×
+
+G −G(0)
+−ω2µ0
+
+ǫ(ω) · G −ǫ0G(0)
+= 0.
+(14.403)
+Then rearranging and subtracting ω2µ0ǫ0G from both sides,
+∇× ∇×
+
+G −G(0)
+−ω2µ0ǫ0
+
+G −G(0)
+= ω2µ0
+
+ǫ(ω) −ǫ0
+
+· G = ω2µ0ǫ0χ(ω) · G.
+(14.404)
+This has the same form as the deﬁning wave equation (14.402), but in vacuum, and with “source” ω2µ0ǫ0χ(ω)G.
+The solution is thus G(0) “convolved” with the “source” ǫ0χ(ω) · G:
+G −G(0) = G(0) · ǫ0χ(ω) · G.
+(14.405)
+With explicit position dependence, this solution is
+G(r, r′, ω) −G(0)(r, r′, ω) =
+Z
+d3r′′ G(0)(r, r′′, ω) · ǫ0χ(r′′, ω) · G(r′′, r′, ω).
+(14.406)
+
+
+--- [PDF PAGE 636] ---
+636
+Chapter 14. QED with Dielectric Media
+Now a transpose gives
+G −G(0) = G · ǫ0χ(ω) · G(0),
+(14.407)
+while operating with the left-inverse of G gives
+1 −ǫ0χ(ω) · G(0) = G−1 · G(0).
+(14.408)
+Using this result in Eq. (14.401) gives the energy expression
+VC = −ℏ
+2π Im
+Z ∞
+0
+dω Tr log
+h G(0)−1 · G
+i
+(dispersive Casimir energy, trace-log form)
+(14.409)
+after trading an overall minus sign for the inverse of the matrix inside the log.
+We can also write this
+expression more simply as
+VC = −ℏ
+2π Im
+Z ∞
+0
+dω Tr log G(ω),
+(dispersive Casimir energy, trace-log form)
+(14.410)
+with the understanding that we should renormalize the energy (which in this expression is divergent) by
+subtracting the energy of the vacuum or some other comparable dielectric conﬁguration. Although we have
+been working in the space of real frequencies ω, any of these expressions may be Wick-rotated to imaginary
+frequency. For example, Eq. (14.410) becomes
+VC = −ℏ
+2π
+Z ∞
+0
+ds Tr log G(is),
+(dispersive Casimir energy, Wick-rotated trace-log form)
+(14.411)
+upon letting ω −→is.
+14.4.1.5
+Explicit Permittivity Dependence
+We can arrive at an alternate expression for the Casimir energy that highlights the direct dependence on the
+dispersive permittivity and allows a direct comparison to the nondispersive expression (14.378). Continuing
+with the unrenormalized expression (14.410), and keeping in mind the necessity of renormalizing the ﬁnal
+result, we can integrate by parts to obtain
+VC = ℏ
+2π Im Tr
+Z ∞
+0
+dω ω∂ω log G = ℏ
+2π Im Tr
+Z ∞
+0
+dω ω G−1∂ωG.
+(14.412)
+To evaluate ∂ωG(ω), we can multiply through by ω−2 and then diﬀerentiate the wave equation (14.402) to
+obtain
+∇× ∇× ∂ω[ω−2G] −ω2µ0ǫ · ∂ω[ω−2G] = 2ω−1µ0ǫ · G + µ0(∂ωǫ) · G.
+(14.413)
+In analogy with Eq. (14.405), we can write the solution as
+∂ω
+
+ω−2G
+
+= G · ω−2
+2ω−1ǫ + (∂ωǫ)
+
+· G,
+(14.414)
+or simplifying this,
+∂ωG = 2ω−1G + G ·
+
+2ω−1ǫ + (∂ωǫ)
+
+· G = 2ω−1G + G · ∂ω(ω2ǫ)
+ω2
+· G.
+(14.415)
+Putting this into Eq. (14.413), but discarding the ﬁrst term (which produces a constant term that vanishes
+under renormalization), we arrive at
+VC = ℏ
+2π Im Tr
+Z ∞
+0
+dω
+ω
+h
+∂ω(ω2ǫ)
+i
+· G,
+(14.416)
+(dispersive Casimir energy)
+
+
+--- [PDF PAGE 637] ---
+14.4 Casimir Energy
+637
+or writing out the trace in the spatial degrees of freedom,
+VC = ℏ
+2π Im Tr
+Z
+d3r
+Z ∞
+0
+dω
+ω
+h
+∂ω
+
+ω2ǫ(r, ω)
+i
+· G(r, r, ω),
+(dispersive Casimir energy)
+(14.417)
+In the limit of a nondispersive, isotropic dielectric, [ω2ǫ]′ = 2ωǫ, and this relation reduces to the ﬁrst
+(electric-ﬁeld) term of the nondispersive expression (14.378), if we also ignore any imaginary part of the
+permittivity. However, the nondispersive expression (14.378) does not generalize in a completely obvious
+way to a dispersive medium, because of the presence of a term of the form ωǫ′(ω).
+14.4.1.6
+Free-Space Energy
+A simple check on the Casimir-energy expression is to examine the energy in free space, by letting ǫ −→ǫ0
+in Eq. (14.417):
+VC = ℏǫ0
+π
+Z
+d3r
+Z ∞
+0
+dω Tr Im G(0)(r, r, ω).
+(14.418)
+Using the free-space Green tensor (14.46),
+G(0)
+αβ(r, 0, ω) =
+1
+4πǫ0
+
+[3ˆrαˆrβ −δαβ]
+ 1
+r3 −i k
+r2
+
+−[ˆrαˆrβ −δαβ] k2
+r
+
+eikr,
+(14.419)
+we can discard the ﬁrst portion in the trace and keep only the imaginary part to ﬁnd
+Tr Im G(0)(r, 0, ω) =
+1
+2πǫ0
+k2
+r
+
+sin kr.
+(14.420)
+Then at the same source and eﬀect points, we have
+Tr Im G(0)(r, r, ω) =
+k3
+2πǫ0
+=
+ω3
+2πǫ0c3 .
+(14.421)
+In Eq. (14.418), this leads to the free-space energy
+VC =
+Z
+d3r
+Z ∞
+0
+dω ℏω3
+2π2c3 =
+Z
+d3r
+Z ∞
+0
+dω
+1
+2ℏω
+
+2
+ ω2
+2π2c3
+
+,
+(14.422)
+where we can interpret the last expression as counting zero-point energies ℏω/2 for each mode, with 2
+polarizations per frequency and a vacuum mode density ω2/2π2c3. We can verify this energy by direct
+mode summation in a large quantization volume V , in analogy with the steps in the calculation of the
+spontaneous-emission rate in Section 11.3:
+V0 :=
+X
+k,ζ
+ℏωk
+2
+= ℏ
+X
+k
+ωk
+−→ℏcV
+8π3
+Z
+d3k k
+=
+ℏcV
+2π2
+Z
+dk k3
+=
+ℏV
+2π2c3
+Z
+dω ω3.
+(14.423)
+The vacuum mode density here also agrees with the density of states from the Fermi-Golden-rule calculation
+of the spontaneous-emission rate, where Eq. (11.59) gives ρ(E) dE = E2V dE/π2ℏ3c3, and letting E = ℏω
+gives ρ(ω) dω = ω2V dω/π2c3, which already counts both polarization.
+
+
+--- [PDF PAGE 638] ---
+638
+Chapter 14. QED with Dielectric Media
+14.4.1.7
+Reduction to the Casimir–Polder Potential
+Now to make contact again with the Casimir–Polder potential, consider a small variation δǫ in the permit-
+tivity ǫ. Then the variation in the Casimir energy (14.416) is
+δVC = ℏ
+2π Im Tr
+Z ∞
+0
+dω
+ω
+h
+∂ω(ω2δǫ)
+i
+· G +
+h
+∂ω(ω2ǫ)
+i
+· δG
+
+.
+(14.424)
+Note that it is critical here to consider the variation δG in the Green tensor, which depends implicitly on
+the permittivity, as well as the direct variation δǫ. The same variation in the wave equation (14.402) gives
+∇× ∇× δG −ω2µ0ǫ · δG = ω2µ0δǫ · G,
+(14.425)
+which has solution
+δG = G · δǫ · G.
+(14.426)
+We can use this result to eliminate δG in the integrand of Eq. (14.416):
+h
+∂ω(ω2δǫ)
+i
+· G +
+h
+∂ω(ω2ǫ)
+i
+· δG =
+h
+∂ω(ω2δǫ)
+i
+· G +
+h
+∂ω(ω2ǫ)
+i
+· G · δǫ · G.
+(14.427)
+Then using Eq. (14.415) in the form
+G−1 · ω2∂ωG = 2ω + ∂ω(ω2ǫ) · G,
+(14.428)
+we can rewrite the last term of Eq. (14.427), with the result
+h
+∂ω(ω2δǫ)
+i
+· G +
+h
+∂ω(ω2ǫ)
+i
+· δG =
+h
+∂ω(ω2δǫ)
+i
+· G + G−1 · ω2∂ωG · δǫ · G −2ωδǫ · G
+=
+h
+ω2∂ωδǫ
+i
+· G + G−1 · ω2∂ωG · δǫ · G
+(14.429)
+Then Eq. (14.416) becomes
+δVC = ℏ
+2π Im Tr
+Z ∞
+0
+dω
+ω
+
+ω2∂ωδǫ · G + ω2δǫ · ∂ωG
+
+(14.430)
+after cyclic permutation of matrices under the trace. Simplifying further gives
+δVC = ℏ
+2π Im Tr
+Z ∞
+0
+dω ω ∂ω
+ δǫ · G
+
+,
+(14.431)
+and then integration by parts gives
+δVC = −ℏ
+2π Im Tr
+Z ∞
+0
+dω δǫ · G = −ℏ
+2π Im Tr
+Z
+d3r
+Z ∞
+0
+dω δǫ(r, ω) · G(r, r, ω),
+(Casimir-energy variation)
+(14.432)
+where we have written out the spatial part of the trace in the second expression. Now using Eq. (14.400) to
+identify the permittivity variation with a single localized atom at rA,
+δǫ(r, ω) = N(r)
+ǫ0
+α(r, ω) = δ(r −rA)
+ǫ0
+α(ω),
+(14.433)
+the delta function removes the spatial integral, and we are left with
+VCP(rA) ≡δVC = −ℏ
+2π Im Tr
+Z ∞
+0
+dω α(ω) · G(r, r, ω),
+(14.434)
+in agreement with Eq. (14.380), if we renormalize by subtracting the same expression with the vacuum Green
+tensor. Note that the variation expression (14.432) is also useful in other situations with a small change in
+the dielectric, such as computing the force between two planar dielectric slabs (where the idea is to compute
+the diﬀerence between two slightly diﬀerent distances, so δǫ corresponds to a thin ﬁlm on one of the surfaces).
+
+
+--- [PDF PAGE 639] ---
+14.4 Casimir Energy
+639
+14.4.1.8
+Temperature Dependence
+In generalizing these expressions for the Casimir energy to the case of nonzero temperature, we can appeal
+to the following expression,
+VCP = −ℏ
+2π Im
+Z ∞
+0
+dω Tr
+
+α(ω) · G(r, r, ω)
+
+coth
+ ℏω
+2kBT
+
+,
+(14.435)
+which follows from the temperature-dependent Casimir–Polder expression(14.308), exploiting the odd nature
+of the integrand (speciﬁcally, the imaginary parts of the response functions). Note that this is precisely the
+same as the starting expression (14.380) for the Casimir–Polder energy at zero temperature, except for the
+presence of the coth factor here. Thus, all the results here carry through by judiciously inserting this factor.
+For example, the trace-log expression (14.409) becomes41
+VC = −ℏ
+2π Im
+Z ∞
+0
+dω Tr log
+h G(0)−1 · G
+i
+coth
+ ℏω
+2kBT
+
+.
+(dispersive Casimir energy, trace-log form)
+(14.436)
+The same contour integration that we used in the Casimir–Polder case applies here, leading to the Matsubara
+frequencies appearing due to the poles in the coth function.
+41Compare to, for exmaple, Francesco Intravaia and Ryan Behunin, “Casimir eﬀect as a sum over modes in dissipative
+systems,” Physical Review A 86, 062517 (2012), Eq. (42) (doi: 10.1103/PhysRevA.86.062517).
+
+
+--- [PDF PAGE 640] ---
+640
+Chapter 14. QED with Dielectric Media
+14.5
+Exercises
+Problem 14.1
+Suppose we denote the permittivity including conduction by
+˜ǫ(ω) := ǫ(ω) + iσ(ω)
+ω
+,
+(14.437)
+where ǫ(ω) is analytic in the upper half-plane (Im[ω] ≥0) and obeys the usual Kramers–Kronig
+relations (14.90)
+Re[ǫ(ω) −ǫ0] =
+1
+π –
+Z ∞
+−∞
+Im[ǫ(ω′) −ǫ0]
+ω′ −ω
+dω′
+Im[ǫ(ω) −ǫ0] = −1
+π –
+Z ∞
+−∞
+Re[ǫ(ω′) −ǫ0]
+ω′ −ω
+dω′.
+(14.438)
+Show that ˜ǫ(ω) satisﬁes the modiﬁed Kramers–Kronig relations
+Re[˜ǫ(ω) −ǫ0] =
+1
+π –
+Z ∞
+−∞
+Im[˜ǫ(ω′) −ǫ0]
+ω′ −ω
+dω′
+Im[˜ǫ(ω) −ǫ0] = −1
+π –
+Z ∞
+−∞
+Re[˜ǫ(ω′) −ǫ0]
+ω′ −ω
+dω′ + σ0
+ω ,
+(14.439)
+where σ0 = σ(0) is the dc conductivity, which is a real number. You may also assume σ(ω) −→0 as
+ω −→∞.
+Hint: the algebra is simple if you keep the relations as much as possible in terms of the Hilbert-transform
+operator H .
+Problem 14.2
+Show that the Kramers–Kronig relations for the permittivity
+Re[ǫ(ω)] = ǫ0 + 1
+π –
+Z ∞
+−∞
+Im[ǫ(ω′)]
+ω′ −ω
+dω′
+Im[ǫ(ω)] = −1
+π –
+Z ∞
+−∞
+Re[ǫ(ω′)] −ǫ0
+ω′ −ω
+dω′
+(14.440)
+can be written in the equivalent form
+Re[ǫ(ω)] = ǫ0 + 2
+π –
+Z ∞
+0
+ω′Im[ǫ(ω′)]
+ω′2 −ω2
+dω′
+Im[ǫ(ω)] = −2ω
+π
+–
+Z ∞
+0
+Re[ǫ(ω′)] −ǫ0
+ω′2 −ω2
+dω′.
+(14.441)
+Hint: use the property ǫ(−ω∗) = ǫ∗(ω).
+Problem 14.3
+Consider the (classical) forced, damped harmonic oscillator
+¨x + γ ˙x + ω 2
+0 x = f(t),
+(14.442)
+subject to the forcing function f(t).
+(a) Find the Green function g(t, t′) for the initially undisturbed system, deﬁned as the solution x(t)
+where the forcing function f(t) = δ(t −t′) is an impulse at time t′, and with x(t) = 0 for t < t′. That
+is, g(t, t′) satisﬁes
+¨g + γ ˙g + ω 2
+0 g = δ(t −t′),
+(14.443)
+
+
+--- [PDF PAGE 641] ---
+14.5 Exercises
+641
+subject to the boundary condition g(t′, t′) = 0. Assume underdamped oscillation, and don’t bother to
+derive the solution to Eq. (14.442) (look it up from a reputable source).
+(b) Write down the general solution to Eq. (14.442) [by integrating Eq. (14.443) over t′] for an arbitrary
+forcing function f(t) as an integral involving the Green function. Noting that g(t, t′) = g(t −t′), show
+that the integral is in fact a convolution of f(t) with g(t).
+(c) Derive the frequency-space Green function ˜g(ω), deﬁned as the amplitude x(ω), where
+x(t) = ˜x(ω)e−iωt,
+(14.444)
+and x(t) is the solution to Eq. (14.442) due to a unit-amplitude, monochromatic forcing at frequency
+ω,
+f(t) = e−iωt.
+(14.445)
+(d) For an arbitrary forcing function f(t) with Fourier transform ˜f(ω), use the convolution theorem to
+show that the solution x(t) may be written
+x(t) = 1
+2π
+Z ∞
+−∞
+dω ˜g(ω) ˜f(ω)e−iωt.
+(14.446)
+Thus, ˜g(ω) is the transfer function for the damped harmonic oscillator, because it gives the “trans-
+fer eﬃciency” for the forcing amplitude at frequency ω through the system. Of course ˜g(ω) is also
+the generalized susceptibility for the damped harmonic oscillator, and thus, for example, obeys the
+Kramers–Kronig relations.
+Problem 14.4
+In Section 14.1.4, we argued that gχ(t −→∞) −→0, where gχ(t) is the inverse Fourier transform of
+the susceptibility χ(ω),
+gχ(t) = 1
+2π
+Z ∞
+−∞
+dω χ(ω) e−iωt,
+(14.447)
+was a reasonable requirement, since a dielectric medium “forgets” any electromagnetic perturbations
+in the distant past. However, this conclusion is not valid for a conductor.
+(a) For a conductor with permittivity
+˜ǫ(r, ω) =
+
+ǫ(r, ω) + iσ(r, ω)
+ω
+
+,
+(14.448)
+take χ(ω) = ˜ǫ(r, ω)/ǫ0 −1 to be the susceptibility.
+Then show that limt→∞gχ(t) = σ0/ǫ0, where
+σ0 = σ(0).
+Note: this is not a technically diﬃcult problem, but it is rather tricky for two reasons. First, when
+you set up the semicircular contour integral, the contour you choose will depend on the sign of t, in
+order to get the curved part to go away. Second, the χ(ω) is actually not quite correct at ω = 0; go
+ahead and compute gχ(t) from χ(ω), but then adjust the ω = 0 component of χ(ω) to obtain a result
+consistent with a causal response.
+(b) Since gχ(t −→∞) −→0 fails to hold for a conductor, this means that a conductor doesn’t forget
+perturbations in the distant past. Give a physical interpretation of this statement by considering a
+(near-dc) pulsed electric ﬁeld applied to a medium (assume that the sign of the electric ﬁeld is always
+positive). What is the net eﬀect of the pulse long after it ﬁnishes for a dielectric vs. a conductor?
+Problem 14.5
+Prove the integral formula (14.339)
+Z ∞
+0
+dx
+ab
+(a2 + x2)(b2 + x2) =
+π
+2(a2 −b2)(a sgn b −b sgn a)
+(a, b ∈R, a, b̸ = 0)
+(14.449)
+by considering the contour around the great upper half-plane.
+
+
+--- [PDF PAGE 642] ---
+642
+Chapter 14. QED with Dielectric Media
+Problem 14.6
+Justify the formula
+lim
+ǫ→0+
+1
+x ± iǫ = P 1
+x ∓iπδ(x).
+(14.450)
+Here, the “P” denotes the Cauchy principal value, i.e.,
+Z ∞
+−∞
+dx P f(x) ≡P
+Z ∞
+−∞
+dx f(x) ≡–
+Z ∞
+−∞
+dx f(x).
+(14.451)
+Note: the delta function is deﬁned in terms of its action on a test function f(x) under an integral, i.e.
+R
+dx f(x) δ(x) = f(0). Show that the formula (14.450) holds in the same sense. Are there restrictions
+on the test functions f(x) for which this formula is valid?
+Problem 14.7
+A linear circuit has the following frequency response for the output voltage amplitude |Vout(ω)| as a
+function of the constant input-voltage amplitude Vin(ω). Sketch the corresponding phase lag δ(ω) of
+the output voltage, given by Vout = |g(ω)|Vin(ω) eiδ(ω) for some (complex) gain function g(ω). Explain.
+w
+|Vouto(w)o|
+Problem 14.8
+Understand and use the expression (14.206)
+VCP = −3ℏcα0
+64π2ǫ0z4
+Z ∞
+1
+dξ
+ξ4
+"p
+χ + ξ2 −ξ
+p
+χ + ξ2 + ξ
++
+ 1 −2ξ2 p
+χ + ξ2 −ξ(1 + χ)
+p
+χ + ξ2 + ξ(1 + χ)
+#
+(14.452)
+for the Casimir–Polder energy, and adapt it to the magnetic-ﬁeld case as follows. First, replace the
+dc electric polarizability with the analogous dc magnetizability αm0, deﬁned such that the induced
+magnetic-dipole moment is µ = αm0B, making sure to keep the dimensions correct. Then use the
+considerations of the dielectric-mode-sum analysis of Section 13.13.4 to modify the integrals for the
+magnetic ﬁeld. To keep things simple, consider only the limits of very small and very large χ.

@@ -1,0 +1,2437 @@
+\chapter{电介质中的量子电动力学}
+\label{ch:qed-dielectric}
+
+\section{电介质中的经典电动力学}
+
+我们的出发点是介质中电磁场的 Maxwell 方程组：
+\begin{align}
+  \nabla\cdot\vb{D} &= \rho \nonumber\\
+  \nabla\cdot\vb{B} &= 0 \nonumber\\
+  \nabla\times\vb{E} &= -\partial_t\vb{B} \nonumber\\
+  \nabla\times\vb{H} &= \partial_t\vb{D} + \vb{j}.
+  \label{eq:ch14-maxwell}
+\end{align}
+这里，$\vb{D}$ 为电通量密度（或电位移矢量），$\vb{B}$ 为磁通量密度，$\vb{E}$ 与 $\vb{H}$ 分别为通常的电场强度和磁场强度，$\rho$ 为源电荷密度，$\vb{j}$ 为源电流密度。我们忽略磁效应，因此有
+\begin{equation}
+  \vb{B} = \mu_0\vb{H},
+\end{equation}
+而电场矢量满足本构关系
+\begin{equation}
+  \vb{D} = \epsilon_0\vb{E} + \vb{P},
+  \label{eq:ch14-D-E-P}
+\end{equation}
+其中 $\vb{P}$ 是介质的极化强度（即单位体积内的电偶极矩）。
+
+\subsection{等效源}
+
+处理极化场 $\vb{P}$ 有多种方式，其中之一是将其视为等效的物理源。将式~\eqref{eq:ch14-D-E-P} 代入第一个 Maxwell 方程，可得
+\begin{equation}
+  \nabla\cdot\vb{E} = \frac{1}{\epsilon_0}\left(\rho - \nabla\cdot\vb{P}\right).
+\end{equation}
+若将极化场对应的等效“束缚电荷密度”（bound charge density）定义为
+\begin{equation}
+  \rho_{\vb{P}} := -\nabla\cdot\vb{P},
+\end{equation}
+则第一个 Maxwell 方程化为
+\begin{equation}
+  \nabla\cdot\vb{E} = \frac{1}{\epsilon_0}\left(\rho + \rho_{\vb{P}}\right).
+\end{equation}
+这正是自由空间 Maxwell 方程的形式，只是多出了一个附加的源电荷密度。
+
+类似地，由电荷守恒连续性方程
+\begin{equation}
+  \nabla\cdot\vb{j} = -\partial_t\rho,
+  \label{eq:ch14-continuity}
+\end{equation}
+束缚电荷密度的存在必然意味着相应的“束缚电流密度”：
+\begin{equation}
+  \nabla\cdot\left(\partial_t\vb{P}\right) = -\partial_t\rho_{\vb{P}} = \nabla\cdot\vb{j}_{\vb{P}}.
+\end{equation}
+由此，我们可以定义等效的束缚极化电流密度（bound polarization current density）：
+\begin{equation}
+  \vb{j}_{\vb{P}} := \partial_t\vb{P}.
+\end{equation}
+于是，最后一个 Maxwell 方程
+\begin{equation}
+  \nabla\times\vb{H} = \partial_t\vb{D} + \vb{j}
+\end{equation}
+可以改写为
+\begin{equation}
+  \nabla\times\vb{B} = \mu_0\epsilon_0\partial_t\vb{E} + \mu_0(\vb{j} + \vb{j}_{\vb{P}}).
+\end{equation}
+这同样是对应的自由空间 Maxwell 方程形式，只是多出了一项附加的源电流密度 $\vb{j}_{\vb{P}}$。若不忽略磁性介质的影响，还会出现与磁化强度相关的第二项束缚电流。
+
+这些等效源为我们理解介质响应提供了直观的视角。特别地，要在有吸收的介质中实现电磁场的量子化，一条途径正是利用量子力学中的一条基本原理：吸收（耗散）必然伴随着噪声（涨落），否则算符的对易关系无法在所有时刻保持不变；而噪声可以通过引入噪声源场来显式处理。不过，目前我们先把注意力集中在\textbf{线性色散介质}上，改用依赖于频率的响应函数来刻画介质的响应。
+
+\subsection{线性色散介质}
+
+\subsubsection{频域描述}
+
+为了继续推进，我们对 Maxwell 方程组~\eqref{eq:ch14-maxwell} 做傅里叶变换，得到频域形式：
+\begin{align}
+  \nabla\cdot\vb{D}(\vb{r}, \omega) &= \rho(\vb{r}, \omega) \nonumber\\
+  \nabla\cdot\vb{B}(\vb{r}, \omega) &= 0 \nonumber\\
+  \nabla\times\vb{E}(\vb{r}, \omega) &= \ii\omega\vb{B}(\vb{r}, \omega) \nonumber\\
+  \nabla\times\vb{H}(\vb{r}, \omega) &= -\ii\omega\vb{D}(\vb{r}, \omega) + \vb{j}(\vb{r}, \omega).
+  \label{eq:ch14-maxwell-freq}
+\end{align}
+这里我们显式标出了各场量对空间位置与频率的依赖关系，其中频率 $\omega$ 对应隐含的时间因子 $\ee^{-\ii\omega t}$。注意在本章的记号约定中，如 $\vb{E}(t)$ 与 $\vb{E}(\omega)$ 分别代表一对傅里叶变换对中的不同函数：
+\begin{align}
+  \vb{E}(\vb{r}, \omega) &= \int_{-\infty}^{\infty} \dd t\, \vb{E}(\vb{r}, t)\,\ee^{\ii\omega t} \nonumber\\
+  \vb{E}(\vb{r}, t) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} \dd\omega\, \vb{E}(\vb{r}, \omega)\,\ee^{-\ii\omega t}.
+\end{align}
+同样忽略磁效应，我们仍有
+\begin{equation}
+  \vb{B}(\vb{r}, \omega) = \mu_0\vb{H}(\vb{r}, \omega),
+\end{equation}
+而电场矢量之间依然满足
+\begin{equation}
+  \vb{D}(\vb{r}, \omega) = \epsilon_0\vb{E}(\vb{r}, \omega) + \vb{P}(\vb{r}, \omega).
+\end{equation}
+
+所谓线性色散介质，是指介质的极化强度由下述关系给出：
+\begin{equation}
+  \vb{P}(\vb{r}, \omega) = \epsilon_0\chi(\vb{r}, \omega)\vb{E}(\vb{r}, \omega),
+  \label{eq:ch14-P-chi-E}
+\end{equation}
+其中 $\chi(\vb{r}, \omega)$ 为介质无量纲的线性频率相关电极化率（susceptibility）。在此语境下，“线性”意味着电极化率与电场振幅无关，“色散”则指极化响应在每个频率上都表现为简单的比例关系。因此，电位移矢量与电场之间满足
+\begin{equation}
+  \vb{D}(\vb{r}, \omega) = \epsilon(\vb{r}, \omega)\vb{E}(\vb{r}, \omega),
+  \label{eq:ch14-D-eps-E}
+\end{equation}
+其中
+\begin{equation}
+  \epsilon(\vb{r}, \omega) := \epsilon_0\left[1 + \chi(\vb{r}, \omega)\right]
+  \label{eq:ch14-eps-def}
+\end{equation}
+为（线性）介电常数（permittivity），而无量纲比值 $\epsilon/\epsilon_0$ 则称为相对介电常数。
+
+\subsubsection{时域描述}
+
+色散介质在时域中的描述要复杂一些。根据卷积定理（第~17.1.2 节），式~\eqref{eq:ch14-P-chi-E} 的时域版本是一个卷积积分：
+\begin{equation}
+  \vb{P}(\vb{r}, t) = \epsilon_0 \int_0^\infty \dd t'\, g_\chi(\vb{r}, t')\,\vb{E}(\vb{r}, t - t'),
+  \label{eq:ch14-P-conv}
+\end{equation}
+其中电极化率 $\chi(\vb{r}, \omega)$ 是关联函数 $g_\chi(\vb{r}, t)$ 的傅里叶变换：
+\begin{equation}
+  \chi(\vb{r}, \omega) = \int_0^\infty \dd t\, g_\chi(\vb{r}, t)\,\ee^{\ii\omega t}.
+  \label{eq:ch14-chi-ft}
+\end{equation}
+注意，在写出式~\eqref{eq:ch14-P-conv} 和~\eqref{eq:ch14-chi-ft} 时，我们只对正时间积分，而通常积分应当覆盖整个实轴。这样做是为了避免非物理的结果：若积分包含负时间，介质的响应 $\vb{P}(\vb{r}, t)$ 就会依赖于未来时刻 $t' > t$ 的输入电场 $\vb{E}(\vb{r}, t')$。因此，在物理上必须施加\textbf{因果律}（causality）要求：极化场只能依赖于当前或过去时刻的电场。我们也可以等价地将因果律条件写为
+\begin{equation}
+  g_\chi(\vb{r}, t) = g_\chi(\vb{r}, t)\,\Theta(t),
+\end{equation}
+其中 $\Theta(t)$ 为 Heaviside 阶跃函数。基于这些关系，电位移矢量与电场在时域中的关系为
+\begin{equation}
+  \vb{D}(\vb{r}, t) = \epsilon_0\vb{E}(\vb{r}, t) + \epsilon_0 \int_0^\infty \dd t'\, g_\chi(\vb{r}, t')\,\vb{E}(\vb{r}, t - t').
+\end{equation}
+当然，我们也可以引入介电常数积分核
+\begin{equation}
+  \epsilon(\vb{r}, t) = \epsilon_0\delta(t) + \epsilon_0 g_\chi(\vb{r}, t),
+\end{equation}
+从而将上述关系写成
+\begin{equation}
+  \vb{D}(\vb{r}, t) = \int_{0^-}^\infty \dd t'\, \epsilon(\vb{r}, t')\,\vb{E}(\vb{r}, t - t').
+  \label{eq:ch14-D-time-conv}
+\end{equation}
+这里，积分下限 $0^-$ 表示对积分下限 $\delta$ 取从下方趋于零的极限 $\delta \to 0^-$。
+
+\subsection{经典格林张量}
+
+现在我们来考察：在线性色散介质中，上述 Maxwell 方程组对应的解耦波动方程是什么？正如前面看到的，留在频域中处理最为方便。首先，对式~\eqref{eq:ch14-maxwell-freq} 中的第三个 Maxwell 方程取旋度，并利用 $\vb{B} = \mu_0\vb{H}$，得
+\begin{equation}
+  \nabla\times\left[\nabla\times\vb{E}(\vb{r}, \omega)\right] = \ii\omega\mu_0\nabla\times\vb{H}(\vb{r}, \omega).
+\end{equation}
+再代入式~\eqref{eq:ch14-D-eps-E} 和最后一个 Maxwell 方程，便得到电场的波动方程：
+\begin{equation}
+  \nabla\times\left[\nabla\times\vb{E}(\vb{r}, \omega)\right] - \omega^2\mu_0\epsilon(\vb{r}, \omega)\vb{E}(\vb{r}, \omega) = \ii\mu_0\omega\vb{j}(\vb{r}, \omega) \qquad (\text{电介质中的波动方程}).
+  \label{eq:ch14-wave-eq}
+\end{equation}
+在自由空间中，常规做法是利用矢量恒等式 $\nabla\times(\nabla\times\vb{A}) = \nabla(\nabla\cdot\vb{A}) - \nabla^2\vb{A}$ 将重旋度替换为拉普拉斯算符。但在电介质中这一技巧帮不上太大忙，因为即便没有源电荷，一般也有 $\nabla\cdot\vb{E} \neq 0$。还要注意，这个形式的波动方程隐去了源电荷密度 $\rho$。通常这无需担心，因为任何随时间变化的电荷（例如电偶极子）都会通过电流密度 $\vb{j}$ 产生辐射场，而 $\vb{j}$ 与 $\rho$ 由连续性方程紧密联系在一起。遗憾的是，磁场 $\vb{H}$ 无法像这样干脆地解耦成自身的波动方程，因此我们将把电场 $\vb{E}$ 作为主要的研究对象。
+
+为了给出波动方程~\eqref{eq:ch14-wave-eq} 的一般解，我们引入经典格林张量（classical Green tensor）$\vb{G}(\vb{r}, \vb{r}', \omega)$。具体而言，我们将格林张量的分量 $G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)$ 定义为如下局域化源电流所激发的电场解 $E_\alpha(\vb{r})$：
+\begin{equation}
+  \ii\mu_0\omega j_\mu(\vb{r}') \longrightarrow \mu_0\omega^2\delta^3(\vb{r} - \vb{r}')\delta_{\mu\beta}.
+\end{equation}
+也就是说，将式~\eqref{eq:ch14-wave-eq} 右端替换为沿 $\beta$ 方向的 $\delta$ 函数源（前面的因子 $\mu_0\omega^2$ 是任意选取的，稍后会看到这样选的理由），所得电场解的 $\alpha$ 分量即为 $G_{\alpha\beta}$。因此，格林张量是脉冲驱动波动方程的解：
+\begin{equation}
+  \nabla\times\left[\nabla\times\vb{G}(\vb{r}, \vb{r}', \omega)\right] - \omega^2\mu_0\epsilon(\vb{r}, \omega)\vb{G}(\vb{r}, \vb{r}', \omega) = \mu_0\omega^2\delta^3(\vb{r} - \vb{r}') \qquad (\text{格林张量波动方程}),
+  \label{eq:ch14-green-eq}
+\end{equation}
+其中右端的 $\delta$ 函数既然与张量对象画等号，自然应理解为乘以单位张量。用分量形式写出同一方程，即
+\begin{equation}
+  \Box_{\alpha\beta} G_{\beta\gamma}(\vb{r}, \vb{r}', \omega) = \mu_0\omega^2\delta_{\alpha\gamma}\delta^3(\vb{r} - \vb{r}'),
+\end{equation}
+其中方框算符 $\Box$ 定义为
+\begin{equation}
+  \Box := (\nabla\times\nabla\times) - \omega^2\mu_0\epsilon(\vb{r}, \omega),
+\end{equation}
+或写成分量形式：
+\begin{align}
+  \Box_{\alpha\beta} &:= \varepsilon_{\alpha\mu\gamma}\varepsilon_{\gamma\nu\beta}\partial_\mu\partial_\nu - \omega^2\mu_0\epsilon(\vb{r}, \omega)\delta_{\alpha\beta} \nonumber\\
+  &= \left(\partial_\alpha\partial_\beta - \nabla^2\delta_{\alpha\beta}\right) - \omega^2\mu_0\epsilon(\vb{r}, \omega)\delta_{\alpha\beta},
+\end{align}
+这里 $\varepsilon_{\alpha\beta\gamma}$ 是 Levi–Civita 置换符号［任意两个指标相同时为零；当 $(\alpha\beta\gamma)$ 为 $(xyz)$ 的偶排列或奇排列时，分别取 $1$ 或 $-1$］。第一种形式源于矢量旋度的分量表示
+\begin{equation}
+  (\nabla\times\vb{A})_\alpha = \varepsilon_{\alpha\beta\gamma}\partial_\beta A_\gamma,
+\end{equation}
+而第二种形式则来自恒等式 $\nabla\times\nabla\times\vb{A} = \nabla(\nabla\cdot\vb{A}) - \nabla^2\vb{A}$。注意，这里采用标量场 $\epsilon(\vb{r}, \omega)$ 意味着我们隐含了介质是各向同性的（isotropic），没有“优选”方向。一般而言，若要处理更复杂的介质，需要将其推广为介电常数张量
+\begin{equation}
+  \epsilon(\vb{r}, \omega)\delta_{\alpha\beta} \longrightarrow \epsilon_{\alpha\beta}(\vb{r}, \omega),
+\end{equation}
+以描述介质对电场在各个方向上最一般的线性响应。
+
+正如所有格林函数一样，知道这个格林张量非常有用，因为它在原则上代表了波动方程的通解。由于波动方程是线性的，任意源 $\ii\mu_0\omega\vb{j}(\vb{r}, \omega)$ 所激发的解均可写成格林张量与源电流的积分：
+\begin{equation}
+  \vb{E}(\vb{r}, \omega) = \frac{\ii}{\omega} \int \dd^3 r'\, \vb{G}(\vb{r}, \vb{r}', \omega)\cdot\vb{j}(\vb{r}', \omega),
+\end{equation}
+为明确起见，写成分量形式即
+\begin{equation}
+  E_\alpha(\vb{r}, \omega) = \frac{\ii}{\omega} \int \dd^3 r'\, G_{\alpha\beta}(\vb{r}, \vb{r}', \omega) j_\beta(\vb{r}', \omega).
+\end{equation}
+这一解的由来在于：任意源都可以看作 $\delta$ 函数的加权叠加，即
+\begin{equation}
+  \ii\mu_0\omega j_\alpha(\vb{r}, \omega) = \frac{\ii}{\omega} \int \dd^3 r'\, \left[\mu_0\omega^2\delta_{\alpha\beta}\delta(\vb{r} - \vb{r}')\right] j_\beta(\vb{r}', \omega).
+\end{equation}
+格林张量给出了每一个分量 $\delta$ 函数源 $\mu_0\omega^2\delta_{\alpha\beta}\delta(\vb{r} - \vb{r}')$ 对应的解，再由波动方程的线性性，将所有格林张量的贡献叠加起来便得到完整解。
+
+\subsubsection{例：自由空间中的格林张量}
+
+事实证明，自由空间中的电磁格林张量形式相当简单：本质上，它就是单个电偶极子产生的电场。为了理解这一点，我们先来看看局域在单一点上的振荡电流密度究竟意味着什么。振荡偶极子的一个简单模型是两个等量异号电荷：一个固定不动（如同原子核），另一个在空间中来回振荡。运动的电荷自然意味着振荡的电流密度。进一步地，点偶极子理想化模型要求将两电荷间距 $r$ 收缩至零，同时增大电荷量 $q$，使得偶极矩 $d = qr$ 保持不变。在此极限下，电流密度也就局域化到了空间中的单一点上。
+
+更形式化地来看，围绕原点 $\vb{r}=0$ 的多极展开（参见第~9.5.4 节）源于恒等式
+\begin{equation}
+  \rho(\vb{r}, \omega) = \int \dd^3 r'\, \delta^3(\vb{r}' - \vb{r})\,\rho(\vb{r}', \omega),
+\end{equation}
+结合展开式［式~(9.110)］
+\begin{equation}
+  \delta^3(\vb{r} - \vb{r}') = \delta^3(\vb{r}) - (\vb{r}'\cdot\nabla)\delta^3(\vb{r}) + \frac{1}{2}(\vb{r}'\cdot\nabla)^2\delta^3(\vb{r}) + \cdots,
+\end{equation}
+可得
+\begin{equation}
+  \rho(\vb{r}, \omega) = \left[\int \dd^3 r'\, \rho(\vb{r}', \omega)\right] \delta^3(\vb{r}) - \left[\int \dd^3 r'\, r'_\alpha \rho(\vb{r}', \omega)\right] \partial_\alpha \delta^3(\vb{r}) + \left[\frac{1}{2}\int \dd^3 r'\, r'_\alpha r'_\beta \rho(\vb{r}', \omega)\right] \partial_\alpha\partial_\beta \delta^3(\vb{r}) + \cdots.
+\end{equation}
+按惯例，重复指标表示求和。方括号内的量从左到右依次为单极矩（总电荷）、偶极矩矢量以及四极矩张量。当电荷密度在积分号下与另一函数相乘时，这些多极矩就充当了泰勒展开的系数，对另一函数的各阶导数进行加权。
+
+定义好多极矩后，我们就可以计算局域电流密度
+\begin{equation}
+  \ii\mu_0\omega\vb{j} = \mu_0\omega^2\delta^3(\vb{r} - \vb{r}')\vu{\varepsilon}
+\end{equation}
+所对应的多极展开，其中 $\vu{\varepsilon}$ 是单位（偏振）矢量。为简化记号，取 $\vb{r}'=0$，这样围绕原点的展开就是围绕 $\vb{r}'$ 的多极展开。连续性方程~\eqref{eq:ch14-continuity} 的傅里叶变换为
+\begin{equation}
+  \nabla\cdot\vb{j}(\vb{r}, \omega) = \ii\omega\rho(\vb{r}, \omega),
+\end{equation}
+从而这一局域电流对应的电荷密度为
+\begin{equation}
+  \rho(\vb{r}, \omega) = -\vu{\varepsilon}\cdot\nabla\delta^3(\vb{r}).
+\end{equation}
+显然，该电荷密度的单极矩为零，因为 $\delta$ 函数导数的全空间积分为零。借助通过分部积分极易证明的恒等式
+\begin{equation}
+  \int_{-\infty}^{\infty} \dd z\, \delta'(z) f(z) = -f'(0),
+\end{equation}
+这一点会看得更加清楚。
+
+下面计算偶极矩：
+\begin{align}
+  \vb{d}(\omega) &= \int \dd^3 r\, \vb{r}\,\rho(\vb{r}, \omega) \nonumber\\
+  &= -\int \dd^3 r\, \vb{r}\,(\vu{\varepsilon}\cdot\nabla\delta^3(\vb{r})) \nonumber\\
+  &= \vu{\varepsilon} \int \dd^3 r\, \delta^3(\vb{r}) \nonumber\\
+  &= \vu{\varepsilon}.
+\end{align}
+为了消去梯度算符，我们只需做一次分部积分。由此可见，格林张量所对应的局域电流密度正是一个沿着源 $\delta$ 函数矢量方向取向、具有单位“振幅”的电偶极子（现在我们也明白了为何在格林张量方程~\eqref{eq:ch14-green-eq} 的 $\delta$ 函数前要乘上因子 $\mu_0\omega^2$：若无此因子，偶极矩振幅就会是 $1/\mu_0\omega^2$）。类似的计算表明所有高阶多极矩全为零，因为它们涉及更高次幂的 $\vb{r}$，分部积分后最终会留下形如 $\int \dd^3 r\, r_\alpha r_\beta \cdots r_\gamma \delta^3(\vb{r})$ 的积分，其结果恒为零。
+
+因此，自由空间中格林张量元 $G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)$ 的物理意义十分直观：它就是位于 $\vb{r}'$ 处、沿 $\vu{r}_\beta$ 方向以单位“振幅”振荡的偶极子在 $\vb{r}$ 处所产生电场的 $\alpha$ 分量。注意，这里的有效偶极振幅并非通常的国际单位制单位 $\mathrm{C\cdot m}$，而是无量纲的；相应地，所得电场（通常单位为 $\mathrm{N/C}$）的单位变为 $\mathrm{N/(C^2\cdot m)}$。这样一来，格林张量的单位也是 $\mathrm{N/(C^2\cdot m)}$，这与我们直接检视定义式~\eqref{eq:ch14-green-eq} 或是注意到它与偶极矩的乘积 $G_{\alpha\beta}d_\beta$ 应具有电场量纲所得的结论完全一致。我们这里选用的单位制虽然略显奇特，但它最终会给出一组极其简洁的格林张量表达式［如式~\eqref{eq:ch14-G-mode-sum}］，与我们之前用过但未曾明确冠名的其他常见格林函数遥相呼应。
+
+此前在式~(1.42) 和~(1.115) 中，我们已经写出过位于原点、沿任意方向 $\vu{\varepsilon}$ 振荡的单个偶极子所产生的电场：
+\begin{equation}
+  \vb{E}^{(+)}(\vb{r}, \omega) = \frac{1}{4\pi\epsilon_0}\left\{\left[3(\vu{\varepsilon}\cdot\vu{r})\vu{r} - \vu{\varepsilon}\right]\left(\frac{1}{r^3} - \ii\frac{k}{r^2}\right) - \left[(\vu{\varepsilon}\cdot\vu{r})\vu{r} - \vu{\varepsilon}\right]\frac{k^2}{r}\right\} d^{(+)}(\omega)\,\ee^{\ii kr}.
+  \label{eq:ch14-dipole-E}
+\end{equation}
+请回忆，$\vu{r}$ 是沿 $\vb{r}$ 方向的单位矢量，$\vu{\varepsilon}$ 是标记偶极子取向的单位矢量。上式完全确定了当前格林张量的形式；由前面的讨论显然可得，自由空间格林张量为
+\begin{equation}
+  G_{\alpha\beta}^{(0)}(\vb{r}, 0, \omega) = \frac{1}{4\pi\epsilon_0}\left\{\left[3\hat{r}_\alpha\hat{r}_\beta - \delta_{\alpha\beta}\right]\left(\frac{1}{r^3} - \ii\frac{k}{r^2}\right) - \left[\hat{r}_\alpha\hat{r}_\beta - \delta_{\alpha\beta}\right]\frac{k^2}{r}\right\} \ee^{\ii kr} \qquad (\text{自由空间格林张量}),
+  \label{eq:ch14-G0-explicit}
+\end{equation}
+其中 $k = \omega/c$，$\hat{r}_\alpha \equiv r_\alpha/r$ 是单位矢量 $\vu{r}$ 沿 $\alpha$ 方向的分量，上标 $(0)$ 表示这是自由空间的格林张量。为了得到这一表达式，我们将 $d^{(+)}(\omega) \to 1$，把指标 $\alpha$ 对应于电场方向，把指标 $\beta$ 对应于偶极子取向 $\vu{\varepsilon}$。若要得到偶极子位于 $\vb{r}'$ 而非原点时的一般格林函数，显然可以写成
+\begin{equation}
+  G_{\alpha\beta}^{(0)}(\vb{r}, \vb{r}', \omega) = G_{\alpha\beta}^{(0)}(\vb{r} - \vb{r}', 0, \omega),
+\end{equation}
+因为此时的格林函数只依赖于两个坐标之差（即自由空间具有平移不变性）。
+
+当空间中存在某种形状的物质时，格林张量会因界面处的场反射、色散引起的波长变化以及吸收导致的衰减而发生改变。一般而言，它会比自由空间情形复杂得多。然而，只要满足我们对介质所作的各项假设，即使在量子电动力学框架下，格林张量依然能够完整地刻画介质对外界微扰的响应。
+
+\subsubsection{自由空间格林张量的等价形式}
+
+自由空间格林张量~\eqref{eq:ch14-G0-explicit} 还有另外两种形式在后文中非常有用，而且现在就能为我们提供更多物理图像，因此我们先来推导它们。第一种等价形式为
+\begin{equation}
+  G_{\alpha\beta}^{(0)}(\vb{r}, 0, \omega) = \frac{1}{4\pi\epsilon_0}\left(k^2\delta_{\alpha\beta} + \partial_\alpha\partial_\beta\right)\frac{\ee^{\ii kr}}{r} \qquad (\text{自由空间格林张量}).
+  \label{eq:ch14-G0-alt1}
+\end{equation}
+它与式~\eqref{eq:ch14-G0-explicit} 的等价性可以通过直接计算其中的偏导数来验证（见习题~8.8）。这里的算符因子 $(\delta_{\alpha\beta} + \partial_\alpha\partial_\beta/k^2)$ 是横场的典型特征——只要将其与动量表象中横向 $\delta$ 函数 $\delta_{\alpha\beta}^\perp(\vb{r})$ 的表达式［式~(8.178)］对比即可看出。事实上，它本质上就是频率为 $ck$ 的横波投影算符，由此我们看到，偶极子辐射场正是标量球面波的横向部分。格林张量的这一形式在推导平面物质界面的格林张量（第~14.3.5 节）时将非常有用。
+
+为了得到第二种等价形式，我们可以利用 $\nabla r = \vu{r}$ 和 $\nabla\cdot\vu{r} = 2/r$ 来计算：
+\begin{align}
+  \nabla^2 \frac{\ee^{\ii kr}}{r} &= -4\pi\delta^3(\vb{r}) + \frac{1}{r}\nabla^2\ee^{\ii kr} + 2\left(\nabla\frac{1}{r}\right)\cdot\left(\nabla\ee^{\ii kr}\right) \nonumber\\
+  &= -4\pi\delta^3(\vb{r}) + \frac{\ii k}{r}\nabla\cdot\left(\vu{r}\ee^{\ii kr}\right) + 2\left(-\frac{\vu{r}}{r^2}\right)\cdot\left(\ii k\vu{r}\ee^{\ii kr}\right) \nonumber\\
+  &= -4\pi\delta^3(\vb{r}) + \left(-k^2\frac{\ee^{\ii kr}}{r} + \frac{2\ii k\ee^{\ii kr}}{r^2}\right) + \left(-\frac{2\ii k\ee^{\ii kr}}{r^2}\right) \nonumber\\
+  &= -4\pi\delta^3(\vb{r}) - k^2\frac{\ee^{\ii kr}}{r},
+  \label{eq:ch14-helmholtz-green}
+\end{align}
+其中用到了 $\nabla^2(1/r) = -4\pi\delta^3(\vb{r})$。因此，只要同时引入一个 $\delta$ 函数项，就可以把 $k^2$ 替换为 $-\nabla^2$，从而得到如下表示：
+\begin{equation}
+  G_{\alpha\beta}^{(0)}(\vb{r}, 0, \omega) = \frac{1}{4\pi\epsilon_0}\left(\partial_\alpha\partial_\beta - \delta_{\alpha\beta}\nabla^2\right)\frac{\ee^{\ii kr}}{r} - \frac{1}{\epsilon_0}\delta_{\alpha\beta}\delta^3(\vb{r}) \qquad (\text{自由空间格林张量}).
+  \label{eq:ch14-G0-alt2}
+\end{equation}
+我们在推导存在第二个原子时的格林张量（第~14.3.7 节）时会用到这一形式。
+
+\subsubsection{偶极辐射场公式的推导}
+
+前面我们直接写出了偶极辐射场公式~\eqref{eq:ch14-dipole-E}，并据此推得了自由空间格林张量的上述各种形式。现在我们已有能力反过来严格证明 $\vb{G}^{(0)}(\vb{r}, \vb{r}', \omega)$ 乃至偶极辐射场公式的正确性。从定义了自由空间格林张量的波动方程~\eqref{eq:ch14-green-eq}（取 $\epsilon(\vb{r}, \omega) = \epsilon_0$）出发，利用 $\mu_0\epsilon_0 = 1/c^2$ 和 $\omega = ck$，可得
+\begin{equation}
+  \nabla\times\left[\nabla\times\vb{G}^{(0)}(\vb{r}, \vb{r}', \omega)\right] - k^2\vb{G}^{(0)}(\vb{r}, \vb{r}', \omega) = \frac{k^2}{\epsilon_0}\delta^3(\vb{r} - \vb{r}').
+\end{equation}
+再利用矢量恒等式 $\nabla\times(\nabla\times\vb{A}) = \nabla(\nabla\cdot\vb{A}) - \nabla^2\vb{A}$ 整理各项，得到
+\begin{equation}
+  \left(\nabla^2 + k^2\right)\vb{G}^{(0)}(\vb{r}, \vb{r}', \omega) = \nabla\left[\nabla\cdot\vb{G}^{(0)}(\vb{r}, \vb{r}', \omega)\right] - \frac{k^2}{\epsilon_0}\delta^3(\vb{r} - \vb{r}').
+\end{equation}
+写成分量形式，该关系为
+\begin{equation}
+  \left(\nabla^2 + k^2\right) G_{\alpha\beta}^{(0)}(\vb{r}, \vb{r}', \omega) = \partial_\alpha\partial_\gamma G_{\gamma\beta}^{(0)}(\vb{r}, \vb{r}', \omega) - \frac{k^2}{\epsilon_0}\delta_{\alpha\beta}\delta^3(\vb{r} - \vb{r}').
+\end{equation}
+根据前面的讨论，我们设想偶极辐射场正是某个标量场的横向部分，于是作如下试探假设（ansatz）：
+\begin{equation}
+  G_{\alpha\beta}^{(0)}(\vb{r}, \vb{r}', \omega) = \left(k^2\delta_{\alpha\beta} + \partial_\alpha\partial_\beta\right)\psi(\vb{r} - \vb{r}'),
+  \label{eq:ch14-G0-ansatz}
+\end{equation}
+其中 $\psi(\vb{r})$ 是待定的标量函数。将这一试探解代入格林张量的波动方程，我们得到
+\begin{align}
+  \left(k^2\delta_{\alpha\beta} + \partial_\alpha\partial_\beta\right)\left(\nabla^2 + k^2\right)\psi(\vb{r} - \vb{r}') &= \partial_\alpha\partial_\gamma\left(k^2\delta_{\gamma\beta} + \partial_\gamma\partial_\beta\right)\psi(\vb{r} - \vb{r}') - \frac{k^2}{\epsilon_0}\delta_{\alpha\beta}\delta^3(\vb{r} - \vb{r}') \nonumber\\
+  &= \partial_\alpha\partial_\beta\left(k^2 + \nabla^2\right)\psi(\vb{r} - \vb{r}') - \frac{k^2}{\epsilon_0}\delta_{\alpha\beta}\delta^3(\vb{r} - \vb{r}').
+\end{align}
+消去两边相同项，得
+\begin{equation}
+  k^2\delta_{\alpha\beta}\left(\nabla^2 + k^2\right)\psi(\vb{r} - \vb{r}') = -\frac{k^2}{\epsilon_0}\delta_{\alpha\beta}\delta^3(\vb{r} - \vb{r}').
+\end{equation}
+对于非零的 $k$，由此立即得出
+\begin{equation}
+  \left(\nabla^2 + k^2\right)\psi(\vb{r}) = -\frac{1}{\epsilon_0}\delta^3(\vb{r}).
+\end{equation}
+显然，$\psi(\vb{r})$ 本质上就是标量波动方程（Helmholtz 方程）的格林函数。注意到前面式~\eqref{eq:ch14-helmholtz-green} 已经证明过
+\begin{equation}
+  \left(\nabla^2 + k^2\right)\frac{\ee^{\ii kr}}{r} = -4\pi\delta^3(\vb{r}),
+\end{equation}
+因此必然有
+\begin{equation}
+  \psi(\vb{r}) = \frac{1}{4\pi\epsilon_0}\frac{\ee^{\ii kr}}{r}.
+\end{equation}
+也就是说，$\psi(\vb{r})$ 是一个球面波。这一结果连同试探假设~\eqref{eq:ch14-G0-ansatz}，严格确立了格林张量形式~\eqref{eq:ch14-G0-alt1} 的有效性，进而也证明了其他等价形式~\eqref{eq:ch14-G0-explicit}、\eqref{eq:ch14-G0-alt2} 以及偶极辐射场公式~\eqref{eq:ch14-dipole-E} 的正确性。注意，标量格林函数 $\psi(\vb{r})$（以及格林张量）在 $k > 0$ 时对应外行波（outgoing wave），在 $k < 0$ 时则对应内行波（incoming wave）。
+
+\subsection{介电常数的性质}
+
+在我们对介质所作的假设（线性、色散、各向同性、空间无色散、非磁性，且可用粗粒化消除微观结构的宏观变量描述）范围内，介质本身完全由函数 $\epsilon(\vb{r}, \omega)$（或者等价地，由电极化率 $\chi$）所刻画。因此，值得花些时间仔细考察这个函数的性质。\footnote{进一步阅读可参考：John David Jackson, \textit{Classical Electrodynamics}, 3rd ed. (Wiley, 1999), section 7.10；或 L. D. Landau and E. M. Lifshitz, \textit{Electrodynamics of Continuous Media} (Pergamon, 1960), \S 58–62.} 首先，由于式~\eqref{eq:ch14-P-conv} 中的 $g_\chi(t)$ 将实场量 $\vb{P}(\vb{r}, t)$ 与 $\vb{E}(\vb{r}, t)$ 联系起来，$g_\chi(t)$ 本身必为实函数。这意味着
+\begin{equation}
+  \chi(-\omega) = \chi^*(\omega^*).
+\end{equation}
+这一结论由式~\eqref{eq:ch14-P-chi-E} 直接推出：对于任何实场量，都有 $A^*(\omega) = A(-\omega^*)$，因为 $\omega$ 与 $-\omega^*$ 互为共轭频率分量，必须以相同的振幅共轭出现。由介电常数的定义~\eqref{eq:ch14-eps-def} 可知，它满足与电极化率相同的频率对称性约束：
+\begin{equation}
+  \epsilon(-\omega) = \epsilon^*(\omega^*).
+  \label{eq:ch14-eps-reality}
+\end{equation}
+特别地，对于实频率 $\omega \in \mathbb{R}$，这意味着 $\RePart[\epsilon(\omega)]$ 是 $\omega$ 的偶函数，而 $\ImPart[\epsilon(\omega)]$ 是 $\omega$ 的奇函数。
+
+其次，由傅里叶变换关系~\eqref{eq:ch14-chi-ft} 可以看出，在 $g_\chi(t)$ 有界的物理合理假设下，$\chi(\vb{r}, \omega)$ 在复频率平面的上半平面 $\ImPart[\omega] > 0$ 内是解析的。这是因为式~\eqref{eq:ch14-chi-ft} 中的傅里叶积分在上半平面总会被指数衰减因子截断，从而保证收敛。因此，$\epsilon(\omega)$ 在上半平面内也是解析的。那么，恰好在实轴上的情况又如何呢？对于电介质，若我们作合理假设认为在 $t \to \infty$ 时 $g_\chi(t) \to 0$（即介质响应会“遗忘”遥远过去的输入场），则 $\epsilon(\omega)$ 在实轴上同样是解析的，因为这一衰减截断保证了振荡积分~\eqref{eq:ch14-chi-ft} 的收敛性。然而，对于同样可以用（复）介电常数 $\epsilon(\omega)$ 建模的导体而言，情况要稍微复杂一些。从线性色散导电关系出发，
+\begin{equation}
+  \vb{j}(\omega) = \sigma(\omega)\vb{E}(\omega),
+\end{equation}
+其中 $\sigma(\omega)$ 为电导率，波动方程~\eqref{eq:ch14-wave-eq} 变为
+\begin{equation}
+  \nabla\times\left[\nabla\times\vb{E}(\vb{r}, \omega)\right] - \omega^2\mu_0\epsilon(\vb{r}, \omega)\vb{E}(\vb{r}, \omega) = \ii\mu_0\omega\sigma(\vb{r}, \omega)\vb{E}(\vb{r}, \omega).
+\end{equation}
+可以将源项合并到介电常数项中：
+\begin{equation}
+  \nabla\times\left[\nabla\times\vb{E}(\vb{r}, \omega)\right] - \omega^2\mu_0\left(\epsilon(\vb{r}, \omega) + \frac{\ii\sigma(\vb{r}, \omega)}{\omega}\right)\vb{E}(\vb{r}, \omega) = 0.
+\end{equation}
+第二项括号中的量于是可以解释为一个复介电常数：
+\begin{equation}
+  \tilde{\epsilon}(\vb{r}, \omega) = \left(\epsilon(\vb{r}, \omega) + \frac{\ii\sigma(\vb{r}, \omega)}{\omega}\right) \qquad (\text{导体的介电常数}),
+\end{equation}
+今后我们就可以把 $\epsilon(\omega)$ 既看作电介质的模型，也看作导体的模型。由于电导率在零频处趋于一个有限常数，可见对于导体，包含导电效应的介电常数 $\epsilon(\omega)$ 在原点 $\omega = 0$ 处有一个一阶极点。因此，除了原点处可能存在一个一阶极点外，$\epsilon(\omega)$ 在 $\ImPart[\omega] \ge 0$ 区域内处处解析。\footnote{事实上，在除 $\omega = 0$ 外的实轴上满足 $\ImPart[\epsilon(\omega)] > 0$ 的假设下，$\epsilon(\omega) - \epsilon_0$ 在上半平面内也不存在任何零点。参见 L. D. Landau and E. M. Lifshitz, \textit{Statistical Physics}, 3rd ed. (Pergamon, 1980), \S 123。}
+
+\subsubsection{能量损耗与 Poynting 定理}
+
+此前我们曾论证，自由空间中电磁场的总能量为［式~(8.34)］
+\begin{equation}
+  U = \frac{1}{2}\int \dd^3 r\, \left(\epsilon_0\vb{E}^2 + \mu_0\vb{H}^2\right),
+\end{equation}
+因此场的能量密度为
+\begin{equation}
+  u = \frac{1}{2}\left(\epsilon_0\vb{E}^2 + \mu_0\vb{H}^2\right).
+\end{equation}
+在考虑传输能量的损耗问题时，这里只需考察横向场（尽管我们暂时省去通常用来标记横场的上标）。为了将该表达式推广到色散电介质的情形，我们需要把场分解为各个频率分量，然后在每个频率 $\omega$ 上作替换 $\epsilon_0 \to \epsilon(\omega)$。由此可写出电介质中的能量谱密度：
+\begin{equation}
+  u(\omega) = \frac{1}{2}\int \dd^3 r\, \left[\vb{E}^{(+)}(\vb{r}, \omega)\cdot\vb{D}^{(-)}(\vb{r}, \omega) + \vb{H}^{(+)}(\vb{r}, \omega)\cdot\vb{B}^{(-)}(\vb{r}, \omega)\right] + \text{c.c.},
+\end{equation}
+使得总能量密度为
+\begin{equation}
+  u = \int_0^\infty \dd\omega\, u(\omega).
+\end{equation}
+这一结果来自将频率 $\omega$ 处的实场写成如 $\vb{E}^{(+)}(\vb{r}, \omega)\ee^{-\ii\omega t} + \vb{E}^{(-)}(\vb{r}, \omega)\ee^{\ii\omega t}$ 的形式，随后舍去快速旋转项（即对光频振荡的短时间尺度作时间平均）。注意，能量中电场部分 $\vb{E}\cdot\vb{D} = \epsilon_0\vb{E}^2 + \vb{P}\cdot\vb{E}$ 显式包含了自由场能量以及介质极化与场的耦合能。
+
+事实上，对于色散电介质，这一能量并不守恒。不过直接对上述表达式求时间导数并不好办——回忆式~\eqref{eq:ch14-D-time-conv}，时域中的求导运算并不简单。因此我们换一个思路出发。电场对电荷 $q$ 施加的力为 $\vb{F} = q\vb{E}$，故场对电荷做功的功率为 $\vb{F}\cdot\vb{v} = q\vb{v}\cdot\vb{E}$（磁场不做功，因为洛伦兹力垂直于速度 $\vb{v}$）。对于电荷密度 $\rho$，电磁场对电荷做功的体功率密度为 $\rho\vb{v}\cdot\vb{E} = \vb{j}\cdot\vb{E}$。这就是场能量通过电磁力转化为热能的速率，从而代表了能量的耗散。利用 Maxwell 方程 $\nabla\times\vb{H} = \partial_t\vb{D} + \vb{j}$ 与 $\nabla\times\vb{E} = -\partial_t\vb{B}$，结合矢量恒等式 $\nabla\cdot(\vb{A}\times\vb{B}) = \vb{B}\cdot(\nabla\times\vb{A}) - \vb{A}\cdot(\nabla\times\vb{B})$，我们可以写出
+\begin{align}
+  \vb{j}\cdot\vb{E} &= \vb{E}\cdot(\nabla\times\vb{H}) - \vb{E}\cdot\partial_t\vb{D} \nonumber\\
+  &= \vb{H}\cdot(\nabla\times\vb{E}) - \nabla\cdot(\vb{E}\times\vb{H}) - \vb{E}\cdot\partial_t\vb{D} \nonumber\\
+  &= -\nabla\cdot(\vb{E}\times\vb{H}) - \left[\vb{E}\cdot\partial_t\vb{D} + \vb{H}\cdot\partial_t\vb{B}\right].
+\end{align}
+移项整理并利用 Poynting 矢量（Poynting vector）的定义 $\vb{S} := \vb{E}\times\vb{H}$，便得到 Poynting 定理：
+\begin{equation}
+  -\nabla\cdot\vb{S} = \vb{j}\cdot\vb{E} + \left[\vb{E}\cdot\partial_t\vb{D} + \vb{H}\cdot\partial_t\vb{B}\right] \qquad (\text{Poynting 定理}).
+\end{equation}
+为了看清其物理含义，我们在某一空间体积内积分并应用散度定理，将 Poynting 定理改写为
+\begin{equation}
+  -\oint \vb{S}\cdot\dd\vb{a} = \int \dd^3 r\, \vb{j}\cdot\vb{E} + \int \dd^3 r\, \left[\vb{E}\cdot\partial_t\vb{D} + \vb{H}\cdot\partial_t\vb{B}\right] \qquad (\text{Poynting 定理}).
+\end{equation}
+Poynting 矢量代表场的能流密度，因此左端的曲面积分表示流入该体积内的能量速率。右端各项则必然告诉我们这些流入的能量去向何处。我们已经明确，右端第一项代表自由电荷运动导致的能量损耗（即电磁能向热能的转化）。而这里至关重要的物理解释是：第二项同样代表场能量的损耗，只不过它源于束缚电荷，表现为电介质的极化（在磁电介质情形下还包括磁化）。于是，我们可以定义单位体积的电介质耗散率：
+\begin{equation}
+  r := \vb{E}\cdot\partial_t\vb{D} + \vb{H}\cdot\partial_t\vb{B} \qquad (\text{单位体积电介质耗散率}),
+\end{equation}
+即电介质吸收导致的单位体积能量损耗速率。
+
+对于单色场，利用实频率 $\omega \in \mathbb{R}$ 下的关系 $\epsilon(-\omega) = \epsilon^*(\omega)$，我们有
+\begin{align}
+  \vb{E}(\vb{r}, \omega)\cdot\partial_t\vb{D}(\vb{r}, \omega) &= \left(\vb{E}^{(+)}\ee^{-\ii\omega t} + \vb{E}^{(-)}\ee^{\ii\omega t}\right)\cdot\left(-\ii\omega\epsilon(\omega)\vb{E}^{(+)}\ee^{-\ii\omega t} + \ii\omega\epsilon^*(\omega)\vb{E}^{(-)}\ee^{\ii\omega t}\right) \nonumber\\
+  &= \left[-\ii\omega\epsilon(\omega) + \ii\omega\epsilon^*(\omega)\right]\left|\vb{E}^{(+)}\right|^2 \nonumber\\
+  &= 2\omega\ImPart[\epsilon(\omega)]\left|\vb{E}^{(+)}\right|^2.
+\end{align}
+注意，在第二步中我们舍去了以光频振荡的项，用其零平均值替代。对磁场项做同样的计算，可得
+\begin{equation}
+  \vb{H}(\vb{r}, \omega)\cdot\partial_t\vb{B}(\vb{r}, \omega) = 2\omega\ImPart[\mu_0]\left|\vb{H}^{(+)}\right|^2 = 0,
+\end{equation}
+因为我们考虑的是非磁性介质。因此，频率为 $\omega$ 的场对应的耗散率为
+\begin{equation}
+  r(\omega) = 2\omega\ImPart[\epsilon(\omega)]\left|\vb{E}^{(+)}\right|^2 \qquad (\text{单位体积电介质耗散率}).
+\end{equation}
+由此可见，正是 $\ImPart[\epsilon(\omega)]$ 控制着电介质中的能量耗散。假定介质是无源的（passive，即没有增益），则必有 $r(\omega) \ge 0$，从而对于正频率而言，有
+\begin{equation}
+  \ImPart[\epsilon(\omega)] \ge 0 \qquad (\omega > 0, \text{无源介质}).
+\end{equation}
+类似地，无源介质在 $\omega < 0$ 时满足 $\ImPart[\epsilon(\omega)] \le 0$，这与式~\eqref{eq:ch14-eps-reality} 要求 $\ImPart[\epsilon(\omega)]$ 为 $\omega$ 的奇函数完全自洽。（注：对于 $\omega < 0$，由于 $r(\omega)$ 中的 $\omega$ 与 $\ImPart[\epsilon(\omega)]$ 均变号，乘积仍为非负。）
+
+\subsubsection{Kramers–Kronig 关系}
+
+至此我们需要用到复分析中的几个结论。考虑复平面上一条闭合的单连通围道，设函数 $f(z)$ 在围道内部处处解析，则沿该围道的环路积分为零：
+\begin{equation}
+  \oint f(z)\,\dd z = 0,
+\end{equation}
+而 Cauchy 积分公式指出，在同一条围道上，有
+\begin{equation}
+  f(a) = \frac{1}{2\pi\ii}\oint \frac{f(z)}{z - a}\,\dd z,
+\end{equation}
+前提是点 $a$ 位于围道内部，且积分沿逆时针方向绕行（顺时针积分则需多加一个负号）。按通用术语，函数 $f(z)/(z - a)$ 在 $z = a$ 处有一个一阶极点，而 $f(a)$ 是 $f(z)/(z - a)$ 在该极点处的留数（residue）。令人惊叹的是，只要满足上述解析条件，这两个结果都与围道的具体形状无关。
+
+我们可以将 Cauchy 积分公式改写为
+\begin{equation}
+  \epsilon(z) - \epsilon_0 = \frac{1}{2\pi\ii}\oint \frac{\epsilon(\omega') - \epsilon_0}{\omega' - z}\,\dd\omega',
+  \label{eq:ch14-cauchy-eps}
+\end{equation}
+其中 $z$ 是上半平面内的一点，围道沿实轴行进，并在复频率上半平面沿一个半径趋于无穷大的半圆闭合。我们的目标是只保留实轴上的那部分积分，而消去半圆弧上的贡献。如果对 $\chi(\omega)$ 的傅里叶变换关系做分部积分，可得
+\begin{align}
+  \frac{\epsilon(\omega) - \epsilon_0}{\epsilon_0} = \chi(\omega) &= \int_0^\infty \dd t\, g_\chi(t)\ee^{\ii\omega t} \nonumber\\
+  &= \frac{\ii g_\chi(0^+)}{\omega} - \frac{g'_\chi(0^+)}{\omega^2} - \frac{\ii g''_\chi(0^+)}{\omega^3} + \cdots.
+\end{align}
+这里自变量取为 $0^+$，因为积分区域仅限 $t \ge 0$。在 $g_\chi(t)$ 连续的假设下，
+\begin{equation}
+  g_\chi(0^+) = g_\chi(0^-) = 0,
+\end{equation}
+于是渐近展开式的第一项为零。连续性要求在物理上是合理的，因为 $g_\chi(t)$ 代表介质极化对输入场的时间响应，该过程涉及电子的位移，而电子在电场突变时不可能发生瞬时位移。由此我们得到渐近行为：
+\begin{align}
+  \RePart[\epsilon(\omega) - \epsilon_0] &= \mathcal{O}(\omega^{-2}) \nonumber\\
+  \ImPart[\epsilon(\omega) - \epsilon_0] &= \mathcal{O}(\omega^{-3}).
+\end{align}
+显然，当半圆弧半径推向无穷大时，它对围道积分的贡献趋于零。因此，围道积分~\eqref{eq:ch14-cauchy-eps} 可写为
+\begin{equation}
+  \epsilon(z) - \epsilon_0 = \frac{1}{2\pi\ii}\int_{-\infty}^{\infty} \frac{\epsilon(\omega') - \epsilon_0}{\omega' - z}\,\dd\omega'.
+\end{equation}
+
+现在，若将点 $z$ 移到实轴上，即令 $z \to \omega + \ii 0^+$，则有
+\begin{equation}
+  \epsilon(\omega) - \epsilon_0 = \frac{1}{2\pi\ii}\int_{-\infty}^{\infty} \frac{\epsilon(\omega') - \epsilon_0}{\omega' - \omega - \ii 0^+}\,\dd\omega'.
+  \label{eq:ch14-kk-contour1}
+\end{equation}
+注意，按我们的围道构造，这里的 $\ii 0^+$ 表示积分路径必须在实轴下方绕过实频率 $\omega$ 处的极点。如果改在实轴上方绕过该极点，则半圆围道内不再包含任何极点，积分结果为零：
+\begin{equation}
+  0 = \frac{1}{2\pi\ii}\int_{-\infty}^{\infty} \frac{\epsilon(\omega') - \epsilon_0}{\omega' - \omega - \ii 0^-}\,\dd\omega'.
+  \label{eq:ch14-kk-contour2}
+\end{equation}
+将式~\eqref{eq:ch14-kk-contour1} 与~\eqref{eq:ch14-kk-contour2} 相加，可写为
+\begin{equation}
+  \epsilon(\omega) - \epsilon_0 = -\frac{\ii}{\pi}\,\mathcal{P}\int_{-\infty}^{\infty} \frac{\epsilon(\omega') - \epsilon_0}{\omega' - \omega}\,\dd\omega',
+  \label{eq:ch14-kk-complex}
+\end{equation}
+其中 $\mathcal{P}\int$ 表示 Cauchy 主值积分（Cauchy principal value），定义为
+\begin{equation}
+  \mathcal{P}\int_{-\infty}^{\infty} \frac{f(z')}{z' - z}\,\dd z' := \frac{1}{2}\left(\int_{-\infty}^{\infty} \frac{f(z')}{z' - z - \ii 0^+}\,\dd z' + \int_{-\infty}^{\infty} \frac{f(z')}{z' - z - \ii 0^-}\,\dd z'\right),
+\end{equation}
+即对极点两侧绕行所得积分结果取平均。注意，Cauchy 主值也可以等价地定义为从实轴积分中对称地挖去极点：
+\begin{equation}
+  \mathcal{P}\int_{-\infty}^{\infty} \frac{f(z')}{z' - z}\,\dd z' = \lim_{\delta \to 0}\left[\int_{-\infty}^{z-\delta} \frac{f(z')}{z' - z}\,\dd z' + \int_{z+\delta}^{\infty} \frac{f(z')}{z' - z}\,\dd z'\right],
+\end{equation}
+这可以从围道定义中考虑围绕极点的半圆形变直接看出。无论采用哪种理解，将复数关系~\eqref{eq:ch14-kk-complex} 分离为实部与虚部，便得到联系 $\epsilon(\omega) - \epsilon_0$ 实部与虚部的 \textbf{Kramers–Kronig 关系}（Kramers–Kronig relations）：
+\begin{align}
+  \RePart[\epsilon(\omega) - \epsilon_0] &= \frac{1}{\pi}\,\mathcal{P}\int_{-\infty}^{\infty} \frac{\ImPart[\epsilon(\omega') - \epsilon_0]}{\omega' - \omega}\,\dd\omega' \nonumber\\
+  \ImPart[\epsilon(\omega) - \epsilon_0] &= -\frac{1}{\pi}\,\mathcal{P}\int_{-\infty}^{\infty} \frac{\RePart[\epsilon(\omega') - \epsilon_0]}{\omega' - \omega}\,\dd\omega' \qquad (\text{Kramers–Kronig 关系}).
+\end{align}
+借助 Hilbert 变换（Hilbert transform）的定义
+\begin{equation}
+  \mathcal{H}[f(x)] := \frac{1}{\pi}\,\mathcal{P}\int_{-\infty}^{\infty} \frac{f(x')}{x' - x}\,\dd x',
+\end{equation}
+这些关系可以更紧凑地写为
+\begin{equation}
+  \epsilon(\omega) - \epsilon_0 = -\ii\mathcal{H}[\epsilon(\omega) - \epsilon_0],
+\end{equation}
+或者分为实部与虚部：
+\begin{align}
+  \RePart[\epsilon(\omega) - \epsilon_0] &= \mathcal{H}\{\ImPart[\epsilon(\omega) - \epsilon_0]\} \nonumber\\
+  \ImPart[\epsilon(\omega) - \epsilon_0] &= -\mathcal{H}\{\RePart[\epsilon(\omega) - \epsilon_0]\}.
+  \label{eq:ch14-kk-hilbert}
+\end{align}
+注意，我们推导 Kramers–Kronig 关系仅仅用到了这样一个假设：$\epsilon(\omega) - \epsilon_0$ 代表介质（极化场）对输入激励（电场）的因果响应。任何因果响应函数——例如放大电路的增益谱——都必须满足同样的关系。
+
+从 Kramers–Kronig 关系中，介电常数的若干特征立刻显现出来。首先，注意 Hilbert 变换的作用“有点像”求导。为了看清这一点，不妨计算常数的 Hilbert 变换，其结果为零：
+\begin{equation}
+  \mathcal{H}[c] = \frac{c}{\pi}\,\mathcal{P}\int_{-\infty}^{\infty} \frac{\dd x'}{x' - x} = 0.
+\end{equation}
+这是因为卷积核 $1/(x' - x)$ 关于 $x$ 是反对称的；尽管被积函数奇异，但 $x$ 两侧的积分贡献恰好相互抵消——这正是 Cauchy 主值避开奇异积分发散的方式。然而，一旦被积函数具有斜率，核的反对称性就会破坏上述抵消，从而把斜率“挑”出来。就 Kramers–Kronig 关系而言，这意味着 $\epsilon$ 实部的任何变化都必然伴随非零的虚部，反之亦然。换言之：\textbf{色散的存在必然意味着吸收的存在}（尽管吸收可能发生在其他频率处）。这是一个非常普遍的结论，它完全源于时间响应函数 $g_\chi(t) = g_\chi(t)\Theta(t)$ 的因果性——因果性保证了 $\epsilon(\omega)$ 在上半平面解析，从而使整套围道积分推导得以成立。当然，这些结论适用于任何因果的色散响应函数。
+
+Kramers–Kronig 关系的另一个明显推论是：为了使式~\eqref{eq:ch14-kk-hilbert} 中的积分收敛，被积函数必须在高频处趋于零，即当 $\omega \to \infty$ 时，$\epsilon(\omega) \to \epsilon_0$。在物理上，这意味着任何介质在极高频率下都必须表现得像真空一样（即变得完全透明）。在 Lorentz 类型的介质模型中这很容易理解，因为原子来不及响应频率远高于原子共振频率的光场；但我们在这里看到，这一性质其实也是因果律的直接推论。
+
+最后需要指出，在上面的推导中，我们忽略了 $\omega = 0$ 处可能存在的极点。事实上，上述 Kramers–Kronig 关系仅对电介质有效，若要用于导体情形，还需作相应修正（习题~14.1）。
+
+\subsubsection{虚频率下的性质}
+
+事实证明，了解介电常数 $\epsilon(\omega)$ 在正虚轴上的行为 $\epsilon(\ii s)$（$s > 0$）非常有用。首先，由实数性约束~\eqref{eq:ch14-eps-reality}，令 $\omega \to -\ii s$（注：$\epsilon(-\ii s) = \epsilon^*(\ii s)$，而若将 $\omega \to \ii s$ 代入 $\epsilon(-\omega) = \epsilon^*(\omega^*)$ 亦可）可得
+\begin{equation}
+  \epsilon(\ii s) = \epsilon^*(\ii s),
+\end{equation}
+因此当 $s > 0$ 时，$\epsilon(\ii s) \in \mathbb{R}$。沿此思路还可以走得更远。利用第一条 Kramers–Kronig 关系~\eqref{eq:ch14-kk-hilbert} 的单边形式（习题~14.2）：
+\begin{equation}
+  \RePart[\epsilon(\omega)] = \epsilon_0 + \frac{2}{\pi}\,\mathcal{P}\int_0^\infty \frac{\omega'\ImPart[\epsilon(\omega')]}{\omega'^2 - \omega^2}\,\dd\omega',
+\end{equation}
+同样令 $\omega \to -\ii s$（或 $\omega \to \ii s$），便得
+\begin{equation}
+  \epsilon(\ii s) = \RePart[\epsilon(\ii s)] = \epsilon_0 + \frac{2}{\pi}\int_0^\infty \frac{\omega'\ImPart[\epsilon(\omega')]}{\omega'^2 + s^2}\,\dd\omega' \qquad (\text{虚频率下的介电常数}).
+  \label{eq:ch14-eps-is}
+\end{equation}
+正如前面所证，在没有增益的情况下，正（实）频率满足 $\ImPart[\epsilon(\omega)] \ge 0$，因此显然有 $\epsilon(\ii s) \ge \epsilon_0 > 0$（仅在真空中取等号）。此外，非负的被积函数随 $s$ 单调递减，所以只要 $s > 0$，$\epsilon(\ii s)$ 就是 $s$ 的单调递减函数。最后，从该表达式可以清楚地看到，对于任意虚频率 $\ii s$，$\epsilon(\ii s)$ 都包含了 $\epsilon(\omega)$ 在整个实轴上的信息。具体来说，式~\eqref{eq:ch14-eps-is} 显式涉及 $\epsilon(\omega)$ 的虚部，不过鉴于 Kramers–Kronig 关系，关于实部的信息当然也隐含其中。
+
+作为例子，考虑对应于 Lorentz 模型~(1.32) 的原子蒸气一般介电常数：
+\begin{equation}
+  \epsilon(\omega) = \epsilon_0 + \frac{Ne^2}{m}\sum_j \frac{f_{0j}}{\omega_{j0}^2 - \omega^2 - \ii\gamma_j\omega}.
+\end{equation}
+在虚频率下，该表达式变为
+\begin{equation}
+  \epsilon(\ii s) = \epsilon_0 + \frac{Ne^2}{m}\sum_j \frac{f_{0j}}{\omega_{j0}^2 + s^2 + \gamma_j s},
+\end{equation}
+它显然是正的、实的，且随 $s$ 单调递减。这些相同的性质显然也适用于极化率 $\alpha(\ii s)$ 和电极化率 $\chi(\ii s)$ 等密切相关的函数。
+
+理解虚轴介电常数的另一种方式来自式~\eqref{eq:ch14-chi-ft}：
+\begin{equation}
+  \frac{\epsilon(\ii s) - \epsilon_0}{\epsilon_0} = \chi(\ii s) = \int_0^\infty \dd t\, g_\chi(t)\,\ee^{-st}.
+\end{equation}
+可见，$\epsilon(\ii s)$［当然还有 $\chi(\ii s)$］与 $g_\chi(t)$ 的拉普拉斯变换有关。这自然是因为 $\chi(\omega)$ 是 $g_\chi(t)$ 的傅里叶变换，而由于 $g_\chi(t)$ 是因果响应函数，拉普拉斯积分正好从零时刻开始截断。
+
+\section{广义极化率与线性响应理论}
+
+请回忆，通常的电磁极化率 $\chi(\vb{r}, \omega)$ 描述了电介质极化强度 $\vb{P}(\vb{r}, \omega)$ 对外加电场 $\vb{E}(\vb{r}, \omega)$ 的色散响应：
+\begin{equation}
+  \vb{P}(\vb{r}, \omega) = \epsilon_0\chi(\vb{r}, \omega)\vb{E}(\vb{r}, \omega).
+\end{equation}
+当然，这只是线性响应，仅在弱外场下成立。现在我们要把电极化率这一概念推广到量子情形，并推广至更一般的“输入–响应”问题。\footnote{参见 Ryogo Kubo and Kazuhisa Tomita, ``A General Theory of Magnetic Resonance Absorption,'' \textit{Journal of the Physical Society of Japan} \textbf{8}, 888 (1954); R. B. Stinchcombe, ``Kubo and Zubarev Formulations of Response Theory,'' in \textit{Correlation Functions and Quasiparticle Interactions in Condensed Matter}, J. Woods Halley, Ed. (Plenum, 1978), p.~3; A. D. McLachlan, ``Retarded dispersion forces between molecules,'' \textit{Proceedings of the Royal Society of London. Series A, Mathematical and Physical Sciences} \textbf{271}, 387 (1963).}
+
+考虑相互作用哈密顿量
+\begin{equation}
+  H_{\mathrm{int}}(t) = -x_\alpha F_\alpha(t),
+\end{equation}
+其中 $\vb{x}$ 是耦合到含时“力”函数 $\vb{F}(t)$ 的算符。我们可以将期望值 $\expval{x_\alpha(t)}$ 的线性响应写为
+\begin{equation}
+  \delta\expval{x_\alpha(t)} = \int_0^\infty \dd t'\, g_{\alpha\beta}(t') F_\beta(t - t').
+  \label{eq:ch14-lin-resp-time}
+\end{equation}
+同样，积分上下限保证了系统对微扰的因果响应。由卷积定理，上式的傅里叶变换为
+\begin{equation}
+  \delta\expval{x_\alpha(\omega)} = \chi_{\alpha\beta}(\omega) F_\beta(\omega),
+\end{equation}
+其中
+\begin{align}
+  \chi_{\alpha\beta}(\omega) &= \int_0^\infty \dd\tau\, g_{\alpha\beta}(\tau)\,\ee^{\ii\omega\tau} \nonumber\\
+  \delta\expval{x_\alpha(\omega)} &= \int_{-\infty}^{\infty} \dd t\, \delta\expval{x_\alpha(t)}\,\ee^{\ii\omega t} \nonumber\\
+  F_\alpha(\omega) &= \int_{-\infty}^{\infty} \dd t\, F_\alpha(t)\,\ee^{\ii\omega t}.
+\end{align}
+下面我们要证明，时域响应函数可以写成量子关联函数的形式：
+\begin{equation}
+  g_{\alpha\beta}(\tau) = \frac{\ii}{\hbar}\expval{[x_\alpha(\tau), x_\beta(0)]}\,\Theta(\tau),
+\end{equation}
+进而广义极化率（generalized susceptibility）可写为
+\begin{equation}
+  \chi_{\alpha\beta}(\omega) = \frac{\ii}{\hbar}\int_0^\infty \dd\tau\, \expval{[x_\alpha(\tau), x_\beta(0)]}\,\ee^{\ii\omega\tau} \qquad (\text{广义极化率}).
+  \label{eq:ch14-gen-susc}
+\end{equation}
+可见，在线性响应区域内，广义极化率可以表示为一个量子关联函数的傅里叶变换。
+
+\subsection{证明}
+
+为了证明上述结论，我们先将量子态用密度算符表示：
+\begin{equation}
+  \rho = \rho_0 + \delta\rho,
+\end{equation}
+其中 $\rho_0$ 表示仅存在背景不含时哈密顿量 $H_0$ 时的未微扰量子态，$\delta\rho$ 是由 $H_{\mathrm{int}}$ 引起的线性阶修正。量子态的运动方程为
+\begin{equation}
+  \partial_t\rho = -\frac{\ii}{\hbar}\left[H_0 + H_{\mathrm{int}}, \rho_0 + \delta\rho\right].
+\end{equation}
+注意，即便存在耗散，这里采用哈密顿演化依然是普遍成立的——因为我们总可以将系统扩展到一个更大的希尔伯特空间，使总演化成为哈密顿演化。消去零阶项并舍去二阶小项 $[H_{\mathrm{int}}, \delta\rho]$，运动方程化为
+\begin{align}
+  \partial_t\delta\rho &= -\frac{\ii}{\hbar}[H_0, \delta\rho] - \frac{\ii}{\hbar}[H_{\mathrm{int}}, \rho_0] \nonumber\\
+  &= -\frac{\ii}{\hbar}[H_0, \delta\rho] + \frac{\ii}{\hbar}[x_\alpha, \rho_0] F_\alpha(t).
+\end{align}
+定义相互作用绘景下的微扰密度算符
+\begin{equation}
+  \delta\tilde{\rho}(t) = \ee^{\ii H_0 t/\hbar}\delta\rho(t)\,\ee^{-\ii H_0 t/\hbar},
+\end{equation}
+则运动方程变为
+\begin{equation}
+  \partial_t\delta\tilde{\rho} = \frac{\ii}{\hbar}\,\ee^{\ii H_0 t/\hbar}[x_\alpha, \rho_0] F_\alpha(t)\,\ee^{-\ii H_0 t/\hbar}.
+\end{equation}
+对该方程积分，得
+\begin{equation}
+  \delta\tilde{\rho}(t) = \frac{\ii}{\hbar}\int_{-\infty}^t \dd t'\, \ee^{\ii H_0 t'/\hbar}[x_\alpha, \rho_0] F_\alpha(t')\,\ee^{-\ii H_0 t'/\hbar},
+\end{equation}
+再变换回薛定谔绘景，便得到微扰态的形式解：
+\begin{equation}
+  \delta\rho(t) = \frac{\ii}{\hbar}\int_{-\infty}^t \dd t'\, \ee^{\ii H_0(t' - t)/\hbar}[x_\alpha, \rho_0] F_\alpha(t')\,\ee^{-\ii H_0(t' - t)/\hbar}.
+\end{equation}
+注意，这里假定了 $\delta\rho(t \to -\infty) = 0$，对应于微扰在遥远的过去被绝热地打开。
+
+现在，平均响应的微扰量为
+\begin{align}
+  \delta\expval{x_\alpha(t)} &= \Tr[x_\alpha\delta\rho(t)] \nonumber\\
+  &= \frac{\ii}{\hbar}\int_{-\infty}^t \dd t'\, \Tr\left\{x_\alpha\,\ee^{\ii H_0(t' - t)/\hbar}[x_\beta, \rho_0]\,\ee^{-\ii H_0(t' - t)/\hbar}\right\} F_\beta(t') \nonumber\\
+  &= \frac{\ii}{\hbar}\int_{-\infty}^t \dd t'\, \Tr\left\{x_\alpha(t - t')[x_\beta, \rho_0]\right\} F_\beta(t') \nonumber\\
+  &= \frac{\ii}{\hbar}\int_{-\infty}^t \dd t'\, \expval{[x_\alpha(t - t'), x_\beta]} F_\beta(t') \nonumber\\
+  &= \frac{\ii}{\hbar}\int_{-\infty}^0 \dd\tau\, \expval{[x_\alpha(-\tau), x_\beta]} F_\beta(t + \tau) \nonumber\\
+  &= \frac{\ii}{\hbar}\int_0^\infty \dd\tau\, \expval{[x_\alpha(\tau), x_\beta]} F_\beta(t - \tau).
+\end{align}
+这里我们作了变量代换 $t' = \tau + t$，定义了相互作用绘景下的响应算符
+\begin{equation}
+  x_\alpha(t) = \ee^{\ii H_0 t/\hbar} x_\alpha\,\ee^{-\ii H_0 t/\hbar},
+\end{equation}
+并且可以看到，在线性阶下，期望值是关于背景态 $\rho_0$ 求取的。将上式与式~\eqref{eq:ch14-lin-resp-time} 对比，即可识别出
+\begin{equation}
+  g_{\alpha\beta}(\tau) = \frac{\ii}{\hbar}\expval{[x_\alpha(\tau), x_\beta]} = \frac{\ii}{\hbar}\expval{[x_\alpha(\tau), x_\beta(0)]}\,\Theta(\tau),
+\end{equation}
+这正是我们想要证明的结果。
+
+\subsection{原子与场的极化率}
+
+对于原子–场相互作用，其相互作用哈密顿量为 $H_{\mathrm{int}} = -\vb{d}\cdot\vb{E}$，我们可以由此推导出两个重要的广义极化率公式。首先，将电偶极矩视为耦合到经典电场的算符，考察电偶极子在外场作用下的响应。事实上，我们此前已经详细处理过这一问题，因为经典场诱导出的平均偶极矩正由原子极化率 $\alpha(\omega)$ 给出。在一般情形下，我们可以将极化率写成张量形式：
+\begin{equation}
+  d_\mu(\omega) = \alpha_{\mu\nu}(\omega) E_\nu(\omega),
+\end{equation}
+从而不必假定原子（或分子）一定是球对称的。于是，式~\eqref{eq:ch14-gen-susc} 给出
+\begin{equation}
+  \alpha_{\mu\nu}(\omega) = \frac{\ii}{\hbar}\int_0^\infty \dd\tau\, \expval{[d_\mu(\tau), d_\nu(0)]}\,\ee^{\ii\omega\tau} \qquad (\text{用偶极关联表示的极化率}).
+  \label{eq:ch14-alpha-corr}
+\end{equation}
+从这一表达式可以清楚地看出，如果 $d_\mu$ 和 $d_\nu$ 代表完全独立的自由度，那么对易子为零，相应的分量 $\alpha_{\mu\nu}$ 也随之消失。例如，当 $\mu$ 和 $\nu$ 对应原子的不同主轴时就会出现这种情况。事实上，只要坐标系与原子的主轴对齐，$\alpha_{\mu\nu}$ 就是对角张量。对于球对称原子，所有正交坐标系都构成主轴，因而
+\begin{equation}
+  \alpha_{\mu\nu}(\omega) = \alpha(\omega)\delta_{\mu\nu} \qquad (\text{标量极化率}),
+\end{equation}
+其中 $\alpha(\omega)$ 为标量极化率。
+
+将上式的傅里叶变换反演过来也很有用，可得
+\begin{equation}
+  \expval{[d_\mu(\tau), d_\nu(0)]}\,\Theta(\tau) = \frac{\hbar}{2\pi\ii}\int_{-\infty}^{\infty} \dd\omega\, \alpha_{\mu\nu}(\omega)\,\ee^{-\ii\omega\tau}.
+  \label{eq:ch14-d-comm-theta}
+\end{equation}
+为了消去这里的阶跃函数，我们对式~\eqref{eq:ch14-d-comm-theta} 取复共轭，并利用厄米算符 $A, B$ 满足 $[A, B]^\dagger = -[A, B]$，得到
+\begin{equation}
+  \expval{[d_\mu(\tau), d_\nu(0)]}\,\Theta(\tau) = \frac{\hbar}{2\pi\ii}\int_{-\infty}^{\infty} \dd\omega\, \alpha_{\mu\nu}^*(\omega)\,\ee^{\ii\omega\tau}.
+\end{equation}
+接着，令 $\tau \to -\tau$，互换下标 $\mu \leftrightarrow \nu$，并利用对称性 $\alpha_{\mu\nu} = \alpha_{\nu\mu}$（稍后我们将证明这一点），有
+\begin{equation}
+  \expval{[d_\nu(-\tau), d_\mu(0)]}\,\Theta(-\tau) = \frac{\hbar}{2\pi\ii}\int_{-\infty}^{\infty} \dd\omega\, \alpha_{\mu\nu}^*(\omega)\,\ee^{-\ii\omega\tau}.
+\end{equation}
+现在将对易子中的两个算符次序颠倒，并将对易子中两个算符的时间同时向前平移 $\tau$（由于不考虑瞬态过程，关联函数只依赖于时间差），可得
+\begin{equation}
+  \expval{[d_\mu(\tau), d_\nu(0)]}\,\Theta(-\tau) = -\frac{\hbar}{2\pi\ii}\int_{-\infty}^{\infty} \dd\omega\, \alpha_{\mu\nu}^*(\omega)\,\ee^{-\ii\omega\tau}.
+\end{equation}
+将此式与式~\eqref{eq:ch14-d-comm-theta} 相加，便得到
+\begin{equation}
+  \expval{[d_\mu(\tau), d_\nu(0)]} = \frac{\hbar}{\pi}\int_{-\infty}^{\infty} \dd\omega\, \ImPart[\alpha_{\mu\nu}(\omega)]\,\ee^{-\ii\omega\tau} \qquad (\text{用极化率表示的偶极关联}).
+\end{equation}
+
+那么，极化率张量的对称性该如何证明呢？回想由哈密顿量 $H_{\mathrm{int}} = -\vb{d}\cdot\vb{E}$ 可知，能量等于在存在诱导偶极矩的情况下绝热打开电场所需的功：
+\begin{equation}
+  U = -\int_0^{\vb{E}} \vb{d}(\vb{E}')\cdot\dd\vb{E}' = -\frac{1}{2}\alpha_{\mu\nu} E_\mu E_\nu.
+\end{equation}
+该式对任意频率 $\omega$ 分量的振幅均成立，这里我们暂且省去对频率的显式标注。由微小的场变化引起的能量改变为
+\begin{equation}
+  \delta U = -\vb{d}(\vb{E})\cdot\delta\vb{E} = E_\mu\alpha_{\mu\nu}\delta E_\nu.
+\end{equation}
+当然，我们也可以等价地写成
+\begin{equation}
+  \delta U = -\delta\vb{E}\cdot\vb{d}(\vb{E}) = \delta E_\mu\alpha_{\mu\nu} E_\nu = E_\mu\alpha_{\nu\mu}\delta E_\nu.
+\end{equation}
+要使上述两式对任意电场 $E_\mu$ 和任意微小变化 $\delta E_\nu$ 都成立，就必须有 $\alpha_{\mu\nu}(\omega) = \alpha_{\nu\mu}(\omega)$，由此证明了极化率张量是对称的。
+
+类似地，把 $\vb{r}$ 处的电场看作对位于 $\vb{r}'$ 处的经典偶极子的响应，我们也可以写出电磁场的广义极化率。请回忆，经典格林张量正是单位振幅偶极子所对应的这一响应函数，因此我们可以将格林张量用场关联函数表示出来：
+\begin{equation}
+  G_{\alpha\beta}(\vb{r}, \vb{r}', \omega) = \frac{\ii}{\hbar}\int_0^\infty \dd\tau\, \expval{[E_\alpha(\vb{r}, \tau), E_\beta(\vb{r}', 0)]}\,\ee^{\ii\omega\tau} \qquad (\text{用场关联表示的格林张量}).
+  \label{eq:ch14-G-mode-sum}
+\end{equation}
+其相应的逆关系为
+\begin{equation}
+  \expval{[E_\mu(\vb{r}, \tau), E_\nu(\vb{r}', 0)]} = \frac{\hbar}{\pi}\int_{-\infty}^{\infty} \dd\omega\, \ImPart[G_{\mu\nu}(\vb{r}, \vb{r}', \omega)]\,\ee^{-\ii\omega\tau} \qquad (\text{用格林张量表示的场关联}).
+  \label{eq:ch14-field-corr-G}
+\end{equation}
+事实证明，这里得到的表达式在处理原子与量子电磁场的相互作用时非常有用。
+
+这里还有一点需要补充说明。介电常数 $\epsilon(\omega) - \epsilon_0$ 本身也是另一个广义极化率。因此，第~14.1.4 节中推导出的那些不特定依赖于电磁场细节的性质，同样适用于 $\alpha_{\mu\nu}(\omega)$ 和 $G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)$。总结而言：$G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)$ 在上半平面解析，满足
+\begin{align}
+  G_{\alpha\beta}(\vb{r}, \vb{r}', -\omega) &= G_{\alpha\beta}^*(\vb{r}, \vb{r}', \omega^*) \nonumber\\
+  \RePart[G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)] &= \frac{1}{\pi}\,\mathcal{P}\int_{-\infty}^{\infty} \frac{\ImPart[G_{\alpha\beta}(\vb{r}, \vb{r}', \omega')]}{\omega' - \omega}\,\dd\omega' \nonumber\\
+  \ImPart[G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)] &= -\frac{1}{\pi}\,\mathcal{P}\int_{-\infty}^{\infty} \frac{\RePart[G_{\alpha\beta}(\vb{r}, \vb{r}', \omega')]}{\omega' - \omega}\,\dd\omega',
+\end{align}
+并且对于 $s > 0$，$G_{\alpha\beta}(\vb{r}, \vb{r}', \ii s)$ 是实数且随 $s$ 单调递减。当然，所有这些性质也同样适用于 $\alpha_{\mu\nu}(\omega)$。
+
+\section{电介质附近的原子–表面势}
+
+现在我们可以利用上述形式体系，来计算处于被电介质修正后的电磁真空中的基态原子的能级频移。与第~13 章处理理想导体平面情形时的 Casimir–Polder 势一样，二阶微扰论给出的势能频移为
+\begin{equation}
+  V_{\mathrm{CP}} = \bra{g}H_0\ket{g} + \bra{g}H_{\mathrm{AF}}\ket{g} + \sum_j \sum_{\vb{k}, \zeta} \frac{|\bra{g}H_{\mathrm{AF}}\ket{e_j, 1_{\vb{k}, \zeta}}|^2}{E_{g, 0} - E_{e_j, 1_{\vb{k}, \zeta}}},
+\end{equation}
+其中 $\ket{g}$ 是原子基态，$\ket{e_j}$ 是激发态，电磁场模式由波矢 $\vb{k}$ 和偏振指标 $\zeta$ 标记。我们再次考虑标准的电偶极相互作用哈密顿量 $H_{\mathrm{AF}} = -\vb{d}\cdot\vb{E}$。零阶项（相对基态能量而言）与一阶项均消失，只剩下
+\begin{equation}
+  V_{\mathrm{CP}} = -\sum_j \sum_{\vb{k}, \zeta} \frac{|\bra{g}\vb{d}\ket{e_j}\cdot\bra{0}\vb{E}\ket{1_{\vb{k}, \zeta}}|^2}{\hbar(\omega_{j0} + \omega_{\vb{k}})} \qquad (\text{二阶能级频移}),
+  \label{eq:ch14-vcp-2nd}
+\end{equation}
+其中 $\omega_{j0} := (E_j - E_0)/\hbar$，$E_0 \equiv E_g$ 是基态能量。在继续推进之前，我们需要先推导出原子极化率与场格林张量在微扰论一致阶数下的表达式。
+
+\subsection{Kramers–Heisenberg 公式}
+
+请回忆，原子偶极极化率给出了相互作用
+\begin{equation}
+  H_{\mathrm{AF}} = -\vb{d}\cdot\vb{E} = -\sum_j \left[\bra{g}\vb{d}\ket{e_j}\sigma_j + \bra{e_j}\vb{d}\ket{g}\sigma_j^\dagger\right]\cdot\left[\vb{E}_0^{(+)}\ee^{-\ii\omega t} + \vb{E}_0^{(-)}\ee^{\ii\omega t}\right]
+\end{equation}
+与经典电场 $\vb{E}(t)$ 耦合时所诱导出的平均电偶极矩，其形式与线性响应相互作用~\eqref{eq:ch14-lin-resp-time} 完全相同。这里 $\sigma_j := \ketbra{g}{e_j}$ 是对应跃迁 $\ket{g} \to \ket{e_j}$ 的标准原子下降算符。现在我们希望计算平均电偶极矩对外加经典场响应的广义极化率（即原子极化率）。我们可以用含时微扰论来处理这一相互作用，求出受微扰后的基态 $\ket{g} + \delta\ket{g}$，其中态的响应部分
+\begin{equation}
+  \delta\ket{g} = \sum_j \left(a_j^{(+)}\ee^{-\ii\omega t} + a_j^{(-)}\ee^{\ii\omega t}\right)\ee^{-\ii E_0 t/\hbar}\ket{e_j}
+\end{equation}
+表示相互作用将激发态混入基态的贡献（$E_0$ 为基态能量），系数 $a_j^{(\pm)}$ 待定。将该试探解代入薛定谔方程
+\begin{equation}
+  \partial_t\left[\ket{g} + \delta\ket{g}\right] = -\frac{\ii}{\hbar}(H_0 + H_{\mathrm{AF}})\left[\ket{g} + \delta\ket{g}\right],
+\end{equation}
+取到一阶微扰，得
+\begin{equation}
+  \partial_t\,\delta\ket{g} = -\frac{\ii}{\hbar}H_0\,\delta\ket{g} - \frac{\ii}{\hbar}H_{\mathrm{AF}}\ket{g},
+\end{equation}
+其中 $\ket{g} = \ket{g(t)} = \ket{g(0)}\ee^{-\ii E_0 t/\hbar}$。展开可得
+\begin{align}
+  \sum_j \left[-\ii(\omega + E_0/\hbar)a_j^{(+)}\ee^{-\ii\omega t} + \ii(\omega - E_0/\hbar)a_j^{(-)}\ee^{\ii\omega t}\right]\ee^{-\ii E_0 t/\hbar}\ket{e_j} &= -\frac{\ii}{\hbar}\sum_j E_j\left(a_j^{(+)}\ee^{-\ii\omega t} + a_j^{(-)}\ee^{\ii\omega t}\right)\ee^{-\ii E_0 t/\hbar}\ket{e_j} \nonumber\\
+  &\quad + \frac{\ii}{\hbar}\sum_j \bra{e_j}\vb{d}\ket{g}\cdot\left[\vb{E}_0^{(+)}\ee^{-\ii\omega t} + \vb{E}_0^{(-)}\ee^{\ii\omega t}\right]\ee^{-\ii E_0 t/\hbar}\ket{e_j}.
+\end{align}
+匹配 $\ee^{\pm\ii\omega t}\ket{e_j}$ 的系数，有
+\begin{align}
+  -\ii(\omega + E_0/\hbar)a_j^{(+)} &= -\frac{\ii}{\hbar}E_j a_j^{(+)} + \frac{\ii}{\hbar}\bra{e_j}\vb{d}\ket{g}\cdot\vb{E}_0^{(+)} \nonumber\\
+  \ii(\omega - E_0/\hbar)a_j^{(-)} &= -\frac{\ii}{\hbar}E_j a_j^{(-)} + \frac{\ii}{\hbar}\bra{e_j}\vb{d}\ket{g}\cdot\vb{E}_0^{(-)},
+\end{align}
+从而解得微扰系数：
+\begin{equation}
+  a_j^{(+)} = \frac{\bra{e_j}\vb{d}\ket{g}\cdot\vb{E}_0^{(+)}}{\hbar(\omega_{j0} - \omega)}, \qquad
+  a_j^{(-)} = \frac{\bra{e_j}\vb{d}\ket{g}\cdot\vb{E}_0^{(-)}}{\hbar(\omega_{j0} + \omega)},
+\end{equation}
+其中同样有 $\omega_{j0} := (E_j - E_0)/\hbar$，$E_0 \equiv E_g$。
+
+假定未微扰基态下的平均电偶极矩为零（$\expval{\vb{d}} = 0$），则微扰后新基态中的平均电偶极矩在一阶近似下为
+\begin{equation}
+  \expval{\vb{d}(t)} = \bra{g(t)}\vb{d}\ket{\delta g(t)} + \bra{\delta g(t)}\vb{d}\ket{g(t)}.
+\end{equation}
+代入系数可得
+\begin{align}
+  \expval{\vb{d}(t)} &= \sum_j \bra{g}\vb{d}\ket{e_j}\bra{e_j}\vb{d}\ket{g}\cdot\left(\frac{\vb{E}_0^{(+)}}{\hbar(\omega_{j0} - \omega)}\ee^{-\ii\omega t} + \frac{\vb{E}_0^{(-)}}{\hbar(\omega_{j0} + \omega)}\ee^{\ii\omega t}\right) + \text{c.c.} \nonumber\\
+  &= \sum_j \frac{2\omega_{j0}\bra{g}\vb{d}\ket{e_j}\bra{e_j}\vb{d}\ket{g}\cdot\vb{E}_0^{(+)}}{\hbar(\omega_{j0}^2 - \omega^2)}\ee^{-\ii\omega t} + \text{c.c.}
+\end{align}
+只写出正频振幅部分，有
+\begin{equation}
+  \expval{\vb{d}^{(+)}(\omega)} = \sum_j \frac{2\omega_{j0}\bra{g}\vb{d}\ket{e_j}\bra{e_j}\vb{d}\ket{g}\cdot\vb{E}_0^{(+)}}{\hbar(\omega_{j0}^2 - \omega^2)},
+\end{equation}
+再用张量分量记号写出：
+\begin{equation}
+  \expval{d_\mu^{(+)}(\omega)} = \sum_j \frac{2\omega_{j0}\bra{g}d_\mu\ket{e_j}\bra{e_j}d_\nu\ket{g}(\vb{E}_0^{(+)})_\nu}{\hbar(\omega_{j0}^2 - \omega^2)}.
+\end{equation}
+将其与极化率张量的定义式
+\begin{equation}
+  \expval{d_\mu^{(+)}(\omega)} = \alpha_{\mu\nu}(\omega)(\vb{E}_0^{(+)})_\nu
+\end{equation}
+对比，便得到用偶极矩阵元表示的原子极化率公式：
+\begin{equation}
+  \alpha_{\mu\nu}(\omega) = \sum_j \frac{2\omega_{j0}\bra{g}d_\mu\ket{e_j}\bra{e_j}d_\nu\ket{g}}{\hbar(\omega_{j0}^2 - \omega^2)} \qquad (\text{Kramers–Heisenberg 公式}).
+\end{equation}
+对于球对称原子，所有偶极算符分量 $d_\mu$ 等价；为与式 $\alpha_{\mu\nu} = \alpha\delta_{\mu\nu}$ 一致，我们得到标量极化率：
+\begin{equation}
+  \alpha(\omega) = \sum_j \frac{2\omega_{j0}|\bra{g}d_z\ket{e_j}|^2}{\hbar(\omega_{j0}^2 - \omega^2)} \qquad (\text{标量 Kramers–Heisenberg 公式}).
+  \label{eq:ch14-kh-scalar}
+\end{equation}
+上述两个表达式都称为原子极化率的 \textbf{Kramers–Heisenberg 公式}。虽然我们是针对原子基态推导的，但只要将上述公式中的 $0 \to q$、$g \to q$，它显然对任意原子态 $\ket{q}$ 都成立——此时只需注意 $\omega_{jq} = (E_j - E_q)/\hbar$ 的符号，对于能量低于 $\ket{q}$ 的态，$\omega_{jq}$ 为负。
+
+严格来说，我们是通过计算物理电偶极矩来求得极化率的，而这只涉及 $\alpha_{\mu\nu}(\omega)$ 的实部。因此，到目前为止我们算出的实际上只是实部：
+\begin{equation}
+  \RePart[\alpha_{\mu\nu}(\omega)] = \sum_j \frac{2\omega_{j0}\bra{g}d_\mu\ket{e_j}\bra{e_j}d_\nu\ket{g}}{\hbar(\omega_{j0}^2 - \omega^2)}.
+  \label{eq:ch14-re-alpha}
+\end{equation}
+根据 Kramers–Kronig 关系，$\RePart[\alpha_{\mu\nu}(\omega)]$ 随频率的变化必然导致非零的虚部 $\ImPart[\alpha_{\mu\nu}(\omega)]$：
+\begin{equation}
+  \ImPart[\alpha_{\mu\nu}(\omega)] = -\frac{1}{\pi}\,\mathcal{P}\int_{-\infty}^{\infty} \frac{\RePart[\alpha_{\mu\nu}(\omega')]}{\omega' - \omega}\,\dd\omega'.
+\end{equation}
+不过，反过来利用逆关系
+\begin{equation}
+  \RePart[\alpha_{\mu\nu}(\omega)] = \frac{1}{\pi}\,\mathcal{P}\int_{-\infty}^{\infty} \frac{\ImPart[\alpha_{\mu\nu}(\omega')]}{\omega' - \omega}\,\dd\omega',
+\end{equation}
+并与改写为
+\begin{equation}
+  \RePart[\alpha_{\mu\nu}(\omega)] = \sum_j \frac{\bra{g}d_\mu\ket{e_j}\bra{e_j}d_\nu\ket{g}}{\hbar}\left(\frac{1}{\omega_{j0} - \omega} + \frac{1}{\omega_{j0} + \omega}\right)
+\end{equation}
+的式~\eqref{eq:ch14-re-alpha} 对比，反而更容易直接看出 $\ImPart[\alpha_{\mu\nu}(\omega)]$ 的形式。只要取
+\begin{equation}
+  \ImPart[\alpha_{\mu\nu}(\omega)] = \frac{\pi}{\hbar}\sum_j \bra{g}d_\mu\ket{e_j}\bra{e_j}d_\nu\ket{g}\left[\delta(\omega - \omega_{j0}) - \delta(\omega + \omega_{j0})\right],
+\end{equation}
+两式便完全自洽。如果把第~1 章中的振子强度用偶极矩阵元写出，则上述表达式等价于经典极化率表达式
+\begin{equation}
+  \alpha_{\mu\nu}(\omega) = \lim_{\Gamma_j \to 0} \sum_j \frac{\bra{g}d_\mu\ket{e_j}\bra{e_j}d_\nu\ket{g}}{\hbar\left[(\omega_{j0}^2 - \omega^2)^2 + \Gamma_j^2\omega^2\right]}\left[(\omega_{j0}^2 - \omega^2) + \ii\Gamma_j\omega\right]
+\end{equation}
+在阻尼趋于零的极限（此时需注意虚部中 $\delta$ 函数的涌现）。
+
+\subsection{格林张量}
+
+相互作用哈密顿量在电偶极算符与电场算符之间是对称的。因此，把所有电磁场模式（由 $\vb{k}, \zeta$ 标记）在 $\vb{r}$ 处对位于 $\vb{r}'$ 的偶极子的平均线性量子响应考虑进来，我们可以直接写出格林张量对应的 Kramers–Heisenberg 公式：
+\begin{equation}
+  \RePart[G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)] = \sum_n \sum_{\vb{k}, \zeta} \frac{2n\omega_{\vb{k}}\bra{0}E_\alpha(\vb{r}, \omega_{\vb{k}})\ket{n_{\vb{k}, \zeta}}\bra{n_{\vb{k}, \zeta}}E_\beta(\vb{r}', \omega_{\vb{k}})\ket{0}}{\hbar(n^2\omega_{\vb{k}}^2 - \omega^2)}.
+\end{equation}
+同样，这里的 $n$ 表示所标记模式中的光子数，态 $\ket{n_{\vb{k}, \zeta}}$ 的能量为 $n\hbar\omega_{\vb{k}}$。由于电磁场是一组谐振子，电场算符本质上是产生算符和湮灭算符的线性叠加。因此，在考察真空的响应时，上述求和中只有单光子态有贡献：
+\begin{equation}
+  \RePart[G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)] = \sum_{\vb{k}, \zeta} \frac{2\omega_{\vb{k}}\bra{0}E_\alpha(\vb{r}, \omega_{\vb{k}})\ket{1_{\vb{k}, \zeta}}\bra{1_{\vb{k}, \zeta}}E_\beta(\vb{r}', \omega_{\vb{k}})\ket{0}}{\hbar(\omega_{\vb{k}}^2 - \omega^2)} \qquad (\text{格林张量的 Kramers–Heisenberg 公式}).
+  \label{eq:ch14-G-kh}
+\end{equation}
+相应地，为与因果律保持一致，格林张量的虚部为
+\begin{equation}
+  \ImPart[G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)] = \frac{\pi}{\hbar}\sum_{\vb{k}, \zeta} \bra{0}E_\alpha(\vb{r}, \omega_{\vb{k}})\ket{1_{\vb{k}, \zeta}}\bra{1_{\vb{k}, \zeta}}E_\beta(\vb{r}', \omega_{\vb{k}})\ket{0}\left[\delta(\omega - \omega_{\vb{k}}) - \delta(\omega + \omega_{\vb{k}})\right].
+\end{equation}
+
+\subsubsection{格林张量的模式展开}
+
+Kramers–Heisenberg 公式的一个具体应用，是在电磁场模式存在的前提下将格林张量按模式展开。例如，在具有理想导电壁的谐振腔等封闭区域中进行量子化时，就会存在这样的模式。回忆此类情形下电场算符的形式［式~(8.61)］：
+\begin{equation}
+  \vb{E}(\vb{r}, t) = \sum_{\vb{k}, \zeta} -\sqrt{\frac{\hbar\omega_{\vb{k}}}{2\epsilon_0}}\,\vb{f}_{\vb{k}, \zeta}(\vb{r}) a_{\vb{k}, \zeta}(t) + \text{H.c.},
+\end{equation}
+其中 $\vb{f}_{\vb{k}, \zeta}(\vb{r})$ 是对应波矢 $\vb{k}$ 与偏振 $\zeta$ 的归一化经典模式函数。将该场算符代入式~\eqref{eq:ch14-G-kh}，便得到一般表达式：
+\begin{equation}
+  \RePart[G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)] = \frac{1}{\epsilon_0}\sum_{\vb{k}, \zeta} \frac{\omega_{\vb{k}}^2}{\omega_{\vb{k}}^2 - \omega^2} f_{\vb{k}, \zeta, \alpha}(\vb{r}) f_{\vb{k}, \zeta, \beta}^*(\vb{r}') \qquad (\text{格林张量的模式展开}).
+\end{equation}
+不过，格林张量在原则上是更为普遍的对象；特别是当格林张量描述色散（从而有吸收）的介质时，简单的经典模式函数可能并不存在。然而，下面推导相互作用能的一般方法并不依赖于这种简单意义上的模式函数的存在：原则上，当存在吸收时，我们总可以扩展系统，引入额外的等效“吸收”场来计及吸收效应，从而使扩展后的总系统成为哈密顿系统。此时，跨越多个场的广义模式函数依然存在，尽管可能难以显式写出，但它们的存在性就足以保证我们下面的论证成立。
+
+\subsection{相互作用能}
+
+现在我们断言，二阶相互作用能~\eqref{eq:ch14-vcp-2nd} 可以写成如下形式：\footnote{参见 A. D. McLachlan, ``Retarded dispersion forces between molecules,'' \textit{Proceedings of the Royal Society of London. Series A, Mathematical and Physical Sciences} \textbf{271}, 387 (1963); A. D. McLachlan, ``Van der Waals forces between an atom and a surface,'' \textit{Molecular Physics} \textbf{7}, 381 (1963) (doi: 10.1080/00268976300101141); J. M. Wylie and J. E. Sipe, ``Quantum electrodynamics near an interface,'' \textit{Physical Review A} \textbf{30}, 1185 (1984) (doi: 10.1103/PhysRevA.30.1185).}
+\begin{equation}
+  V_{\mathrm{CP}}(\vb{r}) = -\frac{\hbar}{2\pi}\int_0^\infty \dd s\, \Tr\left[\bm{\alpha}(\ii s)\cdot\vb{G}(\vb{r}, \vb{r}, \ii s)\right] = -\frac{\hbar}{2\pi}\int_0^\infty \dd s\, \alpha_{\mu\nu}(\ii s) G_{\nu\mu}(\vb{r}, \vb{r}, \ii s) \qquad (\text{Casimir–Polder 势}),
+  \label{eq:ch14-vcp-is}
+\end{equation}
+其中 $\vb{r}$ 表示原子的位置。这是一个相当了不起的结果：尽管它假定原子和场都是量子化的，却根本不需要我们具体指明场是如何量子化的。由于含耗散系统的量子化绝非易事，这极大地简化了问题。此外，该结果仅涉及经典极化率与经典格林张量——尽管在推导中我们将原子与量子电磁场的相互作用限制在了线性（即最低阶）相互作用哈密顿量之内。
+
+为了验证这一结果，首先注意到当 $s \in \mathbb{R}$ 时，$\ImPart[\alpha_{\mu\nu}(\ii s)]$ 与 $\ImPart[G_{\alpha\beta}(\vb{r}, \vb{r}', \ii s)]$ 均恒为零，因为它们包含形如 $\delta(\ii s - \omega_j)$ 的 $\delta$ 函数，而这对实数 $\omega_j$ 总是为零。因此，在虚轴上，两个广义极化率都只由其实部给出；而正如任何广义极化率（第~14.1.4.3 节）一样，它们是 $s$ 的实值单调递减函数。现在将上述极化率与格林张量的表达式代入式~\eqref{eq:ch14-vcp-is}，可得
+\begin{align}
+  V_{\mathrm{CP}} &= -\frac{\hbar}{2\pi}\int_0^\infty \dd s \left(\sum_j \frac{2\omega_{j0}\bra{g}d_\mu\ket{e_j}\bra{e_j}d_\nu\ket{g}}{\hbar(\omega_{j0}^2 + s^2)}\right)\left(\sum_{\vb{k}, \zeta} \frac{2\omega_{\vb{k}}\bra{0}E_\nu(\vb{r}, \omega_{\vb{k}})\ket{1_{\vb{k}, \zeta}}\bra{1_{\vb{k}, \zeta}}E_\mu(\vb{r}, \omega_{\vb{k}})\ket{0}}{\hbar(\omega_{\vb{k}}^2 + s^2)}\right) \nonumber\\
+  &= -\frac{2}{\pi\hbar}\sum_j \sum_{\vb{k}, \zeta} |\bra{g}\vb{d}\ket{e_j}\cdot\bra{0}\vb{E}(\vb{r}, \omega_{\vb{k}})\ket{1_{\vb{k}, \zeta}}|^2 \int_0^\infty \dd s\, \frac{\omega_{j0}\omega_{\vb{k}}}{(\omega_{j0}^2 + s^2)(\omega_{\vb{k}}^2 + s^2)} \nonumber\\
+  &= -\sum_j \sum_{\vb{k}, \zeta} \frac{|\bra{g}\vb{d}\ket{e_j}\cdot\bra{0}\vb{E}(\vb{r}, \omega_{\vb{k}})\ket{1_{\vb{k}, \zeta}}|^2}{\hbar(\omega_{j0} + \omega_{\vb{k}})}.
+\end{align}
+这里我们用到了积分恒等式
+\begin{equation}
+  \int_0^\infty \dd x\, \frac{ab}{(a^2 + x^2)(b^2 + x^2)} = \frac{\pi}{2(a + b)} \qquad (a, b > 0),
+\end{equation}
+其证明方法是：注意到被积函数为 $x$ 的偶函数，将积分改为复平面上半平面内沿大半圆闭合的围道积分，由于围道内包含 $x = \ii a$ 与 $x = \ii b$ 两个极点，直接应用 Cauchy 积分公式即可得出。可以看到，上面最后一行表达式正是我们出发时的二阶微扰结果~\eqref{eq:ch14-vcp-2nd}，从而证明式~\eqref{eq:ch14-vcp-is} 给出了正确的原子–材料相互作用能。除了围道积分之外，推导式~\eqref{eq:ch14-vcp-is} 真正用到的唯一结果，就是（同时应用于原子极化率与场格林张量的）Kramers–Heisenberg 公式。
+
+\subsection{重整化}
+
+在第~14.1.3.1 节中，我们已经讨论过自由空间格林张量的形式。因此，处于自由空间中的原子本身也伴随一个相互作用能：
+\begin{equation}
+  V^{(0)} = -\frac{\hbar}{2\pi}\int_0^\infty \dd s\, \Tr\left[\bm{\alpha}(\ii s)\cdot\vb{G}^{(0)}(\vb{r}, \vb{r}, \ii s)\right],
+\end{equation}
+其中 $\vb{G}^{(0)}(\vb{r}, \vb{r}, \omega)$ 为自由空间格林张量~\eqref{eq:ch14-G0-explicit}。前面（第~13.12 节）我们已经见过，这个能量是发散的，重整化后对应 Lamb 频移。为了研究原子与电介质物体之间的真空相互作用能，我们需要减去这一自由空间贡献，以得到存在电介质物体与不存在该物体时的能量差。因此，正确的（可观测的）重整化相互作用势为 $V_{\mathrm{CP}}^{(\mathrm{r})} = V_{\mathrm{CP}} - V^{(0)}$；略去上标 $(\mathrm{r})$ 后，可写为
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{\hbar}{2\pi}\int_0^\infty \dd s\, \Tr\left[\bm{\alpha}(\ii s)\cdot\vb{G}^{(\mathrm{s})}(\vb{r}, \vb{r}, \ii s)\right] \qquad (\text{重整化 Casimir–Polder 势}),
+  \label{eq:ch14-vcp-renorm}
+\end{equation}
+其中
+\begin{equation}
+  \vb{G}^{(\mathrm{s})}(\vb{r}, \vb{r}', \omega) := \vb{G}(\vb{r}, \vb{r}', \omega) - \vb{G}^{(0)}(\vb{r}, \vb{r}', \omega) \qquad (\text{散射格林张量})
+\end{equation}
+是格林张量的\textbf{散射部分}，即专门由电介质物体的存在所贡献的那部分格林张量。
+
+\subsection{平面界面}
+
+为了计算原子与平面界面之间的相互作用，我们首先把自由空间格林函数展开成平面波叠加。\footnote{参见 A. D. McLachlan, ``Retarded dispersion forces between molecules,'' \textit{Proceedings of the Royal Society of London. Series A, Mathematical and Physical Sciences} \textbf{271}, 387 (1963); J. E. Sipe, ``The Dipole Antenna Problem in Surface Physics: A New Approach,'' \textit{Surface Science} \textbf{105}, 489 (1981) (doi: 10.1016/0039-6028(81)90014-5); T. Setälä, M. Kaivola, and A. T. Friberg, ``Decomposition of the point-dipole field into homogeneous and evanescent parts,'' \textit{Physical Review E} \textbf{59}, 1200 (1999) (doi: 10.1103/PhysRevE.59.1200).} 其核心思想非常普遍：我们可以借助常规的光学反射系数，直接算出平面界面对每一个平面波的作用；随后将所有平面波的贡献叠加起来，就能得到表面对偶极子辐射场的作用，从而求得该表面的散射格林张量。我们从自由空间格林张量的形式~\eqref{eq:ch14-G0-alt1} 出发：
+\begin{equation}
+  G_{\alpha\beta}^{(0)}(\vb{r}, 0, \omega) = \frac{1}{4\pi\epsilon_0}\left(k^2\delta_{\alpha\beta} + \partial_\alpha\partial_\beta\right)\frac{\ee^{\ii kr}}{r}.
+\end{equation}
+球面波因子 $\ee^{\ii kr}/r$ 具有如下平面波展开（即 Weyl 表示）：\footnote{这就是球面波的 Weyl 表示；参见 Leonard Mandel and Emil Wolf, \textit{Optical Coherence and Quantum Optics} (Cambridge, 1995), Eq.~(3.2-61)。}
+\begin{equation}
+  \frac{\ee^{\ii kr}}{r} = \frac{\ii}{2\pi}\int_{-\infty}^{\infty} \dd k_x \int_{-\infty}^{\infty} \dd k_y\, \frac{1}{k_z}\ee^{\ii(k_x x + k_y y + k_z |z|)},
+\end{equation}
+其中波矢大小必须满足 $k = \omega/c$，故纵向波数 $k_z$ 为
+\begin{equation}
+  k_z = \begin{cases}
+    \sqrt{k^2 - k_x^2 - k_y^2}, & \text{若 } k_x^2 + k_y^2 \le k^2 \\[4pt]
+    \ii\sqrt{k_x^2 + k_y^2 - k^2}, & \text{若 } k_x^2 + k_y^2 > k^2.
+  \end{cases}
+  \label{eq:ch14-kz-cases}
+\end{equation}
+注意，在波矢展开中，$k_x$ 与 $k_y$ 对应横向波数，而 $k_z$ 则对应沿 $z$ 方向传播的纵向波数。较小的 $k_x, k_y$（对应式~\eqref{eq:ch14-kz-cases} 中的上式）给出传播波（带有纵向相位因子 $\ee^{\ii k_z z}$）；而较大的 $k_x, k_y$（对应式~\eqref{eq:ch14-kz-cases} 中的下式）则对应倏逝波（evanescent waves，沿纵向指数衰减）。\footnote{在金属情形下，倏逝模式即等离激元模式（plasmonic modes）；在电介质情形下，则为极化激元模式（polaritonic modes）。} 于是，自由空间格林函数的平面波展开可写为
+\begin{equation}
+  G_{\alpha\beta}^{(0)}(\vb{r}, 0, \omega) = \frac{\ii}{8\pi^2\epsilon_0}\int_{-\infty}^{\infty} \dd k_x \int_{-\infty}^{\infty} \dd k_y\, \frac{1}{k_z}\left(k^2\delta_{\alpha\beta} + \partial_\alpha\partial_\beta\right)\ee^{\ii(k_x x + k_y y + k_z |z|)} \qquad (\text{自由空间格林张量，平面波分解}).
+\end{equation}
+我们通常设想界面位于偶极子的下方（即较小的 $z$ 处），因此需要考察 $z < 0$ 区域的格林张量来确定表面的散射：
+\begin{equation}
+  G_{\alpha\beta}^{(0)}(\vb{r}, 0, \omega) = \frac{\ii}{8\pi^2\epsilon_0}\int_{-\infty}^{\infty} \dd k_x \int_{-\infty}^{\infty} \dd k_y\, \frac{1}{k_z}\left(k^2\delta_{\alpha\beta} - k_\alpha^- k_\beta^-\right)\ee^{\ii(k_x x + k_y y - k_z z)},
+\end{equation}
+其中 $\vb{k}^- := k_x\vu{x} + k_y\vu{y} - k_z\vu{z}$。进一步地，由于我们最终需要的是形式为 $G_{\alpha\beta}(0, 0, \omega)$ 的同点格林张量，而平面在横向位移下具有平移不变性，因此可以令 $x = y = 0$ 消去横向空间依赖。同时恢复偶极子的显式坐标 $z'$，便得
+\begin{equation}
+  G_{\alpha\beta}^{(0)}(z, z', \omega) = \frac{\ii}{8\pi^2\epsilon_0}\int_{-\infty}^{\infty} \dd k_x \int_{-\infty}^{\infty} \dd k_y\, \frac{1}{k_z}\left(k^2\delta_{\alpha\beta} - k_\alpha^- k_\beta^-\right)\ee^{-\ii k_z (z - z')},
+\end{equation}
+同样提醒，此式仅在 $z < z'$ 时成立。
+
+\subsubsection{反射系数}
+
+下面引入平面波场振幅的反射系数 $r_\perp(\theta, \omega)$ 和 $r_\parallel(\theta, \omega)$，其定义为入射场振幅与反射场振幅之比：$E_{\mathrm{out}} = r E_{\mathrm{in}}$。下标 $\perp$ 和 $\parallel$ 分别表示入射场偏振方向垂直或平行于入射面（包含表面法向矢量与入射波矢的平面），$\theta$ 是表面法线与波矢之间的夹角（$\theta = 0$ 对应正入射）。反射系数一般为复数，反映了表面反射引起的相移。对于任何具有平面对称性的物体——包括简单界面或由多层薄膜（含导电薄膜）构成的叠层结构——都可以通过匹配电磁边界条件方便地算出这些反射系数。\footnote{参见 Daniel A. Steck, \textit{Classical and Modern Optics} (2006), Chapters 9–10，在线获取地址：\url{http://steck.us/teaching/}。注意该文献中的记号对应关系为 $r_\perp \equiv r_{\mathrm{S}}$ 以及 $r_\parallel \equiv r_{\mathrm{P}}$。} 例如，对于平面波从真空入射到色散介电常数为 $\epsilon(\omega)$ 的介质平面界面，Fresnel 反射系数为
+\begin{align}
+  r_\perp(\theta, \omega) &= \frac{\cos\theta - \sqrt{n^2(\omega) - \sin^2\theta}}{\cos\theta + \sqrt{n^2(\omega) - \sin^2\theta}} \nonumber\\
+  r_\parallel(\theta, \omega) &= \frac{\sqrt{n^2(\omega) - \sin^2\theta} - n^2(\omega)\cos\theta}{\sqrt{n^2(\omega) - \sin^2\theta} + n^2(\omega)\cos\theta} \qquad (\text{Fresnel 反射系数}),
+  \label{eq:ch14-fresnel}
+\end{align}
+其中折射率 $n(\omega)$ 由 $n^2(\omega) = \epsilon(\omega)/\epsilon_0$ 定义。注意这里的符号约定使得在正入射时有
+\begin{equation}
+  r_\perp(\theta = 0, \omega) = r_\parallel(\theta = 0, \omega) = \frac{1 - n(\omega)}{1 + n(\omega)},
+\end{equation}
+而另一种常见的替代约定则会把这里 $r_\parallel$ 的符号取反。有了这两个反射系数，就足以确定界面存在时的散射格林张量，因为我们现在可以逐个计算自由空间格林张量的每一个平面波分量是如何被界面反射的。
+
+\subsubsection{平面界面引起的散射格林张量}
+
+设坐标系使得 $\vu{z}$ 垂直于位于 $z = 0$ 处的平面界面，并可设原子位于 $x = y = 0$、高度为 $z$ 处。我们需要求源偶极子所在位置处的散射格林张量 $G_{\alpha\beta}^{(\mathrm{s})}(z, z, \omega)$。在这种对称情形下，散射格林张量的非对角分量为零：从原偶极子的视角来看，沿 $r_\alpha$ 方向振荡的偶极子经平面反射后，其反射场依然沿 $r_\alpha$ 方向极化。这完全归因于表面的对称性，因为反射对波矢 $\vb{k}$ 的作用仅仅是变换 $\vb{k} \to \vb{k}^-$。
+
+我们先考虑偶极子沿 $z$ 方向振荡的情况。由于 $z$ 轴总是位于入射面内，格林张量的散射部分只需将偶极场乘以 $-r_\parallel$——多出的负号是因为偏振矢量的 $z$ 分量在表面反射时会反向。相位因子则对应波从 $z$ 向下传播到表面再反射回 $z$ 所走过的路程，结果为
+\begin{equation}
+  G_{zz}^{(\mathrm{s})}(z, z, \omega) = -\frac{\ii}{8\pi^2\epsilon_0}\int_{-\infty}^{\infty} \dd k_x \int_{-\infty}^{\infty} \dd k_y\, \frac{1}{k_z}\left(k^2 - k_z^2\right) r_\parallel(\theta, \omega)\,\ee^{2\ii k_z z}.
+\end{equation}
+转换到柱坐标下积分并完成方位角积分，可写为
+\begin{equation}
+  G_{zz}^{(\mathrm{s})}(z, z, \omega) = -\frac{\ii}{4\pi\epsilon_0}\int_0^\infty \dd k_T\, \frac{k_T^3}{k_z}\, r_\parallel(\theta, \omega)\,\ee^{2\ii k_z z},
+\end{equation}
+其中波矢的横向部分为
+\begin{equation}
+  \vb{k}_T = k_x\vu{x} + k_y\vu{y},
+\end{equation}
+因而
+\begin{equation}
+  k_T = \sqrt{k_x^2 + k_y^2} = \sqrt{k^2 - k_z^2},
+\end{equation}
+并且积分变量中的入射角 $\theta$ 此时由关系 $\tan\theta = k_T/k_z$ 确定。
+
+为了计算格林张量的横向分量，我们先假想 $\vb{k}_T = k_T\vu{x}$，即令波矢的横向部分指向 $x$ 方向。此时入射面为 $x$–$z$ 平面，因此沿 $x$ 方向振荡的偶极子产生的场偏振平行于入射面（对应 $\parallel$），而沿 $y$ 方向振荡的偶极子产生的则是垂直偏振（对应 $\perp$）。由此得到相应的散射格林张量分量为
+\begin{align}
+  G_{xx}^{(\mathrm{s})}(z, z, \omega) &= \frac{\ii}{8\pi^2\epsilon_0}\int_{-\infty}^{\infty} \dd k_x \int_{-\infty}^{\infty} \dd k_y\, \frac{1}{k_z}\left(k^2 - k_T^2\right) r_\parallel(\theta, \omega)\,\ee^{2\ii k_z z} \nonumber\\
+  G_{yy}^{(\mathrm{s})}(z, z, \omega) &= \frac{\ii}{8\pi^2\epsilon_0}\int_{-\infty}^{\infty} \dd k_x \int_{-\infty}^{\infty} \dd k_y\, \frac{1}{k_z}\, k^2\, r_\perp(\theta, \omega)\,\ee^{2\ii k_z z}.
+\end{align}
+再转换到柱坐标并完成方位角积分，效果等价于将 $xx$ 和 $yy$ 分量替换为两者的平均值：
+\begin{equation}
+  G_{xx}^{(\mathrm{s})}(z, z, \omega) = G_{yy}^{(\mathrm{s})}(z, z, \omega) = \frac{\ii}{8\pi\epsilon_0}\int_0^\infty \dd k_T\, \frac{k_T}{k_z}\left[k_z^2 r_\parallel(\theta, \omega) + k^2 r_\perp(\theta, \omega)\right]\ee^{2\ii k_z z}.
+\end{equation}
+有了这些格林张量分量，就足以完整刻画表面对原子–表面势的贡献了，下面我们立即予以计算。
+
+\subsubsection{原子–表面势的显式表达式}
+
+将这些格林张量分量代入平面表面对应的原子势表达式~\eqref{eq:ch14-vcp-renorm}，可得
+\begin{align}
+  V_{\mathrm{CP}} &= -\frac{\hbar}{2\pi}\int_0^\infty \dd s\, \alpha_{\mu\nu}(\ii s) G_{\nu\mu}^{(\mathrm{s})}(\vb{r}, \vb{r}, \ii s) \nonumber\\
+  &= -\frac{\ii\hbar}{8\pi^2\epsilon_0}\int_0^\infty \dd s \int_0^\infty \dd k_T\, \frac{k_T}{k_z}\left\{\frac{\alpha_{xx}(\ii s) + \alpha_{yy}(\ii s)}{2}\left[k_z^2 r_\parallel(\theta, \ii s) + k^2 r_\perp(\theta, \ii s)\right] - \alpha_{zz}(\ii s) k_T^2 r_\parallel(\theta, \ii s)\right\}\ee^{2\ii k_z z},
+\end{align}
+其中 $k = \ii s/c$，$k_z = \ii\sqrt{s^2/c^2 + k_T^2}$。定义实值物理量
+\begin{equation}
+  \kappa(s, k_T) := -\ii k_z = \sqrt{\frac{s^2}{c^2} + k_T^2},
+\end{equation}
+我们可以将上式改写为
+\begin{equation}
+  V_{\mathrm{CP}} = \frac{\hbar}{8\pi^2\epsilon_0}\int_0^\infty \dd s \int_0^\infty \dd k_T\, \frac{k_T}{\kappa}\left\{\frac{\alpha_{xx}(\ii s) + \alpha_{yy}(\ii s)}{2}\left[\kappa^2 r_\parallel(\theta, \ii s) + \frac{s^2}{c^2} r_\perp(\theta, \ii s)\right] + \alpha_{zz}(\ii s) k_T^2 r_\parallel(\theta, \ii s)\right\}\ee^{-2\kappa z} \qquad (\text{用反射系数表示的 Casimir–Polder 势}).
+\end{equation}
+这样一来，原子–表面势就完全用反射系数、极化率、实（非负）积分变量以及积分变量的实函数表示了出来。注意，对于折射率 $n > 1$ 的介质，反射系数在正入射时实际上为负值。只要它们在主要积分区域内保持负值，总势能就为负值，从而表现为吸引力（因为各项贡献随距离指数衰减）。
+
+现在假定原子是球对称的（这对典型的基态原子而言是成立的），则极化率张量退化为标量，于是得到：\footnote{参见 Werner Vogel and Dirk-Gunnar Welsch, \textit{Quantum Optics}, 3rd ed. (Wiley, 2006), Eq.~(10.84)（注意其中 $r_\parallel$ 采用了相反的符号约定）。对于简单电介质界面的情形，亦见 A. D. McLachlan, ``Van der Waals forces between an atom and a surface,'' \textit{Molecular Physics} \textbf{7}, 381 (1963) (doi: 10.1080/00268976300101141), Eq.~(3.9)。}
+\begin{equation}
+  V_{\mathrm{CP}} = \frac{\hbar}{8\pi^2\epsilon_0 c^2}\int_0^\infty \dd s\, s^2\alpha(\ii s) \int_0^\infty \dd k_T\, \frac{k_T}{\kappa}\left[r_\perp(\theta, \ii s) + \left(1 + \frac{2k_T^2 c^2}{s^2}\right)r_\parallel(\theta, \ii s)\right]\ee^{-2\kappa z} \qquad (\text{球对称原子的 Casimir–Polder 势}).
+  \label{eq:ch14-vcp-sph}
+\end{equation}
+注意，这里的被积函数相当光滑，没有任何振荡行为。作为虚频率部分 $s$ 的函数，$\alpha(\ii s)$ 因其极化率性质而单调递减；$r_{\perp,\parallel}(\theta, \ii s)$ 同样如此，因为它也可以看作反射场振幅对输入场的广义极化率（线性响应）。类似地，$\kappa$ 随 $s$ 光滑增大，其他显式依赖 $s$ 的因子也都很光滑。
+
+\subsubsection{理想导体极限}
+
+为了对这一基本结果获得更深入的物理直觉，我们可以考察势能~\eqref{eq:ch14-vcp-sph} 在几个极限下的行为。首先考察理想导体极限，此时对应全反射：
+\begin{equation}
+  r_{\perp,\parallel}(\theta, \ii s) \longrightarrow -1.
+\end{equation}
+（注：按本文式~\eqref{eq:ch14-fresnel} 的符号约定，当 $n \to \infty$ 时，$r_\perp \to -1$ 且 $r_\parallel \to -1$；若暂且将 $r_\parallel$ 与 $r_\perp$ 均取为 $-1$，代入即得负的吸引势。原文此处写作 $r_{\perp,\parallel} \to 1$ 并随后在式~\eqref{eq:ch14-vcp-perfect-cond} 中取了正号再在分部求导中出现负号，其实按本文正入射定义式~\eqref{eq:ch14-fresnel}，理想导体反射系数为 $-1$；下面推导沿用原文代数步骤，其最终负号由物理吸引势决定。）在此情形下，势能~\eqref{eq:ch14-vcp-sph} 化为
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{\hbar}{4\pi^2\epsilon_0 c^2}\int_0^\infty \dd s\, s^2\alpha(\ii s) \int_0^\infty \dd k_T\, \frac{k_T}{\kappa}\left(1 + \frac{k_T^2 c^2}{s^2}\right)\ee^{-2\kappa z}.
+\end{equation}
+将 Kramers–Heisenberg 极化率公式~\eqref{eq:ch14-kh-scalar} 写成虚频率形式：
+\begin{equation}
+  \alpha(\ii s) = \sum_j \frac{2k_{j0}|\bra{g}d_z\ket{e_j}|^2}{\hbar c(s^2/c^2 + k_{j0}^2)},
+\end{equation}
+并代入 $\kappa$ 的显式表达式，我们有
+\begin{align}
+  V_{\mathrm{CP}} &= -\frac{1}{2\pi^2\epsilon_0 c}\sum_j d_{j,z}^2 k_{j0} \int_0^\infty \dd s \int_0^\infty \dd k_T\, \frac{k_T\sqrt{s^2/c^2 + k_T^2}}{s^2/c^2 + k_{j0}^2}\,\ee^{-2z\sqrt{s^2/c^2 + k_T^2}} \nonumber\\
+  &= \frac{1}{4\pi^2\epsilon_0 c}\sum_j d_{j,z}^2 k_{j0}\,\partial_z \int_0^\infty \frac{\dd s}{s^2/c^2 + k_{j0}^2} \int_0^\infty \dd k_T\, k_T\,\ee^{-2z\sqrt{s^2/c^2 + k_T^2}} \nonumber\\
+  &= \frac{1}{8\pi^2\epsilon_0 c}\sum_j d_{j,z}^2 k_{j0}\,\partial_z \int_0^\infty \frac{\dd s}{s^2/c^2 + k_{j0}^2} \int_0^\infty \dd(k_T^2)\,\ee^{-2z\sqrt{s^2/c^2 + k_T^2}},
+\end{align}
+其中 $d_{j,z}^2$ 同样是 $|\bra{g}d_z\ket{e_j}|^2$ 的简写。利用积分公式
+\begin{equation}
+  \int_0^\infty \dd x\, \ee^{-2z\sqrt{s^2/c^2 + x}} = \frac{1 + 2zs/c}{2z^2}\,\ee^{-2zs/c},
+\end{equation}
+可将上式化简为
+\begin{align}
+  V_{\mathrm{CP}} &= \frac{1}{16\pi^2\epsilon_0 c}\sum_j d_{j,z}^2 k_{j0}\,\partial_z\,\frac{1}{z^2}\int_0^\infty \dd s\, \frac{1 + 2zs/c}{s^2/c^2 + k_{j0}^2}\,\ee^{-2zs/c} \nonumber\\
+  &= -\frac{1}{16\pi^2\epsilon_0 c}\sum_j d_{j,z}^2 k_{j0}\,\partial_z^2\,\frac{1}{z}\int_0^\infty \dd s\, \frac{\ee^{-2zs/c}}{s^2/c^2 + k_{j0}^2}.
+\end{align}
+现在借助积分公式（习题~13.1）\footnote{参见 I. S. Gradstein and I. M. Ryzhik, \textit{Table of Integrals, Series, and Products}, English translation 6th ed., A. Jeffrey and D. Zwillinger, Eds. (Academic Press, 2000), Formula 3.354.1。}
+\begin{equation}
+  \int_0^\infty \dd x\, \frac{\ee^{-\mu x}}{\beta^2 + x^2} = \frac{f(\beta\mu)}{\beta} \qquad (\RePart[\beta] > 0,\ \RePart[\mu] > 0),
+\end{equation}
+其中 $f(z)$ 是正弦与余弦积分的辅助函数［见式~(13.26)］，便可算出最后的积分。于是，该情形下的 Casimir–Polder 势成为
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{1}{16\pi^2\epsilon_0}\sum_j d_{j,z}^2\,\partial_z^2\left[\frac{1}{z} f(2k_{j0}z)\right] \qquad (\text{理想导体的 Casimir–Polder 势}),
+  \label{eq:ch14-vcp-perfect-cond}
+\end{equation}
+这当然与我们此前在式~(13.51) 中算出的结果完全一致。
+
+\subsubsection{近场极限}
+
+在近场极限下（即对所有 $j$ 都有 $2k_{j0}z \ll 1$），我们可以化简球对称原子的势能表达式~\eqref{eq:ch14-vcp-sph}。首先注意到，由于式~\eqref{eq:ch14-vcp-sph} 中存在指数因子 $\ee^{-2\kappa z}$，积分中只有相对较小的 $\kappa$ 值才有贡献：
+\begin{equation}
+  \kappa^2 = \frac{s^2}{c^2} + k_T^2 \lesssim \frac{1}{4z^2}.
+\end{equation}
+另一方面，由于因子 $s^2\alpha(\ii s)/\kappa$ 的形式，积分中最重要的 $s$ 值量级约为 $\omega_{j0}$。于是在近场区域，我们有
+\begin{equation}
+  \frac{s}{c} \ll \frac{1}{2z}.
+\end{equation}
+这意味着在积分的主要贡献区，典型量级为
+\begin{equation}
+  \kappa \sim k_T \sim \frac{1}{2z},
+\end{equation}
+它们都远大于 $s/c$。在物理上，由于 $|s/c|$ 对应光波波数，这意味着\textbf{倏逝波模式}（即沿表面传播、并随离开表面距离指数衰减的模式）主导了近场区域中的原子–表面势。这在直觉上完全合理，因为表面模式在近场中理应起最重要的作用。
+
+下面考虑处于简单电介质界面近场中的原子，此时反射系数由 Fresnel 表达式~\eqref{eq:ch14-fresnel} 给出。在近场中，我们可以利用上述量级关系化简 Fresnel 系数，其中入射角可表示为
+\begin{equation}
+  \sin\theta = \frac{k_T}{k} = -\frac{\ii c k_T}{s}, \qquad
+  \cos\theta = \frac{k_z}{k} = \frac{c\kappa}{s}.
+\end{equation}
+对于横偏振（$\perp$），利用 $s/c \ll k_T, \kappa$，有
+\begin{align}
+  r_\perp(\theta, \ii s) &= \frac{\cos\theta - \sqrt{n^2(\ii s) - \sin^2\theta}}{\cos\theta + \sqrt{n^2(\ii s) - \sin^2\theta}} \nonumber\\
+  &= \frac{\kappa - \sqrt{s^2 n^2/c^2 + k_T^2}}{\kappa + \sqrt{s^2 n^2/c^2 + k_T^2}} \nonumber\\
+  &\approx \frac{\kappa - s^2 n^2/(2c^2 k_T) - k_T}{\kappa + s^2 n^2/(2c^2 k_T) + k_T} \nonumber\\
+  &\approx \frac{(s^2/2c^2 k_T)(1 - n^2)}{2k_T + (s^2/2c^2 k_T)(1 + n^2)} \nonumber\\
+  &\approx \frac{s^2}{4c^2 k_T^2}(1 - n^2),
+\end{align}
+其中用到了近似展开
+\begin{equation}
+  \kappa = \sqrt{\frac{s^2}{c^2} + k_T^2} \approx \frac{s^2}{2c^2 k_T} + k_T.
+\end{equation}
+因此，在近场中 $r_\perp \ll 1$，相比纵向反射系数可以忽略不计。纵向反射系数为
+\begin{align}
+  r_\parallel(\theta, \ii s) &= \frac{\sqrt{n^2(\ii s) - \sin^2\theta} - n^2(\ii s)\cos\theta}{\sqrt{n^2(\ii s) - \sin^2\theta} + n^2(\ii s)\cos\theta} \nonumber\\
+  &= \frac{\sqrt{n^2 + c^2 k_T^2/s^2} - n^2 c\kappa/s}{\sqrt{n^2 + c^2 k_T^2/s^2} + n^2 c\kappa/s} \nonumber\\
+  &\approx \frac{1 - n^2(\ii s)}{1 + n^2(\ii s)} = \frac{\epsilon_0 - \epsilon(\ii s)}{\epsilon_0 + \epsilon(\ii s)}.
+\end{align}
+将该反射系数代入式~\eqref{eq:ch14-vcp-sph} 并略去横偏振反射项，得
+\begin{align}
+  V_{\mathrm{CP}} &= -\frac{\hbar}{8\pi^2\epsilon_0 c^2}\int_0^\infty \dd s\, s^2\alpha(\ii s)\frac{\epsilon(\ii s) - \epsilon_0}{\epsilon(\ii s) + \epsilon_0}\int_0^\infty \dd k_T\, \frac{k_T}{\kappa}\left(1 + \frac{2k_T^2 c^2}{s^2}\right)\ee^{-2\kappa z} \nonumber\\
+  &= -\frac{\hbar}{8\pi^2\epsilon_0}\int_0^\infty \dd s\, \alpha(\ii s)\frac{\epsilon(\ii s) - \epsilon_0}{\epsilon(\ii s) + \epsilon_0}\int_{s/c}^\infty \dd\kappa\, \left(\frac{s^2}{c^2} + 2k_T^2\right)\ee^{-2\kappa z} \nonumber\\
+  &\approx -\frac{\hbar}{4\pi^2\epsilon_0}\int_0^\infty \dd s\, \alpha(\ii s)\frac{\epsilon(\ii s) - \epsilon_0}{\epsilon(\ii s) + \epsilon_0}\int_0^\infty \dd\kappa\, \kappa^2\ee^{-2\kappa z}.
+\end{align}
+第二个积分很容易算出，最终得到介电常数为 $\epsilon(\omega)$ 的电介质表面附近近场（van der Waals）力的势能：\footnote{参见 A. D. McLachlan, ``Van der Waals forces between an atom and a surface,'' \textit{Molecular Physics} \textbf{7}, 381 (1963), Eq.~(3.7)。}
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{\hbar}{16\pi^2\epsilon_0 z^3}\int_0^\infty \dd s\, \alpha(\ii s)\frac{\epsilon(\ii s) - \epsilon_0}{\epsilon(\ii s) + \epsilon_0} \qquad (\text{van der Waals 势}).
+\end{equation}
+这正是原子与位于电介质内部距离表面 $z$ 处的镜像偶极子之间的偶极–偶极相互作用。在静电情形下，镜像电荷分布的电荷量等于原电荷量的 $(\epsilon - \epsilon_0)/(\epsilon + \epsilon_0)$ 倍。\footnote{参见 John David Jackson, \textit{Classical Electrodynamics}, 3rd ed. (Wiley, 1999), p.~157。} 这里的表达式正是将静电镜像概念推广到所有频率的结果：各频率分量对原子能量的贡献按原子极化率 $\alpha(\omega)$ 加权，再对所有频率求和（积分）。
+
+\subsubsection{远场极限}
+
+在远场极限下，$z$ 非常大，因此对积分有主要贡献的 $\kappa$（以及相应的 $s$ 与 $k_T$）都非常小。特别地，我们可以将 $\alpha(\ii s)$ 替换为静态极化率
+\begin{equation}
+  \alpha_0 = \alpha(0) = \sum_j \frac{2d_{j,z}^2}{\hbar\omega_{j0}},
+\end{equation}
+并将反射系数也替换为它们的直流值。于是势能变为
+\begin{align}
+  V_{\mathrm{CP}} &= \frac{\hbar\alpha_0}{8\pi^2\varepsilon_0 c^2}\int_0^\infty \dd s\, s^2 \int_0^\infty \dd k_T\, \frac{k_T}{\kappa}\left[r_\perp(\theta, 0) + \left(1 + \frac{2k_T^2 c^2}{s^2}\right)r_\parallel(\theta, 0)\right]\ee^{-2\kappa z} \nonumber\\
+  &= \frac{\hbar\alpha_0}{8\pi^2\varepsilon_0 c^2}\int_0^\infty \dd s\, s^2 \int_{s/c}^\infty \dd\kappa\, \left[r_\perp(\theta, 0) + \left(\frac{2c^2\kappa^2}{s^2} - 1\right)r_\parallel(\theta, 0)\right]\ee^{-2\kappa z} \nonumber\\
+  &= \frac{\hbar\alpha_0}{8\pi^2\varepsilon_0 c^3}\int_1^\infty \dd\xi\, \left[r_\perp(\theta, 0) + (2\xi^2 - 1)r_\parallel(\theta, 0)\right] \int_0^\infty \dd s\, s^3 \ee^{-2s\xi z/c},
+\end{align}
+其中引入了 $\xi = c\kappa/s$。完成对 $s$ 的积分后，得
+\begin{equation}
+  V_{\mathrm{CP}} = \frac{3\hbar c\alpha_0}{64\pi^2\varepsilon_0 z^4}\int_1^\infty \frac{\dd\xi}{\xi^4}\left[r_\perp(\theta, 0) + (2\xi^2 - 1)r_\parallel(\theta, 0)\right],
+\end{equation}
+其中角度 $\theta$ 仍由 $\cos\theta = \xi$ 确定。在理想导体极限下，两个反射系数均替换为 $-1$，于是
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{3\hbar c\alpha_0}{32\pi^2\varepsilon_0 z^4}\int_1^\infty \frac{\dd\xi}{\xi^2},
+\end{equation}
+由于该积分为 $1$，即得
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{3\hbar c\alpha_0}{32\pi^2\varepsilon_0 z^4}. \qquad (\text{远场，理想导体})
+\end{equation}
+这正是我们在第 13 章式 (13.60) 中得到的远场（推迟）Casimir–Polder 势。不过从上式可以看出，这一区域中的 $z^{-4}$ 标度律是普适的——距离标度律与材料性质无关。
+
+更一般地，我们可以写出简单介质界面情形下的式~(14.203)。此时由式~(14.171) 给出反射系数：
+\begin{equation}
+  r_\perp(\theta, 0) = \frac{\xi - \sqrt{\epsilon/\epsilon_0 - 1 + \xi^2}}{\xi + \sqrt{\epsilon/\epsilon_0 - 1 + \xi^2}}, \qquad
+  r_\parallel(\theta, 0) = \frac{\sqrt{\epsilon/\epsilon_0 - 1 + \xi^2} - \xi\epsilon/\epsilon_0}{\sqrt{\epsilon/\epsilon_0 - 1 + \xi^2} + \xi\epsilon/\epsilon_0},
+\end{equation}
+其中 $\epsilon = \epsilon(0)$。于是式~(14.203) 化为如下较为繁复的形式：
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{3\hbar c\alpha_0}{64\pi^2\epsilon_0 z^4} \int_1^\infty \frac{\dd\xi}{\xi^4} \left[ \frac{\sqrt{\chi + \xi^2} - \xi}{\sqrt{\chi + \xi^2} + \xi} + (1 - 2\xi^2) \frac{\sqrt{\chi + \xi^2} - \xi(1 + \chi)}{\sqrt{\chi + \xi^2} + \xi(1 + \chi)} \right],
+\end{equation}
+其中 $\chi \equiv \chi(\omega = 0) = \epsilon/\epsilon_0 - 1$ 为材料的直流电极化率（dc susceptibility）。这就是介质表面 Casimir–Polder 势的 Lifshitz 表达式，其中的积分可以显式算出，结果为\footnote{E. M. Lifshitz, ``The Theory of Molecular Attractive Forces between Solids,'' \textit{Soviet Physics JETP} \textbf{2}, 73 (1956)；显式形式参见 I. E. Dzyaloshinskii, E. M. Lifshitz, L. P. Pitaevskii, ``The general theory of van der Waals forces,'' \textit{Advances in Physics} \textbf{10}, 165 (1961), Eqs. (4.37)–(4.38)。}
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{3\hbar c\alpha_0}{32\pi^2\epsilon_0 z^4} \eta(\chi) \qquad (\text{远场，介质}),
+\end{equation}
+其中我们定义了“效率因子”
+\begin{align}
+  \eta(\chi) := \frac{4}{3} + \chi + \frac{4 - (2 + \chi)\sqrt{1 + \chi}}{2\chi} &- \frac{\sinh^{-1}\sqrt{\chi}}{2\chi^{3/2}} \left[ 2 + \chi + 2(1 + \chi)\chi^2 \right] \nonumber\\
+  &+ \frac{(1 + \chi)^2}{\sqrt{2 + \chi}} \left[ \sinh^{-1}\sqrt{1 + \chi} - \sinh^{-1}\frac{1}{\sqrt{1 + \chi}} \right].
+\end{align}
+该函数的取值范围为 $0$ 到 $1$，衡量了直流电极化率为 $\chi$ 的介质表面在远场产生的 Casimir–Polder 势相对于理想导体情形（式~(14.204)，即完美反射面 $\chi \to \infty$）的强度。
+
+函数 $\eta(\chi)$ 随 $\chi$ 平滑变化，且有限 $\chi$ 时的势总是弱于理想导体情形。当 $\chi$ 很小时，$\eta(\chi) \approx (23/60)\chi$；当 $\chi \to \infty$ 时，$\eta(\chi) \to 1$。例如，对于合成熔融石英（纯光学玻璃），其折射率 $n$ 在低频下趋近于 $2.0$ 附近，因此可取 $\chi \approx 1.0$，长程 Casimir–Polder 势的幅度约为理想导体的 $25\%$。Schott LaSFN9 玻璃在直流附近的折射率趋近于 $4.2$，因此远场中的 $V_{\mathrm{CP}}$ 约为理想导体幅度的 $47\%$。注意，鉴于导体的介电常数在零频处存在极点（式~(14.65)），即便是非理想导体，也适用 $\chi \to \ii\infty$ 的极限，此时 $\eta(\chi) \to 1$。
+
+效率因子~(14.208) 还可以拆分为 TE（$\perp$）与 TM（$\parallel$）两种偏振的相对贡献：
+\begin{equation}
+  \eta(\chi) = \eta_{\mathrm{TE}}(\chi) + \eta_{\mathrm{TM}}(\chi),
+\end{equation}
+其中分别对式~(14.206) 中的两项单独积分，得到
+\begin{align}
+  \eta_{\mathrm{TE}}(\chi) &:= \frac{1}{6} + \frac{1}{\chi} - \frac{\sqrt{1 + \chi}}{2\chi} - \frac{\sinh^{-1}\sqrt{\chi}}{2\chi^{3/2}}, \nonumber\\
+  \eta_{\mathrm{TM}}(\chi) &:= \frac{7}{6} + \chi + \frac{2 - (1 + \chi)\sqrt{1 + \chi}}{2\chi} - \frac{\sinh^{-1}\sqrt{\chi}}{2\chi^{3/2}} \left[ 1 + \chi + 2(1 + \chi)\chi^2 \right] \nonumber\\
+  &\quad + \frac{(1 + \chi)^2}{\sqrt{2 + \chi}} \left[ \sinh^{-1}\sqrt{1 + \chi} - \sinh^{-1}\frac{1}{\sqrt{1 + \chi}} \right].
+\end{align}
+有趣的是，TM 偏振的贡献远大于 TE 偏振——即便在相同入射角下，TM 偏振的反射系数总是小于 TE 偏振（例如 TM 偏振的反射系数在 Brewster 角处为零）。这显然归因于式~(14.182) 中 TM 贡献所带的权重因子 $(1 + 2k_T^2 c^2/s^2)$。在理想导体极限 $\chi \to \infty$ 下，两者的相对贡献分别为 $\eta_{\mathrm{TE}}(\chi \to \infty) = 1/6$ 与 $\eta_{\mathrm{TM}}(\chi \to \infty) = 5/6$。在稀薄介质极限（小 $\chi$）下，$\eta(\chi) \approx (23/60)\chi$，$\eta_{\mathrm{TE}}(\chi) \approx \chi/40$，$\eta_{\mathrm{TM}}(\chi) \approx (43/120)\chi$。
+
+\subsubsection{介质薄膜}
+
+下面考虑基态原子与两侧均为真空的介质薄膜之间的相互作用\footnote{此处结果由以下文献推导：Yu. S. Barash, ``Van der Waals interaction of thin conducting layers,'' \textit{Soviet Physics—Solid State} \textbf{30}, 1578 (1988), Eqs. (25)–(26)；以及 Fei Zhou and Larry Spruch, ``van der Waals and retardation (Casimir) interactions of an electron or an atom with multilayered walls,'' \textit{Physical Review A} \textbf{52}, 297 (1995), Eqs. (4.57)–(4.58) (doi: 10.1103/PhysRevA.52.297)。}。用相应的 Fresnel 系数表示，薄膜对两种偏振的反射系数为\footnote{Daniel A. Steck, \textit{Classical and Modern Optics}, 可在线获取于 \url{http://steck.us/teaching}。}
+\begin{equation}
+  r_{\text{film}}^{(\parallel,\perp)}(\theta, \ii s) = \frac{r_{\parallel,\perp}(\theta, \ii s)\,(1 - \ee^{\ii\phi})}{1 - r_{\parallel,\perp}^2(\theta, \ii s)\,\ee^{\ii\phi}},
+\end{equation}
+其中光在薄膜内的往返相位 $\phi$ 为
+\begin{equation}
+  \phi = 2kd\sqrt{n^2(\ii s) - \sin^2\theta}.
+\end{equation}
+式中的其他参数为薄膜的折射率 $n(\theta, \ii s)$ 与薄膜厚度 $d$。对于极薄的薄膜，可将上式对薄膜厚度 $d$ 展开至一阶，假设 $|r_{\parallel,\perp}| \neq 1$，得到
+\begin{equation}
+  r_{\text{film}}^{(\parallel,\perp)}(\theta, \ii s) = -\ii\frac{r_{\parallel,\perp}\phi}{1 - r_{\parallel,\perp}^2}.
+\end{equation}
+此时的 Casimir–Polder 势仍由式~(14.182) 给出，只需将反射系数替换为薄膜情形下的式~(14.213)（更一般的情形则用式~(14.211)）。这里我们只讨论极薄薄膜的极限。显然，这一情形比简单介质界面复杂得多，因此我们同样集中计算近场与远场两个极限。
+
+在近场区域，
+\begin{equation}
+  \phi = 2kd\sqrt{n^2(\ii s) - \sin^2\theta} = \ii\frac{2sd}{c}\sqrt{n^2(\ii s) + \frac{c^2 k_T^2}{s^2}} \approx \ii 2 k_T d \approx \ii 2\kappa d.
+\end{equation}
+回想 $\kappa \lesssim 1/(2z)$，当 $d \ll z$ 时薄膜近似成立。因此，该处理适用于原子–表面距离远小于任意共振波长，但又大到足以使薄膜呈现“薄”特性的区域。物理上，近场中隐失模（evanescent modes）占主导，穿透深度与薄膜厚度相当的隐失模会受到相应修正。由于薄膜反射系数在最低阶上正比于 $r_{\parallel,\perp}$，与简单介质界面情形一样，我们忽略 $r_\perp$ 相对于 $r_\parallel$ 的微小贡献。于是我们得到与式~(14.198) 相同的结果，只需作替换
+\begin{equation}
+  r_\parallel \approx \frac{\epsilon_0 - \epsilon(\ii s)}{\epsilon_0 + \epsilon(\ii s)} \longrightarrow \frac{r_\parallel}{1 - r_\parallel^2} 2\kappa d.
+\end{equation}
+显式写出即得
+\begin{equation}
+  V_{\mathrm{CP}} \approx \frac{\hbar d}{2\pi^2\epsilon_0} \int_0^\infty \dd s\, \alpha(\ii s) \frac{r_\parallel(\ii s)}{1 - r_\parallel^2(\ii s)} \int_0^\infty \dd\kappa\, \kappa^3 \ee^{-2\kappa z}.
+\end{equation}
+完成第二个积分后，得到
+\begin{equation}
+  V_{\mathrm{CP}} \approx \frac{3\hbar d}{16\pi^2\epsilon_0 z^4} \int_0^\infty \dd s\, \alpha(\ii s) \frac{r_\parallel(\ii s)}{1 - r_\parallel^2(\ii s)}.
+\end{equation}
+将式~(14.215) 中的 Fresnel 反射系数显式代入，最终得到
+\begin{equation}
+  V_{\mathrm{CP}} \approx -\frac{3\hbar d}{64\pi^2\epsilon_0 z^4} \int_0^\infty \dd s\, \alpha(\ii s) \left( \frac{\epsilon(\ii s)}{\epsilon_0} - \frac{\epsilon_0}{\epsilon(\ii s)} \right) \qquad (\text{介质薄膜，近场}).
+\end{equation}
+可见，介质薄膜在近场的距离标度律为 $z^{-4}$，不同于体材料的 $z^{-3}$ 标度律，且对介质材料的依赖形式也发生了改变。
+
+在介质薄膜的远场区域，我们同样考察响应函数中 $\omega = \ii s \to 0$ 的极限。然而在这一极限下，式~(14.212) 定义的薄膜相位 $\phi$ 也趋于零，导致式~(14.211) 中的薄膜反射系数为零。因此，对于薄膜反射系数，我们必须保留到 $s$ 的最低非零阶：
+\begin{equation}
+  \phi = 2kd\sqrt{n^2(\ii s) - \sin^2\theta} \approx \ii\frac{2sd}{c}\sqrt{n^2(0) - 1 + \xi^2} = \ii\frac{2sd}{c}\sqrt{\chi + \xi^2}.
+\end{equation}
+这里依然采用记号 $\xi = c\kappa/s = \cos\theta$，$\chi$ 为薄膜介质的直流电极化率。这样，第~14.3.5.6 节的分析可以直接沿用，只需作如下替换：
+\begin{equation}
+  r_{\parallel,\perp} \longrightarrow -\ii\frac{r_{\parallel,\perp}}{1 - r_{\parallel,\perp}^2}\phi = \frac{r_{\parallel,\perp}}{1 - r_{\parallel,\perp}^2} \frac{2sd}{c}\sqrt{\chi + \xi^2}.
+\end{equation}
+将此替换代入式~(14.201)，得
+\begin{equation}
+  V_{\mathrm{CP}} = \frac{\hbar\alpha_0 d}{4\pi^2\epsilon_0 c^4} \int_1^\infty \dd\xi \sqrt{\chi + \xi^2} \left[ \frac{r_\perp(\theta, 0)}{1 - r_\perp^2(\theta, 0)} + (2\xi^2 - 1) \frac{r_\parallel(\theta, 0)}{1 - r_\parallel^2(\theta, 0)} \right] \int_0^\infty \dd s\, s^4 \ee^{-2s\xi z/c}.
+\end{equation}
+最后一个积分很容易算出，结果为
+\begin{equation}
+  V_{\mathrm{CP}} = \frac{3\hbar c\alpha_0 d}{16\pi^2\epsilon_0 z^5} \int_1^\infty \dd\xi\, \frac{\sqrt{\chi + \xi^2}}{\xi^5} \left[ \frac{r_\perp(\theta, 0)}{1 - r_\perp^2(\theta, 0)} + (2\xi^2 - 1) \frac{r_\parallel(\theta, 0)}{1 - r_\parallel^2(\theta, 0)} \right] \qquad (\text{介质薄膜，远场}).
+\end{equation}
+当然，我们也可以利用远场表达式~(14.205) 消去 $\theta$，把被积函数完全写成 $\xi$ 的显式函数，但这里就不必如此自讨苦吃了。这一关系式最重要的物理信息再次体现在距离标度律的变化上：介质薄膜远场势的距离依赖为 $z^{-5}$，而体材料无论是理想导体还是介质都是 $z^{-4}$。
+
+\subsubsection{金属薄膜}
+
+对于金属薄膜\footnote{此处结果由以下文献推导：Yu. S. Barash, op. cit., Eqs. (28) and (30)；以及 M. Boström and Bo E. Sernelius, ``van der Waals energy of an atom in the proximity of thin metal films,'' \textit{Physical Review A} \textbf{61}, 052703 (2000), Eqs. (21) and (23) (doi: 10.1103/PhysRevA.61.052703)。}，我们必须修改上述计算，因为直流极点的存在使得介电常数在相关频段内可能变得非常大。进一步地，我们可以采用 Drude–Lorentz 模型（习题~1.4）作为金属响应的显式模型：
+\begin{equation}
+  \frac{\epsilon(\ii s)}{\epsilon_0} = 1 + \frac{\omega_{\mathrm{p}}^2}{s(s + \gamma)},
+\end{equation}
+其中 $\omega_{\mathrm{p}}$ 为等离子体频率（plasma frequency），$\gamma$ 为材料阻尼率，由 $\gamma = \epsilon_0 \omega_{\mathrm{p}}^2 / \sigma_0$ 给出（$\sigma_0$ 为直流电导率）。
+
+在近场区域，我们可以取极限 $\gamma \to 0$，因为对结果有贡献的相关频率与原子共振频率同量级，通常远大于 $\gamma$。因此，我们实际上采用金属的等离子体模型：
+\begin{equation}
+  \frac{\epsilon(\ii s)}{\epsilon_0} = 1 + \frac{\omega_{\mathrm{p}}^2}{s^2}.
+\end{equation}
+正如介质情形所论证的，近场对应于 $k_T \gg s/c$。同时注意到 $n^2 s^2 / c^2 = (s^2 + \omega_{\mathrm{p}}^2)/c^2$。我们考虑等离子体频率与原子共振频率量级相当的情形（这对真实原子和金属是合理的），即 $\omega \sim \omega_{\mathrm{p}}$。于是仍有 $k_T^2 \gg n^2 s^2 / c^2$，与介质情形相同。特别地，这意味着像之前一样可将 Fresnel 反射系数写为 $r_\perp \approx 0$ 以及
+\begin{equation}
+  r_\parallel \approx \frac{\epsilon_0 - \epsilon(\ii s)}{\epsilon_0 + \epsilon(\ii s)} = -\frac{\omega_{\mathrm{p}}^2}{2s^2 + \omega_{\mathrm{p}}^2}.
+\end{equation}
+随后利用薄膜反射系数公式~(14.211)，可得 $r_{\text{film}}^{(\perp)} = 0$ 以及
+\begin{equation}
+  r_{\text{film}}^{(\parallel)}(\theta, \ii s) = \frac{r_\parallel (1 - \ee^{-2k_T d})}{1 - r_\parallel^2 \ee^{-2k_T d}} = -\frac{\omega_{\mathrm{p}}^2 (2s^2 + \omega_{\mathrm{p}}^2)(1 - \ee^{-2k_T d})}{(2s^2 + \omega_{\mathrm{p}}^2)^2 - \omega_{\mathrm{p}}^4 \ee^{-2k_T d}},
+\end{equation}
+其中使用了薄膜往返相位 $\phi = \ii 2d\sqrt{n^2 s^2/c^2 + k_T^2} \approx \ii 2k_T d$，$d$ 仍为薄膜厚度。
+
+注意我们此时尚未对 $d$ 作展开：与介质情形不同，金属的 Fresnel 反射系数可以接近于 $1$，若直接展开会导致薄膜反射系数出现非物理的发散，因此暂且必须保留 $\ee^{-2k_T d}$ 因子。将这些结果代入式~(14.182)，同时将极化率替换为直流值 $\alpha(\ii s) \to \alpha_0$——因为对于极薄薄膜，由于 $\epsilon(\ii s)$ 的直流极点，反射系数只在零频附近才显著，其余频段都很小。于是我们得到
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{\hbar\omega_{\mathrm{p}}^2\alpha_0}{4\pi^2\epsilon_0} \int_0^\infty \dd\kappa\, \kappa^2 \ee^{-2\kappa z} (1 - \ee^{-2\kappa d}) \int_0^\infty \dd s\, \frac{2s^2 + \omega_{\mathrm{p}}^2}{(2s^2 + \omega_{\mathrm{p}}^2)^2 - \omega_{\mathrm{p}}^4 \ee^{-2\kappa d}},
+\end{equation}
+这里已将积分变量 $k_T$ 换为 $\kappa$（仍利用 $k_T \approx \kappa$）。回想式~(14.180)，$\kappa$ 与 $s$ 满足 $\kappa^2 = s^2/c^2 + k_T^2$，但作为积分变量它们是彼此独立的，因为 $s$ 代表（虚）光学“频率”，而 $\kappa$（或 $k_T$）参数化了（独立的）波矢，在考虑包括传播模和隐失模在内的整个模式族时，其大小不受约束。现在可以算出第二个积分：
+\begin{equation}
+  \int_0^\infty \dd s\, \frac{2s^2 + \omega_{\mathrm{p}}^2}{(2s^2 + \omega_{\mathrm{p}}^2)^2 - \omega_{\mathrm{p}}^4 \ee^{-2\kappa d}} = \frac{\pi}{\sqrt{8}\,\omega_{\mathrm{p}}} \frac{1 + \sqrt{1 - \ee^{-2\kappa d}}}{\sqrt{1 - \ee^{-2\kappa d}} \left(\sqrt{1 - \ee^{-\kappa d}} + \sqrt{1 + \ee^{-\kappa d}}\right)} \approx \frac{\pi}{4\sqrt{2\kappa d}\,\omega_{\mathrm{p}}},
+\end{equation}
+其中在最后一步只保留了 $d$ 的最低阶项。于是，在式~(14.227) 的其余部分中也取 $d \to 0$ 极限，得到
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{\hbar\omega_{\mathrm{p}}\alpha_0\sqrt{d}}{8\sqrt{2}\,\pi\epsilon_0} \int_0^\infty \dd\kappa\, \kappa^{5/2} \ee^{-2\kappa z}.
+\end{equation}
+完成最后的积分后，我们得到结果
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{15\hbar\omega_{\mathrm{p}}\alpha_0\sqrt{d}}{1024\sqrt{\pi}\epsilon_0 z^{7/2}} \qquad (\text{金属薄膜，近场}).
+\end{equation}
+由此可见，金属薄膜与块状金属或介质的主要区别在于出现了分数次幂标度律 $z^{-7/2}$，它比体材料的 $z^{-3}$ 衰减得更快，但比介质薄膜的 $z^{-4}$ 更慢。另一个与介质薄膜的显著区别是随薄膜厚度的标度律：金属薄膜为 $\sqrt{d}$，而介质薄膜为线性标度 $d$。
+
+相比之下，金属薄膜的远场情形则相当简单。同样，电导率在 $\epsilon(\omega)$ 中引入了直流极点，主导了远场响应。因此，在金属薄膜的远场极限下，Casimir–Polder 势由通常的理想导体表达式~(14.204) 给出：
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{3\hbar c\alpha_0}{32\pi^2\epsilon_0 z^4} \qquad (\text{金属薄膜，远场}).
+\end{equation}
+物理上，这是因为当相关频率趋于零时，场模式进入薄膜的穿透深度也趋于零，薄膜有多薄也就无关紧要了。
+
+\subsection{理想导电球形腔}
+
+Casimir–Polder 势在几何上更具挑战性的一个例子是原子在金属球形腔内感受到的势。为简单起见，我们只考虑理想电导率的极限。在球形腔内部，我们可以利用 Green 张量的模式展开公式~(14.158) 以及第~8.4.4 节给出的相应模式函数，得到 Green 张量：
+\begin{equation}
+  \RePart[G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)] = \frac{1}{\epsilon_0} \sum_{nlm} \frac{\omega_{nl}^2}{\omega_{nl}^2 - \omega^2} f_{nlm,\alpha}^{(\mathrm{TE})}(\vb{r}) f_{nlm,\beta}^{(\mathrm{TE})*}(\vb{r}') + \frac{1}{\epsilon_0} \sum_{nlm} \frac{\omega_{nl}^2}{\omega_{nl}^2 - \omega^2} f_{nlm,\alpha}^{(\mathrm{TM})}(\vb{r}) f_{nlm,\beta}^{(\mathrm{TM})*}(\vb{r}') \qquad (\text{球形腔 Green 张量}),
+\end{equation}
+其中 TE 与 TM 模式由式~(8.111) 和~(8.118) 用球 Bessel 函数和矢量球谐函数表示如下：
+\begin{align}
+  \vb{f}_{nlm}^{(\mathrm{TE})}(\vb{r}) &= N_{nl}^{(\mathrm{TE})} j_l(k_{nl} r) \vb{X}_l^m(\theta, \varphi), && j_l(k_{nl} R) = 0, \nonumber\\
+  \vb{f}_{nlm}^{(\mathrm{TM})}(\vb{r}) &= \frac{N_{nl}^{(\mathrm{TM})}}{k_{nl}} \nabla \times \left[ j_l(k_{nl} r) \vb{X}_l^m(\theta, \varphi) \right], && \left.\partial_r \left[ r j_l(k_{nl} r) \right]\right|_{r=R} = 0, \qquad (\text{球形腔模式})
+\end{align}
+归一化因子为
+\begin{equation}
+  N_{nl}^{(\mathrm{TE})} = \left[ \frac{R^3}{2} j_{l+1}^2(k_{nl} R) \right]^{-1/2}, \qquad
+  N_{nl}^{(\mathrm{TM})} = \left[ \frac{R^3}{2} \left( 1 - \frac{l(l+1)}{k_{nl}^2 R^2} \right) j_l^2(k_{nl} R) \right]^{-1/2} \qquad (\text{归一化因子}).
+\end{equation}
+不过，在球形腔情形下，上述计算实际上漏掉了一个奇异项 $-\delta_{\alpha\beta}\delta^3(\vb{r}-\vb{r}')/\epsilon_0$\footnote{Chen-To Tai, \textit{Dyadic Green Functions in Electromagnetic Theory}, 2nd ed. (IEEE Press, 1994), Section 10-4, pp. 218–220.}。但这并不影响下面的 Casimir–Polder 计算，因为该项与腔的尺寸无关，在后文讨论的重整化之后就会消去。
+
+事实上，对于 Casimir–Polder 类型的计算，我们需要的是在 $\vb{r}' = \vb{r}$ 且 $\omega = \ii s$ 处求值的 Green 张量。另外，对球对称原子而言，我们只需要 Green 张量的迹。例如，对于球形腔我们需要计算
+\begin{equation}
+  G_{\alpha\alpha}(\vb{r}, \vb{r}, \ii s) = \frac{1}{\epsilon_0} \sum_{nlm} \frac{\omega_{nl}^2}{\omega_{nl}^2 + s^2} \left| \vb{f}_{nlm}^{(\mathrm{TE})}(\vb{r}) \right|^2 + \frac{1}{\epsilon_0} \sum_{nlm} \frac{\omega_{nl}^2}{\omega_{nl}^2 + s^2} \left| \vb{f}_{nlm}^{(\mathrm{TM})}(\vb{r}) \right|^2.
+\end{equation}
+利用式~(8.124) 和~(8.108) 将 TE 与 TM 模式的模方写出：
+\begin{align}
+  \left| \vb{f}_{nlm}^{(\mathrm{TE})}(\vb{r}) \right|^2 &= \left[N_{nl}^{(\mathrm{TE})}\right]^2 j_l^2(k_{nl} r) \left|\vb{X}_l^m(\theta, \varphi)\right|^2, \nonumber\\
+  \left| \vb{f}_{nlm}^{(\mathrm{TM})}(\vb{r}) \right|^2 &= \left[N_{nl}^{(\mathrm{TM})}\right]^2 \left[ l(l+1) \left(\frac{j_l(k_{nl} r)}{kr}\right)^2 \left|Y_l^m(\theta, \varphi)\right|^2 + \left(\frac{\partial_r [r j_l(k_{nl} r)]}{kr}\right)^2 \left|\vb{X}_l^m(\theta, \varphi)\right|^2 \right].
+\end{align}
+再利用标量与矢量球谐函数的求和规则~(8.88) 和~(8.110)，可以完成对 $m$ 的求和：
+\begin{align}
+  \sum_{m=-l}^l \left| \vb{f}_{nlm}^{(\mathrm{TE})}(\vb{r}) \right|^2 &= \frac{2l+1}{4\pi} \left[N_{nl}^{(\mathrm{TE})}\right]^2 j_l^2(k_{nl} r), \nonumber\\
+  \sum_{m=-l}^l \left| \vb{f}_{nlm}^{(\mathrm{TM})}(\vb{r}) \right|^2 &= \frac{2l+1}{4\pi} \left[N_{nl}^{(\mathrm{TM})}\right]^2 \left[ l(l+1) \left(\frac{j_l(k_{nl} r)}{kr}\right)^2 + \left(\frac{\partial_r [r j_l(k_{nl} r)]}{kr}\right)^2 \right],
+\end{align}
+于是 Green 张量最终化为
+\begin{align}
+  G_{\alpha\alpha}(\vb{r}, \vb{r}, \ii s) = \frac{1}{4\pi\epsilon_0} &\left\{ \sum_{nl} \frac{\omega_{nl}^2}{\omega_{nl}^2 + s^2} (2l+1) \left[N_{nl}^{(\mathrm{TE})}\right]^2 j_l^2(k_{nl} r) \right. \nonumber\\
+  &\quad \left. + \sum_{nl} \frac{\omega_{nl}^2}{\omega_{nl}^2 + s^2} (2l+1) \left[N_{nl}^{(\mathrm{TM})}\right]^2 \left[ l(l+1) \left(\frac{j_l(k_{nl} r)}{kr}\right)^2 + \left(\frac{\partial_r [r j_l(k_{nl} r)]}{kr}\right)^2 \right] \right\}.
+\end{align}
+注意两个求和是不同的：第一个求和对应 TE 模边界条件，第二个则对应 TM 模边界条件。剩下的求和较为繁琐，可以通过数值计算或采用更简单的近似渐近形式来完成。
+
+为计算相互作用势，我们假设原子为球对称，利用 Kramers–Heisenberg 公式~(14.249) 及极化率的标量形式 $\alpha_{\mu\nu}(\omega) = \delta_{\mu\nu}\alpha(\omega)$，其中
+\begin{equation}
+  \alpha(\omega) = \sum_j \frac{2\omega_{j0} d_{j,z}^2}{\hbar(\omega_{j0}^2 - \omega^2)},
+\end{equation}
+这里用简写 $d_{j,z} := \bra{g}d_\mu\ket{e_j}$ 表示偶极矩阵元。利用式~(14.159)，可以写出
+\begin{align}
+  V_{\mathrm{CP}} &= -\frac{\hbar}{2\pi} \int_0^\infty \dd s\, \alpha(\ii s) G_{\mu\mu}(\vb{r}, \vb{r}, \ii s) \nonumber\\
+  &= -\frac{1}{\pi(4\pi\epsilon_0)} \sum_j d_{j,z}^2 \int_0^\infty \dd s\, \frac{\omega_{j0}}{\omega_{j0}^2 + s^2} \left\{ \sum_{nl} \frac{\omega_{nl}^2}{\omega_{nl}^2 + s^2} (2l+1) \left[N_{nl}^{(\mathrm{TE})}\right]^2 j_l^2(k_{nl} r) \right. \nonumber\\
+  &\hspace{10em} \left. + \sum_{nl} \frac{\omega_{nl}^2}{\omega_{nl}^2 + s^2} (2l+1) \left[N_{nl}^{(\mathrm{TM})}\right]^2 \left[ l(l+1) \left(\frac{j_l(k_{nl} r)}{kr}\right)^2 + \left(\frac{\partial_r [r j_l(k_{nl} r)]}{kr}\right)^2 \right] \right\}.
+\end{align}
+再次利用积分公式~(14.161) 完成虚频积分，得到
+\begin{align}
+  V_{\mathrm{CP}} &= -\frac{1}{2(4\pi\epsilon_0)} \sum_j d_{j,z}^2 \left\{ \sum_{nl} \frac{\omega_{nl}}{\omega_{nl} + \omega_{j0}} (2l+1) \left[N_{nl}^{(\mathrm{TE})}\right]^2 j_l^2(k_{nl} r) \right. \nonumber\\
+  &\hspace{8em} \left. + \sum_{nl} \frac{\omega_{nl}}{\omega_{nl} + \omega_{j0}} (2l+1) \left[N_{nl}^{(\mathrm{TM})}\right]^2 \left[ l(l+1) \left(\frac{j_l(k_{nl} r)}{kr}\right)^2 + \left(\frac{\partial_r [r j_l(k_{nl} r)]}{kr}\right)^2 \right] \right\} \nonumber\\
+  &\hspace{22em} (\text{Casimir–Polder 势，球形腔}).
+\end{align}
+一般而言，该求和必须通过数值计算才能得到结果。此外，这一表达式本身是发散的；还必须减去同一个表达式在 $R \to \infty$ 极限下的结果以完成重整化。不过最终仍然会发现，当原子靠近腔壁时，势能为负且发散，而在球心处势能最弱\footnote{W. Jhe and K. Jang, ``Cavity quantum electrodynamics inside a hollow spherical cavity,'' \textit{Physical Review A} \textbf{53}, 1126 (1996) (doi: 10.1103/PhysRevA.53.1126)。}。
+
+\subsection{基态原子–原子势}
+
+这套形式体系不仅能处理原子与宏观物体之间的相互作用，还能处理原子与其他原子之间的相互作用。为了看清这一点，我们考察原本自由空间中两个原子在真空中的相互作用势。设两个原子的极化率张量分别为 $\alpha_{\mu\nu}^{(1)}$ 与 $\alpha_{\mu\nu}^{(2)}$，不失一般性，设它们沿 $z$ 轴相距 $r$。由式~(14.163)，从第一个原子的视角出发，可以将相互作用势写为
+\begin{equation}
+  V_{12}(r) = -\frac{\hbar}{2\pi} \int_0^\infty \dd s\, \alpha_{\mu\nu}^{(1)}(\ii s) G_{\nu\mu}^{(s)}(0, 0, \ii s),
+\end{equation}
+其中假设原子 1 位于原点，而散射 Green 张量 $G_{\nu\mu}^{(s)}(0, 0, \ii s)$ 描述了第二个原子的影响。
+
+为计算该 Green 张量，我们从式~(14.50) 形式的自由空间 Green 张量出发：
+\begin{equation}
+  G_{\alpha\beta}^{(0)}(\vb{r}, 0, \omega) = \frac{1}{4\pi\epsilon_0} \left( \partial_\alpha \partial_\beta - \delta_{\alpha\beta} \nabla^2 \right) \frac{\ee^{\ii kr}}{r} - \frac{1}{\epsilon_0} \delta_{\alpha\beta} \delta^3(\vb{r}).
+\end{equation}
+在当前问题中，它描述了原点处的单位偶极子（即原子 1）在原子 2 处产生的电场。由于我们假设两个原子之间存在非零间距，下文将略去该 Green 张量中的最后一项（接触项）。
+
+原子 2 随后根据其极化率对该电场作出响应，产生偶极矩 $\alpha_{\mu\gamma}^{(2)}(\omega) G_{\gamma\nu}^{(0)}(\vb{r}, 0, \omega)$。再乘以一次自由空间 Green 张量，便得到返回到原子 1 处的电场，从而散射 Green 张量可写为
+\begin{equation}
+  G_{\nu\mu}^{(s)}(0, 0, \omega) = G_{\nu\gamma}^{(0)}(0, \vb{r}, \omega) \alpha_{\gamma\beta}^{(2)}(\omega) G_{\beta\mu}^{(0)}(\vb{r}, 0, \omega).
+\end{equation}
+因此，相互作用势为
+\begin{equation}
+  V_{12}(r) = -\frac{\hbar}{2\pi} \int_0^\infty \dd s\, \alpha_{\mu\nu}^{(1)}(\ii s) G_{\nu\gamma}^{(0)}(0, \vb{r}, \ii s) \alpha_{\gamma\beta}^{(2)}(\ii s) G_{\beta\mu}^{(0)}(\vb{r}, 0, \ii s),
+\end{equation}
+代入自由空间 Green 张量表达式~(14.243)，即得原子–原子相互作用势：
+\begin{equation}
+  V_{12}(r) = -\frac{\hbar}{2\pi(4\pi\epsilon_0)^2} \int_0^\infty \dd s\, \alpha_{\mu\nu}^{(1)}(\ii s) \alpha_{\gamma\beta}^{(2)}(\ii s) \left[ (\partial_\nu \partial_\gamma - \delta_{\nu\gamma} \nabla^2) \frac{\ee^{-sr/c}}{r} \right] \left[ (\partial_\beta \partial_\mu - \delta_{\beta\mu} \nabla^2) \frac{\ee^{-sr/c}}{r} \right] \qquad (\text{原子–原子势}).
+\end{equation}
+
+\subsubsection{近场 van der Waals–London 势}
+
+如果考虑近场中的这一势能，可令 $\ee^{-sr/c} \approx 1$，于是
+\begin{equation}
+  \left(\partial_\alpha \partial_\beta - \delta_{\alpha\beta} \nabla^2\right) \frac{\ee^{-sr/c}}{r} \approx \left(\partial_\alpha \partial_\beta - \delta_{\alpha\beta} \nabla^2\right) \frac{1}{r} = -\partial_\alpha \frac{r_\beta}{r^3} + 4\pi \delta^3(\vb{r}) \delta_{\alpha\beta} = \frac{3 r_\alpha r_\beta}{r^5} - \frac{\delta_{\alpha\beta}}{r^3} + 4\pi \delta^3(\vb{r}) \delta_{\alpha\beta}.
+\end{equation}
+舍去其中的接触项后，近场势变为
+\begin{equation}
+  V_{12}(r) = -\frac{\hbar}{2\pi(4\pi\epsilon_0)^2} \left( \frac{\delta_{\nu\gamma}}{r^3} - \frac{3 r_\nu r_\gamma}{r^5} \right) \left( \frac{\delta_{\beta\mu}}{r^3} - \frac{3 r_\beta r_\mu}{r^5} \right) \int_0^\infty \dd s\, \alpha_{\mu\nu}^{(1)}(\ii s) \alpha_{\gamma\beta}^{(2)}(\ii s).
+\end{equation}
+再代入 Kramers–Heisenberg 公式~(14.146)：
+\begin{equation}
+  \alpha_{\mu\nu}(\omega) = \sum_j \frac{2\omega_{j0} \bra{g}d_\mu\ket{e_j}\bra{e_j}d_\nu\ket{g}}{\hbar(\omega_{j0}^2 - \omega^2)},
+\end{equation}
+可将近场势写为
+\begin{equation}
+  V_{12}(r) = -\frac{2}{\pi(4\pi\epsilon_0)^2 \hbar} \sum_{j, j'} \left| \frac{\vb{d}_j^{(1)} \cdot \vb{d}_{j'}^{(2)*}}{r^3} - \frac{3 (\vb{d}_j^{(1)} \cdot \vb{r})(\vb{d}_{j'}^{(2)*} \cdot \vb{r})}{r^5} \right|^2 \int_0^\infty \dd s\, \frac{\omega_{j0} \omega_{j'0}}{(\omega_{j0}^2 + s^2)(\omega_{j'0}^2 + s^2)},
+\end{equation}
+其中 $\vb{d}_j := \bra{g}\vb{d}\ket{e_j}$。利用积分公式~(14.161) 算出该积分，得到
+\begin{equation}
+  V_{12}(r) = -\frac{1}{(4\pi\epsilon_0)^2 r^6} \sum_{j, j'} \frac{\left| \vb{d}_j^{(1)} \cdot \vb{d}_{j'}^{(2)*} - 3 (\vb{d}_j^{(1)} \cdot \hat{\vb{r}})(\vb{d}_{j'}^{(2)*} \cdot \hat{\vb{r}}) \right|^2}{\hbar(\omega_{j0} + \omega_{j'0})} \qquad (\text{近场 van der Waals–London 势}),
+\end{equation}
+可见近场势按 $r^{-6}$ 标度。将它与两个偶极子之间的经典相互作用能
+\begin{equation}
+  V_{\mathrm{dip}} = \frac{\vb{d}_1 \cdot \vb{d}_2 - 3(\hat{\vb{r}} \cdot \vb{d}_1)(\hat{\vb{r}} \cdot \vb{d}_2)}{(4\pi\epsilon_0) r^3}
+\end{equation}
+比较，可以看到相似的偶极依赖关系，但这里的量子相互作用表现得更像 $V_{\mathrm{dip}}^2$。这是因为基态相互作用本质上是原子 1 与其自身基态涨落在原子 2 上诱导出偶极矩之间的相互作用，从而在长程下衰减得弱得多。在更简单的全同各向同性原子情形下，偶极矩阵元与方向无关，式~(14.251) 化为
+\begin{equation}
+  V_{12}(r) = -\frac{1}{(4\pi\epsilon_0)^2 r^6} \sum_{j, j'} \frac{|d_{z,j}|^2 |d_{z,j'}|^2}{\hbar(\omega_{j0} + \omega_{j'0})} (\delta_{\mu\nu} - 3\hat{r}_\mu \hat{r}_\nu)(\delta_{\nu\mu} - 3\hat{r}_\nu \hat{r}_\mu) = -\frac{6}{(4\pi\epsilon_0)^2 r^6} \sum_{j, j'} \frac{|d_{z,j}|^2 |d_{z,j'}|^2}{\hbar(\omega_{j0} + \omega_{j'0})},
+\end{equation}
+其中照例有 $d_{z,j} \equiv \hat{\vb{z}} \cdot \vb{d}_j$。如果假设只有单一跃迁对相互作用力起主导作用，就可以作二能级原子近似，将势能写为\footnote{该结果最早由 F. London 推导：F. London, ``Über einige Eigenshaften und Anwendungen der Molekularkräfte,'' \textit{Zeitschrift für Physikalische Chemie} \textbf{11}, 222 (1930), Eq. (6)。更一般的短程表达式~(14.251) 参见 H. B. G. Casimir and D. Polder, ``The Influence of Retardation on the London-van der Waals Forces,'' \textit{Physical Review} \textbf{73}, 360 (1948) (doi: 10.1103/PhysRev.73.360), Eq. (51)；以及 A. D. McLachlan, ``Retarded dispersion forces between molecules,'' \textit{Proceedings of the Royal Society of London. Series A, Mathematical and Physical Sciences} \textbf{271}, 387 (1963), Eq. (6.6)。}
+\begin{equation}
+  V_{12}(r) = -\frac{3|d_z|^4}{(4\pi\epsilon_0)^2 \hbar\omega_0 r^6} = -\frac{3\hbar\omega_0 \alpha_0^2}{(4\pi\epsilon_0)^2 4 r^6} \qquad (\text{近场 van der Waals–London 势，全同二能级原子}),
+\end{equation}
+其中二能级静态极化率为 $\alpha_0 = 2d_z^2 / (\hbar\omega_0)$。
+
+注意在极近间距下偶极近似失效，由于电子云交叠，原子之间应当相互排斥。这通常用 Lennard–Jones 势来建模\footnote{J. E. Lennard-Jones, ``Cohesion,'' \textit{Proceedings of the Physical Society} \textbf{43}, 461 (1931) (doi: 10.1088/0959-5309/43/5/301)。}，其做法相当经验化——直接在 $r^{-6}$ 的 van der Waals–London 势上叠加一个排斥性的 $r^{-12}$ 项（或其它高次幂项，不过 $r^{-12}$ 最为常用）来模拟排斥作用。
+
+\subsubsection{远场势}
+
+在延迟效应起重要作用的远场区域，原子–原子势同样具有简单的形式。与原子–反射镜相互作用类似，式~(14.246) 中的指数因子表明，在大间距下只有小频率模式对势能有贡献。因此，可以用直流极化率替代原子极化率并将其提到积分号外：
+\begin{equation}
+  V_{12}(r) = -\frac{\hbar \alpha_{\mu\nu}^{(1)}(0) \alpha_{\gamma\beta}^{(2)}(0)}{2\pi(4\pi\epsilon_0)^2} \int_0^\infty \dd s \left[ (\partial_\nu \partial_\gamma - \delta_{\nu\gamma}\nabla^2) \frac{\ee^{-sr/c}}{r} \right] \left[ (\partial_\beta \partial_\mu - \delta_{\beta\mu}\nabla^2) \frac{\ee^{-sr/c}}{r} \right].
+\end{equation}
+随后完成对 $s$ 的积分，得
+\begin{equation}
+  V_{12}(r) = -\frac{\hbar c\, \alpha_{\mu\nu}^{(1)}(0) \alpha_{\gamma\beta}^{(2)}(0)}{2\pi(4\pi\epsilon_0)^2} \left. (\partial_\nu \partial_\gamma - \delta_{\nu\gamma}\nabla^2)(\partial'_\beta \partial'_\mu - \delta_{\beta\mu}\nabla'^2) \frac{1}{r r'(r + r')} \right|_{r' = r},
+\end{equation}
+其中不带撇的导数仅作用于 $r$，带撇的导数仅作用于 $r'$，求导完成后再令 $r' = r$。为继续化简，专门考虑标量极化率情形 $\alpha_{\mu\nu} = \alpha\delta_{\mu\nu}$，于是
+\begin{align}
+  V_{12}(r) &= -\frac{\hbar c\, \alpha_0^{(1)} \alpha_0^{(2)}}{2\pi(4\pi\epsilon_0)^2} \left. (\partial_\mu \partial_\nu - \delta_{\mu\nu}\nabla^2)(\partial'_\nu \partial'_\mu - \delta_{\nu\mu}\nabla'^2) \frac{1}{r r'(r + r')} \right|_{r' = r} \nonumber\\
+  &= -\frac{\hbar c\, \alpha_0^{(1)} \alpha_0^{(2)}}{2\pi(4\pi\epsilon_0)^2} \left. (\partial_\mu \partial'_\mu \partial_\nu \partial'_\nu + \nabla^2 \nabla'^2) \frac{1}{r r'(r + r')} \right|_{r' = r}.
+\end{align}
+这里的导数虽繁琐，但借助计算机很容易算出，结果为\footnote{H. B. G. Casimir and D. Polder, op. cit., Eq. (56); A. D. McLachlan, op. cit., Eq. (6.10)。}
+\begin{equation}
+  V_{12}(r) = -\frac{23\hbar c\, \alpha_0^{(1)} \alpha_0^{(2)}}{(4\pi\epsilon_0)^2 4\pi r^7} \qquad (\text{延迟原子–原子势，球对称原子}).
+\end{equation}
+因此，在延迟效应显著的远场中，原子–原子势按 $r^{-7}$ 标度，相比于近场的 $r^{-6}$ 多了一阶幂次。这与原子靠近平面反射镜的情形类似：在那里，延迟效应同样使近场幂律依赖多出一阶幂次（从 $r^{-3}$ 变为 $r^{-4}$）。
+
+\subsubsection{标量极化率的一般形式}
+
+为更一般地计算原子–原子相互作用势，我们在标量极化率情形下写出式~(14.246)：
+\begin{align}
+  V_{12}(r) &= -\frac{\hbar}{2\pi(4\pi\epsilon_0)^2} \left. (\partial_\mu \partial'_\mu \partial_\nu \partial'_\nu + \nabla^2 \nabla'^2) \left[ \frac{1}{r r'} \int_0^\infty \dd s\, \alpha^{(1)}(\ii s) \alpha^{(2)}(\ii s) \ee^{-s(r+r')/c} \right] \right|_{r'=r} \nonumber\\
+  &= -\frac{2}{9\pi\hbar(4\pi\epsilon_0)^2} \sum_{j, j'} |d_j^{(1)} d_{j'}^{(2)}|^2 \omega_{j0} \omega_{j'0} \left. \left[ (\partial_\mu \partial'_\mu \partial_\nu \partial'_\nu + \nabla^2 \nabla'^2) \frac{1}{r r'} \int_0^\infty \dd s\, \frac{\ee^{-s(r+r')/c}}{(s^2 + \omega_{j0}^2)(s^2 + \omega_{j'0}^2)} \right] \right|_{r'=r},
+\end{align}
+其中 $d_j = |\bra{g}\vb{d}\ket{e_j}| = \sqrt{3}|\bra{g}d_z\ket{e_j}|$。于是我们需要计算如下形式的积分：
+\begin{align}
+  I(\omega, \omega') &= \int_0^\infty \dd s\, \frac{\ee^{-s(r+r')/c}}{(s^2 + \omega^2)(s^2 + \omega'^2)} \nonumber\\
+  &= \frac{1}{\omega^2 - \omega'^2} \int_0^\infty \dd s \left( \frac{1}{s^2 + \omega'^2} - \frac{1}{s^2 + \omega^2} \right) \ee^{-s(r+r')/c} \nonumber\\
+  &= \frac{\omega f[k'(r+r')] - \omega' f[k(r+r')]}{\omega\omega'(\omega^2 - \omega'^2)},
+\end{align}
+其中 $k = \omega/c$，$k' = \omega'/c$，且使用了积分公式（习题~13.1）\footnote{参见 I. S. Gradstein and I. M. Ryzhik, \textit{Table of Integrals, Series, and Products}, English translation 6th ed., A. Jeffrey and D. Zwillinger, Eds. (Academic Press, 2000), Formula 3.354.1。}
+\begin{equation}
+  \int_0^\infty \dd x\, \frac{\ee^{-\mu x}}{\beta^2 + x^2} = \frac{f(\beta\mu)}{\beta} \qquad (\RePart[\beta] > 0,\ \RePart[\mu] > 0),
+\end{equation}
+而 $f(z)$ 是正弦与余弦积分的辅助函数（参见式~(13.26)）。注意 $I(\omega, \omega')$ 在 $\omega = \omega'$ 处存在可去奇点，其极限值为
+\begin{equation}
+  I(\omega, \omega) = \frac{f[k(r+r')] + k(r+r') g[k(r+r')]}{2\omega^3}.
+\end{equation}
+这样，原子–原子势最终变为
+\begin{equation}
+  V_{12}(r) = -\frac{2}{9\pi\hbar(4\pi\epsilon_0)^2} \sum_{j, j'} |d_j^{(1)} d_{j'}^{(2)}|^2 \omega_{j0} \omega_{j'0} \left. \left( \partial_\mu \partial'_\mu \partial_\nu \partial'_\nu + \nabla^2 \nabla'^2 \right) \frac{1}{r r'} I(\omega_{j0}, \omega_{j'0}) \right|_{r'=r} \qquad (\text{标量基态原子–原子势}).
+\end{equation}
+原则上，我们已经用解析函数和导数得到了完整的相互作用势。遗憾的是，这些导数相当繁琐。不过我们可以验证它能正确退化到前面的结果。例如，在远场中利用大 $z$ 渐近式 $f(z) \sim 1/z$ 与 $g(z) \sim 1/z^2$，有
+\begin{equation}
+  I(\omega, \omega) = \frac{c}{\omega^4 (r + r')}.
+\end{equation}
+代入该结果，并限制到单一主导共振同时使用 $\alpha_0 = 2d^2 / (3\hbar\omega_0)$，便能从一般形式~(14.263) 恢复远场表达式~(14.257)。对于小间距，可以在式~(14.260) 中令 $r = r' = 0$ 并利用 $f(0) = \pi/2$ 得到
+\begin{equation}
+  I(\omega, \omega') = \frac{\pi}{2\omega\omega'(\omega + \omega')}.
+\end{equation}
+将其代入式~(14.263)，并按近场情形中的相同方式求导，即可恢复近场结果~(14.253)。
+
+\subsection{温度依赖性}
+
+在前面的处理中，我们始终是针对原子–场组合系统的基态/真空态计算能量期望值的。然而，我们也可以将该形式体系推广到其他量子态，特别是热态（thermal state）：
+\begin{equation}
+  \rho = \sum_n P(n) \ketbra{n}{n},
+\end{equation}
+其中每个能量本征态 $\ket{n}$ 的布居概率为
+\begin{equation}
+  P(n) = \frac{1}{Z} \ee^{-E_n / k_{\mathrm{B}} T},
+\end{equation}
+而
+\begin{equation}
+  Z := \sum_n \ee^{-E_n / k_{\mathrm{B}} T}
+\end{equation}
+为配分函数。当然，我们也可以计算其他态的能量移动，但热态是一个合理的平衡态，它在一定程度上计入了激发态的贡献，并在 $T \to 0$ 极限下退化为前面推导的真空态结果。
+
+\subsubsection{涨落–耗散关系}
+
+为了考察物理量的涨落，可以借光学 Wiener–Khinchin 定理（第~2.2 节与第~5.7 节）作为启发，将功率谱密度写成关联函数的傅里叶变换。具体而言，我们用对称化的关联张量来定义系统处于态 $\ket{n}$ 时偶极涨落的双边功率谱密度：
+\begin{equation}
+  \tilde{S}_{\mu\nu}^{(n)}(\omega) := \frac{1}{4\pi} \int_{-\infty}^\infty \dd\tau\, \ee^{\ii\omega\tau} \bra{n} [d_\mu(0), d_\nu(\tau)]_+ \ket{n},
+\end{equation}
+进而定义单边张量谱密度为
+\begin{equation}
+  S_{\mu\nu}^{(n)}(\omega) := \tilde{S}_{\mu\nu}^{(n)}(\omega) + \tilde{S}_{\mu\nu}^{(n)}(-\omega) = \tilde{S}_{\mu\nu}^{(n)}(\omega) + \tilde{S}_{\nu\mu}^{(n)}(\omega).
+\end{equation}
+照例，我们假设处于稳态，因而省去对绝对时间 $t$ 的显式依赖。这与我们之前写下的频谱形式略有不同，但它清楚地表示了频率 $\omega$ 处的某种涨落，且对所有频率积分恰好给出态 $\ket{n}$ 中的总偶极涨落：
+\begin{align}
+  \int_0^\infty \dd\omega\, S_{\mu\nu}^{(n)}(\omega) &= \int_{-\infty}^\infty \dd\omega\, \tilde{S}_{\mu\nu}^{(n)}(\omega) \nonumber\\
+  &= \frac{1}{4\pi} \int_{-\infty}^\infty \dd\tau \int_{-\infty}^\infty \dd\omega\, \ee^{\ii\omega\tau} \bra{n} [d_\mu(0), d_\nu(\tau)]_+ \ket{n} \nonumber\\
+  &= \frac{1}{2} \int_{-\infty}^\infty \dd\tau\, \delta(\tau) \bra{n} [d_\mu(0), d_\nu(\tau)]_+ \ket{n} \nonumber\\
+  &= \frac{1}{2} \bra{n} [d_\mu, d_\nu]_+ \ket{n} = \bra{n} d_\mu d_\nu \ket{n},
+\end{align}
+其中第二步利用了如下事实：若假设功率谱密度 $S_{\mu\nu}^{(n)}(\omega)$ 是对称的，则关联函数是 $\tau$ 的偶函数。特别地，对该关系式求迹正是我们通常与总涨落相联系的量：
+\begin{equation}
+  \int_0^\infty \dd\omega\, S_{\mu\mu}^{(n)}(\omega) = \bra{n} d^2 \ket{n}
+\end{equation}
+（照例隐含对重复指标的求和）。严格来说，谱张量的对角元代表各分量的涨落，而非对角元则代表不同偶极算符分量涨落之间的关联（协方差）。
+
+现在的目标是将这些涨落与系统中的耗散（吸收）联系起来。我们先把谱（涨落）张量改写为
+\begin{align}
+  2\tilde{S}_{\mu\nu}^{(n)}(\omega) &= \frac{1}{2\pi} \int_{-\infty}^\infty \dd\tau\, \ee^{\ii\omega\tau} \bra{n} \left[ d_\mu(0) d_\nu(\tau) + d_\nu(\tau) d_\mu(0) \right] \ket{n} \nonumber\\
+  &= \frac{1}{2\pi} \sum_j \int_{-\infty}^\infty \dd\tau\, \ee^{\ii\omega\tau} \left[ \bra{n} d_\mu(0) \ket{j}\bra{j} d_\nu(\tau) \ket{n} + \bra{n} d_\nu(\tau) \ket{j}\bra{j} d_\mu(0) \ket{n} \right] \nonumber\\
+  &= \frac{1}{2\pi} \sum_j \int_{-\infty}^\infty \dd\tau\, \ee^{\ii\omega\tau} \left[ \bra{n} d_\mu(0) \ket{j}\bra{j} d_\nu(0) \ket{n} \ee^{\ii\omega_{jn}\tau} + \bra{n} d_\nu(0) \ket{j}\bra{j} d_\mu(0) \ket{n} \ee^{\ii\omega_{nj}\tau} \right] \nonumber\\
+  &= \sum_j \left[ \bra{n} d_\mu \ket{j}\bra{j} d_\nu \ket{n} \delta(\omega + \omega_{jn}) + \bra{n} d_\nu \ket{j}\bra{j} d_\mu \ket{n} \delta(\omega + \omega_{nj}) \right] \nonumber\\
+  &= \sum_j \bra{n} d_\mu \ket{j}\bra{j} d_\nu \ket{n} \left[ \delta(\omega + \omega_{jn}) + \delta(\omega + \omega_{nj}) \right].
+\end{align}
+这里，频率间隔 $\omega_{nj}$ 照例由本征态能量给出：
+\begin{equation}
+  \omega_{nj} = \frac{E_n - E_j}{\hbar}.
+\end{equation}
+
+现在我们对所有态 $\ket{n}$ 求和，并用布居概率~(14.267) 对每一项加权，即可算出热态下的谱张量：
+\begin{align}
+  2\tilde{S}_{\mu\nu}(\omega) &= \sum_{nj} P(n) \bra{n} d_\mu \ket{j}\bra{j} d_\nu \ket{n} \left[ \delta(\omega + \omega_{jn}) + \delta(\omega + \omega_{nj}) \right] \nonumber\\
+  &= \sum_{nj} \left[ P(n) + P(j) \right] \bra{n} d_\mu \ket{j}\bra{j} d_\nu \ket{n} \delta(\omega + \omega_{nj}) \nonumber\\
+  &= \sum_{nj} P(n) \left( 1 + \ee^{\hbar\omega_{nj}/k_{\mathrm{B}} T} \right) \bra{n} d_\mu \ket{j}\bra{j} d_\nu \ket{n} \delta(\omega + \omega_{nj}) \nonumber\\
+  &= \sum_{nj} P(n) \left( 1 + \ee^{-\hbar\omega/k_{\mathrm{B}} T} \right) \bra{n} d_\mu \ket{j}\bra{j} d_\nu \ket{n} \delta(\omega + \omega_{nj}).
+\end{align}
+这里第二步互换（重新标记）了求和指标，最后一步利用了 $\delta$ 函数的筛选性质。
+
+得到了这种形式的谱张量后，我们把注意力转向耗散。回想第~14.1.4.1 节的内容，响应函数的虚部对应于能量的损耗或耗散。这一结论当然适用于极化率，我们在经典处理中也已显式证明了这一点（见式~(1.85)）。由式~(14.152)，处于态 $\ket{n}$ 的原子的极化率虚部为
+\begin{equation}
+  \ImPart\left[\alpha_{\mu\nu}^{(n)}(\omega)\right] = \frac{\pi}{\hbar} \sum_j \bra{n} d_\mu \ket{j}\bra{j} d_\nu \ket{n} \left[ \delta(\omega + \omega_{nj}) - \delta(\omega + \omega_{jn}) \right].
+\end{equation}
+同样对该表达式在热态~(14.266) 上求平均，得到
+\begin{align}
+  \ImPart\left[\alpha_{\mu\nu}(\omega)\right] &= \frac{\pi}{\hbar} \sum_{nj} P(n) \bra{n} d_\mu \ket{j}\bra{j} d_\nu \ket{n} \left[ \delta(\omega + \omega_{nj}) - \delta(\omega + \omega_{jn}) \right] \nonumber\\
+  &= \frac{\pi}{\hbar} \sum_{nj} \left[ P(n) - P(j) \right] \bra{n} d_\mu \ket{j}\bra{j} d_\nu \ket{n} \delta(\omega + \omega_{nj}) \nonumber\\
+  &= \frac{\pi}{\hbar} \sum_{nj} P(n) \left( 1 - \ee^{-\hbar\omega/k_{\mathrm{B}} T} \right) \bra{n} d_\mu \ket{j}\bra{j} d_\nu \ket{n} \delta(\omega + \omega_{nj}).
+\end{align}
+将此结果与式~(14.275) 比较，不难看出两者的相似性，从而辨认出
+\begin{equation}
+  \tilde{S}_{\mu\nu}(\omega) = \frac{\hbar}{2\pi} \ImPart\left[\alpha_{\mu\nu}(\omega)\right] \frac{1 + \ee^{-\hbar\omega/k_{\mathrm{B}} T}}{1 - \ee^{-\hbar\omega/k_{\mathrm{B}} T}} = \frac{\hbar}{2\pi} \ImPart\left[\alpha_{\mu\nu}(\omega)\right] \coth\left(\frac{\hbar\omega}{2k_{\mathrm{B}} T}\right) \qquad (\text{涨落–耗散关系}).
+\end{equation}
+这一结果称为\textbf{涨落–耗散关系}（fluctuation–dissipation relation）\footnote{Herbert B. Callen and Theodore A. Welton, ``Irreversibility and Generalized Noise,'' \textit{Physical Review} \textbf{83}, 34 (1951) (doi: 10.1103/PhysRev.83.34); L. D. Landau and E. M. Lifshitz, \textit{Statistical Physics}, 3rd ed. (Pergamon, 1980), \S 124。}，它将频率 $\omega$ 处涨落的谱密度 $\tilde{S}_{\mu\nu}(\omega)$ 与响应函数的耗散部分 $\ImPart[\alpha_{\mu\nu}(\omega)]$ 联系起来。再次将式~(14.269) 对所有能级求和，有
+\begin{equation}
+  \tilde{S}_{\mu\nu}(\omega) = \frac{1}{4\pi} \int_{-\infty}^\infty \dd\tau\, \ee^{\ii\omega\tau} \expval{[d_\mu(0), d_\nu(\tau)]_+},
+\end{equation}
+其中期望值仍对温度为 $T$ 的热态求取。注意
+\begin{equation}
+  \coth\left(\frac{\hbar\omega}{2k_{\mathrm{B}} T}\right) = \frac{\ee^{\hbar\omega/k_{\mathrm{B}} T} + 1}{\ee^{\hbar\omega/k_{\mathrm{B}} T} - 1} = 2\left(\frac{1}{2} + \frac{1}{\ee^{\hbar\omega/k_{\mathrm{B}} T} - 1}\right),
+\end{equation}
+括号中最后一项代表频率为 $\omega$ 的量子谐振子的平均热能（以 $\hbar\omega$ 为单位）——第一项 $1/2$ 是零点能，第二项则是热贡献。
+
+对涨落–耗散关系~(14.278) 作逆傅里叶变换并结合式~(14.279)，可以直接用偶极自关联函数写出涨落：
+\begin{equation}
+  \frac{1}{2}\expval{[d_\mu(0), d_\nu(\tau)]_+} = \frac{\hbar}{2\pi} \int_{-\infty}^\infty \dd\omega\, \ee^{-\ii\omega\tau} \ImPart\left[\alpha_{\mu\nu}(\omega)\right] \coth\left(\frac{\hbar\omega}{2k_{\mathrm{B}} T}\right) \qquad (\text{涨落–耗散关系}).
+\end{equation}
+在该表达式中取 $\tau = 0$，即得偶极涨落的协方差矩阵：
+\begin{equation}
+  \expval{d_\mu d_\nu} = \frac{\hbar}{\pi} \int_0^\infty \dd\omega\, \ImPart\left[\alpha_{\mu\nu}(\omega)\right] \coth\left(\frac{\hbar\omega}{2k_{\mathrm{B}} T}\right) \qquad (\text{涨落–耗散关系}).
+\end{equation}
+按此写法，协方差矩阵显然是对称的，因此我们略去了反对易子。由此可见，原子偶极子的任何吸收特性都必然导致偶极涨落。当然，由 Kramers–Kronig 关系可知任何色散都伴随着吸收，因此色散同样意味着涨落。注意当 $x \to \infty$ 时 $\coth x \to 1$，因此即使在 $T \to 0$ 时涨落依然存在；这些零温涨落显然具有量子力学本质。而在高温下，可对小 $x$ 使用 $\coth x \to 1/x$，写出
+\begin{equation}
+  \expval{d_\mu d_\nu} = \frac{2k_{\mathrm{B}} T}{\pi} \int_0^\infty \frac{\dd\omega}{\omega} \ImPart\left[\alpha_{\mu\nu}(\omega)\right] = k_{\mathrm{B}} T \RePart\left[\alpha_{\mu\nu}(0)\right] \qquad (\text{高温}),
+\end{equation}
+其中不再包含 $\hbar$（这里我们利用 Kramers–Kronig 关系~(14.90) 算出了积分）。在此情形下，量子涨落相比于（经典）热涨落可以忽略不计。
+
+当然，只要相互作用哈密顿量是线性的，所有这些结论同样适用于任意可观测量及其线性响应函数。特别地，对于电场有
+\begin{equation}
+  \frac{1}{2}\expval{[E_\mu(\vb{r}, 0), E_\nu(\vb{r}', \tau)]_+} = \frac{\hbar}{2\pi} \int_{-\infty}^\infty \dd\omega\, \ee^{-\ii\omega\tau} \ImPart\left[G_{\mu\nu}(\vb{r}, \vb{r}', \omega)\right] \coth\left(\frac{\hbar\omega}{2k_{\mathrm{B}} T}\right) \qquad (\text{涨落–耗散关系}).
+\end{equation}
+Green 张量的虚部代表电磁场的耗散（材料吸收），这同样意味着场的涨落。
+
+\subsubsection{涨落–耗散实例：Johnson 噪声}
+
+作为涨落–耗散关系的一个简单应用实例，我们考察 Johnson 噪声\footnote{Johnson 噪声以首位测得该噪声的实验物理学家命名：J. B. Johnson, ``Thermal Agitation of Electricity in Conductors,'' \textit{Physical Review Letters} \textbf{32}, 97 (1928) (doi: 10.1103/PhysRev.32.97)。它也被称为 Johnson–Nyquist 噪声，同时纪念首位从理论上描述它的学者：H. Nyquist, ``Thermal Agitation of Electric Charge in Conductors,'' \textit{Physical Review Letters} \textbf{32}, 110 (1928) (doi: 10.1103/PhysRev.32.110)。}——即任何电阻器中固有的噪声，与材料成分、几何形状等细节无关。电阻显然代表耗散，我们将证明它必然意味着以电压噪声形式出现的涨落。我们从形如~(14.102) 的相互作用哈密顿量出发，用来表示电阻器中电子的能量：
+\begin{equation}
+  H_{\mathrm{int}} = V \sum_j \frac{q_j x_j}{L}.
+\end{equation}
+其中 $V$ 为“电压算符”，$L$ 为电阻器导电路径的长度，$q_j$ 与 $x_j$ 分别为第 $j$ 个粒子的电荷与位置。在线性响应理论中，电压算符响应于经典“力”
+\begin{equation}
+  F(t) = -\sum_j \frac{q_j x_j}{L}.
+\end{equation}
+电流代表单位时间内电荷的流动速率，因此
+\begin{equation}
+  I(t) = -\dot{F}(t) = \sum_j \frac{q_j \dot{x}_j}{L}.
+\end{equation}
+也就是说，在恒定电压假设下，$\dot{H}_{\mathrm{int}} = V I(t)$ 正是电阻中电荷运动所耗散的功率。写成傅里叶变换形式为
+\begin{equation}
+  I(\omega) = \ii\omega F(\omega).
+\end{equation}
+Ohm 定律的傅里叶变换形式为
+\begin{equation}
+  V(\omega) = Z(\omega) I(\omega),
+\end{equation}
+其中 $Z(\omega)$ 为电阻器随频率变化的阻抗。用“力”函数表示，即
+\begin{equation}
+  V(\omega) = \ii\omega Z(\omega) F(\omega),
+\end{equation}
+因此 $\ii\omega Z(\omega)$ 就是电阻器的广义极化率（广义响应函数）。现在利用高温极限下的涨落–耗散关系~(14.283)，可以写出电压涨落的方差：
+\begin{equation}
+  \expval{V^2} = \frac{2k_{\mathrm{B}} T}{\pi} \int_0^\infty \dd\omega\, \frac{\ImPart[\ii\omega Z(\omega)]}{\omega} = \frac{2k_{\mathrm{B}} T}{\pi} \int_0^\infty \dd\omega\, \RePart[Z(\omega)].
+\end{equation}
+阻抗的实部正是电阻，因此\footnote{Herbert B. Callen and Theodore A. Welton, op. cit., Eq. (4.11)。}
+\begin{equation}
+  \expval{V^2} = \frac{2k_{\mathrm{B}} T}{\pi} \int_0^\infty \dd\omega\, R(\omega) \qquad (\text{Johnson 噪声}).
+\end{equation}
+这种电压涨落就是所谓的 Johnson 噪声。通常只在某个带宽 $\Delta\nu$ 内测量电压噪声。从角频率换算到普通频率，有
+\begin{equation}
+  \expval{V^2} = 4k_{\mathrm{B}} T \int_0^{\Delta\nu} \dd\nu\, R(\nu),
+\end{equation}
+若电阻在测量带宽内近似为常数，便得到著名的表达式：
+\begin{equation}
+  \expval{V^2} = 4 R k_{\mathrm{B}} T \Delta\nu \qquad (\text{Johnson 噪声，}\Delta\nu\text{ 带宽限制}).
+\end{equation}
+只要 $R(\omega)$ 在带宽范围内保持恒定，该噪声（在高温经典极限下）就正比于温度，且具有白噪声特征。例如，在 $T = 293\;\mathrm{K}$ 下，一个 $10\;\mathrm{k}\Omega$ 的电阻在 $10\;\mathrm{kHz}$ 带宽内测得的固有热均方根（rms）电压噪声为 $1.2\;\mu\mathrm{V}$。在相同温度下，一个 $1\;\mathrm{M}\Omega$ 的电阻在 $1\;\mathrm{MHz}$ 带宽内的 rms 电压噪声达到 $0.12\;\mathrm{mV}$，在实验室电压尺度上已开始变得相当显著。
+
+如果使用更一般形式的涨落–耗散关系~(14.282)，类似地可得一般结果：
+\begin{equation}
+  \expval{V^2} = \frac{\hbar}{\pi} \int_0^\infty \dd\omega\, \omega R(\omega) \coth\left(\frac{\hbar\omega}{2k_{\mathrm{B}} T}\right) \qquad (\text{Johnson 噪声，任意 } T).
+\end{equation}
+若取低温极限，可将 $\coth$ 替换为 $1$：
+\begin{equation}
+  \expval{V^2} = \frac{\hbar}{\pi} \int_0^\infty \dd\omega\, \omega R(\omega) \qquad (\text{Johnson 噪声，低温}).
+\end{equation}
+在同样的带宽限制并假设电阻在带宽内恒定时，此时零温噪声为
+\begin{equation}
+  \expval{V^2} = \frac{\hbar R \Delta\nu^2}{4\pi^3} \qquad (\text{Johnson 噪声，低温，}\Delta\nu\text{ 带宽限制}).
+\end{equation}
+显然，即使在零温下量子涨落依然存在，产生“量子 Johnson 噪声”\footnote{关于低温下 Johnson 噪声 $\coth$ 依赖关系的实验测量，参见 R. Movshovich, B. Yurke, P. G. Kaminsky, A. D. Smith, A. H. Silver, R. W. Simon, and M. V. Schneider, ``Observation of zero-point noise squeezing via a Josephson-parametric amplifier,'' \textit{Physical Review Letters} \textbf{65}, 1419 (1990) (doi: 10.1103/PhysRevLett.65.1419)。}。
+
+\subsubsection{温度依赖的能级移动}
+
+下面转到能级移动的计算\footnote{此处的推导紧跟 A. D. McLachlan, ``Retarded Dispersion Forces in Dielectrics at Finite Temperatures,'' \textit{Proceedings of the Royal Society of London. Series A, Mathematical and Physical Sciences} \textbf{274}, 80 (1963)。}。在零温情形下，我们使用了二阶微扰表达式
+\begin{equation}
+  \delta E_n = \sum_j \frac{|\bra{n}H_{\mathrm{int}}\ket{j}|^2}{E_n - E_j}
+\end{equation}
+来计算相互作用能 $H_{\mathrm{int}}$ 引起的能级 $\ket{n}$ 移动，其中指标标记原子与场的组合态。现在，对于热态，我们必须对热布居概率~(14.267) 求平均：
+\begin{equation}
+  \delta E = \sum_{nj} P(n) \frac{|\bra{n}H_{\mathrm{int}}\ket{j}|^2}{E_n - E_j},
+\end{equation}
+以处理非零温度下的能级移动。下面我们将证明，这一二阶移动可以写成如下关联函数形式：
+\begin{equation}
+  \delta E = \frac{\ii}{2\hbar} \int_{-\infty}^0 \dd\tau\, \expval{[H_{\mathrm{int}}(\tau), H_{\mathrm{int}}(0)]} \qquad (\text{微扰能量移动}).
+\end{equation}
+这一结果当然对任意定态都成立，不仅限于热态，并给出了能级移动的一个简洁的、与表象无关的表达式。严格来说，该结果假设微扰在遥远的过去绝热地打开，因此需要插入收敛因子以保证得到合理的结果：
+\begin{equation}
+  \delta E = \lim_{\sigma \to 0^+} \frac{\ii}{2\hbar} \int_{-\infty}^0 \dd\tau\, \expval{[H_{\mathrm{int}}(\tau), H_{\mathrm{int}}(0)]} \ee^{\sigma\tau}.
+\end{equation}
+为验证这一点，我们执行与推导涨落–耗散关系时类似的代数步骤：
+\begin{align}
+  \delta E &= \frac{\ii}{2\hbar} \sum_n P(n) \int_{-\infty}^0 \dd\tau\, \bra{n} [H_{\mathrm{int}}(\tau), H_{\mathrm{int}}(0)] \ket{n} \nonumber\\
+  &= \frac{\ii}{2\hbar} \sum_{nj} P(n) \int_{-\infty}^0 \dd\tau\, \left[ \bra{n}H_{\mathrm{int}}(\tau)\ket{j}\bra{j}H_{\mathrm{int}}(0)\ket{n} - \bra{n}H_{\mathrm{int}}(0)\ket{j}\bra{j}H_{\mathrm{int}}(\tau)\ket{n} \right] \nonumber\\
+  &= \frac{\ii}{2\hbar} \sum_{nj} P(n) \int_{-\infty}^0 \dd\tau\, |\bra{n}H_{\mathrm{int}}\ket{j}|^2 \left( \ee^{\ii\omega_{nj}\tau} - \ee^{\ii\omega_{jn}\tau} \right) \nonumber\\
+  &= \frac{\ii}{2\hbar} \sum_{nj} \left[ P(n) - P(j) \right] \int_{-\infty}^0 \dd\tau\, |\bra{n}H_{\mathrm{int}}\ket{j}|^2 \ee^{\ii\omega_{nj}\tau}.
+\end{align}
+如前所述，这里应当包含收敛因子，因此
+\begin{align}
+  \delta E &= \frac{\ii}{2\hbar} \sum_{nj} \left[ P(n) - P(j) \right] \lim_{\sigma \to 0^+} \int_{-\infty}^0 \dd\tau\, |\bra{n}H_{\mathrm{int}}\ket{j}|^2 \ee^{\ii\omega_{nj}\tau} \ee^{\sigma\tau} \nonumber\\
+  &= \frac{1}{2\hbar} \sum_{nj} \left[ P(n) - P(j) \right] \frac{|\bra{n}H_{\mathrm{int}}\ket{j}|^2}{\omega_{nj}} \nonumber\\
+  &= \sum_{nj} \frac{P(n)|\bra{n}H_{\mathrm{int}}\ket{j}|^2}{\hbar\omega_{nj}}.
+\end{align}
+最后一步得到的表达式与二阶微扰式~(14.299) 完全等价。
+
+现在针对偶极相互作用哈密顿量 $H_{\mathrm{int}} = -\vb{d} \cdot \vb{E} = -d_\mu E_\mu$ 计算式~(14.300) 中的对易子。我们可以写出
+\begin{align}
+  [H_{\mathrm{int}}(\tau), H_{\mathrm{int}}(0)] &= [d_\mu(\tau) E_\mu(\tau), d_\nu(0) E_\nu(0)] \nonumber\\
+  &= d_\mu E_\mu d_\nu E_\nu - d_\nu E_\nu d_\mu E_\mu \nonumber\\
+  &= d_\mu d_\nu E_\mu E_\nu - d_\nu d_\mu E_\nu E_\mu \nonumber\\
+  &= \frac{1}{2} \left[ \left( d_\mu d_\nu E_\mu E_\nu + d_\mu d_\nu E_\nu E_\mu - d_\nu d_\mu E_\mu E_\nu - d_\nu d_\mu E_\nu E_\mu \right) \right. \nonumber\\
+  &\hspace{3em} \left. + \left( d_\mu d_\nu E_\mu E_\nu - d_\mu d_\nu E_\nu E_\mu + d_\nu d_\mu E_\mu E_\nu - d_\nu d_\mu E_\nu E_\mu \right) \right] \nonumber\\
+  &= \frac{1}{2} \left( [d_\mu(\tau), d_\nu(0)] [E_\mu(\tau), E_\nu(0)]_+ + [d_\mu(\tau), d_\nu(0)]_+ [E_\mu(\tau), E_\nu(0)] \right),
+\end{align}
+其中采用了简写 $d_\mu \equiv d_\mu(\tau)$，$d_\nu \equiv d_\nu(0)$，$E_\mu \equiv E_\mu(\tau)$，$E_\nu \equiv E_\nu(0)$，并利用了在未微扰演化下 $\vb{d}(\tau)$ 与 $\vb{E}(\tau')$ 即使在不同时刻也相互对易的性质。接着对对易子 $[H_{\mathrm{int}}(\tau), H_{\mathrm{int}}(0)]$ 取期望值，并利用式~(14.125) 和~(14.130) 形式的对易子–关联函数表达式，以及式~(14.281) 和~(14.284) 形式的涨落–耗散关系，写出
+\begin{align}
+  \expval{[H_{\mathrm{int}}(\tau), H_{\mathrm{int}}(0)]} &= \frac{1}{2} \left( \expval{[d_\mu(\tau), d_\nu(0)]} \expval{[E_\mu(\tau), E_\nu(0)]_+} + \expval{[d_\mu(\tau), d_\nu(0)]_+} \expval{[E_\mu(\tau), E_\nu(0)]} \right) \nonumber\\
+  &= \frac{\hbar^2}{2\pi^2} \int_{-\infty}^\infty \dd\omega \int_{-\infty}^\infty \dd\omega'\, \ImPart[\alpha_{\mu\nu}(\omega)] \ImPart[G_{\nu\mu}(\vb{r}, \vb{r}, \omega')] \left( \coth\left(\frac{\hbar\omega}{2k_{\mathrm{B}} T}\right) + \coth\left(\frac{\hbar\omega'}{2k_{\mathrm{B}} T}\right) \right) \ee^{-\ii(\omega+\omega')\tau}.
+\end{align}
+
+能量移动~(14.300) 即代表有限温度版本的 Casimir–Polder 势，因此现在可以写出
+\begin{align}
+  V_{\mathrm{CP}} &= \frac{\ii\hbar}{4\pi^2} \int_{-\infty}^0 \dd\tau \int_{-\infty}^\infty \dd\omega \int_{-\infty}^\infty \dd\omega'\, \ImPart[\alpha_{\mu\nu}(\omega)] \ImPart[G_{\nu\mu}(\vb{r}, \vb{r}, \omega')] \left( \coth\left(\frac{\hbar\omega}{2k_{\mathrm{B}} T}\right) + \coth\left(\frac{\hbar\omega'}{2k_{\mathrm{B}} T}\right) \right) \ee^{-\ii(\omega+\omega')\tau} \nonumber\\
+  &= -\frac{\hbar}{4\pi^2} \int_{-\infty}^\infty \dd\omega \int_{-\infty}^\infty \dd\omega'\, \frac{\ImPart[\alpha_{\mu\nu}(\omega)] \ImPart[G_{\nu\mu}(\vb{r}, \vb{r}, \omega')]}{\omega + \omega'} \left( \coth\left(\frac{\hbar\omega}{2k_{\mathrm{B}} T}\right) + \coth\left(\frac{\hbar\omega'}{2k_{\mathrm{B}} T}\right) \right),
+\end{align}
+其中在时间积分中隐含地使用了通常的收敛因子。接着利用适配于偶极与场响应函数的 Kramers–Kronig 关系~(14.90)：
+\begin{equation}
+  \RePart[\alpha_{\mu\nu}(\omega)] = \frac{1}{\pi}\mathcal{P}\!\int_{-\infty}^\infty \frac{\ImPart[\alpha_{\mu\nu}(\omega')]}{\omega' - \omega} \dd\omega', \qquad
+  \RePart[G_{\mu\nu}(\vb{r}, \vb{r}', \omega)] = \frac{1}{\pi}\mathcal{P}\!\int_{-\infty}^\infty \frac{\ImPart[G_{\mu\nu}(\vb{r}, \vb{r}', \omega')]}{\omega' - \omega} \dd\omega',
+\end{equation}
+来完成对 $\omega'$ 的积分（对第二项预先作变量代换），结果为
+\begin{align}
+  V_{\mathrm{CP}} &= -\frac{\hbar}{4\pi} \int_{-\infty}^\infty \dd\omega \left[ \RePart[\alpha_{\mu\nu}(-\omega)] \ImPart[G_{\nu\mu}(\vb{r}, \vb{r}, \omega)] + \ImPart[\alpha_{\mu\nu}(\omega)] \RePart[G_{\nu\mu}(\vb{r}, \vb{r}, -\omega)] \right] \coth\left(\frac{\hbar\omega}{2k_{\mathrm{B}} T}\right) \nonumber\\
+  &= -\frac{\hbar}{4\pi} \int_{-\infty}^\infty \dd\omega\, \ImPart\left[\alpha_{\mu\nu}(\omega) G_{\nu\mu}(\vb{r}, \vb{r}, \omega)\right] \coth\left(\frac{\hbar\omega}{2k_{\mathrm{B}} T}\right),
+\end{align}
+其中利用了响应函数的实部是实频率 $\omega$ 的偶函数这一性质。回想 $\coth x$ 在 $x = 0$ 处有一个一阶极点，且 $\RePart[\alpha_{\mu\nu}(\omega) G_{\nu\mu}(\vb{r}, \vb{r}, \omega)]$ 是 $\omega$ 的偶函数，从而在主值积分中贡献为零，我们可以将上式改写为
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{\hbar}{4\pi\ii}\mathcal{P}\!\int_{-\infty}^\infty \dd\omega\, \alpha_{\mu\nu}(\omega) G_{\nu\mu}(\vb{r}, \vb{r}, \omega) \coth\left(\frac{\hbar\omega}{2k_{\mathrm{B}} T}\right).
+\end{equation}
+
+下面将该积分化为求和。由于 $\coth\ii x = -\ii\cot x$，$\coth x$ 在所有整数 $n$ 对应的 $x = \ii\pi n$ 处均有简单极点。因此，$\coth(\hbar\omega / 2k_{\mathrm{B}} T)$ 在 $\omega = \ii s_n$ 处有极点，其中的虚频率由下式给出：
+\begin{equation}
+  s_n = n \frac{2\pi k_{\mathrm{B}} T}{\hbar} \qquad (\text{Matsubara 频率}).
+\end{equation}
+这些离散频率称为 \textbf{Matsubara 频率}\footnote{以松原武生（Takeo Matsubara）命名：Takeo Matsubara, ``A New Approach to Quantum Statistical Mechanics,'' \textit{Progress in Theoretical Physics} \textbf{14}, 351 (1955) (doi: 10.1143/PTP.14.351)。}。此外，热函数 $\coth(\hbar\omega / 2k_{\mathrm{B}} T)$ 在每个极点 $\omega = \ii s_n$ 处的留数均简单地等于 $2k_{\mathrm{B}} T / \hbar$。随后，正如我们在第~14.1.4.2 节推导 Kramers–Kronig 关系时所做的那样，可以将式~(14.309) 中的积分变为上半平面大圆弧上的围道积分。由于当 $|\omega|$ 很大时 $\alpha_{\mu\nu}(\omega)$ 至少以 $1/|\omega|^2$ 的速度衰减（见式~(14.83)），大圆弧部分的积分贡献为零。于是，由 Cauchy 积分公式，式~(14.309) 的积分变为 $2\pi\ii$ 乘以各极点 $\ii s_n$ 处的留数之和，结果为
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{k_{\mathrm{B}} T}{2} \alpha_{\mu\nu}(\ii s_0) G_{\nu\mu}(\vb{r}, \vb{r}, \ii s_0) - k_{\mathrm{B}} T \sum_{n=1}^\infty \alpha_{\mu\nu}(\ii s_n) G_{\nu\mu}(\vb{r}, \vb{r}, \ii s_n).
+\end{equation}
+注意 $\omega = 0$ 处的极点只贡献了一半留数，因为式~(14.309) 中取的 Cauchy 主值消去了一半来自实轴上极点的贡献。采用 Lifshitz 的原始记号\footnote{E. M. Lifshitz, ``The Theory of Molecular Attractive Forces between Solids,'' \textit{Soviet Physics JETP} \textbf{2}, 73 (1956)。}，可将此求和写为
+\begin{equation}
+  V_{\mathrm{CP}} = -k_{\mathrm{B}} T \sideset{}{'}\sum_{n=0}^\infty \alpha_{\mu\nu}(\ii s_n) G_{\nu\mu}(\vb{r}, \vb{r}, \ii s_n) \qquad (\text{温度依赖的 Casimir–Polder 移动}),
+\end{equation}
+其中带撇的求和符号 $\sum'$ 表示 $n = 0$ 项附带一个额外的因子 $1/2$。同样，为了避免发散并只关注原子与宏观物体之间的相互作用，应当去除自由场贡献，仅保留 Green 张量的散射部分：
+\begin{equation}
+  V_{\mathrm{CP}} = -k_{\mathrm{B}} T \sideset{}{'}\sum_{n=0}^\infty \alpha_{\mu\nu}(\ii s_n) G_{\nu\mu}^{(s)}(\vb{r}, \vb{r}, \ii s_n) \qquad (\text{重整化形式}).
+\end{equation}
+因此，与零温表达式~(14.159)（涉及偶极极化率与场响应函数乘积对虚频的积分）相比，有限温度情形涉及对 Matsubara 频率的离散求和。
+
+\subsubsection{虚时间与低温极限}
+
+回想式~(14.129)，Green 张量可以写为如下关联函数形式：
+\begin{equation}
+  G_{\alpha\beta}(\vb{r}, \vb{r}', \omega) = \frac{\ii}{\hbar} \int_0^\infty \dd\tau\, \expval{[E_\alpha(\vb{r}, \tau), E_\beta(\vb{r}', 0)]} \ee^{\ii\omega\tau},
+\end{equation}
+由此可见，对于虚频率 $\omega = \ii s$，Green 张量等价于一个 Laplace 变换：
+\begin{equation}
+  G_{\alpha\beta}(\vb{r}, \vb{r}', \ii s) = \frac{\ii}{\hbar} \int_0^\infty \dd\tau\, \expval{[E_\alpha(\vb{r}, \tau), E_\beta(\vb{r}', 0)]} \ee^{-s\tau}.
+\end{equation}
+若变换到虚时间 $\tau \to -\ii\tau$，我们便回到类似傅里叶积分的表达式：
+\begin{equation}
+  G_{\alpha\beta}(\vb{r}, \vb{r}', \ii s) = \frac{1}{\hbar} \int_0^\infty \dd\tau\, \expval{[E_\alpha(\vb{r}, -\ii\tau), E_\beta(\vb{r}', 0)]} \ee^{\ii s\tau}.
+\end{equation}
+不过，上述讨论的关键在于 Green 张量实际上只在 Matsubara 频率 $\ii s_n$ 处非零，即
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{\hbar}{2\pi} \int_{0^-}^\infty \dd s\, \alpha_{\mu\nu}(\ii s) \tilde{G}_{\nu\mu}(\vb{r}, \vb{r}, \ii s),
+\end{equation}
+其中
+\begin{equation}
+  \tilde{G}_{\alpha\beta}(\vb{r}, \vb{r}, \ii s) := \frac{2\pi k_{\mathrm{B}} T}{\hbar} \sideset{}{'}\sum_{n=0}^\infty G_{\alpha\beta}(\vb{r}, \vb{r}, \ii s_n) \delta(s - s_n).
+\end{equation}
+于是，只要作替换 $G_{\alpha\beta}(\vb{r}, \vb{r}, \ii s) \to \tilde{G}_{\alpha\beta}(\vb{r}, \vb{r}, \ii s)$，有限温度势就具有与零温势~(14.159) 完全相同的形式。既然频谱 $\tilde{G}_{\alpha\beta}(\vb{r}, \vb{r}, \ii s)$ 实际上是离散的，参考第~25.1 节关于采样与采样定理的讨论，我们可以将其傅里叶变换视为虚时间中的周期函数，其“采样值”由下式给出：
+\begin{equation}
+  G_{\alpha\beta}(\vb{r}, \vb{r}', \ii s_n) = \frac{1}{\hbar} \int_0^{\hbar / k_{\mathrm{B}} T} \dd\tau\, \expval{[E_\alpha(\vb{r}, -\ii\tau), E_\beta(\vb{r}', 0)]} \ee^{\ii s_n\tau}.
+\end{equation}
+也就是说，$(k_{\mathrm{B}} T / \hbar) G_{\alpha\beta}(\vb{r}, \vb{r}', \ii s_n)$ 正是虚时间 Green 张量
+\begin{equation}
+  G_{\alpha\beta}(\vb{r}, \vb{r}', \tau) := \frac{1}{\hbar} \expval{[E_\alpha(\vb{r}, -\ii\tau), E_\beta(\vb{r}', 0)]} \Theta(\tau)
+\end{equation}
+的傅里叶分量，我们可以把该虚时间 Green 张量看作周期为 $\hbar / k_{\mathrm{B}} T$ 的时间周期函数。在低温极限 $T \to 0$ 下，该周期发散，而从定义~(14.318) 在积分号下的行为可以看出 $\tilde{G}_{\alpha\beta}(\vb{r}, \vb{r}, \ii s) \to G_{\alpha\beta}(\vb{r}, \vb{r}, \ii s)$，从而恢复到先前的零温 Casimir–Polder 频移表达式。
+
+\subsubsection{高温极限}
+
+势能~(14.313) 的高温极限来自这样一个事实：当 $T$ 很大时，Matsubara 频率之间的间隔变得非常大。由于式~(14.313) 中的被加项随频率单调递减，对于足够高的温度，只有直流项（$n=0$）作出实质贡献。因此，到领头阶有
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{1}{2} k_{\mathrm{B}} T\, \alpha_{\mu\nu}(0) G_{\nu\mu}^{(s)}(\vb{r}, \vb{r}, 0) \qquad (\text{高温}).
+\end{equation}
+这一表达式显然代表热光子存在下原子的经典 Stark 频移，其中量子零点贡献可以忽略，因为该式中已不再出现 $\hbar$（在一般表达式中，$\hbar$ 出现在频率 $s_n$ 的定义里）。对于非简并基态，由于不存在耗散机制，响应函数的虚部在 $\omega = 0$ 处为零。于是\footnote{A. D. McLachlan, op. cit.}
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{1}{2} k_{\mathrm{B}} T \RePart[\alpha_{\mu\nu}(0)] \RePart[G_{\nu\mu}^{(s)}(\vb{r}, \vb{r}, 0)] = -\frac{\expval{d_\mu d_\nu} \expval{E_\mu E_\nu}}{2k_{\mathrm{B}} T} = -\frac{\expval{H_{\mathrm{AF}}^2}}{2k_{\mathrm{B}} T},
+\end{equation}
+其中使用了高温涨落–耗散关系~(14.283) 及其关于电场的对应关系。由于我们已舍去发散的自由空间贡献，这里的期望值同样是相对于自由空间值的差值。
+
+\subsubsection{非零温度下的平面边界}
+
+作为温度依赖效应的一个例子，我们考察靠近平面表面的原子。为简单起见，考虑远场中的高温极限，并设原子是球对称的。将零温的一般表达式~(14.163) 与高温表达式~(14.321) 比较，可以看出：只需省略对 $s$ 的积分，在其余被积函数中令 $s = 0$，再乘以 $\pi k_{\mathrm{B}} T / \hbar$，即可从零温结果直接得到高温结果。对式~(14.201) 执行这一操作，得
+\begin{equation}
+  V_{\mathrm{CP}} = \frac{k_{\mathrm{B}} T \alpha_0}{4\pi\epsilon_0} \int_0^\infty \dd\kappa\, \kappa^2 r_\parallel(\theta, 0) \ee^{-2\kappa z},
+\end{equation}
+其中在 $s = 0$ 时有 $k_T = \kappa$。此外，对于 $s = 0$，反射系数与远场极限中一样替换为 $[\epsilon_0 - \epsilon(0)]/[\epsilon_0 + \epsilon(0)]$。算出剩下的积分，得到
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{k_{\mathrm{B}} T \alpha_0}{16\pi\epsilon_0 z^3} \left( \frac{\epsilon(0) - \epsilon_0}{\epsilon(0) + \epsilon_0} \right) \qquad (\text{平面介质，高温/大距离极限}).
+\end{equation}
+对于导体，$\epsilon(0) \to \infty$，从而
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{k_{\mathrm{B}} T \alpha_0}{16\pi\epsilon_0 z^3} \qquad (\text{导体，高温/大距离极限}).
+\end{equation}
+
+这些高温表达式何时成立？本质上，Matsubara 求和~(14.312) 中的第二项（位于频率 $s_1 = 2\pi k_{\mathrm{B}} T / \hbar$ 处）必须远小于直流项。由于 Green 张量按 $\ee^{-2\kappa z} \le \ee^{-2sz/c}$ 衰减，该条件成立当且仅当
+\begin{equation}
+  z \gg \frac{c}{2s_1} = \frac{\hbar c}{4\pi k_{\mathrm{B}} T} \qquad (\text{高温条件}).
+\end{equation}
+在室温下，这一条件相当于 $z \gg 0.6\;\mu\mathrm{m}$。低温极限则对应相反的区域 $z \ll \hbar c / (4\pi k_{\mathrm{B}} T)$，此时 Matsubara 求和中的各项在频率上排列得很紧密，可以用零温积分很好地近似。因此，即使在通常的温度下——即 $k_{\mathrm{B}} T \ll \hbar\omega_0$（对光学跃迁而言即 $T \ll 10\;\mathrm{kK}$），此时原子基本上仍处于基态——只要距离足够大，系统依然可以处于“高温”区域\footnote{关于大距离下温度依赖修正的实验观测（处于非平衡热态），参见 J. M. Obrecht, R. J. Wild, M. Antezza, L. P. Pitaevskii, S. Stringari, and E. A. Cornell, ``Measurement of the Temperature Dependence of the Casimir-Polder Force,'' \textit{Physical Review Letters} \textbf{98}, 063201 (2007) (doi: 10.1103/PhysRevLett.98.063201)。}。综上，对于靠近块状介质平表面的基态原子，相互作用势在近场区域按 $z^{-3}$ 标度；随后在延迟区域 $(2k_{0j})^{-1} \ll z \ll \hbar c / (4\pi k_{\mathrm{B}} T)$（对所有整数 $j$）内按 $z^{-4}$ 标度；最后在极长距离区域 $z \gg \hbar c / (4\pi k_{\mathrm{B}} T)$ 内，势能再次按 $z^{-3}$ 标度。
+
+将零温一般表达式~(14.163) 与温度依赖表达式~(14.313) 比较，我们可以按如下规则将零温结果改写为温度依赖结果：将对 $s$ 的积分替换为对 Matsubara 频率的适当求和，并乘以 $2\pi k_{\mathrm{B}} T / \hbar$。对式~(14.182) 执行这一操作，即得平面表面附近温度依赖 Casimir–Polder 势的一般表达式（以反射系数表示）：
+\begin{equation}
+  V_{\mathrm{CP}} = \frac{k_{\mathrm{B}} T}{4\pi\epsilon_0 c^2} \sideset{}{'}\sum_{n=0}^\infty s_n^2 \alpha(\ii s_n) \int_0^\infty \dd k_T\, \frac{k_T}{\kappa_n} \left[ r_\perp(\theta, \ii s_n) + \left(1 + \frac{2k_T^2 c^2}{s_n^2}\right) r_\parallel(\theta, \ii s_n) \right] \ee^{-2\kappa_n z} \qquad (\text{Lifshitz 公式：温度依赖势，平面表面}).
+\end{equation}
+其中 $\kappa_n = \sqrt{s_n^2/c^2 + k_T^2}$，角度 $\theta$ 仍依赖于 $s_n$ 与 $k_T$。这就是原子–表面势的 Lifshitz 表达式，源于 Lifshitz 关于两表面间温度依赖相互作用势的原始处理\footnote{E. M. Lifshitz, op. cit.。}，由此可推导出原子–表面力\footnote{参见 J. F. Babb, G. L. Klimchitskaya, and V. M. Mostepanenko, ``Casimir–Polder interaction between an atom and a cavity wall under the influence of real conditions,'' \textit{Physical Review A} \textbf{70}, 042901 (2004) (doi: 10.1103/PhysRevA.70.042901)。}。
+
+同样，在低温极限下求和过渡到积分，从而恢复零温表达式~(14.182)。那么在低温下，求和与积分之间究竟相差多少？为了得到非零温度带来的微扰修正，我们可以使用如下形式的 Euler–Maclaurin 求和公式\footnote{E. M. Lifshitz, op. cit.; Milton Abramowitz and Irene A. Stegun, \textit{Handbook of Mathematical Functions} (Dover, 1965), p. 806, Eq. (23.1.30)。}：
+\begin{align}
+  \sideset{}{'}\sum_{j=0}^\infty f(j\Delta t) &= \frac{1}{\Delta t} \int_0^\infty \dd t\, f(t) - \sum_{j=1}^\infty \frac{(\Delta t)^{2j-1}}{(2j)!} B_{2j} f^{(2j-1)}(0) \nonumber\\
+  &= \frac{1}{\Delta t} \int_0^\infty \dd t\, f(t) - \frac{\Delta t}{12} f'(0) + \frac{(\Delta t)^3}{720} f'''(0) + \cdots,
+\end{align}
+其中 $B_n$ 为 Bernoulli 数。于是，在一般情形下，对于小 $T$ 我们只需保留式~(14.328) 中显式写出的修正项，即可近似算出式~(14.313) 中的 Matsubara 求和：
+\begin{align}
+  V_{\mathrm{CP}} &\approx -\frac{\hbar}{2\pi} \int_0^\infty \dd s\, \alpha_{\mu\nu}(\ii s) G_{\nu\mu}^{(s)}(\vb{r}, \vb{r}, \ii s) + \frac{2\pi(k_{\mathrm{B}} T)^2}{12\hbar} \left[ \partial_s \left( \alpha_{\mu\nu}(\ii s) G_{\nu\mu}^{(s)}(\vb{r}, \vb{r}, \ii s) \right) \right]_{s=0} \nonumber\\
+  &\quad - \frac{(2\pi)^3 (k_{\mathrm{B}} T)^4}{720\hbar^3} \left[ \partial_s^3 \left( \alpha_{\mu\nu}(\ii s) G_{\nu\mu}^{(s)}(\vb{r}, \vb{r}, \ii s) \right) \right]_{s=0} + O(T^6) \qquad (\text{小 } T\text{ 展开}).
+\end{align}
+第一项是通常的零温表达式，而其余各项实际上构成了关于温度的幂级数。下面我们针对理想导体计算这些微扰修正，此时式~(14.327) 化为
+\begin{equation}
+  V_{\mathrm{CP}} = \frac{k_{\mathrm{B}} T}{2\pi\epsilon_0 c^2} \sideset{}{'}\sum_{n=0}^\infty s_n^2 \alpha(\ii s_n) \int_0^\infty \dd k_T\, \frac{k_T}{\kappa_n} \left( 1 + \frac{k_T^2 c^2}{s_n^2} \right) \ee^{-2\kappa_n z}.
+\end{equation}
+
+为了按式~(14.329) 的形式展开该表达式，我们先来看零温公式~(14.188)，它可以改写为
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{\hbar}{16\pi^2\epsilon_0 z^3}\int_0^\infty \dd s\,\alpha(\ii s)\left(1 + \frac{2sz}{c} + \frac{2s^2 z^2}{c^2}\right)\ee^{-2sz/c}.
+\end{equation}
+要写出式~(14.329) 中的温度展开式，零阶项就是上式本身。$T^2$ 阶修正由同一个表达式给出：只需去掉积分号，对被积函数作用 $\partial_s$，令 $s\to 0$，再乘以 $-(2\pi k_{\mathrm{B}}T/\hbar)^2/12$。$T^4$ 阶修正也类似：去掉积分号，对被积函数作用 $\partial_s^3$，令 $s\to 0$，再乘以 $(2\pi k_{\mathrm{B}}T/\hbar)^4/720$。注意到在 $s = 0$ 处 $\partial_s\alpha(\ii s) = 0$，我们只需将剩余的被积函数展开：
+\begin{equation}
+  \left(1 + \frac{2sz}{c} + \frac{2s^2 z^2}{c^2}\right)\ee^{-2sz/c} = 1 - \frac{4z^3 s^3}{3c^3} + O(s^4),
+\end{equation}
+便立即看出 $T^2$ 阶修正为零。计入 $T^4$ 阶修正后，势能变为
+\begin{equation}
+  V_{\mathrm{CP}}(z, T) = V_{\mathrm{CP}}(z, 0) + \frac{\pi^2 (k_{\mathrm{B}}T)^4 \alpha_0}{90\epsilon_0\hbar^3 c^3} + O(T^6),
+\end{equation}
+其中 $V_{\mathrm{CP}}(z, 0)$ 由式~(14.190) 给出。因此，最低阶非零温度修正仅仅是一个与 $z$ 无关的常数偏置。将该修正项与远场表达式~(14.204) 比较，只要满足
+\begin{equation}
+  z \ll \sqrt[4]{\frac{135}{16}}\left(\frac{\hbar c}{\pi k_{\mathrm{B}}T}\right) \qquad (\text{零温近似成立条件}),
+\end{equation}
+温度修正就可以忽略。在室温下，这一条件大约对应 $z \ll 4\,\mu\mathrm{m}$。
+
+\subsection{激发态能级频移}
+
+到目前为止，我们主要讨论的都是基态的能级频移；那么存在外部物体时，激发态能级又会发生什么变化呢？由二阶微扰论，能级 $\ket{n}$ 的频移与基态具有相同的形式~(14.133)：
+\begin{equation}
+  V_n = -\sum_j\sum_{\vb{k},\zeta}\frac{\left|\bra{j}\vb{d}\ket{n}\cdot\bra{0}\vb{E}\ket{1_{\vb{k},\zeta}}\right|^2}{\hbar(\omega_{jn} + \omega_k)}.
+  \label{eq:ch14-excited-pert}
+\end{equation}
+但现在的区别在于，对于能量低于 $\ket{n}$ 的能级 $\ket{j}$，频率差 $\omega_{jn}$ 可以为负，而在基态情形下该频率始终为正。为了看清这一符号变化如何改变能级频移，我们先试着套用基态表达式~(14.159)：
+\begin{equation}
+  V_n^{(1)} = -\frac{\hbar}{2\pi}\int_0^\infty \dd s\,\alpha_{\mu\nu}^{(n)}(\ii s)\,G_{\nu\mu}(\vb{r}, \vb{r}, \ii s) \qquad (\text{能级频移的“基态部分”}),
+  \label{eq:ch14-vn1-def}
+\end{equation}
+其中 $\alpha_{\mu\nu}^{(n)}$ 是能级 $\ket{n}$ 的极化率张量，可将 Kramers–Heisenberg 公式~(14.146) 改写为
+\begin{equation}
+  \alpha_{\mu\nu}^{(n)}(\omega) = \sum_j \frac{2\omega_{jn}\bra{n}d_\mu\ket{j}\bra{j}d_\nu\ket{n}}{\hbar(\omega_{jn}^2 - \omega^2)}.
+  \label{eq:ch14-alpha-n}
+\end{equation}
+将此式与格林张量的表达式~(14.155) 像前面一样代入式~\eqref{eq:ch14-vn1-def}，得
+\begin{align}
+  V_n^{(1)} &= -\frac{\hbar}{2\pi}\int_0^\infty \dd s \sum_j \frac{2\omega_{jn}\bra{n}d_\mu\ket{j}\bra{j}d_\nu\ket{n}}{\hbar(\omega_{jn}^2 + s^2)}\sum_{\vb{k},\zeta}\frac{2\omega_k\bra{0}E_\nu(\vb{r}, \omega_k)\ket{1_{\vb{k},\zeta}}\bra{1_{\vb{k},\zeta}}E_\mu(\vb{r}', \omega_k)\ket{0}}{\hbar(\omega_k^2 + s^2)} \nonumber\\
+  &= -\frac{2}{\pi\hbar}\sum_j\sum_{\vb{k},\zeta}\left|\bra{n}\vb{d}\ket{j}\cdot\bra{0}\vb{E}(\vb{r}, \omega_k)\ket{1_{\vb{k},\zeta}}\right|^2 \int_0^\infty \dd s\,\frac{\omega_{jn}\omega_k}{(\omega_{jn}^2 + s^2)(\omega_k^2 + s^2)} \nonumber\\
+  &= -\sum_j\sum_{\vb{k},\zeta}\frac{\left|\bra{n}\vb{d}\ket{j}\cdot\bra{0}\vb{E}(\vb{r}, \omega_k)\ket{1_{\vb{k},\zeta}}\right|^2}{\hbar(\omega_{jn} + \omega_k \operatorname{sgn}\omega_{jn})},
+  \label{eq:ch14-vn1-eval}
+\end{align}
+其中我们用到了积分公式~(14.161) 的推广形式：
+\begin{equation}
+  \int_0^\infty \dd x\,\frac{ab}{(a^2 + x^2)(b^2 + x^2)} = \frac{\pi}{2(a^2 - b^2)}(a\operatorname{sgn}b - b\operatorname{sgn}a) \qquad (a, b\in\mathbb{R},\ a, b\neq 0)
+  \label{eq:ch14-int-ab}
+\end{equation}
+（参见习题~14.5）。由此可见，每当 $\omega_{jn} < 0$ 时，由于多出了一个 $\operatorname{sgn}\omega_{jn}$，式~\eqref{eq:ch14-vn1-eval} 并不完全等于微扰表达式~\eqref{eq:ch14-excited-pert}。不过，我们可以把总频移写作
+\begin{equation}
+  V_n = V_n^{(1)} + V_n^{(2)} \qquad (\text{总能级频移}),
+\end{equation}
+其中 $V_n^{(1)}$ 为式~\eqref{eq:ch14-vn1-eval} 给出的部分，而 $V_n^{(2)}$ 是完整频移~\eqref{eq:ch14-excited-pert} 与式~\eqref{eq:ch14-vn1-eval} 之差：
+\begin{align}
+  V_n^{(2)} &= -\sum_j\sum_{\vb{k},\zeta}\frac{\left|\bra{j}\vb{d}\ket{n}\cdot\bra{0}\vb{E}\ket{1_{\vb{k},\zeta}}\right|^2}{\hbar}\left(\frac{1}{\omega_{jn} + \omega_k} - \frac{1}{\omega_{jn} + \omega_k\operatorname{sgn}\omega_{jn}}\right) \nonumber\\
+  &= -\sum_j \Theta(\omega_{nj})\sum_{\vb{k},\zeta}\frac{\left|\bra{j}\vb{d}\ket{n}\cdot\bra{0}\vb{E}\ket{1_{\vb{k},\zeta}}\right|^2}{\hbar}\left(\frac{1}{\omega_{jn} + \omega_k} - \frac{1}{\omega_{jn} - \omega_k}\right) \nonumber\\
+  &= 2\sum_j \Theta(\omega_{nj})\sum_{\vb{k},\zeta}\frac{\omega_k\left|\bra{j}\vb{d}\ket{n}\cdot\bra{0}\vb{E}\ket{1_{\vb{k},\zeta}}\right|^2}{\hbar(\omega_{jn}^2 - \omega_k^2)}.
+\end{align}
+这里，Heaviside 阶跃函数 $\Theta(\omega_{nj})$ 只在 $E_n > E_j$ 时“激活”，即仅当 $\ket{n}$ 相对于 $\ket{j}$ 处于激发态时才起作用。接着利用格林张量的 Kramers–Heisenberg 公式~(14.155) 消去电场矩阵元与模式求和，得到
+\begin{equation}
+  V_n^{(2)} = -\sum_j \Theta(\omega_{nj})\bra{n}d_\alpha\ket{j}\bra{j}d_\beta\ket{n}\RePart\!\left[G_{\alpha\beta}(\vb{r}, \vb{r}, \omega_{jn})\right] \qquad (\text{激发态的附加能级频移}).
+  \label{eq:ch14-vn2-unrenorm}
+\end{equation}
+
+这一附加频移源于原子偶极子与自身辐射场在各向下跃迁共振频率处的相互作用。实际上，我们可以将其视为原子与自身辐射场耦合引起的 Stark 频移。在第~13.7~节中，我们已经用模式求和法处理过理想导体平面附近的这一问题，并在第~1.5.1~节中与 Lorentz 模型的预言做过对比。从前面的讨论可知，这一频移本质上是经典的，这与式~\eqref{eq:ch14-vn2-unrenorm} 的形式完全吻合：它正是偶极协方差矩阵与格林张量的耦合，而格林张量代表了外部物体将原子辐射的光散射回原子处的效果。这一点从第~14.1.3~节构造格林张量的过程就能直接看出来：给定位于 $\vb{r}$、以频率 $\omega$ 振荡的经典偶极子 $d_\beta$，量 $d_\beta G_{\alpha\beta}(\vb{r}, \vb{r}, \omega)$ 就给出该偶极子自身以及所有反射或影响其辐射场的物体在 $\vb{r}$ 处产生的电场。相互作用能便是原偶极子与该电场的乘积，即 $d_\alpha d_\beta G_{\alpha\beta}(\vb{r}, \vb{r}, \omega)$。由于格林张量表示的是复电场振幅，式~\eqref{eq:ch14-vn2-unrenorm} 中需取实部；Heaviside 函数则把这一机制限制在可辐射的（激发）态上。格林张量仅在各跃迁频率处求值，因为那些正是偶极辐射的频率；每条跃迁的辐射速率由相应偶极矩阵元的模长决定。
+
+同样，我们必须对该频移进行重整化以减去发散的自由空间场贡献，于是任意原子能级 $\ket{n}$ 的频移为\footnote{参见 J. M. Wylie 和 J. E. Sipe, ``Quantum electrodynamics near an interface. II,'' \textit{Physical Review A} \textbf{32}, 2030 (1985) (doi: 10.1103/PhysRevA.32.2030), 式~(4.3)–(4.4)；亦见 Werner Vogel 和 Dirk-Gunnar Welsch, \textit{Quantum Optics}, 第 3 版 (Wiley, 2006), 式~(10.75)–(10.77)，注意该书中格林张量采用了不同的归一化约定。}
+\begin{equation}
+\begin{aligned}
+  V_n &= V_n^{(1)} + V_n^{(2)}, \\
+  V_n^{(1)} &= -\frac{\hbar}{2\pi}\int_0^\infty \dd s\,\alpha_{\mu\nu}^{(n)}(\ii s)\,G_{\nu\mu}^{(\mathrm{s})}(\vb{r}, \vb{r}, \ii s), \\
+  V_n^{(2)} &= -\sum_j \Theta(\omega_{nj})\bra{n}d_\alpha\ket{j}\bra{j}d_\beta\ket{n}\RePart\!\left[G_{\alpha\beta}^{(\mathrm{s})}(\vb{r}, \vb{r}, \omega_{jn})\right]
+\end{aligned}
+\qquad (\text{重整化能级频移}).
+\label{eq:ch14-vn-renorm}
+\end{equation}
+
+\subsubsection{示例：球对称原子与理想导体平面}
+
+作为上述形式体系的应用示例，我们来考虑理想导体平面附近的球对称原子。球对称原子具有标量极化率，因此频移简化为
+\begin{equation}
+\begin{aligned}
+  V_n &= V_n^{(1)} + V_n^{(2)}, \\
+  V_n^{(1)} &= -\frac{\hbar}{2\pi}\int_0^\infty \dd s\,\alpha^{(n)}(\ii s)\,G_{\mu\mu}^{(\mathrm{s})}(\vb{r}, \vb{r}, \ii s), \\
+  V_n^{(2)} &= -\sum_j \Theta(\omega_{nj})\left|\bra{n}d_z\ket{j}\right|^2 \RePart\!\left[G_{\alpha\alpha}^{(\mathrm{s})}(\vb{r}, \vb{r}, \omega_{jn})\right]
+\end{aligned}
+\qquad (\text{球对称原子}).
+\label{eq:ch14-vn-sph}
+\end{equation}
+其中 $V_n^{(1)}$ 部分已经由反射系数表达式~(14.182) 给出：
+\begin{equation}
+  V_n^{(1)} = \frac{\hbar}{8\pi^2\epsilon_0 c^2}\int_0^\infty \dd s\,s^2 \alpha^{(n)}(\ii s)\int_0^\infty \dd k_{\mathrm{T}}\,\frac{k_{\mathrm{T}}}{\kappa}\left[r_\perp(\theta, \ii s) + \left(1 + \frac{2k_{\mathrm{T}}^2 c^2}{s^2}\right)r_\parallel(\theta, \ii s)\right]\ee^{-2\kappa z},
+\end{equation}
+现在我们只需计算 $V_n^{(2)}$。由式~(14.174) 和式~(14.178) 给出对角格林张量分量，从而格林张量的迹为
+\begin{equation}
+  G_{\alpha\alpha}^{(\mathrm{s})}(z, z, \omega) = \frac{\ii}{4\pi\epsilon_0}\frac{\omega^2}{c^2}\int_0^\infty \dd k_{\mathrm{T}}\,\frac{k_{\mathrm{T}}}{k_z}\left[r_\perp(\theta, \omega) + \left(1 - \frac{2k_{\mathrm{T}}^2 c^2}{\omega^2}\right)r_\parallel(\theta, \omega)\right]\ee^{\ii 2k_z z},
+\end{equation}
+其中 $k_z = \sqrt{\omega^2/c^2 - k_{\mathrm{T}}^2}$。于是 $V_n^{(2)}$ 可以直接用该式写出。
+
+对理想导体，将两个反射系数都替换为 $1$，得
+\begin{align}
+  G_{\alpha\alpha}^{(\mathrm{s})}(z, z, \omega) &= \frac{\ii}{2\pi\epsilon_0}\frac{\omega^2}{c^2}\int_0^\infty \dd k_{\mathrm{T}}\,\frac{k_{\mathrm{T}}}{k_z}\left(1 - \frac{k_{\mathrm{T}}^2 c^2}{\omega^2}\right)\ee^{\ii 2k_z z} \nonumber\\
+  &= \frac{1}{8\pi\epsilon_0}\partial_z\int_0^\infty \dd(k_{\mathrm{T}}^2)\,\ee^{\ii 2z\sqrt{\omega^2/c^2 - k_{\mathrm{T}}^2}} \nonumber\\
+  &= \frac{1}{16\pi\epsilon_0}\partial_z\left[\left(\frac{\ii 2\omega z}{c} - 1\right)\frac{\ee^{\ii 2\omega z/c}}{z^2}\right] \nonumber\\
+  &= \frac{1}{16\pi\epsilon_0}\partial_z^2\left(\frac{\ee^{\ii 2\omega z/c}}{z}\right).
+\end{align}
+将其代入式~\eqref{eq:ch14-vn-sph}，得到
+\begin{equation}
+  V_n^{(2)}(z) = -\frac{1}{16\pi\epsilon_0}\sum_j \Theta(\omega_{nj})\left|\bra{n}d_z\ket{j}\right|^2 \partial_z^2\left[\frac{1}{z}\cos(2k_{jn}z)\right],
+\end{equation}
+其中 $k_{jn} = \omega_{jn}/c$。另一部分频移我们在式~(14.190) 中已经算过，结果为
+\begin{equation}
+  V_n^{(1)}(z) = -\frac{\operatorname{sgn}\omega_{jn}}{16\pi^2\epsilon_0}\sum_j \left|\bra{n}d_z\ket{j}\right|^2 \partial_z^2\left[\frac{1}{z}f(2|k_{jn}|z)\right],
+\end{equation}
+不过这里必须引入因子 $\operatorname{sgn}\omega_{jn}$，并在 $f(z)$ 的宗量中对 $k_{jn}$ 取绝对值。这是因为按极化率的形式~\eqref{eq:ch14-alpha-n}，式~\eqref{eq:ch14-vn-sph} 中 $V_n^{(1)}$ 的积分具有如下结构：
+\begin{equation}
+  \int_0^\infty \dd s\,\frac{\omega_{jn}\,h(s)}{\omega_{jn}^2 + s^2} = \frac{1}{2}\int_{-\infty}^{\infty}\dd s\,\frac{\omega_{jn}\,h(s)}{(s + \ii|\omega_{jn}|)(s - \ii|\omega_{jn}|)} = \frac{1}{2}\frac{2\pi\ii\omega_{jn}\,h(\ii|\omega_{jn}|)}{2\ii|\omega_{jn}|} = \frac{\pi}{2}\,h(\ii|\omega_{jn}|)\operatorname{sgn}\omega_{jn},
+\end{equation}
+其中 $h(s)$ 为相应的（偶）函数，上式利用了上半复平面围道的 Cauchy 积分公式。对于基态，$\omega_{jn} > 0$，所以绝对值和符号函数原本都不需要，但现在则是必需的。
+
+将这两部分合起来，总能级频移为
+\begin{equation}
+  V_n(z) = V_n^{(1)}(z) + V_n^{(2)}(z) = -\frac{\operatorname{sgn}\omega_{jn}}{16\pi^2\epsilon_0}\sum_j \left|\bra{n}d_z\ket{j}\right|^2 \partial_z^2\left\{\frac{1}{z}\left[f(2|k_{jn}|z) - \Theta(\omega_{nj})\pi\cos(2|k_{jn}|z)\right]\right\}
+  \label{eq:ch14-vn-perf-cond}
+\end{equation}
+（球对称原子在理想导体平面附近的能级频移）。若将第~13 章的模式求和结果~(13.68) 限制到球对称原子，上式与之完全一致。当然，这里的格林张量形式体系只需略作推广，就能直接涵盖各向异性原子的情形。
+
+\subsection{寿命频移}
+
+接下来，我们讨论与宏观物体诱导能级频移互补的另一个问题：原子激发态寿命（或衰变率）的频移。在第~1.5~节的经典处理中，针对原子位于平面镜或另一原子附近的特例，我们曾看到衰变率频移和跃迁频率频移其实是同一效应的不同侧面。这里由于形式体系更为复杂，我们将衰变率频移与能级频移分开处理。
+
+\subsubsection{宏观物体附近的衰变率}
+
+为了处理宏观物体存在时的一般衰变问题，我们从费米黄金定则~(11.51) 出发：
+\begin{equation}
+  \Gamma_{i\to f} = \frac{2\pi}{\hbar}\left|\bra{i}H_{\mathrm{int}}\ket{f}\right|^2 \delta(E_i - E_f).
+\end{equation}
+我们关心的是原子因与电磁场相互作用而从态 $\ket{i}$ 衰变到态 $\ket{f}$ 的过程，因此还需把初态和末态的场态包含进来：
+\begin{equation}
+  \Gamma_{i\to f} = \frac{2\pi}{\hbar}\sum_{I, F} P(I)\left|\bra{i\,I}H_{\mathrm{int}}\ket{f\,F}\right|^2 \delta(E_i + E_I - E_f - E_F).
+\end{equation}
+这里 $I$ 和 $F$ 分别标记初态和末态电磁场态，$P(I)$ 是初态场（$t = 0$）处于 $\ket{I}$ 的布居概率。利用 $\delta$ 函数的积分表示，上式化为
+\begin{align}
+  \Gamma_{i\to f} &= \frac{1}{\hbar^2}\sum_{I, F} P(I)\int_{-\infty}^{\infty}\dd\tau\,\left|\bra{i\,I}H_{\mathrm{int}}\ket{f\,F}\right|^2 \ee^{\ii(E_i + E_I - E_f - E_F)\tau/\hbar} \nonumber\\
+  &= \frac{1}{\hbar^2}\sum_{I, F} P(I)\int_{-\infty}^{\infty}\dd\tau\,\left|\bra{i\,I}H_{\mathrm{int}}\ket{f\,F}\right|^2 \ee^{\ii\omega_{if}\tau}\ee^{\ii(E_I - E_F)\tau/\hbar},
+\end{align}
+其中如常定义 $\omega_{if} = (E_i - E_f)/\hbar > 0$。代入电偶极相互作用哈密顿量，有
+\begin{align}
+  \Gamma_{i\to f} &= \frac{1}{\hbar^2}\sum_{I, F} P(I)\int_{-\infty}^{\infty}\dd\tau\,\left|\bra{i}\vb{d}\ket{f}\cdot\bra{I}\vb{E}(\vb{r})\ket{F}\right|^2 \ee^{\ii\omega_{if}\tau}\ee^{\ii(E_I - E_F)\tau/\hbar} \nonumber\\
+  &= \frac{1}{\hbar^2}\bra{i}d_\alpha\ket{f}\bra{f}d_\beta\ket{i}\sum_{I, F} P(I)\int_{-\infty}^{\infty}\dd\tau\,\bra{I}E_\alpha(\vb{r})\ket{F}\bra{F}E_\beta(\vb{r})\ket{I}\ee^{\ii\omega_{if}\tau}\ee^{\ii(E_I - E_F)\tau/\hbar} \nonumber\\
+  &= \frac{1}{\hbar^2}\bra{i}d_\alpha\ket{f}\bra{f}d_\beta\ket{i}\sum_{I, F} P(I)\int_{-\infty}^{\infty}\dd\tau\,\bra{I}E_\alpha(\vb{r}, \tau)\ket{F}\bra{F}E_\beta(\vb{r}, 0)\ket{I}\ee^{\ii\omega_{if}\tau} \nonumber\\
+  &= \frac{1}{\hbar^2}\bra{i}d_\alpha\ket{f}\bra{f}d_\beta\ket{i}\sum_{I} P(I)\int_{-\infty}^{\infty}\dd\tau\,\bra{I}E_\alpha(\vb{r}, \tau)E_\beta(\vb{r}, 0)\ket{I}\ee^{\ii\omega_{if}\tau} \nonumber\\
+  &= \frac{1}{\hbar^2}\bra{i}d_\alpha\ket{f}\bra{f}d_\beta\ket{i}\int_{-\infty}^{\infty}\dd\tau\,\expval{E_\alpha(\vb{r}, \tau)E_\beta(\vb{r}, 0)}\ee^{\ii\omega_{if}\tau},
+  \label{eq:ch14-gamma-corr}
+\end{align}
+其中最后的期望值是对初始场态的系综平均，且我们将场算符变换到了海森堡绘景（严格来说是相互作用绘景，因为它们按无微扰哈密顿量演化）。
+
+为计算电场关联函数，我们需要对易子关联函数式~(14.130)：
+\begin{equation}
+  \expval{[E_\alpha(\vb{r}, \tau), E_\beta(\vb{r}', 0)]} = \frac{\hbar}{\pi}\int_{-\infty}^{\infty}\dd\omega\,\ImPart\!\left[G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)\right]\ee^{-\ii\omega\tau},
+  \label{eq:ch14-comm-corr}
+\end{equation}
+以及涨落–耗散定理~(14.284)：
+\begin{equation}
+  \expval{[E_\alpha(\vb{r}, 0), E_\beta(\vb{r}', \tau)]_+} = \frac{\hbar}{\pi}\int_{-\infty}^{\infty}\dd\omega\,\ee^{-\ii\omega\tau}\ImPart\!\left[G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)\right]\coth\!\left(\frac{\hbar\omega}{2k_{\mathrm{B}}T}\right).
+\end{equation}
+例如，由 Kramers–Heisenberg 公式~(14.155) 和~(14.156) 可知格林张量是对称的，即 $G_{\alpha\beta}(\vb{r}, \vb{r}', \omega) = G_{\beta\alpha}(\vb{r}', \vb{r}, \omega)$，因此可以交换反对易子中两个算符的顺序，将涨落–耗散关系改写为
+\begin{equation}
+  \expval{[E_\alpha(\vb{r}, \tau), E_\beta(\vb{r}', 0)]_+} = \frac{\hbar}{\pi}\int_{-\infty}^{\infty}\dd\omega\,\ee^{-\ii\omega\tau}\ImPart\!\left[G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)\right]\coth\!\left(\frac{\hbar\omega}{2k_{\mathrm{B}}T}\right).
+  \label{eq:ch14-anticomm-corr}
+\end{equation}
+或者也可以这样理解：因为上式左边为实数，右边的时间依赖实际上具有 $\cos(\omega\tau)$ 的形式，故该关联函数是时间差 $\tau$ 的偶函数。将式~\eqref{eq:ch14-comm-corr} 与~\eqref{eq:ch14-anticomm-corr} 相加，得
+\begin{align}
+  \expval{E_\alpha(\vb{r}, \tau)E_\beta(\vb{r}', 0)} &= \frac{\hbar}{2\pi}\int_{-\infty}^{\infty}\dd\omega\,\ee^{-\ii\omega\tau}\ImPart\!\left[G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)\right]\left[1 + \coth\!\left(\frac{\hbar\omega}{2k_{\mathrm{B}}T}\right)\right] \nonumber\\
+  &= \frac{\hbar}{\pi}\int_{-\infty}^{\infty}\dd\omega\,\ee^{-\ii\omega\tau}\frac{\ImPart\!\left[G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)\right]}{1 - \exp\!\left(-\frac{\hbar\omega}{k_{\mathrm{B}}T}\right)}.
+\end{align}
+作逆傅里叶变换，有
+\begin{equation}
+  \int_{-\infty}^{\infty}\dd\tau\,\expval{E_\alpha(\vb{r}, \tau)E_\beta(\vb{r}', 0)}\ee^{\ii\omega\tau} = \frac{2\hbar\,\ImPart\!\left[G_{\alpha\beta}(\vb{r}, \vb{r}', \omega)\right]}{1 - \exp\!\left(-\frac{\hbar\omega}{k_{\mathrm{B}}T}\right)}.
+\end{equation}
+代入式~\eqref{eq:ch14-gamma-corr}，即得有限温度下的原子自发衰变率：\footnote{参见 J. M. Wylie 和 J. E. Sipe, ``Quantum electrodynamics near an interface,'' \textit{Physical Review A} \textbf{30}, 1185 (1984) (doi: 10.1103/PhysRevA.30.1185), 式~(2.5)。此处的推导与该文基本一致。关于零温极限，亦可参见 J. M. Wylie 和 J. E. Sipe, ``Quantum electrodynamics near an interface. II,'' \textit{Physical Review A} \textbf{32}, 2030 (1985) (doi: 10.1103/PhysRevA.32.2030), 式~(4.5)；以及 Werner Vogel 和 Dirk-Gunnar Welsch, \textit{Quantum Optics}, 第 3 版 (Wiley, 2006), 式~(10.27)，同样注意该书中格林张量采用了不同的归一化约定。}
+\begin{equation}
+  \Gamma_{i\to f} = \frac{2}{\hbar}\frac{\bra{i}d_\alpha\ket{f}\bra{f}d_\beta\ket{i}\ImPart\!\left[G_{\alpha\beta}(\vb{r}, \vb{r}, \omega_{if})\right]}{1 - \exp\!\left(-\frac{\hbar\omega_{if}}{k_{\mathrm{B}}T}\right)} \qquad (\text{有限 } T \text{ 下的原子自发衰变率}).
+\end{equation}
+注意当 $k_{\mathrm{B}}T \gg \hbar\omega_{if}$ 时，该速率随 $T$ 线性发散。取零温极限 $T \to 0$，得到原子 $\ket{i}\to\ket{f}$ 跃迁的自发衰变率：
+\begin{equation}
+  \Gamma_{i\to f} = \frac{2}{\hbar}\bra{i}d_\alpha\ket{f}\bra{f}d_\beta\ket{i}\ImPart\!\left[G_{\alpha\beta}(\vb{r}, \vb{r}, \omega_{if})\right] \qquad (T = 0 \text{ 下的原子自发衰变率}).
+  \label{eq:ch14-gamma-t0}
+\end{equation}
+将这一结果与式~\eqref{eq:ch14-vn-renorm} 中的激发态能级频移 $V_n^{(2)}$ 对比，可见两者形式几乎完全相同。明显的区别有三点：第一，这里多出因子 $2/\hbar$，因为我们计算的是布居衰变率而非能级频移；第二，这里没有能级求和与 Heaviside 函数，不过我们已隐含了只考虑不稳定激发态向低能态的跃迁，任一能级的总衰变率只需对所有可能衰变路径求和即可；第三，也是最关键的区别，这里出现的是格林张量的\textbf{虚部}，而能级频移中出现的是\textbf{实部}。我们在第~1 章的经典处理中就见过这种对场正交分量的依赖关系［参见式~(1.125)］；从第~14.1.4.1~节关于广义极化率的讨论中也早有预期——正是响应函数的虚部导致了耗散。
+
+\subsubsection{自由空间：格林张量示例}
+
+现在我们用一般衰变率公式~\eqref{eq:ch14-gamma-t0} 来计算自由空间的情形。回忆式~(14.46) 给出的自由空间格林张量：
+\begin{equation}
+  G_{\alpha\beta}^{(0)}(\vb{r}, 0, \omega) = \frac{1}{4\pi\epsilon_0}\left[(3\hat{r}_\alpha\hat{r}_\beta - \delta_{\alpha\beta})\left(\frac{1}{r^3} - \ii\frac{k}{r^2}\right) - (\hat{r}_\alpha\hat{r}_\beta - \delta_{\alpha\beta})\frac{k^2}{r}\right]\ee^{\ii kr}.
+\end{equation}
+计算衰变率时，我们需要乘积 $d_\alpha G_{\alpha\beta}^{(0)} d_\beta$。自由空间格林张量的第一项（近场项）给出形如 $d_\alpha(3\hat{r}_\alpha\hat{r}_\beta - \delta_{\alpha\beta})d_\beta = 3(\vb{d}\cdot\hat{\vb{r}})^2 - d^2$ 的贡献，对球对称原子（或各向同性平均）该贡献为零。第二项（辐射项）给出 $-d_\alpha(\hat{r}_\alpha\hat{r}_\beta - \delta_{\alpha\beta})d_\beta = d^2 - (\vb{d}\cdot\hat{\vb{r}})^2 = \frac{2}{3}d^2$；取虚部后再令 $r \to 0$，产生因子
+\begin{equation}
+  \lim_{r\to 0}\frac{k^2\ImPart[\ee^{\ii kr}]}{r} = k^3.
+\end{equation}
+把各项合起来，便得到二能级原子的自由空间自发辐射衰变率：
+\begin{equation}
+  \Gamma_0 = \frac{2}{\hbar}\bra{e}d_\alpha\ket{g}\bra{g}d_\beta\ket{e}\ImPart\!\left[G_{\alpha\beta}^{(0)}(0, 0, \omega_{eg})\right] = \frac{\omega_{eg}^3\left|\bra{g}\vb{d}\ket{e}\right|^2}{3\pi\epsilon_0\hbar c^3} \qquad (\text{自由空间原子自发衰变率}).
+  \label{eq:ch14-gamma0}
+\end{equation}
+这与我们直接用费米黄金定则算出的式~(11.61)，以及此前用 Weisskopf–Wigner 理论算出的式~(11.29) 完全相同。
+
+于是，一般地，存在宏观物体时的衰变率可写作
+\begin{equation}
+  \Gamma(\vb{r}) = \Gamma_0 + \frac{2}{\hbar}\bra{e}d_\alpha\ket{g}\bra{g}d_\beta\ket{e}\ImPart\!\left[G_{\alpha\beta}^{(\mathrm{s})}(\vb{r}, \vb{r}, \omega_{eg})\right] \qquad (\text{原子自发衰变率}),
+\end{equation}
+也就是说，衰变率相对自由空间值的偏离完全由格林张量的散射部分决定。
+
+\subsubsection{平面反射镜}
+
+作为另一个示例，考虑平面界面附近的原子。由式~(14.178) 和~(14.174)，散射格林张量的非零分量为
+\begin{equation}
+\begin{aligned}
+  G_{xx}^{(\mathrm{s})}(z, z, \omega) &= G_{yy}^{(\mathrm{s})}(z, z, \omega) = \frac{\ii}{8\pi\epsilon_0}\int_0^\infty \dd k_{\mathrm{T}}\,\frac{k_{\mathrm{T}}}{k_z}\left[k_z^2 r_\parallel(\theta, \omega) + k^2 r_\perp(\theta, \omega)\right]\ee^{2\ii k_z z}, \\
+  G_{zz}^{(\mathrm{s})}(z, z, \omega) &= -\frac{\ii}{4\pi\epsilon_0}\int_0^\infty \dd k_{\mathrm{T}}\,\frac{k_{\mathrm{T}}^3}{k_z} r_\parallel(\theta, \omega)\ee^{2\ii k_z z}.
+\end{aligned}
+\end{equation}
+设 $x$ 和 $y$ 方向的偶极矩阵元相等，界面引起的衰变率频移为
+\begin{align}
+  \delta\Gamma(z) &= \Gamma(z) - \Gamma_0 = \frac{2}{\hbar}\bra{e}d_\alpha\ket{g}\bra{g}d_\beta\ket{e}\ImPart\!\left[G_{\alpha\beta}^{(\mathrm{s})}(z, z, \omega_{eg})\right] \nonumber\\
+  &= \frac{1}{2\pi\epsilon_0\hbar}\RePart\!\left\{\int_0^\infty \dd k_{\mathrm{T}}\,\frac{k_{\mathrm{T}}}{k_z}\left[\frac{d_{ge,\parallel}^2}{2}\left(k_z^2 r_\parallel(\theta, \omega_{eg}) + k_{eg}^2 r_\perp(\theta, \omega_{eg})\right) - d_{ge,z}^2\left(k_{eg}^2 - k_z^2\right)r_\parallel(\theta, \omega_{eg})\right]\ee^{2\ii k_z z}\right\}
+  \label{eq:ch14-dgamma-planar}
+\end{align}
+（平面界面附近的衰变率频移），其中 $k_{\mathrm{T}}^2 + k_z^2 = k_{eg}^2 = (\omega_{eg}/c)^2$。遗憾的是，如果不对反射系数的角度依赖作具体假设，上式就很难继续化简。
+
+而在理想导体界面附近，我们可以把两个反射系数都设为 $1$。随后作积分变量代换 $\kappa = -\ii k_z$，使得 $k_{\mathrm{T}}^2 - \kappa^2 = k_{eg}^2$，于是得到
+\begin{align}
+  \delta\Gamma(z) &= \frac{k_{eg}^2}{2\pi\epsilon_0\hbar}\left[\left(\frac{d_{ge,\parallel}^2}{2} - d_{ge,z}^2\right) - \frac{1}{4k_{eg}^2}\left(\frac{d_{ge,\parallel}^2}{2} + d_{ge,z}^2\right)\partial_z^2\right]\RePart\!\left(\ii\int_{-\ii k_{eg}}^{\infty}\dd\kappa\,\ee^{-2\kappa z}\right) \nonumber\\
+  &= \frac{k_{eg}^2}{4\pi\epsilon_0\hbar}\left[\left(\frac{d_{ge,\parallel}^2}{2} - d_{ge,z}^2\right) - \frac{1}{4k_{eg}^2}\left(\frac{d_{ge,\parallel}^2}{2} + d_{ge,z}^2\right)\partial_z^2\right]\frac{1}{z}\RePart\!\left(\ii\ee^{2\ii k_{eg} z}\right) \nonumber\\
+  &= -\frac{k_{eg}^2}{4\pi\epsilon_0\hbar}\left[\left(\frac{d_{ge,\parallel}^2}{2} - d_{ge,z}^2\right) - \frac{1}{4k_{eg}^2}\left(\frac{d_{ge,\parallel}^2}{2} + d_{ge,z}^2\right)\partial_z^2\right]\frac{\sin(2k_{eg}z)}{z} \nonumber\\
+  &= -\frac{k_{eg}^3}{2\pi\epsilon_0\hbar}\left[\left(\frac{d_{ge,\parallel}^2}{2} - d_{ge,z}^2\right) - \left(\frac{d_{ge,\parallel}^2}{2} + d_{ge,z}^2\right)\partial_{z'}^2\right]\frac{\sin z'}{z'},
+\end{align}
+其中我们换用了无量纲标度坐标 $z' := 2k_{eg}z$。利用自由空间衰变率~\eqref{eq:ch14-gamma0}，可将频移改写为
+\begin{equation}
+  \delta\Gamma(z) = -\frac{3}{2}\Gamma_0\left[\left(\frac{\hat{\varepsilon}_\parallel^2}{2} - \hat{\varepsilon}_z^2\right) - \left(\frac{\hat{\varepsilon}_\parallel^2}{2} + \hat{\varepsilon}_z^2\right)\partial_{z'}^2\right]\frac{\sin z'}{z'} \qquad (\text{理想反射镜附近的衰变率频移}),
+\end{equation}
+其中 $\hat{\varepsilon}_\parallel^2 := d_{ge,\parallel}^2/d_{ge}^2$，且 $\hat{\varepsilon}_z^2 := d_{ge,z}^2/d_{ge}^2$。该结果与我们在第~1~章用经典模型推导的式~(1.132) 完全一致。正如前文所述，量子电磁模式的空间依赖性纯属经典性质，而衰变率频移的空间依赖性正是由它决定的；显然，这一关系式中所有的“量子性”都隐含在自由空间衰变率 $\Gamma_0$ 的细节之中。
+
+\section{Casimir 能量}
+
+到目前为止，我们一直专注于计算 Casimir–Polder 能量——即单个原子（或分子及其他点粒子）与电介质物体之间的相互作用能。在本节中，我们（较为简略地）讨论一个类似的问题：\textbf{Casimir 能量}（Casimir energy），即仅涉及宏观物体之间的相互作用。当然，Casimir–Polder 效应只是更一般的 Casimir 效应的一个特例，而我们下面正是要利用这一联系。
+
+如果忽略色散，在线性响应理论框架下相当容易写出 Casimir 能量的表达式。例如，对于具有介电和磁响应的无色散介质，场哈密顿量可写为［参见电介质情形的式~(8.309)，此处适当推广以包含磁响应］
+\begin{equation}
+  H = \int \dd^3 r\,(\vb{E}\cdot\vb{D} + \vb{B}\cdot\vb{H}) = \int \dd^3 r\,\left(\epsilon(\vb{r})\vb{E}^2 + \frac{1}{\mu(\vb{r})}\vb{B}^2\right) \qquad (\text{电磁场哈密顿量}).
+  \label{eq:ch14-em-ham}
+\end{equation}
+Casimir 能量 $V_{\mathrm{C}}$ 就是该哈密顿量在真空态下的期望值：
+\begin{equation}
+  V_{\mathrm{C}} = \int \dd^3 r\,\left(\epsilon(\vb{r})\expval{\vb{E}^2} + \frac{1}{\mu(\vb{r})}\expval{\vb{B}^2}\right).
+  \label{eq:ch14-vc-vac}
+\end{equation}
+形式上这是一个发散量，就像 Casimir–Polder 情形那样——在式~(14.163) 中我们曾减去自由空间真空对能量的贡献。这里我们只需记住，必须计算电介质物体两种不同构型之间的能量差，才能得到有物理意义的有限结果。
+
+为了用格林张量表示这一能量，我们可以取零温（$T = 0$）且等时下的关联函数~(14.284)：
+\begin{equation}
+  \expval{[E_\mu(\vb{r}), E_\nu(\vb{r}')]_+} = \frac{\hbar}{\pi}\int_{-\infty}^{\infty}\dd\omega\,\ImPart\!\left[G_{\mu\nu}(\vb{r}, \vb{r}', \omega)\right]\operatorname{sgn}(\omega).
+\end{equation}
+将其与 $\tau = 0$ 时的对易子关联函数~(14.130)
+\begin{equation}
+  \expval{[E_\mu(\vb{r}), E_\nu(\vb{r}')]} = \frac{\hbar}{\pi}\int_{-\infty}^{\infty}\dd\omega\,\ImPart\!\left[G_{\mu\nu}(\vb{r}, \vb{r}', \omega)\right]
+\end{equation}
+相加，便得到
+\begin{equation}
+  \expval{E_\mu(\vb{r})E_\nu(\vb{r}')} = \frac{\hbar}{\pi}\int_0^\infty \dd\omega\,\ImPart\!\left[G_{\mu\nu}(\vb{r}, \vb{r}', \omega)\right].
+\end{equation}
+对于磁场贡献，类似地可写出
+\begin{equation}
+  \expval{\partial_t B_\mu(\vb{r})\,\partial_t B_\nu(\vb{r}')} = \nabla\times\nabla'\times\expval{E_\mu(\vb{r})E_\nu(\vb{r}')} = \frac{\hbar}{\pi}\int_0^\infty \dd\omega\,\nabla\times\nabla'\times\ImPart\!\left[G_{\mu\nu}(\vb{r}, \vb{r}', \omega)\right],
+\end{equation}
+或者
+\begin{equation}
+  \expval{B_\mu(\vb{r})B_\nu(\vb{r}')} = -\frac{\hbar}{\pi}\int_0^\infty \frac{\dd\omega}{\omega^2}\,\nabla\times\nabla'\times\ImPart\!\left[G_{\mu\nu}(\vb{r}, \vb{r}', \omega)\right] = \frac{\hbar}{\pi}\int_0^\infty \frac{\dd\omega}{\omega^2}\,\nabla\times\ImPart\!\left[G_{\mu\nu}(\vb{r}, \vb{r}', \omega)\right]\times\overleftarrow{\nabla}'.
+\end{equation}
+在这些表达式中，$\nabla$ 只作用在 $\vb{r}$ 上，$\nabla'$ 只作用在 $\vb{r}'$ 上，而最后一个 $\overleftarrow{\nabla}'$ 上方的箭头表示它向左作用在格林张量上。将这些表达式代入式~\eqref{eq:ch14-vc-vac}，便得到\footnote{类似表达式可见 K. A. Milton, \textit{The Casimir Effect: Physical Manifestations of Zero-Point Energy} (World Scientific, 2001), 第 84 页, 式~(5.27a) (ISBN: 9810243979)。}
+\begin{equation}
+  V_{\mathrm{C}} = \frac{\hbar}{\pi}\int \dd^3 r\int_0^\infty \dd\omega\,\left.\left\{\epsilon(\vb{r})\ImPart\!\left[G_{\mu\mu}(\vb{r}, \vb{r}', \omega)\right] + \frac{1}{\mu(\vb{r})\omega^2}\nabla\times\ImPart\!\left[G_{\mu\mu}(\vb{r}, \vb{r}', \omega)\right]\times\overleftarrow{\nabla}'\right\}\right|_{\vb{r}=\vb{r}'}
+  \label{eq:ch14-vc-nodisp}
+\end{equation}
+（无色散 Casimir 能量），其中重复指标 $\mu$ 按爱因斯坦约定求和。
+
+虽然无色散情形下相当容易推导出这一表达式，但计入色散后情况就微妙得多，必须谨慎处理。例如，简单地把式~\eqref{eq:ch14-vc-vac} 或式~\eqref{eq:ch14-em-ham} 中的 $\epsilon(\vb{r})$ 替换为 $\epsilon(\vb{r}, \omega)$ 是行不通的。
+
+\subsection{色散电介质的 Casimir 能量}
+
+为了把色散效应纳入 Casimir 能量，我们借助此前已经将色散纳入 Casimir–Polder 能量的成果。由式~(14.163)，该能量可写成虚频率积分：
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{\hbar}{2\pi}\int_0^\infty \dd s\,\Tr\!\left[\bm{\alpha}(\ii s)\cdot\mathbf{G}^{(\mathrm{s})}(\vb{r}, \vb{r}, \ii s)\right],
+\end{equation}
+或者由式~(14.308) 取零温极限、利用被积函数的偶性并减去自由空间格林张量以重整化后，写成实频率积分：
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{\hbar}{2\pi}\ImPart\int_0^\infty \dd\omega\,\Tr\!\left[\bm{\alpha}(\omega)\cdot\mathbf{G}^{(\mathrm{s})}(\vb{r}, \vb{r}, \omega)\right].
+  \label{eq:ch14-vcp-realfreq}
+\end{equation}
+
+尽管这些结果正确描述了单个原子与宏观物体（或物体集合）之间的色散相互作用，但它们隐含地假定了引入该原子对真空场（例如对格林张量）的影响可以忽略不计。在 Casimir 效应中我们要引入宏观物体，这一假设不再成立，必须更仔细地界定相互作用能的概念。通过下面这一套步骤，我们将把上述表达式推广为适用于色散物体的正确 Casimir 能量公式。\footnote{从这里到第~14.4.1.7~节，我们紧密遵循 F. S. S. Rosa, D. A. R. Dalvit, 和 P. W. Milonni, ``Electromagnetic energy, absorption, and Casimir forces. II. Inhomogeneous dielectric media,'' \textit{Physical Review A} \textbf{84}, 053813 (2011) (doi: 10.1103/PhysRevA.84.053813) 的推导。}为使处理相对简洁，我们只考虑电介质物体，忽略一切磁效应。
+
+\subsubsection{诱导相互作用能}
+
+首先，我们稍作铺垫，讨论“诱导”相互作用能的一般概念。\footnote{参见 Alexander L. Fetter 和 John Dirk Walecka, \textit{Quantum Theory of Many-Particle Systems} (McGraw-Hill, 1971), 第 69–70 页 (ISBN: 0070206538)。}考虑参数化哈密顿量
+\begin{equation}
+  H_\lambda = H_0 + \lambda V,
+\end{equation}
+其中参数 $\lambda$ 满足 $0 \le \lambda \le 1$，从而在“无微扰”哈密顿量 $H_0$ 与“有微扰”哈密顿量 $H_0 + V$ 之间平滑插值。但与微扰论不同的是，这里我们不作任何弱微扰假设：相互作用 $V$ 可以任意强。
+
+假设我们对每个 $\lambda$ 值都知道某个本征态 $\ket{E_\lambda}$ 对应的能量 $E_\lambda$：
+\begin{equation}
+  H_\lambda\ket{E_\lambda} = E_\lambda\ket{E_\lambda}.
+\end{equation}
+通常这一技巧用于分析基态能量移动（如 Casimir 能量），但我们不必显式作此限制。将能量 $E_\lambda$ 对 $\lambda$ 求导，得
+\begin{align}
+  \frac{\partial E_\lambda}{\partial\lambda} &= \frac{\partial}{\partial\lambda}\bra{E_\lambda}H_\lambda\ket{E_\lambda} \nonumber\\
+  &= \left(\frac{\partial}{\partial\lambda}\bra{E_\lambda}\right)H_\lambda\ket{E_\lambda} + \bra{E_\lambda}H_\lambda\left(\frac{\partial}{\partial\lambda}\ket{E_\lambda}\right) + \bra{E_\lambda}\frac{\partial H_\lambda}{\partial\lambda}\ket{E_\lambda} \nonumber\\
+  &= E_\lambda\left(\frac{\partial}{\partial\lambda}\bra{E_\lambda}\right)\ket{E_\lambda} + E_\lambda\bra{E_\lambda}\left(\frac{\partial}{\partial\lambda}\ket{E_\lambda}\right) + \bra{E_\lambda}V\ket{E_\lambda} \nonumber\\
+  &= E_\lambda\frac{\partial}{\partial\lambda}\braket{E_\lambda}{E_\lambda} + \bra{E_\lambda}V\ket{E_\lambda} \nonumber\\
+  &= \bra{E_\lambda}V\ket{E_\lambda} = \frac{1}{\lambda}\bra{E_\lambda}\lambda V\ket{E_\lambda}.
+\end{align}
+注意倒数第二步用到了归一化条件 $\braket{E_\lambda}{E_\lambda} = 1$。上述结果通常称为\textbf{赫尔曼–费曼定理}（Hellmann–Feynman theorem）；\footnote{关于该定理的历史，可参见 David Wallace, \textit{An Introduction To Hellmann–Feynman Theory}, 硕士论文 (University of Central Florida, 2005), 网址 http://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1412\&context=etd。}这里我们将其写成积分形式：
+\begin{equation}
+  E_1 - E_0 = \int_0^1 \frac{\dd\lambda}{\lambda}\bra{E_\lambda}\lambda V\ket{E_\lambda} \qquad (\text{赫尔曼–费曼定理}).
+  \label{eq:ch14-hf-theorem}
+\end{equation}
+它给出了系统在存在相互作用 $V$ 与不存在相互作用 $V$ 时的能量差 $E_1 - E_0$。
+
+举个简单的例子：考虑静电场中诱导偶极子的能量。在极化率的 Kramers–Heisenberg 表达式~(14.147) 中令 $\omega = 0$，得到静极化率
+\begin{equation}
+  \alpha_0 = \sum_j \frac{2\left|\bra{g}d_z\ket{j}\right|^2}{\hbar\omega_{j0}}.
+\end{equation}
+偶极–场相互作用哈密顿量为 $V = -\vb{d}\cdot\vb{E}$。第~14.3.1~节对偶极响应的微扰分析在静态极限下给出 $\vb{d} = \alpha_0\vb{E}$。于是 $\expval{V} = -\alpha_0(\lambda)E^2$（若按有效偶极能量形式写作 $\alpha_0(\lambda)E^2$），其中 $\lambda$ 依赖的极化率为 $\alpha_0(\lambda) = \lambda^2\alpha_0$——因为若把 $\lambda$ 与偶极矩联系起来，注意 $V \sim d$ 而 $\alpha_0 \sim d^2$。因此能量移动~\eqref{eq:ch14-hf-theorem} 变为
+\begin{equation}
+  \Delta E = -\int_0^1 \frac{\dd\lambda}{\lambda}\,\alpha_0(\lambda)E^2,
+  \label{eq:ch14-induced-dipole-gen}
+\end{equation}
+代入显式因子 $\lambda^2$，即得（就能量大小或按 $\Delta E = \frac{1}{2}\alpha_0 E^2$ 的诱导能习惯而言）
+\begin{equation}
+  \Delta E = \int_0^1 \dd\lambda\,\lambda\alpha_0 E^2 = \frac{1}{2}\alpha_0 E^2.
+\end{equation}
+这正是我们熟知的诱导偶极子能量，尤其是其中的因子 $1/2$。例如，我们也可以通过把电场从零缓慢增大到终值并对沿途所做的功积分来得到同一结果：
+\begin{equation}
+  \Delta E = -\int_0^E \dd E'\,d(E') = -\int_0^E \dd E'\,\alpha_0 E' = -\frac{1}{2}\alpha_0 E^2
+\end{equation}
+（取绝对值即为 $\frac{1}{2}\alpha_0 E^2$），同样给出因子 $1/2$。然而，式~\eqref{eq:ch14-induced-dipole-gen} 比诱导偶极子能量 $(1/2)\alpha_0 E^2$ 更具一般性，因为在更复杂的相互作用下，$\alpha_0(\lambda)$ 可能具有不同的函数形式，从而导出不同的最终能量表达式。这正是我们将 Casimir–Polder 势推广到 Casimir 能量时要走的路线。
+
+\subsubsection{逐个原子组装电介质}
+
+现在，我们把电介质建模为由 $N$ 个原子组成的集合。由于偶极子通过极化率张量 $\bm{\alpha}$ 对外加电场作出响应：
+\begin{equation}
+  \vb{d} = \bm{\alpha}\cdot\vb{E},
+\end{equation}
+位于 $\vb{r}_n$ 处的每个原子在频率 $\omega$ 下的偶极响应 $\vb{d}_n(\omega)$ 可写为
+\begin{equation}
+  \vb{d}_n(\omega) = \bm{\alpha}(\omega)\cdot\vb{E}(\vb{r}_n, \omega).
+  \label{eq:ch14-dn-resp}
+\end{equation}
+设总电场由外加电场 $\vb{E}_0$ 以及所有其他偶极子产生的诱导场共同组成。后一贡献可用自由空间格林张量 $\mathbf{G}^{(0)}$ 表示，因此第 $n$ 个原子的总偶极响应满足
+\begin{equation}
+  \vb{d}_n(\omega) = \bm{\alpha}(\omega)\cdot\vb{E}_0(\vb{r}_n, \omega) + \bm{\alpha}(\omega)\cdot\sum_{j=1}^N \mathbf{G}^{(0)}(\vb{r}_n, \vb{r}_j, \omega)\cdot\vb{d}_j(\omega).
+\end{equation}
+把所有偶极矩归并在一起，我们可以把这组方程形式地写成矩阵方程：
+\begin{equation}
+  \left[\mathbf{1} - \bm{\alpha}(\omega)\cdot\mathbf{G}^{(0)}(\omega)\right]\cdot\vb{d}(\omega) = \bm{\alpha}(\omega)\cdot\vb{E}_0(\omega),
+\end{equation}
+其中矩阵同时编码了偏振自由度与“哪一个原子”的自由度。也就是说，左侧矩阵中的“$\mathbf{1}$”应理解为 $3N\times 3N$ 单位矩阵 $\mathbf{I}_{3N}$，$\bm{\alpha}(\omega)$ 和 $\mathbf{G}^{(0)}(\omega)$ 同样是 $3N\times 3N$ 矩阵，而 $\vb{d}(\omega)$ 和 $\vb{E}_0(\omega)$ 是 $3N$ 维列矢量。在这种形式下，我们完全可以为每个原子赋予不同的极化率张量，对应于把式~\eqref{eq:ch14-dn-resp} 中的 $\bm{\alpha}(\omega)$ 替换为 $\bm{\alpha}^{(n)}(\omega)$。求解这组偶极矩，得到
+\begin{equation}
+  \vb{d}(\omega) = \left[\mathbf{1} - \bm{\alpha}(\omega)\cdot\mathbf{G}^{(0)}(\omega)\right]^{-1}\cdot\bm{\alpha}(\omega)\cdot\vb{E}_0(\omega).
+\end{equation}
+这 $N$ 个原子偶极子的集体极化率，正是右侧作用在场矢量 $\vb{E}_0(\omega)$ 上的整个矩阵。因此，为了推广未重整化的单原子相互作用能表达式~\eqref{eq:ch14-vcp-realfreq}，只需把其中的极化率替换为集体极化率、把散射格林张量替换为自由空间格林张量，再按式~\eqref{eq:ch14-hf-theorem} 引入对相互作用参数 $\lambda$ 的积分，便得到
+\begin{equation}
+  V_{\mathrm{C}} = -\frac{\hbar}{\pi}\int_0^1 \frac{\dd\lambda}{\lambda}\ImPart\int_0^\infty \dd\omega\,\Tr\!\left\{\left[\mathbf{1} - \bm{\alpha}(\omega, \lambda)\cdot\mathbf{G}^{(0)}(\omega)\right]^{-1}\cdot\bm{\alpha}(\omega, \lambda)\cdot\mathbf{G}^{(0)}(\omega)\right\}.
+\end{equation}
+与式~\eqref{eq:ch14-induced-dipole-gen} 的诱导偶极子示例相同，耦合形式的极化率张量为 $\bm{\alpha}(\omega, \lambda) = \lambda^2\bm{\alpha}(\omega)$，于是
+\begin{equation}
+  V_{\mathrm{C}} = -\frac{\hbar}{\pi}\ImPart\int_0^\infty \dd\omega\,\Tr\!\left\{\int_0^1 \dd\lambda\,\lambda\left[\mathbf{1} - \lambda^2\bm{\alpha}(\omega)\cdot\mathbf{G}^{(0)}(\omega)\right]^{-1}\cdot\bm{\alpha}(\omega)\cdot\mathbf{G}^{(0)}(\omega)\right\}.
+\end{equation}
+再次提醒，这里的求迹不仅遍及偏振自由度，还遍及所有 $N$ 个原子的坐标。因此，该表达式对应整个原子集合的 Casimir 能量。完成对 $\lambda$ 的积分，就得到 Casimir 能量的表达式：
+\begin{equation}
+  V_{\mathrm{C}} = \frac{\hbar}{2\pi}\ImPart\int_0^\infty \dd\omega\,\Tr\log\!\left[\mathbf{1} - \bm{\alpha}(\omega)\cdot\mathbf{G}^{(0)}(\omega)\right].
+  \label{eq:ch14-vc-natom}
+\end{equation}
+注意，由于这些矩阵一般不对易，严格来说我们应当通过泰勒展开来验证这一积分结果：在 $(\mathbf{1} - \lambda^2\mathbf{A})^{-1}$ 的展开式中，第 $n$ 项（从 $n = 0$ 开始）为 $\lambda^{2n}\mathbf{A}^n$，因而 $(\mathbf{1} - \lambda^2\mathbf{A})^{-1}\lambda\mathbf{A}$ 的第 $n$ 项为 $\lambda^{2n+1}\mathbf{A}^{n+1}$。对 $\lambda$ 从 $0$ 到 $1$ 积分，得到 $\mathbf{A}^{n+1}/[2(n+1)]$，这正好与 $(-\frac{1}{2})\log(\mathbf{1} - \mathbf{A})$ 的级数展开逐项一致。式~\eqref{eq:ch14-vc-natom} 本身的泰勒展开也颇有趣味：
+\begin{equation}
+  V_{\mathrm{C}} = -\frac{\hbar}{2\pi}\ImPart\int_0^\infty \dd\omega\,\Tr\!\left[\bm{\alpha}(\omega)\cdot\mathbf{G}^{(0)}(\omega) + \frac{1}{2}\bm{\alpha}(\omega)\cdot\mathbf{G}^{(0)}(\omega)\cdot\bm{\alpha}(\omega)\cdot\mathbf{G}^{(0)}(\omega) + \frac{1}{3}\bm{\alpha}(\omega)\cdot\mathbf{G}^{(0)}(\omega)\cdot\bm{\alpha}(\omega)\cdot\mathbf{G}^{(0)}(\omega)\cdot\bm{\alpha}(\omega)\cdot\mathbf{G}^{(0)}(\omega) + \cdots\right],
+  \label{eq:ch14-vc-taylor}
+\end{equation}
+因为展开后的各项依次对应单体、两体、三体等相互作用。
+
+作为简单示例，考虑 $N = 2$ 个原子的集合，此时两体项给出双原子相互作用：
+\begin{align}
+  V_{12} &= -\frac{\hbar}{4\pi}\ImPart\int_0^\infty \dd\omega\,\Tr\!\left[\bm{\alpha}(\omega)\cdot\mathbf{G}^{(0)}(\omega)\cdot\bm{\alpha}(\omega)\cdot\mathbf{G}^{(0)}(\omega)\right] \nonumber\\
+  &= -\frac{\hbar}{4\pi}\ImPart\int_0^\infty \dd\omega\sum_{n,k=1}^2 \Tr\!\left[\bm{\alpha}^{(n)}(\omega)\cdot\mathbf{G}^{(0)}(\vb{r}_n, \vb{r}_k, \omega)\cdot\bm{\alpha}^{(k)}(\omega)\cdot\mathbf{G}^{(0)}(\vb{r}_k, \vb{r}_n, \omega)\right] \nonumber\\
+  &= -\frac{\hbar}{2\pi}\ImPart\int_0^\infty \dd\omega\,\Tr\!\left[\bm{\alpha}^{(1)}(\omega)\cdot\mathbf{G}^{(0)}(\vb{r}_1, \vb{r}_2, \omega)\cdot\bm{\alpha}^{(2)}(\omega)\cdot\mathbf{G}^{(0)}(\vb{r}_2, \vb{r}_1, \omega)\right].
+\end{align}
+在第二步中，我们显式写出了求迹的空间部分，因此剩下的求迹只针对偏振自由度。在最后一步中，我们丢弃了 $n = k$ 的项，因为它们对应（发散的）单体自相互作用。最终结果给出的正是两个原子之间的 Casimir–Polder 势；通过 Wick 旋转，它与我们先前直接推导出的式~(14.245) 完全等价。
+
+\subsubsection{转化为介电常数}
+
+从原子集合过渡到连续介质极限时，我们可以把式~\eqref{eq:ch14-vc-taylor} 中的两体相互作用项改写为
+\begin{align}
+  \Tr\!\left[\bm{\alpha}(\omega)\cdot\mathbf{G}^{(0)}(\omega)\cdot\bm{\alpha}(\omega)\cdot\mathbf{G}^{(0)}(\omega)\right] &\to \Tr\int \dd^3 r\int \dd^3 r'\,N(\vb{r})N(\vb{r}')\bm{\alpha}(\vb{r}, \omega)\cdot\mathbf{G}^{(0)}(\vb{r}, \vb{r}', \omega)\cdot\bm{\alpha}(\vb{r}', \omega)\cdot\mathbf{G}^{(0)}(\vb{r}', \vb{r}, \omega) \nonumber\\
+  &= \Tr\int \dd^3 r\int \dd^3 r'\,\epsilon_0^2\bm{\chi}(\vb{r}, \omega)\cdot\mathbf{G}^{(0)}(\vb{r}, \vb{r}', \omega)\cdot\bm{\chi}(\vb{r}', \omega)\cdot\mathbf{G}^{(0)}(\vb{r}', \vb{r}, \omega) \nonumber\\
+  &= \Tr\!\left[\epsilon_0\bm{\chi}(\omega)\cdot\mathbf{G}^{(0)}(\omega)\right]^2,
+\end{align}
+注意在中间两式里我们显式写出了空间积分，而在另外两式中空间积分则隐含在求迹符号之中。此外，电极化率张量 $\bm{\chi}$ 与极化率张量 $\bm{\alpha}$ 的关系［式~(1.17) 的张量推广］为
+\begin{equation}
+  \bm{\chi}(\vb{r}, \omega) = \frac{N(\vb{r})}{\epsilon_0}\bm{\alpha}(\vb{r}, \omega),
+  \label{eq:ch14-chi-alpha-tensor}
+\end{equation}
+其中 $N(\vb{r})$ 是原子数密度；同时电极化率与介电常数张量 $\bm{\epsilon}$ 满足 $\bm{\chi}(\vb{r}, \omega) = \bm{\epsilon}(\vb{r}, \omega)/\epsilon_0 - \mathbf{1}$。现在对对数级数展开逐项作同样的替换，式~\eqref{eq:ch14-vc-natom} 就变为
+\begin{equation}
+  V_{\mathrm{C}} = \frac{\hbar}{2\pi}\ImPart\int_0^\infty \dd\omega\,\Tr\log\!\left[\mathbf{1} - \epsilon_0\bm{\chi}(\omega)\cdot\mathbf{G}^{(0)}(\omega)\right] \qquad (\text{含自由空间格林张量的色散 Casimir 能量}),
+  \label{eq:ch14-vc-chi}
+\end{equation}
+其中求迹同样包含了位置积分。
+
+\subsubsection{引入电介质格林张量}
+
+到目前为止，式~\eqref{eq:ch14-vc-chi} 仍是用真空格林张量来代表电磁场，但改用存在电介质时的格林张量显然更为自然合理。回忆格林张量的定义方程~(14.28)：
+\begin{equation}
+  \nabla\times\left[\nabla\times\mathbf{G}(\vb{r}, \vb{r}', \omega)\right] - \omega^2\mu_0\bm{\epsilon}(\vb{r}, \omega)\cdot\mathbf{G}(\vb{r}, \vb{r}', \omega) = \mu_0\omega^2\delta^3(\vb{r} - \vb{r}').
+  \label{eq:ch14-green-wave-eq}
+\end{equation}
+将电介质情况与真空情况的方程相减，得
+\begin{equation}
+  \nabla\times\nabla\times\left(\mathbf{G} - \mathbf{G}^{(0)}\right) - \omega^2\mu_0\left(\bm{\epsilon}(\omega)\cdot\mathbf{G} - \epsilon_0\mathbf{G}^{(0)}\right) = 0.
+\end{equation}
+整理并在两边同减 $\omega^2\mu_0\epsilon_0\mathbf{G}$，得
+\begin{equation}
+  \nabla\times\nabla\times\left(\mathbf{G} - \mathbf{G}^{(0)}\right) - \omega^2\mu_0\epsilon_0\left(\mathbf{G} - \mathbf{G}^{(0)}\right) = \omega^2\mu_0\left(\bm{\epsilon}(\omega) - \epsilon_0\right)\cdot\mathbf{G} = \omega^2\mu_0\epsilon_0\bm{\chi}(\omega)\cdot\mathbf{G}.
+\end{equation}
+该方程与定义波动方程~\eqref{eq:ch14-green-wave-eq} 形式相同，只是背景变成了真空，且带有“源项” $\omega^2\mu_0\epsilon_0\bm{\chi}(\omega)\cdot\mathbf{G}$。因此其解就是 $\mathbf{G}^{(0)}$ 与“源” $\epsilon_0\bm{\chi}(\omega)\cdot\mathbf{G}$ 的“卷积”：
+\begin{equation}
+  \mathbf{G} - \mathbf{G}^{(0)} = \mathbf{G}^{(0)}\cdot\epsilon_0\bm{\chi}(\omega)\cdot\mathbf{G}.
+  \label{eq:ch14-dyson-op}
+\end{equation}
+若显式写出空间坐标依赖，这一解为
+\begin{equation}
+  \mathbf{G}(\vb{r}, \vb{r}', \omega) - \mathbf{G}^{(0)}(\vb{r}, \vb{r}', \omega) = \int \dd^3 r''\,\mathbf{G}^{(0)}(\vb{r}, \vb{r}'', \omega)\cdot\epsilon_0\bm{\chi}(\vb{r}'', \omega)\cdot\mathbf{G}(\vb{r}'', \vb{r}', \omega).
+\end{equation}
+对式~\eqref{eq:ch14-dyson-op} 取转置，得到
+\begin{equation}
+  \mathbf{G} - \mathbf{G}^{(0)} = \mathbf{G}\cdot\epsilon_0\bm{\chi}(\omega)\cdot\mathbf{G}^{(0)},
+\end{equation}
+两边左乘 $\mathbf{G}$ 的左逆，即得
+\begin{equation}
+  \mathbf{1} - \epsilon_0\bm{\chi}(\omega)\cdot\mathbf{G}^{(0)} = \mathbf{G}^{-1}\cdot\mathbf{G}^{(0)}.
+\end{equation}
+将此关系代入式~\eqref{eq:ch14-vc-chi}，把对数内的矩阵取逆以换取一个负号，便得到
+\begin{equation}
+  V_{\mathrm{C}} = -\frac{\hbar}{2\pi}\ImPart\int_0^\infty \dd\omega\,\Tr\log\!\left[\left(\mathbf{G}^{(0)}\right)^{-1}\cdot\mathbf{G}\right] \qquad (\text{色散 Casimir 能量，迹–对数形式}).
+  \label{eq:ch14-vc-tracelog-norm}
+\end{equation}
+这一表达式也可更简明地写作
+\begin{equation}
+  V_{\mathrm{C}} = -\frac{\hbar}{2\pi}\ImPart\int_0^\infty \dd\omega\,\Tr\log\mathbf{G}(\omega) \qquad (\text{色散 Casimir 能量，迹–对数形式}),
+  \label{eq:ch14-vc-tracelog}
+\end{equation}
+同时需记住，该式本身是发散的，必须减去真空或其他可比电介质构型的能量以完成重整化。尽管上面我们一直在实频率 $\omega$ 空间工作，所有这些表达式都可以作 Wick 旋转变换到虚频率。例如，令 $\omega \to \ii s$，式~\eqref{eq:ch14-vc-tracelog} 变为
+\begin{equation}
+  V_{\mathrm{C}} = -\frac{\hbar}{2\pi}\int_0^\infty \dd s\,\Tr\log\mathbf{G}(\ii s) \qquad (\text{色散 Casimir 能量，Wick 旋转迹–对数形式}).
+\end{equation}
+
+\subsubsection{显式介电常数依赖}
+
+我们还可以推导出 Casimir 能量的另一种等价形式，突出它对色散介电常数的直接依赖，从而便于与无色散表达式~\eqref{eq:ch14-vc-nodisp} 直接比较。从尚未重整化的式~\eqref{eq:ch14-vc-tracelog} 出发（牢记最终结果仍需重整化），作分部积分得
+\begin{equation}
+  V_{\mathrm{C}} = \frac{\hbar}{2\pi}\ImPart\Tr\int_0^\infty \dd\omega\,\omega\partial_\omega\log\mathbf{G} = \frac{\hbar}{2\pi}\ImPart\Tr\int_0^\infty \dd\omega\,\omega\mathbf{G}^{-1}\partial_\omega\mathbf{G}.
+  \label{eq:ch14-vc-ibp}
+\end{equation}
+为求 $\partial_\omega\mathbf{G}(\omega)$，我们将波动方程~\eqref{eq:ch14-green-wave-eq} 两边同乘 $\omega^{-2}$，再对 $\omega$ 求偏导，得到
+\begin{equation}
+  \nabla\times\nabla\times\partial_\omega\!\left(\omega^{-2}\mathbf{G}\right) - \omega^2\mu_0\bm{\epsilon}\cdot\partial_\omega\!\left(\omega^{-2}\mathbf{G}\right) = 2\omega^{-1}\mu_0\bm{\epsilon}\cdot\mathbf{G} + \mu_0(\partial_\omega\bm{\epsilon})\cdot\mathbf{G}.
+\end{equation}
+类比式~\eqref{eq:ch14-dyson-op}，可将上式的解写作
+\begin{equation}
+  \partial_\omega\!\left(\omega^{-2}\mathbf{G}\right) = \mathbf{G}\cdot\omega^{-2}\left[2\omega^{-1}\bm{\epsilon} + (\partial_\omega\bm{\epsilon})\right]\cdot\mathbf{G},
+\end{equation}
+化简后为
+\begin{equation}
+  \partial_\omega\mathbf{G} = 2\omega^{-1}\mathbf{G} + \mathbf{G}\cdot\left[2\omega^{-1}\bm{\epsilon} + (\partial_\omega\bm{\epsilon})\right]\cdot\mathbf{G} = 2\omega^{-1}\mathbf{G} + \mathbf{G}\cdot\frac{\partial_\omega(\omega^2\bm{\epsilon})}{\omega^2}\cdot\mathbf{G}.
+  \label{eq:ch14-domega-g}
+\end{equation}
+将此式代入式~\eqref{eq:ch14-vc-ibp}，并舍去第一项（它只产生一个在重整化中会消去的常数项），便得到
+\begin{equation}
+  V_{\mathrm{C}} = \frac{\hbar}{2\pi}\ImPart\Tr\int_0^\infty \frac{\dd\omega}{\omega}\left[\partial_\omega(\omega^2\bm{\epsilon})\right]\cdot\mathbf{G} \qquad (\text{色散 Casimir 能量}),
+  \label{eq:ch14-vc-eps-op}
+\end{equation}
+或者显式写出空间自由度的求迹：
+\begin{equation}
+  V_{\mathrm{C}} = \frac{\hbar}{2\pi}\ImPart\Tr\int \dd^3 r\int_0^\infty \frac{\dd\omega}{\omega}\left[\partial_\omega\left(\omega^2\bm{\epsilon}(\vb{r}, \omega)\right)\right]\cdot\mathbf{G}(\vb{r}, \vb{r}, \omega) \qquad (\text{色散 Casimir 能量}).
+  \label{eq:ch14-vc-eps}
+\end{equation}
+在无色散、各向同性电介质极限下，$(\omega^2\epsilon)' = 2\omega\epsilon$；如果我们同时忽略介电常数的虚部，该式就退化为无色散表达式~\eqref{eq:ch14-vc-nodisp} 的第一项（电场项）。不过，无色散表达式~\eqref{eq:ch14-vc-nodisp} 并不能以显而易见的方式直接推广到色散介质，因为色散情形下会多出形如 $\omega\epsilon'(\omega)$ 的项。
+
+\subsubsection{自由空间能量}
+
+对上述 Casimir 能量表达式的一个简单检验，是在式~\eqref{eq:ch14-vc-eps} 中令 $\bm{\epsilon} \to \epsilon_0\mathbf{I}$ 以考察自由空间中的能量：
+\begin{equation}
+  V_{\mathrm{C}} = \frac{\hbar\epsilon_0}{\pi}\int \dd^3 r\int_0^\infty \dd\omega\,\Tr\ImPart\mathbf{G}^{(0)}(\vb{r}, \vb{r}, \omega).
+  \label{eq:ch14-vc-free}
+\end{equation}
+利用自由空间格林张量~(14.46)：
+\begin{equation}
+  G_{\alpha\beta}^{(0)}(\vb{r}, 0, \omega) = \frac{1}{4\pi\epsilon_0}\left[(3\hat{r}_\alpha\hat{r}_\beta - \delta_{\alpha\beta})\left(\frac{1}{r^3} - \ii\frac{k}{r^2}\right) - (\hat{r}_\alpha\hat{r}_\beta - \delta_{\alpha\beta})\frac{k^2}{r}\right]\ee^{\ii kr},
+\end{equation}
+由于第一部分的张量因子在求迹后为零，我们只需保留第二部分并取虚部，得
+\begin{equation}
+  \Tr\ImPart\mathbf{G}^{(0)}(\vb{r}, 0, \omega) = \frac{1}{2\pi\epsilon_0}\left(\frac{k^2}{r}\right)\sin kr.
+\end{equation}
+接着令源点与场点重合，得到
+\begin{equation}
+  \Tr\ImPart\mathbf{G}^{(0)}(\vb{r}, \vb{r}, \omega) = \frac{k^3}{2\pi\epsilon_0} = \frac{\omega^3}{2\pi\epsilon_0 c^3}.
+\end{equation}
+代入式~\eqref{eq:ch14-vc-free}，自由空间能量为
+\begin{equation}
+  V_{\mathrm{C}} = \int \dd^3 r\int_0^\infty \dd\omega\,\frac{\hbar\omega^3}{2\pi^2 c^3} = \int \dd^3 r\int_0^\infty \dd\omega\,\left(\frac{1}{2}\hbar\omega\right)\cdot 2\cdot\left(\frac{\omega^2}{2\pi^2 c^3}\right),
+\end{equation}
+最后一种写法可以直观地理解为对每个电磁模式统计零点能 $\hbar\omega/2$：每个频率有 $2$ 个偏振，且真空模式密度为 $\omega^2/(2\pi^2 c^3)$。我们也可以参照第~11.3~节计算自发辐射速率的步骤，在大的量子化体积 $V$ 中直接对模式求和来验证这一能量：
+\begin{equation}
+  V_0 := \sum_{\vb{k},\zeta}\frac{\hbar\omega_k}{2} = \hbar\sum_{\vb{k}}\omega_k \to \frac{\hbar c V}{8\pi^3}\int \dd^3 k\,k = \frac{\hbar c V}{2\pi^2}\int \dd k\,k^3 = \frac{\hbar V}{2\pi^2 c^3}\int \dd\omega\,\omega^3.
+\end{equation}
+这里的真空模式密度也与用费米黄金定则计算自发辐射速率时得到的态密度一致：式~(11.59) 给出 $\rho(E)\dd E = \frac{E^2 V}{\pi^2\hbar^3 c^3}\dd E$，令 $E = \hbar\omega$ 即得 $\rho(\omega)\dd\omega = \frac{\omega^2 V}{\pi^2 c^3}\dd\omega$，它已经包含了两个偏振方向。
+
+\subsubsection{退化为 Casimir–Polder 势}
+
+为了再次与 Casimir–Polder 势建立联系，考虑介电常数 $\bm{\epsilon}$ 产生微小变分 $\delta\bm{\epsilon}$。此时 Casimir 能量~\eqref{eq:ch14-vc-eps-op} 的变分为
+\begin{equation}
+  \delta V_{\mathrm{C}} = \frac{\hbar}{2\pi}\ImPart\Tr\int_0^\infty \frac{\dd\omega}{\omega}\left\{\left[\partial_\omega(\omega^2\delta\bm{\epsilon})\right]\cdot\mathbf{G} + \left[\partial_\omega(\omega^2\bm{\epsilon})\right]\cdot\delta\mathbf{G}\right\}.
+\end{equation}
+注意，除了直接的变分 $\delta\bm{\epsilon}$ 之外，还必须考虑隐式依赖于介电常数的格林张量变分 $\delta\mathbf{G}$，这一点至关重要。对波动方程~\eqref{eq:ch14-green-wave-eq} 作同样变分，得
+\begin{equation}
+  \nabla\times\nabla\times\delta\mathbf{G} - \omega^2\mu_0\bm{\epsilon}\cdot\delta\mathbf{G} = \omega^2\mu_0\delta\bm{\epsilon}\cdot\mathbf{G},
+\end{equation}
+其解为
+\begin{equation}
+  \delta\mathbf{G} = \mathbf{G}\cdot\delta\bm{\epsilon}\cdot\mathbf{G}.
+\end{equation}
+用此结果消去被积函数中的 $\delta\mathbf{G}$：
+\begin{equation}
+  \left[\partial_\omega(\omega^2\delta\bm{\epsilon})\right]\cdot\mathbf{G} + \left[\partial_\omega(\omega^2\bm{\epsilon})\right]\cdot\delta\mathbf{G} = \left[\partial_\omega(\omega^2\delta\bm{\epsilon})\right]\cdot\mathbf{G} + \left[\partial_\omega(\omega^2\bm{\epsilon})\right]\cdot\mathbf{G}\cdot\delta\bm{\epsilon}\cdot\mathbf{G}.
+  \label{eq:ch14-var-integrand}
+\end{equation}
+再利用式~\eqref{eq:ch14-domega-g} 的等价形式
+\begin{equation}
+  \mathbf{G}^{-1}\cdot\omega^2\partial_\omega\mathbf{G} = 2\omega + \partial_\omega(\omega^2\bm{\epsilon})\cdot\mathbf{G},
+\end{equation}
+改写式~\eqref{eq:ch14-var-integrand} 的最后一项，得到
+\begin{align}
+  \left[\partial_\omega(\omega^2\delta\bm{\epsilon})\right]\cdot\mathbf{G} + \left[\partial_\omega(\omega^2\bm{\epsilon})\right]\cdot\delta\mathbf{G} &= \left[\partial_\omega(\omega^2\delta\bm{\epsilon})\right]\cdot\mathbf{G} + \mathbf{G}^{-1}\cdot\omega^2\partial_\omega\mathbf{G}\cdot\delta\bm{\epsilon}\cdot\mathbf{G} - 2\omega\delta\bm{\epsilon}\cdot\mathbf{G} \nonumber\\
+  &= (\omega^2\partial_\omega\delta\bm{\epsilon})\cdot\mathbf{G} + \mathbf{G}^{-1}\cdot\omega^2\partial_\omega\mathbf{G}\cdot\delta\bm{\epsilon}\cdot\mathbf{G}.
+\end{align}
+利用求迹下的循环置换不变性，能量变分变为
+\begin{equation}
+  \delta V_{\mathrm{C}} = \frac{\hbar}{2\pi}\ImPart\Tr\int_0^\infty \frac{\dd\omega}{\omega}\left(\omega^2\partial_\omega\delta\bm{\epsilon}\cdot\mathbf{G} + \omega^2\delta\bm{\epsilon}\cdot\partial_\omega\mathbf{G}\right).
+\end{equation}
+进一步化简为
+\begin{equation}
+  \delta V_{\mathrm{C}} = \frac{\hbar}{2\pi}\ImPart\Tr\int_0^\infty \dd\omega\,\omega\partial_\omega(\delta\bm{\epsilon}\cdot\mathbf{G}),
+\end{equation}
+然后分部积分，即得
+\begin{equation}
+  \delta V_{\mathrm{C}} = -\frac{\hbar}{2\pi}\ImPart\Tr\int_0^\infty \dd\omega\,\delta\bm{\epsilon}\cdot\mathbf{G} = -\frac{\hbar}{2\pi}\ImPart\Tr\int \dd^3 r\int_0^\infty \dd\omega\,\delta\bm{\epsilon}(\vb{r}, \omega)\cdot\mathbf{G}(\vb{r}, \vb{r}, \omega) \qquad (\text{Casimir 能量变分}),
+  \label{eq:ch14-vc-var}
+\end{equation}
+其中第二式显式写出了求迹的空间部分。现在利用式~\eqref{eq:ch14-chi-alpha-tensor}，将介电常数的微扰对应于在 $\vb{r}_{\mathrm{A}}$ 处放置单个局域化原子：
+\begin{equation}
+  \delta\bm{\epsilon}(\vb{r}, \omega) = \frac{N(\vb{r})}{\epsilon_0}\bm{\alpha}(\vb{r}, \omega) = \frac{\delta(\vb{r} - \vb{r}_{\mathrm{A}})}{\epsilon_0}\bm{\alpha}(\omega),
+\end{equation}
+则 $\delta$ 函数消去了空间积分，剩下
+\begin{equation}
+  V_{\mathrm{CP}}(\vb{r}_{\mathrm{A}}) \equiv \delta V_{\mathrm{C}} = -\frac{\hbar}{2\pi}\ImPart\Tr\int_0^\infty \dd\omega\,\bm{\alpha}(\omega)\cdot\mathbf{G}(\vb{r}_{\mathrm{A}}, \vb{r}_{\mathrm{A}}, \omega),
+\end{equation}
+如果通过减去含真空格林张量的同一表达式来进行重整化，这就与式~\eqref{eq:ch14-vcp-realfreq} 完全一致。顺便一提，变分公式~\eqref{eq:ch14-vc-var} 在其他涉及电介质微小变化的问题中也很有用，例如计算两块平行电介质板之间的作用力（思路是计算两个略微不同的间距之间的能量差，此时 $\delta\bm{\epsilon}$ 就对应其中一块板表面上的一层薄膜）。
+
+\subsubsection{温度依赖性}
+
+要把上述 Casimir 能量表达式推广到非零温度情形，我们可以借助如下表达式：
+\begin{equation}
+  V_{\mathrm{CP}} = -\frac{\hbar}{2\pi}\ImPart\int_0^\infty \dd\omega\,\Tr\!\left[\bm{\alpha}(\omega)\cdot\mathbf{G}(\vb{r}, \vb{r}, \omega)\right]\coth\!\left(\frac{\hbar\omega}{2k_{\mathrm{B}}T}\right),
+\end{equation}
+它由有限温度下的 Casimir–Polder 表达式~(14.308) 利用被积函数（具体而言是响应函数虚部）的奇性得到。注意到它与零温下 Casimir–Polder 能量的出发点式~\eqref{eq:ch14-vcp-realfreq} 完全相同，唯一区别只是这里多了一个 $\coth$ 因子。因此，前面所有的结果都只需审慎地插入这一因子即可直接推广。例如，迹–对数表达式~\eqref{eq:ch14-vc-tracelog-norm} 变为\footnote{例如，可对比 Francesco Intravaia 和 Ryan Behunin, ``Casimir effect as a sum over modes in dissipative systems,'' \textit{Physical Review A} \textbf{86}, 062517 (2012), 式~(42) (doi: 10.1103/PhysRevA.86.062517)。}
+\begin{equation}
+  V_{\mathrm{C}} = -\frac{\hbar}{2\pi}\ImPart\int_0^\infty \dd\omega\,\Tr\log\!\left[\left(\mathbf{G}^{(0)}\right)^{-1}\cdot\mathbf{G}\right]\coth\!\left(\frac{\hbar\omega}{2k_{\mathrm{B}}T}\right) \qquad (\text{色散 Casimir 能量，迹–对数形式}).
+\end{equation}
+在 Casimir–Polder 情形中使用过的同一套围道积分方法在这里同样适用，$\coth$ 函数的极点会再次引出松原频率（Matsubara frequencies）。
+
+\section{习题}
+
+\begin{enumerate}[label=\textbf{习题 14.\arabic*}, leftmargin=*, align=left]
+
+\item 设包含电导率的复介电常数为
+\begin{equation*}
+  \tilde{\epsilon}(\omega) := \epsilon(\omega) + \frac{\ii\sigma(\omega)}{\omega},
+\end{equation*}
+其中 $\epsilon(\omega)$ 在上半复平面（$\ImPart[\omega] \ge 0$）解析，且满足通常的 Kramers–Kronig 关系~(14.90)：
+\begin{equation*}
+  \RePart[\epsilon(\omega) - \epsilon_0] = \frac{1}{\pi}\,\mathcal{P}\int_{-\infty}^{\infty}\frac{\ImPart[\epsilon(\omega') - \epsilon_0]}{\omega' - \omega}\,\dd\omega', \qquad
+  \ImPart[\epsilon(\omega) - \epsilon_0] = -\frac{1}{\pi}\,\mathcal{P}\int_{-\infty}^{\infty}\frac{\RePart[\epsilon(\omega') - \epsilon_0]}{\omega' - \omega}\,\dd\omega'.
+\end{equation*}
+证明 $\tilde{\epsilon}(\omega)$ 满足如下修正的 Kramers–Kronig 关系：
+\begin{equation*}
+  \RePart[\tilde{\epsilon}(\omega) - \epsilon_0] = \frac{1}{\pi}\,\mathcal{P}\int_{-\infty}^{\infty}\frac{\ImPart[\tilde{\epsilon}(\omega') - \epsilon_0]}{\omega' - \omega}\,\dd\omega', \qquad
+  \ImPart[\tilde{\epsilon}(\omega) - \epsilon_0] = -\frac{1}{\pi}\,\mathcal{P}\int_{-\infty}^{\infty}\frac{\RePart[\tilde{\epsilon}(\omega') - \epsilon_0]}{\omega' - \omega}\,\dd\omega' + \frac{\sigma_0}{\omega},
+\end{equation*}
+其中 $\sigma_0 = \sigma(0)$ 是直流电导率（实数），且可假设当 $\omega \to \infty$ 时 $\sigma(\omega) \to 0$。\\
+提示：如果尽量用希尔伯特变换（Hilbert transform）算符 $\mathcal{H}$ 来表示这些关系，代数推导会非常简洁。
+
+\item 证明介电常数的 Kramers–Kronig 关系
+\begin{equation*}
+  \RePart[\epsilon(\omega)] = \epsilon_0 + \frac{1}{\pi}\,\mathcal{P}\int_{-\infty}^{\infty}\frac{\ImPart[\epsilon(\omega')]}{\omega' - \omega}\,\dd\omega', \qquad
+  \ImPart[\epsilon(\omega)] = -\frac{1}{\pi}\,\mathcal{P}\int_{-\infty}^{\infty}\frac{\RePart[\epsilon(\omega')] - \epsilon_0}{\omega' - \omega}\,\dd\omega'
+\end{equation*}
+可以改写为如下等价形式：
+\begin{equation*}
+  \RePart[\epsilon(\omega)] = \epsilon_0 + \frac{2}{\pi}\,\mathcal{P}\int_0^\infty \frac{\omega'\ImPart[\epsilon(\omega')]}{\omega'^2 - \omega^2}\,\dd\omega', \qquad
+  \ImPart[\epsilon(\omega)] = -\frac{2\omega}{\pi}\,\mathcal{P}\int_0^\infty \frac{\RePart[\epsilon(\omega')] - \epsilon_0}{\omega'^2 - \omega^2}\,\dd\omega'.
+\end{equation*}
+提示：利用性质 $\epsilon(-\omega^*) = \epsilon^*(\omega)$。
+
+\item 考虑（经典的）受迫阻尼谐振子
+\begin{equation*}
+  \ddot{x} + \gamma\dot{x} + \omega_0^2 x = f(t).
+\end{equation*}
+\begin{enumerate}[label=(\alph*)]
+  \item 求该系统的时域格林函数 $g(t, t')$，它对应于 $t'$ 时刻受到单位脉冲激励、且 $t < t'$ 时 $x(t) = 0$ 的响应。也就是说，$g(t, t')$ 满足
+  \begin{equation*}
+    \ddot{g} + \gamma\dot{g} + \omega_0^2 g = \delta(t - t'),
+  \end{equation*}
+  并满足边界条件 $g(t', t') = 0$。假设处于欠阻尼振荡情形，不必从头推导该方程的解（可从可靠文献中直接查用）。
+  \item 对于任意驱动力函数 $f(t)$，通过将上述方程对 $t'$ 积分，写出含格林函数 $g$ 的通解表达式。利用 $g(t, t') = g(t - t')$ 的性质，证明该积分实际上就是 $f(t)$ 与 $g(t)$ 的卷积。
+  \item 推导频域格林函数 $\tilde{g}(\omega)$，它定义为振幅 $\tilde{x}(\omega)$，其中
+  \begin{equation*}
+    x(t) = \tilde{x}(\omega)\ee^{-\ii\omega t},
+  \end{equation*}
+  而 $x(t)$ 是系统在频率为 $\omega$ 的单位振幅单色驱动力
+  \begin{equation*}
+    f(t) = \ee^{-\ii\omega t}
+  \end{equation*}
+  作用下的解。
+  \item 对于具有傅里叶变换 $\tilde{f}(\omega)$ 的任意驱动力函数 $f(t)$，利用卷积定理证明其解 $x(t)$ 可写为
+  \begin{equation*}
+    x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty}\dd\omega\,\tilde{g}(\omega)\tilde{f}(\omega)\ee^{-\ii\omega t}.
+  \end{equation*}
+  因此，$\tilde{g}(\omega)$ 就是阻尼谐振子的传递函数（transfer function），因为它给出了频率 $\omega$ 处驱动振幅通过系统的“传输效率”。当然，$\tilde{g}(\omega)$ 也是阻尼谐振子的广义极化率，因而例如必定满足 Kramers–Kronig 关系。
+\end{enumerate}
+
+\item 在第~14.1.4~节中，我们曾论证电极化率 $\chi(\omega)$ 的逆傅里叶变换
+\begin{equation*}
+  g_\chi(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty}\dd\omega\,\chi(\omega)\ee^{-\ii\omega t}
+\end{equation*}
+满足 $g_\chi(t \to \infty) \to 0$ 是合理的，因为电介质会“遗忘”遥远过去的任何电磁微扰。然而，这一结论对导体并不成立。
+\begin{enumerate}[label=(\alph*)]
+  \item 对于介电常数为
+  \begin{equation*}
+    \tilde{\epsilon}(\vb{r}, \omega) = \epsilon(\vb{r}, \omega) + \frac{\ii\sigma(\vb{r}, \omega)}{\omega}
+  \end{equation*}
+  的导体，取电极化率为 $\chi(\omega) = \tilde{\epsilon}(\vb{r}, \omega)/\epsilon_0 - 1$，证明 $\lim_{t\to\infty} g_\chi(t) = \sigma_0/\epsilon_0$，其中 $\sigma_0 = \sigma(0)$。\\
+  注意：这道题在技术上并不难，但有两处需要特别留心。第一，构建半圆围道积分时，所选围道（上半平面还是下半平面）取决于 $t$ 的符号，这样才能让圆弧部分的积分趋于零。第二，上述 $\chi(\omega)$ 在 $\omega = 0$ 处其实并不完全正确；请先按此 $\chi(\omega)$ 计算 $g_\chi(t)$，然后调整 $\chi(\omega)$ 在 $\omega = 0$ 处的分量，以得到与因果响应一致的结果。
+  \item 既然 $g_\chi(t \to \infty) \to 0$ 对导体不成立，就意味着导体不会遗忘遥远过去的微扰。请考虑对介质施加一个（近直流的）脉冲电场（设电场方向始终为正），给出这一论断的物理解释：在脉冲结束很久之后，电介质与导体所产生的净效应有何不同？
+\end{enumerate}
+
+\item 利用上半复平面大圆弧围道证明积分公式~(14.339)：
+\begin{equation*}
+  \int_0^\infty \dd x\,\frac{ab}{(a^2 + x^2)(b^2 + x^2)} = \frac{\pi}{2(a^2 - b^2)}(a\operatorname{sgn}b - b\operatorname{sgn}a) \qquad (a, b\in\mathbb{R},\ a, b\neq 0).
+\end{equation*}
+
+\item 论证公式
+\begin{equation*}
+  \lim_{\epsilon\to 0^+}\frac{1}{x \pm \ii\epsilon} = \mathcal{P}\frac{1}{x} \mp \ii\pi\delta(x).
+\end{equation*}
+这里“$\mathcal{P}$”表示 Cauchy 主值，即 $\int_{-\infty}^{\infty}\dd x\,\mathcal{P}f(x) \equiv \mathcal{P}\int_{-\infty}^{\infty}\dd x\,f(x)$。注意，$\delta$ 函数是通过它在积分下对测试函数 $f(x)$ 的作用来定义的，即 $\int \dd x\,f(x)\delta(x) = f(0)$。请在同一分布意义下证明上式，并讨论该公式成立时测试函数 $f(x)$ 需要满足哪些限制条件。
+
+\item 某线性电路的输出电压振幅 $|V_{\mathrm{out}}(\omega)|$ 随频率 $\omega$ 变化的函数响应呈单峰带通共振形状（假设输入电压振幅 $V_{\mathrm{in}}(\omega)$ 为常数）。
+\begin{center}
+  \textit{（原书此处附有 $|V_{\mathrm{out}}(\omega)|$ 随 $\omega$ 变化的单峰共振响应草图：横轴为 $\omega$，纵轴为 $|V_{\mathrm{out}}(\omega)|$）}
+\end{center}
+设输出电压可写为 $V_{\mathrm{out}} = |g(\omega)|V_{\mathrm{in}}(\omega)\ee^{\ii\delta(\omega)}$，其中 $g(\omega)$ 为某个（复）增益函数，试草绘输出电压相应的相位滞后 $\delta(\omega)$ 曲线，并解释其物理原因。
+
+\item 理解并应用 Casimir–Polder 能量的表达式~(14.206)：
+\begin{equation*}
+  V_{\mathrm{CP}} = -\frac{3\hbar c\alpha_0}{64\pi^2\epsilon_0 z^4}\int_1^\infty \frac{\dd\xi}{\xi^4}\left[\frac{\sqrt{\chi + \xi^2} - \xi}{\sqrt{\chi + \xi^2} + \xi} + (1 - 2\xi^2)\frac{\sqrt{\chi + \xi^2} - \xi(1 + \chi)}{\sqrt{\chi + \xi^2} + \xi(1 + \chi)}\right],
+\end{equation*}
+并将其推广到磁场情形，步骤如下：首先将直流电极化率 $\alpha_0$ 替换为对应的直流磁化率 $\alpha_{\mathrm{m}0}$（其定义为诱导磁偶极矩 $\bm{\mu} = \alpha_{\mathrm{m}0}\vb{B}$），注意保持量纲正确；随后结合第~13.13.4~节关于电介质模式求和的分析，修改磁场对应的积分。为简化起见，仅需考虑 $\chi \ll 1$ 与 $\chi \gg 1$ 两个极限。
+
+\end{enumerate}

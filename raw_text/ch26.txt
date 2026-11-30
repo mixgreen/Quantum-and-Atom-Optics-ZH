@@ -1,0 +1,1296 @@
+
+--- [PDF PAGE 1133] ---
+Chapter 26
+Split-Operator Methods
+The method of operator splitting is a general technique for making the evolution of a system numerically
+tractable.1
+In general, the evolution (e.g., the equations of motion) of a system can be represented in
+terms of an operator (e.g., a matrix for a linear system). In some situations there may exist approximate
+decompositions of the operator into parts that are particularly simple to compute, and this is the essence
+of operator splitting. The unitary evolution of a quantum system according to the Schrödinger equation
+is particularly suited for operator-splitting methods, since the unitary time-evolution operator can often be
+decomposed into products of simple operators.
+26.1
+Splitting the Unitary Evolution Operator
+Consider the Schrödinger equation in one dimension for a particle in a potential V (x):
+iℏ∂tψ(x, t) = Hψ(x, t) =
+ p2
+2m + V (x)
+
+ψ(x, t),
+(26.1)
+where, as usual,
+p = −iℏ∂x.
+(26.2)
+We will now develop the split-operator exponential method as the basis for generating the time-
+dependent solutions ψ(x, t) for this Schrödinger equation. The general idea is to note that for the time-
+independent Hamiltonian, we can write the evolution of the wave function over a time ∆t as
+ψ(x, t + ∆t) = e−iH∆t/ℏψ(x, t).
+(26.3)
+In general, the matrix exponential of H is diﬃcult to calculate, since it is not in general diagonal in either the
+position or the momentum representation. However, often—as is the case for the particle Hamiltonian—the
+Hamiltonian is of the general form
+H(x, p) = T(p) + V (x),
+(26.4)
+so that it splits into two parts, each of which is diagonal in either the position or the momentum basis. From
+the Baker–Campbell–Hausdorﬀexpansion2 for arbitrary operators A and B,
+eAeB = exp
+
+A + B + 1
+2[A, B] + 1
+12[A, [A, B]] + 1
+12[[A, B], B] + . . .
+
+,
+(26.5)
+we can see that
+e−iH∆t/ℏ= e−iT (p)∆t/ℏe−iV (x)∆t/ℏ+ O(∆t2).
+(26.6)
+1Hans De Raedt, “Product Formula Algorithms for Solving the Time Dependent Schrödinger Equation,” Computer Physics
+Reports 7, 1 (1987) (doi: 10.1016/0167-7977(87)90002-5).
+2R. M. Wilcox, “Exponential Operators and Parameter Diﬀerentiation in Quantum Physics,” Journal of Mathematical
+Physics 8, 962 (1967) (doi: 10.1063/1.1705306).
+
+
+--- [PDF PAGE 1134] ---
+1134
+Chapter 26. Split-Operator Methods
+In fact, a symmetrized splitting is even more accurate:
+e−iH∆t/ℏ= e−iV (x)∆t/2ℏe−iT (p)∆t/ℏe−iV (x)∆t/2ℏ+ O(∆t3).
+(26.7)
+Note that the errors here are regarded as asymptotic, since there is no guarantee that the BCH expansion
+converges. These factorizations (the second, more accurate one being our preference) imply the following
+numerical method to evolve the wave function ψ(x, t) to ψ(x, t + ∆t):3
+1. Compute the half-step for the spatial part:
+ψ(x) −→e−iV (x)∆t/2ℏψ(x).
+(26.8)
+The exponential operator is diagonal in the position representation, so this is easy.
+2. Compute the Fourier transform φ(p) of the new wave function:
+ψ(x) −→φ(p) = F[ψ(x)].
+(26.9)
+In view of fast-Fourier-transform (FFT) numerical algorithms, this operation can be done eﬃciently.
+3. Now apply the “drift” part of the evolution operator:
+φ(p) −→e−iT (p)∆t/ℏφ(p).
+(26.10)
+The exponential operator is diagonal in the momentum representation, so this is also easy.
+4. Compute the inverse Fourier transform ψ(x) of the updated wave function:
+φ(p) −→ψ(x) = F −1[φ(p)].
+(26.11)
+5. Finally, compute the last half-step for the spatial part, now that we are back in the representation
+where it is diagonal:
+ψ(x) −→e−iV (x)∆t/2ℏψ(x).
+(26.12)
+This procedure is then repeated for many time steps ∆t until the desired ﬁnal time is reached. The local
+error in each step is O(∆t3), but because the number of steps until the ﬁnal time is O(∆t−1), the global
+error of the ﬁnal solution is O(∆t2).
+Note that this type of symmetrized splitting works for more general splittings.
+For example, the
+decomposition
+H = H1 + H2 + H3
+(26.13)
+leads to the operator splitting
+e−iH∆t/ℏ= e−iH1∆t/2ℏe−iH2∆t/2ℏe−iH3∆t/ℏe−iH2∆t/2ℏe−iH1∆t/2ℏ+ O(∆t3).
+(26.14)
+It can be shown that this type of symmetric operator splitting has O(∆t3) error for decompositions of H
+into any ﬁnite set of terms Hj, and the overall accuracy is still preserved even if we can only approximately
+compute each Hj with an error of O(∆t3).
+3This type of split-operator Fourier transform algorithm was ﬁrst proposed by J. A. Fleck, Jr., J. R. Morris, and M. D. Feit,
+“Time-Dependent Propagation of High Energy Laser Beams through the Atmosphere,” Applied Physics 10, 129 (1976); M. D.
+Feit, J. A. Fleck, Jr., and A. Steiger, “Solution of the Schrödinger Equation by a Spectral Method,” Journal of Computational
+Physics 47, 412 (1982) (doi: 10.1016/0021-9991(82)90091-2).
+
+
+--- [PDF PAGE 1135] ---
+26.2 Time-Dependent Potentials
+1135
+26.2
+Time-Dependent Potentials
+To handle a time-dependent potential V (x, t), the time-evolution operator has the same form except for the
+replacement
+V (x)∆t −→
+Z t+∆t
+t
+dt′ V (x, t′),
+(26.15)
+since we recall from Section 4.2.1 that the unitary time-evolution operator (from time t to t + ∆t) now has
+the form
+U(t + ∆t, t) = exp
+"
+−i
+ℏ
+Z t+∆t
+t
+dt′ H(t′)
+#
+,
+(26.16)
+if we assume the Hamiltonian commutes with itself at diﬀerent times. The simplest approximation is to take
+Z t+∆t
+t
+dt′ V (x, t′) = V (x, τ)∆t + O(∆t2),
+(26.17)
+where we may take τ to be any time in the interval [t, t+∆t] without changing the order of the approximation
+(that is, with the exception of τ = ∆t/2, which we return to below). However, the accuracy here suﬀers, as
+then the factorized unitary evolution operator becomes
+exp
+"
+−i
+ℏ
+Z t+∆t
+t
+dt′ H(t′)
+#
+= e−iV (x,τ)∆t/2ℏe−iT (p)∆t/ℏe−iV (x,τ)∆t/2ℏ+ O(∆t2).
+(26.18)
+It is better to use an approximation for the integral of V (x, t) accurate to second order, as in the trapezoidal
+rule:
+Z t+∆t
+t
+dt′ V (x, t′) = [V (x, t) + V (x, t + ∆t)] ∆t
+2 + O(∆t3).
+(26.19)
+This expression then gives the more accurate splitting
+exp
+"
+−i
+ℏ
+Z t+∆t
+t
+dt′ H(t′)
+#
+= e−i[V (x,t)+V (x,t+∆t)]∆t/4ℏe−iT (p)∆t/ℏe−i[V (x,t)+V (x,t+∆t)]∆t/4ℏ+ O(∆t3).
+(26.20)
+However, it turns out to have the same order of accuracy if we instead use the simpler splitting
+exp
+"
+−i
+ℏ
+Z t+∆t
+t
+dt′ H(t′)
+#
+= e−iV (x,t+∆t)∆t/2ℏe−iT (p)∆t/ℏe−iV (x,t)∆t/2ℏ+ O(∆t3),
+(26.21)
+where we evaluate the potential at the beginning and end points of the time interval in the two spatial
+half-steps. This splitting follows from the BCH expansion, which implies that
+ehA1ehBehA2 = exp
+
+h(A1 + A2 + B) + h2
+2 [A1 −A2, B] + h2
+2 [A1, A2] + O(h3)
+
+= eh(A+B) + O(h3),
+(26.22)
+where the last equality follows if A1 + A2 = A + O(h2), A1 −A2 = O(h), and [A1, A2] = 0. Note that taking
+τ = ∆t/2 in the above ﬁrst-order method above corresponds to the midpoint rule of integration:
+Z t+∆t
+t
+dt′ V (x, t′) = V (x, t + ∆t/2)∆t + O(∆t3).
+(26.23)
+Thus, we may also take
+exp
+"
+−i
+ℏ
+Z t+∆t
+t
+dt′ H(t′)
+#
+= e−iV (x,t+∆t/2)∆t/2ℏe−iT (p)∆t/ℏe−iV (x,t+∆t/2)∆t/2ℏ+ O(∆t3),
+(26.24)
+or
+exp
+"
+−i
+ℏ
+Z t+∆t
+t
+dt′ H(t′)
+#
+= e−iT (p)∆t/2ℏe−iV (x,t+∆t/2)∆t/ℏe−iT (p)∆t/2ℏ+ O(∆t3),
+(26.25)
+as symmetric, second-order splittings.
+
+
+--- [PDF PAGE 1136] ---
+1136
+Chapter 26. Split-Operator Methods
+26.3
+Richardson Extrapolation
+Now we will introduce the generally applicable method of Richardson extrapolation4 to develop yet
+higher-order approximations. First, notice again that the global error associated with the splitting (26.21)
+is O(∆t2), one order lower than that of the local truncation error. We then take Richardson’s ansatz that
+the global error of the numerical solution takes the form
+˜ψ∆t(x, t) −ψ(x, t) = e2(x, t)∆t2 + e4(x, t)∆t4 + e6(x, t)∆t6 + . . . ,
+(26.26)
+where ψ(x, t) is the exact solution, ˜ψ∆t(x, t) is the numerical approximation generated with time steps of ∆t,
+and the en(x, t) are functions independent of the time step ∆t. Note that only the even-order terms appear
+here; we leave it as an exercise to give an argument for this, but it is important to note that this expansion
+is valid for evolution via the second-order, symmetric splitting above. Thus, by computing the solution at
+time t with multiple step sizes (say, ∆t, ∆t/2, ∆t/3), we can devise the proper linear combinations of these
+solutions that will cancel the error terms, and thus generate methods of higher global order. For example,
+a fourth-order method follows from using step sizes of ∆t and ∆t/2,
+4
+3
+˜ψ∆t/2(x, t) −1
+3
+˜ψ∆t(x, t) = ψ(x, t) + O(∆t4).
+(26.27)
+The error term e2 (which has been cancelled in the method here) can also be estimated by
+4
+3
+ ˜ψ∆t(x, t) −˜ψ∆t/2(x, t)
+
+= ∆t2 e2(x, t) + O(∆t4).
+(26.28)
+A sixth-order method follows from using step sizes of ∆t, ∆t/2, and ∆t/3:
+1
+24
+˜ψ∆t(x, t) −16
+15
+˜ψ∆t/2(x, t) + 81
+40
+˜ψ∆t/3(x, t) = ψ(x, t) + O(∆t6),
+(26.29)
+in which case the smallest cancelled error term e4 is estimated by
+−13
+24
+˜ψ∆t(x, t) + 32
+3
+˜ψ∆t/2(x, t) −81
+8
+˜ψ∆t/3(x, t) = ∆t4 e4(x, t) + O(∆t6).
+(26.30)
+These methods follow from writing out the Richardson expansions for ψ(t + ∆t) in powers of ∆t (for all
+the step sizes), setting up the equations as a linear system, and then solving them for the “true” solution
+and the error coeﬃcients. Higher order methods are, of course, possible, but at some point become too
+computationally expensive to be worthwhile.
+Thus, we can construct a fourth-order [i.e., global error of O(∆t4)] method as follows:
+1. Start with the simulated state ˜ψ(x, t) at time t.
+2. Compute ˜ψ(x, t + ∆t) using a single step of ∆t, using the O(∆t3) operator splitting (26.21). Call this
+˜ψ∆t(x, t + ∆t).
+3. Compute ˜ψ(x, t+∆t) using a two steps of ∆t/2, using the same operator splitting. Call this ˜ψ∆t/2(x, t+
+∆t).
+4. Combine the two results as in Eq. (26.27) to obtain the updated state:
+˜ψ(x, t + ∆t) = 4
+3
+˜ψ∆t/2(x, t + ∆t) −1
+3
+˜ψ∆t(x, t + ∆t) + O(∆t4).
+(26.31)
+Then iterate this method until the desired ﬁnal time. The global error of the solution will then be O(∆t4).
+The sixth-order method is a straightforward generalization of this procedure (the same is true of higher-order
+methods). The advantage of the higher-order methods, of course, is the possibility for improved accuracy
+for a given step size, and thus a larger step size (and, ideally, less work) for a given accuracy goal. On the
+other hand, the second-order method is unitary (i.e., it explicitly preserves the norm of ψ), while the fourth-
+and sixth-order methods are not.
+4L. F. Richardson, “On the Approximate Arithmetical Solution by Finite Diﬀerences of Physical Problems Involving Diﬀer-
+ential Equations, with an Application to the Stresses in a Masonry Dam,” Proceedings of the Royal Society of London. Series
+A, Containing Papers of a Mathematical and Physical Character 83, 335 (1910).
+
+
+--- [PDF PAGE 1137] ---
+26.3 Richardson Extrapolation
+1137
+26.3.1
+Numerical Test
+To illustrate these methods, we will try them out on the harmonic oscillator, with Hamiltonian
+H = p2
+2 + x2
+2 ,
+(26.32)
+using a Gaussian wave packet with initially σx = σp = 1/
+√
+2 (ℏ= 1 in these units), and the center of the
+wave packet is initially x0 = 0 and p0 = 20. The grid consisted of 1024 points, with a range in momentum
+of ±pmax = ±16
+√
+2π and a grid spacing ∆p =
+√
+2π/32 (with the same range and spacing for the position
+grid). The evolved wave packet at time t = 4π (i.e., two complete oscillations) is compared with the initial
+wave packet, and according to the exact solution these should be exactly equal. Below is plotted the rms
+error as a function of the step size ∆t, deﬁned as
+δψrms = 1
+N
+v
+u
+u
+t
+N
+X
+j=1
+ˆφj −φj
+
+2
+,
+(26.33)
+where φ(p) is the exact momentum-space wave function, φj ≡φ(pj) is the exact result on the grid, where
+pj is the momentum of the jth grid point, ˆφj is the numerical approximation to φj, and N is the number of
+grid points.
+10
+-5.4
+10
+0
+Dt
+10
+-1
+10
+-2
+10
+-3
+10
+-4
+10
+-5
+10
+4
+10
+-14
+rms error
+10
+-12
+10
+-10
+10
+-8
+10
+-6
+10
+-4
+10
+-2
+10
+2
+10
+0
+2nd order
+4th order
+6th order
+The results for methods of orders 2, 4, and 6 are plotted along with lines to indicate scaling according to ∆t2,
+∆t4, and ∆t6. From the plot, it is easy to see that the second-order method scales nicely as ∆t2 until the
+error is quite large. The fourth-order method also scales as ∆t4 once the error is suﬃciently small. However,
+there is a strong deviation for large step sizes, where it is no longer possible to ignore the higher-order terms
+in the Taylor expansions, and the Richardson steps are far from unitary. For suﬃciently small steps, the
+fourth-order scaling also breaks down as rounding errors dominate the rms error (note that the rounding
+error increases as the number of steps increases). For the same step, the fourth-order method also shows
+far better accuracy than the second-order method. The sixth-order method is qualitatively similar to the
+fourth-order method, with the same instability and roundoﬀbehaviors, but there seems to be no regime in
+which the scaling is ∆t6. Strangely, the scaling seems to be somewhat faster. Note that the sixth-order
+method is correspondingly more accurate in the regime of “sensible” step sizes, and achieves a much better
+accuracy at the “sweet spot” of best accuracy compared to fourth-order.
+Thus we see that for a given step size, a higher-order method performs much better than a lower-order
+counterpart, provided the step size is small enough. However, a higher-order step costs more than a lower-
+order step in terms of computer time, simply because it involves more substeps. Plotted below is the same
+performance data, but now the error is plotted as a function of the execution time on a computer.
+
+
+--- [PDF PAGE 1138] ---
+1138
+Chapter 26. Split-Operator Methods
+10
+-1.5
+10
+4
+cpu time
+10
+-1
+10
+3
+10
+2
+10
+1
+10
+0
+10
+4
+10
+-14
+rms error
+10
+-12
+10
+-10
+10
+-8
+10
+-6
+10
+-4
+10
+-2
+10
+2
+10
+0
+2nd order
+4th order
+6th order
+Obviously, the execution time will vary widely depending on problem-speciﬁc optimizations, language and
+compilers, and other details. For this test, the methods were implemented in the Octave language, with no
+special eﬀort to optimize the methods (i.e., substeps that could have been combined into larger steps to save
+time were not combined, and so on), to give the highest-order methods the least “advantage.” The cpu times
+shown are nominally in seconds, but again this would vary widely depending on the hardware, language,
+and compiler used. However, it is clear that for a given (high) accuracy, the savings in cpu time in using a
+high-order method are enormous, potentially measured in orders of magnitude.
+26.4
+Unitary Evolvers
+It is possible to construct higher-order, explicitly unitary split-operator methods. Let’s start with the case
+of a time-independent Hamiltonian. Then we can write the second-order approximation for the unitary
+evolution operator U(t, t + ∆t) ≡U(∆t) as
+˜U(∆t) ≡˜U (2)(∆t) := e−iV (x)∆t/2ℏe−iT (p)∆t/ℏe−iV (x)∆t/2ℏ= U(∆t) + O(∆t3).
+(26.34)
+Then the idea is to look for ordered products that give order m approximations to the unitary evolution
+operator:
+˜U (m)(∆t) =
+Y
+j
+˜U(sj ∆t) = U(∆t) + O(∆tm+1).
+(26.35)
+That is, to search for products that give better approximations (m > 2) to the evolution operator. Clearly,
+these approximations are still unitary.
+26.4.1
+Hierarchical Construction
+There are multiple strategies for doing this, but one particularly useful strategy is the following hierarchical
+construction.5 The construction is that given the (m −1)th approximant ˜U (m−1)(∆t), we can construct the
+mth approximant by choosing
+˜U (m)(∆t) =
+r
+Y
+j=1
+˜U (m−1)(sj ∆t),
+(26.36)
+5Masuo Suzuki, “Fractal Decomposition of Exponential Operators with Applications to Many-Body Theories and Monte
+Carlo Simulations,” Physics Letters A 146, 319 (1990) (doi: 10.1016/0375-9601(90)90962-N); G. Dattoli, L. Giannessi, M.
+Quattromini, and A. Torre, “Symmetric decomposition of exponential operators and evolution problems,” Physica D 111, 129
+(1998) (doi: 10.1016/S0167-2789(97)80008-5).
+
+
+--- [PDF PAGE 1139] ---
+26.4 Unitary Evolvers
+1139
+provided the step factors sj satisfy the two conditions
+r
+X
+j=1
+sj = 1,
+r
+X
+j=1
+s m
+j
+= 0.
+(26.37)
+The ﬁrst condition assures that the total eﬀect of the approximant is to evolve the system by a time step ∆t,
+since the approximant is the composition of r total substeps. The second condition ensures the cancellation
+of the order m error terms, which we can see by noting the form
+U(∆t) = e−iH∆t/ℏ=
+r
+Y
+j=1
+exp
+
+−iH
+ℏsj ∆t
+
+= ˜U (m)(∆t) + O(∆tm+1)
+(26.38)
+of the evolution operator, and then substituting the (m −1)th approximant
+exp
+
+−iH
+ℏsj ∆t
+
+= ˜U (m−1)(sj ∆t) + gm(H/ℏ) (sj ∆t)m + O(∆tm+1),
+(26.39)
+where gm is an undetermined function representing the uncontrolled error at the mth order. We thus conclude
+that
+U(∆t) =
+r
+Y
+j=1
+˜U (m−1)(sj ∆t) + gm(H/ℏ)
+r
+X
+j=1
+(sj ∆t)m + O(∆tm+1) = ˜U (m)(∆t) + O(∆tm+1),
+(26.40)
+in which case the order m error term vanishes if we require the conditions (26.37) to be satisﬁed.
+In fact, recalling from the above argument that the global error expansion involves only even powers
+of ∆t, it similarly follows that if U(∆t) and the ˜U (m)(∆t) are unitary, and the splittings are time-reversal
+symmetric,
+˜U (m)(∆t) ˜U (m)(−∆t) = 1,
+(26.41)
+then the local truncation error of ˜U (m)(∆t) involves only odd powers of ∆t. Thus, the recursive method
+steps two orders at a time, so long as the decompositions are symmetric:
+˜U (m+1)(∆t) =
+r
+Y
+j=1
+˜U (m−1)(sj ∆t).
+(26.42)
+This is true providing that (26.37) are satisﬁed as well as the symmetry condition
+sj = sj−r+1
+(26.43)
+for all j.
+To construct a speciﬁc method we can use the splitting
+˜U (2m)(∆t) = ˜U (2m−2)(s ∆t) ˜U (2m−2)[(1 −2s) ∆t] ˜U (2m−2)(s ∆t),
+(26.44)
+where s satisﬁes
+2s2m−1 + (1 −2s)2m−1 = 0.
+(26.45)
+Requiring s to be a real root gives
+s =
+1
+2 −
+2m−1√
+2.
+(26.46)
+Thus, a fourth-order method is6
+˜U (4)(∆t) = ˜U (2)(s4 ∆t) ˜U (2)[(1 −2s4) ∆t] ˜U (2)(s4 ∆t),
+(26.47)
+6Michael Creutz and Andreas Gocksch, “Higher-order hybrid Monte Carlo algorithms,” Physical Review Letters 63, 9 (1989)
+(doi: 10.1103/PhysRevLett.63.9). Haruo Yoshida, “Construction of higher order symplectic integrators,” Physics Letters A 150,
+262 (1990) (doi: 10.1016/0375-9601(90)90092-3); Etienne Forest and Ronald D. Ruth, “Fourth-Order Symplectic Integration,”
+Physica D 43, 105 (1990); J. Candy and W. Rozmus, “A symplectic integration algorithm for separable Hamiltonian func-
+tions,” Journal of Computational Physics 92, 230 (1991) (doi: 10.1016/0021-9991(91)90299-Z); André Bandrauk and Hai Shen,
+“Improved exponential split operator method for solving the time-dependent Schrödinger equation,” Chemical Physics Letters
+176, 428 (1991) (doi: 10.1016/0009-2614(91)90232-X).
+
+
+--- [PDF PAGE 1140] ---
+1140
+Chapter 26. Split-Operator Methods
+where s4 and 1 −2s4 are given by setting m = 2 in (26.46)
+s4 =
+1
+2 −
+3√
+2 ≈1.3512 0719 1959 6576 3405
+1 −2s4 =
+−
+3√
+2
+2 −
+3√
+2 ≈−1.7024 1438 3919 3152 6810.
+(26.48)
+Similarly, iterating this procedure produces the sixth-order method
+˜U (6)(∆t) = ˜U (4)(s6 ∆t) ˜U (4)[(1 −2s6) ∆t] ˜U (4)(s6 ∆t),
+(26.49)
+where s6 and 1 −2s6 are given by setting m = 3 in (26.46)
+s6 =
+1
+2 −
+5√
+2 ≈1.1746 7175 8089 3633 8450
+1 −2s6 =
+−
+5√
+2
+2 −
+5√
+2 ≈−1.3493 4351 6178 7267 6899.
+(26.50)
+Of course, it is straightforward to compute the coeﬃcients for the higher-order methods.
+Let’s compare these methods to the Richardson-extrapolation methods. The fourth-order Richardson
+method requires three applications of ˜U (2)(∆t) for various step sizes for either the Richardson or unitary
+method. For the particular decomposition (26.4) of the Hamiltonian, note that some of the potential op-
+erators can be combined in both cases, but the number of Fourier transforms is the same. The sixth-order
+Richardson method, on the other hand, requires six applications of ˜U (2)(∆t) for the Richardson method,
+compared to nine applications for the unitary method. Thus, at higher orders, unitarity comes at the expense
+of extra computational eﬀort. Unitarity may well be a desireable property of an integration method, since
+it preserves a known invariant. However, one may take the opposite view, and advocate a method that does
+not preserve unitarity, since the computed norm of the wave function can act as a diagnostic for the overall
+accuracy of the solution. On the other hand, at high orders, the methods may become quite unstable for
+large step sizes, since the assumption that the error terms are small breaks down.
+26.4.1.1
+High-Order Methods with Reduced Substep Intervals
+One potential concern of the methods based on the unitary three-term recursion (26.44) is that the step-size
+factors s2m and 1 −2s2m, by examination of Eq. (26.46), can be seen to always be “oversteps,”
+s2m > 1
+1 −2s2m < −1,
+(26.51)
+so that the middle “backwards” step is necessary to compensate for the forward steps. The cancellation
+required by these large steps may cause problems with stability and accuracy of the solutions. It is possible to
+ﬁnd other hierarchical constructions that have smaller steps, but at the expense of additional computational
+eﬀort to achieve the same order. For example, the ﬁve-factor symmetric decomposition7
+˜U (2m)(∆t) = ˜U (2m−2)(s ∆t) ˜U (2m−2)(s ∆t) ˜U (2m−2)[(1 −4s) ∆t] ˜U (2m−2)(s ∆t) ˜U (2m−2)(s ∆t),
+(26.52)
+is of the same form as Eq. (26.40), and thus s satisﬁes
+4s2m−1 + (1 −4s)2m−1 = 0,
+(26.53)
+or explicitly,
+s =
+1
+4 −
+2m−1√
+4.
+(26.54)
+7G. Dattoli, op. cit.
+
+
+--- [PDF PAGE 1141] ---
+26.4 Unitary Evolvers
+1141
+so that the step factors s and 1 −4s satisfy the bounds
+1
+3 < s2m < 1
+2
+|1 −4s2m| < 2
+3,
+(26.55)
+Speciﬁcally, the fourth-order values are
+s4 =
+1
+4 −
+3√
+4 ≈0.4144 9077 1794 3757 3714
+1 −4s4 =
+−
+3√
+4
+4 −
+3√
+4 ≈−0.6579 6308 7177 5029 4856,
+(26.56)
+and the sixth-order values are
+s6 =
+1
+4 −
+5√
+4 ≈0.3730 6582 7733 2728 2478
+1 −4s6 =
+−
+5√
+4
+4 −
+5√
+4 ≈−0.4922 6331 0933 0912 9910.
+(26.57)
+Again, at fourth order, the method here requires ﬁve applications of ˜U (2)(∆t), compared to three for either
+the Richardson or the three-factor unitary method. At sixth-order, the method here requires 25 unitary
+factors, compared to nine for the three-factor construction and six for the Richardson method. Going to
+higher orders by this route is computationally rather expensive, so the beneﬁts must be carefully weighed
+against the extra cost in terms of time.8
+26.4.1.2
+High-Order Minimal-Product Methods
+In deﬁning the sixth-order unitary methods above, we saw that their computational eﬀort went far beyond
+that of the Richardson method. It is also possible to skip any hierarchical construction and search for high-
+order methods directly in terms of products of ˜U (2)(∆t), and thereby generate methods that use products of
+fewer operators. This is possible because there are fewer constraints on the relative time steps within each
+factor. This is done by directly computing the error terms in the BCH expansion. For example, seven-factor,
+sixth-order symmetric splittings of the form
+˜U (6)(∆t) = ˜U (2)(w3 ∆t) ˜U (2)(w2 ∆t) ˜U (2)(w1 ∆t) ˜U (2)(w0 ∆t) ˜U (2)(w1 ∆t) ˜U (2)(w2 ∆t) ˜U (2)(w3 ∆t), (26.58)
+can be constructed, but in general the equations to be solved to determine the wj factors are complicated,
+and the solutions must be found numerically. One such method has9
+w1 ≈−1.1776 7998 4178 87
+w2 ≈
+0.2355 7321 3359 357
+w3 ≈
+0.7845 1361 0477 560,
+(26.59)
+with w0 = 1−2(w1+w2+w3). Again, this has 7 unitary factors, as compared to the 6 required by Richardson
+extrapolation of the same order; evidently, the preservation of unitarity still demands some additional work.
+Additionally, 15-factor, eighth-order symmetric splitting of the form
+˜U (8)(∆t) = ˜U (2)(w7 ∆t) . . . ˜U (2)(w1 ∆t) ˜U (2)(w0 ∆t) ˜U (2)(w1 ∆t) . . . ˜U (2)(w7 ∆t),
+(26.60)
+8There may also be advantages to further requiring that the steps all be positive. See Siu A. Chin and C. R. Chen, “Fourth
+order gradient symplectic integrator methods for solving the time-dependent Schödinger equation,” Journal of Chemical Physics
+114, 7338 (2001) (doi: 10.1063/1.1362288).
+9Haruo Yoshida, op. cit.; Yoshida gives two other sixth-order methods in this reference.
+
+
+--- [PDF PAGE 1142] ---
+1142
+Chapter 26. Split-Operator Methods
+can be constructed, but in general the equations to be solved to determine the wj factors are complicated,
+and the solutions must be found numerically. An example is10
+w1 ≈
+0.3117 9081 2418 427
+w2 ≈−1.5594 6803 8214 47
+w3 ≈−1.6789 6928 2596 40
+w4 ≈
+1.6633 5809 9633 15
+w5 ≈−1.0645 8714 7891 83
+w6 ≈
+1.3693 4946 4168 71
+w7 ≈
+0.6290 3065 0210 433,
+(26.61)
+with w0 = 1−2(w1 +w2 +w3 +w4 +w5 +w6 +w7). Again, this splitting has 15 unitary factors, as compared
+to the 10 required by Richardson extrapolation of the same order.
+26.4.1.3
+High-Order Treatment of Time-Dependent Potentials
+The same strategies above for unitary, high-order product methods apply to cases of time-dependent poten-
+tials, so long as we again make the generalization
+V (x)∆t −→
+Z t+∆t
+t
+dt′ V (x, t′),
+(26.62)
+in each factor
+˜U (2)(∆t) −→˜U (2)(t + ∆t, t)
+(26.63)
+that composes the higher order methods, so long as we deﬁne the time interval for each factor appropriately.11
+In fact, we can use the splitting (26.21) as our fundamental second-order factor to handle the time-dependent
+potentials, since it has the right order of accuracy and possesses time-reversal symmetry:
+˜U (2)(t + ∆t, t) = e−iV (x,t+∆t)∆t/2ℏe−iT (p)∆t/ℏe−iV (x,t)∆t/2ℏ= U(t + ∆t, t) + O(∆t3).
+(26.64)
+Thus, for example, the fourth-order symplectic method (26.47) becomes
+˜U (4)(t + ∆t, t) = ˜U (2)(t + s4 ∆t, t) ˜U (2)[t + (1 −s4) ∆t, t + s4 ∆t] ˜U (2)(t + ∆t, t + (1 −s4) ∆t),
+(26.65)
+so that the fourth-order operator is the composition of the three second-order operators, and the time
+intervals covered by each second-order operator is the same as before. The other methods above generalize
+in the same way.
+26.4.1.4
+Numerical Test: Fourth Order
+Using the same test problem as for the Richardson-extrapolation test, we can compare diﬀerent fourth-order
+methods above: the Richardson-extrapolation method, the unitary hierarchical method of Section 26.4.1,
+and the unitary reduced-step method of Section 26.4.1.1.
+10Haruo Yoshida, op. cit.; Yoshida gives four other eighth-order methods in this reference.
+11André Bandrauk and Hai Shen, “Exponential split operator methods for solving coupled time-dependent Schrödinger
+equations,” Journal of Chemical Physics 99, 1185 (1993) (doi: 10.1063/1.465362).
+
+
+--- [PDF PAGE 1143] ---
+26.4 Unitary Evolvers
+1143
+10
+-4
+10
+0
+Dt
+10
+-1
+10
+-2
+10
+-3
+10
+-4
+10
+2
+10
+-13
+rms error
+10
+-12
+10
+-10
+10
+-8
+10
+-6
+10
+-4
+10
+-2
+10
+0
+4th order
+reduced step
+Richardson
+hierarchical
+As a function of step size, the Richardson and reduced-step methods are clearly superior to the hierarchical
+method in this test, with the reduced-step unitary method having the highest accuracy. Of course, both
+unitary methods do not suﬀer from the instability for large step sizes, but this is in the regime of poor
+accuracy anyway. The Richardson method is the best of the methods in terms of roundoﬀerror. However,
+there is a wide range of complexity among the diﬀerent methods, so it is useful to consider the accuracy as
+a function of cpu time.
+10
+-1
+10
+3.3
+cpu time
+10
+3
+10
+2
+10
+1
+10
+0
+10
+2
+10
+-13
+rms error
+10
+-12
+10
+-10
+10
+-8
+10
+-6
+10
+-4
+10
+-2
+10
+0
+4th order
+reduced step
+Richardson
+hierarchical
+Perhaps counterintuitively, despite the extra complexity, the reduced-step method does quite well, with the
+Richardson method narrowly being the most eﬃcient in terms of cpu time for high accuracy.
+26.4.1.5
+Numerical Test: Sixth Order
+Similarly, we can compare the various sixth-order algorithms: Richardson-extrapolation, the unitary hierar-
+chical method of Section 26.4.1, the unitary reduced-step-size method of Section 26.4.1.1, and the unitary
+minimal-product method of Section 26.4.1.2.
+
+
+--- [PDF PAGE 1144] ---
+1144
+Chapter 26. Split-Operator Methods
+10
+-3
+10
+0
+Dt
+10
+-1
+10
+-2
+10
+0
+10
+-14
+rms error
+10
+-12
+10
+-10
+10
+-8
+10
+-6
+10
+-4
+10
+-2
+10
+0
+6th order
+reduced step
+Richardson
+hierarchical
+minimal steps
+The Richardson method is notable here as, oddly, the only one that does not scale at sixth order, but also
+achieves the best overall accuracy at the optimal step size. The reduced-step method clearly achieves the
+largest step size for a given accuracy of all the methods. However, recall that with 25 second-order substeps,
+it is also by far the most computationally expensive on each step, so it is important to consider cpu time for
+any target accuracy.
+10
+-0.7
+10
+3
+cpu time
+10
+2
+10
+1
+10
+0
+10
+0
+10
+-14
+rms error
+10
+-12
+10
+-10
+10
+-8
+10
+-6
+10
+-4
+10
+-2
+6th order
+reduced step
+Richardson
+hierarchical
+minimal steps
+However, we see that the reduced-step method compares quite favorably with the other unitary methods.
+Despite its complexity, it seems to be a reasonable choice.
+However, for high accuracies it still seems
+to be edged out by the Richardson method. It could be that in more complicated problems, the stability
+properties of the reduced-step unitary method are beneﬁcial enough to make it the method of choice, although
+Richardson extrapolation certainly seems to be a generally useful and simple method.
+26.4.2
+Nonlinear Schrödinger Equations
+One can also consider nonlinear Schrödinger equations with potentials of the form
+V (x, ψ, t) = V (x, t) + g|ψ(x, t)|2,
+(26.66)
+which lead to cubically nonlinear terms in the Schrödinger equation. The Gross–Pitaevskii equation is
+precisely of this form, and models the evolution of a Bose–Einstein condensate: the nonlinear term models
+
+
+--- [PDF PAGE 1145] ---
+26.4 Unitary Evolvers
+1145
+energy shifts due to two-body collisions, so that there is an extra spatial potential proportional to the
+condensate number density. Clearly, we can adapt the above methods if we take the order-two operator to
+be
+˜U (2)(t + ∆t, t) = e−iV [x,ψ(x,t+∆t),t+∆t]∆t/2ℏe−iT (p)∆t/ℏe−iV [x,ψ(x,t),t]∆t/2ℏ= U(t + ∆t, t) + O(∆t3). (26.67)
+The problem here is that we need to know ψ(x, t+∆t) to construct the leftmost factor, but that’s what we’re
+trying to calculate. Thus, we have an implicit method. The simplest way to handle this is to use functional
+iteration (or perturbation theory, if you want to think of it that way): simply compute ψ(x, t + ∆t), but
+using as a guess the partially evolved wave function
+ψguess(x, t) = e−iT (p)∆t/ℏe−iV [x,ψ(x,t),t]∆t/2ℏψ(x, t).
+(26.68)
+Then use the result as a guess to recompute ψ(x, t + ∆t), and so on until the procedure converges. This
+strategy is certainly “safe” in adapting the above procedures, since the nonlinear potential amounts to an
+ordinary time-dependent potential, so long as we can calculate the potential at any time.
+However, things turn out to be a bit easier than this, at least at low orders.12 Observe that
+|ψ(x, t + ∆t)|2 = |U(t + ∆t, t) ψ(x, t)|2 = |ψ(x, t)|2 + O(∆t2).
+(26.69)
+Since in the methods above, |ψ(x, t)|2 is always multiplied by ∆t2, so with an error of O(∆t3), we can
+evaluate ψ(x, t) in the nonlinear potential at any other time up to ∆t away. What this means, is that even
+with a single iteration—that is, using ψguess(x, t) in place of ψ(x, t+∆t) in (26.67)—the order of the method
+is not changed. (Recall that this was not true of the ordinary potential V (x, t), which had to be evaluated
+at the proper points.) Thus, we have an explicit, second-order method for evolving the GPE.
+However, the explicit method here seems to lack time-reversal symmetry, and so it is not obvious how
+useful it is to compose higher-order methods. An intermediate strategy between the explicit and implicit
+methods is to iterate the implicit scheme once, for a Runge–Kutta style approximation to a symmetric
+splitting. (Note that iterating an implicit method a ﬁxed number of times is in fact an explicit scheme, but
+may approximate the implicit scheme well.) However, it has been shown13 that the simple explicit scheme
+above works to construct a fourth-order method. It is not clear if the simple explicit strategy works at higher
+orders, and if higher-order methods are to be used, it is worth checking the sensitivity of the solution to the
+number of iterations.
+26.4.3
+Symplectic Integration
+The high-order unitary methods above are also important in classical mechanics, when simulating trajectories
+of Hamiltonian systems. Rather than conserving the norm of a wave function, the methods applied in this
+context conserve phase-space volumes, and in the case of autonomous Hamiltonian systems, they do a better
+job of conserving total energy.14 For example, such methods are important in celestial mechanics, where it
+is desireable to obtain highly accurate, long-term solutions to Newton’s equations without spurious damping
+eﬀects.
+Recall from Section 4.4.3.2 that Hamilton’s equations can be written
+∂tzα = {zα, H}P = Ωαβ
+∂H
+∂zβ
+,
+(26.70)
+where {f, g}P is the Poisson bracket, the 2N canonically conjugate coordinates are combined as
+zα := (x1, . . . , xN, p1, . . . , pN),
+(26.71)
+12A. D. Bandrauk and Hai Shen, “High-order split-step exponential methods for solving coupled nonlinear Schrödinger
+equations,” Journal of Physics A: Mathematical and General 27, 7147 (1994) (doi: 10.1088/0305-4470/27/21/030); Juha
+Javanainen and Janne Ruostekoski, “Symbolic calculation in development of algorithms: split-step methods for the Gross-
+Pitaevskii equation,” Journal of Physics A: Mathematical and General 39, L179 (2006) (doi: 10.1088/0305-4470/39/12/L02).
+13Juha Javanainen and Janne Ruostekoski, op. cit.
+14For further reading and the source of some of the notation here, see Denis Donnelly and Edwin Rogers, “Symplectic
+integrators: An introduction,” American Journal of Physics 73, 938 (2005) (doi: 10.1119/1.2034523).
+
+
+--- [PDF PAGE 1146] ---
+1146
+Chapter 26. Split-Operator Methods
+and Ωαβ is the canonical cosymplectic form,
+(Ωαβ) :=
+
+0n
+In
+−In
+0n
+
+,
+(26.72)
+with In denoting the n × n identity matrix and 0n the n × n null matrix.
+Suppose we write the Poisson bracket as a diﬀerential operator,
+∂tzα = DHzα,
+(26.73)
+where for any phase-space function f(z),
+DHf(z) = {f, H}P = ∂f
+∂zα
+Ωαβ
+∂H
+∂zβ
+.
+(26.74)
+Noting that DH acts individually on each component of zα, we can simply write the vector relation
+∂tz = DHz,
+(26.75)
+The formal solution of Eq. (26.75) is in terms of the exponentiated operator:
+z(t) = eDHtz(0).
+(26.76)
+Now we will specialize to one degree of freedom, where the generalization to higher dimensions is simple. If
+the Hamiltonian splits into the form
+H(x, p) = T(p) + V (x)
+(26.77)
+as before, then the Poisson-bracket operator takes the explicit form
+DH = T ′(p)∂x −V ′(x)∂p =: DT + DV
+(26.78)
+of the sum of two noncommuting operators, since [DV , DT ] = T ′(p)V ′′(x) −V ′(x)T ′′(p) does not vanish in
+general. We can thus use exactly the above theory to split the exponential operator exp(DH ∆t) for evolution
+over a short time ∆t into simpler parts of the form exp(DT ∆t) and exp(DV ∆t), where the eﬀects of each
+component operator can be written explicitly. Thus, the partial kinetic solution is
+eDT ∆tz(t) = e∆t T ′(p)∂x
+
+x(t)
+p(t)
+
+=
+
+x(t) + T ′[p(t)] ∆t
+p(t)
+
+,
+(26.79)
+while the partial potential solution is
+eDV ∆tz(t) = e−∆t V ′(x)∂p
+ x(t)
+p(t)
+
+=
+
+x(t)
+p(t) −V ′[x(t)] ∆t
+
+.
+(26.80)
+Since we can write out the explicit eﬀect of each operator on z(t), there is no need to implement Fourier
+transforms between operators, as in the quantum-mechanical case. However, the splittings above still provide
+numerical methods of the same orders as before.
+26.4.3.1
+Euler–Cromer Method
+The simplest splitting we can use is the ﬁrst-order splitting (26.6), which here bcomes
+eDH∆t = eDT ∆teDV ∆t + O(∆t2).
+(26.81)
+Writing this out explicitly,
+eDH∆tz(t) = eDT ∆teDV ∆t
+
+x(t)
+p(t)
+
++ O(∆t2) =
+
+x(t) + T ′[p(t + ∆t)] ∆t
+p(t) −V ′[x(t)] ∆t
+
++ O(∆t2)
+(26.82)
+
+
+--- [PDF PAGE 1147] ---
+26.4 Unitary Evolvers
+1147
+Written out as a mapping, this method becomes
+xj+1 = xj + T ′(pj+1) ∆t
+pj+1 = pj −V ′(xj) ∆t,
+(26.83)
+where xj := x(j∆t) and pj := p(j∆t). This ﬁrst-order method is the Euler–Cromer method. We can
+see that this method is ﬁrst-order accurate and half-implicit, but it easy to iterate since you just compute
+the new pj+1 before you compute the new xj+1. This mapping is a canonical transformation, since the
+transformation zj −→zj+1 preserves the cosymplectic form:
+Ωαβ = ∂(zj+1)α
+∂(zj)µ
+Ωµν
+∂(zj+1)β
+∂(zj)ν
+.
+(26.84)
+This follows from writing out the Jacobian matrix
+∂(zj+1)
+∂(zj)
+=
+
+1 −T ′′(pj+1)V ′′(xj) ∆t2
+T ′′(pj+1) ∆t
+−V ′′(xj) ∆t
+1
+
+(26.85)
+and multiplying out the matrix product to see that Ωαβ is unchanged:
+
+1 −T ′′(pj+1)V ′′(xj) ∆t2
+T ′′(pj+1) ∆t
+−V ′′(xj) ∆t
+1
+ 
+0
+1
+−1
+0
+ 
+1 −T ′′(pj+1)V ′′(xj) ∆t2
+−V ′′(xj) ∆t
+T ′′(pj+1) ∆t
+1
+
+=
+
+0
+1
+−1
+0
+
+.
+(26.86)
+Also, directly from the fact that the Jacobian determinant is unity,
+det ∂(zj+1)
+∂(zj)
+= det
+
+1 −T ′′(pj+1)V ′′(xj) ∆t2
+T ′′(pj+1) ∆t
+−V ′′(xj) ∆t
+1
+
+= 1,
+(26.87)
+we see explicitly the preservation of phase-space areas. Since these maps correspond to canonical trans-
+formations, they are symplectic map and thus this approximation scheme is a symplectic integrator.
+Compared to the Euler method, for approximately harmonic oscillation, the Euler–Cromer method produces
+bounded energy errors, while the Euler method produces asymptotically growing errors.
+We can obviously interchange the order of the operators in (26.82) to obtain another ﬁrst-order sym-
+plectic algorithm. The mapping for this method analogous to Eqs. (26.83) is
+xj+1 = xj + T ′(pj) ∆t
+pj+1 = pj −V ′(xj+1) ∆t,
+(26.88)
+and it follows in the same way as the Euler–Cromer method that this mapping is symplectic.
+26.4.3.2
+Verlet Method
+It is thus straightforward to construct a second-order symplectic method by using the symmetric splitting
+(26.7), which adapted to symplectic integration becomes
+eDH∆t = eDV ∆t/2eDT ∆teDV ∆t/2 + O(∆t3).
+(26.89)
+The mapping for this splitting can be rewritten as
+eDH∆t =
+h
+eDV ∆t/2eDT ∆t/2i h
+eDT ∆t/2eDV ∆t/2i
++ O(∆t3),
+(26.90)
+and thus corresponds to a composition of an Euler–Cromer step as in Eqs. (26.83) with a “reverse” Euler–
+Cromer step as in Eqs. (26.88), both of step size ∆t/2. The composition of symplectic maps is still symplectic,
+and thus we have a second-order symplectic method.
+
+
+--- [PDF PAGE 1148] ---
+1148
+Chapter 26. Split-Operator Methods
+To write out the mapping explicitly, ﬁrst we write out the composition of the two maps (26.83) and
+(26.88), each for a half step:
+xj+1/2 = xj + T ′(pj+1/2) (∆t/2)
+pj+1/2 = pj −V ′(xj) (∆t/2)
+xj+1 = xj+1/2 + T ′(pj+1/2) (∆t/2)
+pj+1 = pj+1/2 −V ′(xj+1) (∆t/2).
+(26.91)
+Eliminating the intermediate step, we ﬁnd
+xj+1 = xj + T ′[pj −V ′(xj) ∆t/2] ∆t
+pj+1 = pj −V ′(xj) + V ′(xj+1)
+2
+∆t.
+(26.92)
+For the important “particle” case of T(p) = p2/2, the mapping becomes
+xj+1 = xj + pj ∆t −V ′(xj) ∆t
+pj+1 = pj −V ′(xj) + V ′(xj+1)
+2
+∆t.
+(26.93)
+This is the velocity form of the Verlet method, or the velocity Verlet method. The original form for
+the Verlet method15 follows from using the other possible form of the symmetric splitting, where the “drift”
+operator is applied ﬁrst and last. This amounts to the replacements x −→p, p −→x, T −→−V , and
+V −→−T in Eqs. (26.92):
+xj+1 = xj + T ′(pj) + T ′(pj+1)
+2
+∆t
+pj+1 = pj −V ′[xj + T ′(pj) ∆t/2] ∆t.
+(26.94)
+Again, if T(p) = p2/2, the mapping becomes
+xj+1 = xj + pj + pj+1
+2
+∆t
+pj+1 = pj −V ′[xj + pj ∆t/2] ∆t.
+(26.95)
+Notice that in both cases, each variable is evolved according to a method symmetric about the middle time
+∆t/2, either by computing the average function value (fj + fj+1)/2, which approximates the middle value
+fj+1/2, or by evaluating a function after taking half of an Euler-type step. The second-order nature of these
+approximations follow from the two second-order integral approximations
+Z t+∆t
+t
+f(t′) dt′ = f(t + ∆t/2)∆t + O(∆t3)
+= f(t) + f(t + ∆t)
+2
+∆t + O(∆t3),
+(26.96)
+which both appear in the Verlet methods.
+26.4.3.3
+Higher Order Methods
+The nice thing about symplectic methods here is that we have already worked out the theory to extend the
+second-order methods to higher order. Because of the time-reversal symmetry noted above for the Verlet
+method, the local truncation error only involves odd powers of ∆t (or the global error involves only even
+15Loup Verlet, “Computer ‘Experiments’ on Classical Fluids. I. Thermodynamical Properties of Lennard-Jones Molecules,”
+Physical Review 159, 98 (1967) (doi: 10.1103/PhysRev.159.98).
+
+
+--- [PDF PAGE 1149] ---
+26.4 Unitary Evolvers
+1149
+powers of ∆t). All the techniques above for the split-operator Fourier-transform method thus work to extend
+the Verlet method, if we replace each application of ˜U (2)(s∆t) by a Verlet step (in either form, as long as
+we stick to the same form) of s∆t. It is not useful to write out the explicit algorithms here, since in general
+one would simply code a subroutine to take a Verlet step and then call it multiple times on each time step of
+∆t—say, three times for the fourth-order method with step sizes s4∆t, (1 −2s4)∆t, and s4∆t corresponding
+to the three-step method of Eqs. (26.47).
+26.4.3.4
+Time-Dependent Potentials
+In principle, the above assumption of a time-independent Hamiltonian is not restrictive, since any Hamilto-
+nian system of N degrees of freedom with explicit time dependence is formally equivalent to a Hamiltonian
+system of N+1 degrees of freedom with a time-independent Hamiltonian. (Thus, an explicitly time-dependent
+system of N degrees of freedom is often said to have “N 1
+2 degrees of freedom.”) However, it is useful to
+generalize the above methods for time-dependent Hamiltonians anyway as a more direct method for handling
+explicit time dependence. To handle explicitly the case of time-dependent potentials, we make the same ad-
+justments as for the unitary methods to evaluate the potential at the proper time. Thus, the Euler–Cromer
+method (26.83) is not sensitive to the precise time of evaluation, and for example becomes
+xj+1 = xj + T ′(pj+1) ∆t
+pj+1 = pj −V ′(xj, tj) ∆t.
+(26.97)
+For the Verlet methods, we can take in analogy with Eq. (26.21) the splitting
+eDH∆t =
+h
+eDV (t+∆t)∆t/2eDT ∆t/2i h
+eDT ∆t/2eDV (t)∆t/2i
++ O(∆t3),
+(26.98)
+where DV (t) has the potential evaluated at time t, so that the velocity Verlet method (26.92) becomes
+xj+1 = xj + T ′[pj −V ′(xj, tj) ∆t/2] ∆t
+pj+1 = pj −V ′(xj, tj) + V ′(xj+1, tj+1)
+2
+∆t,
+(26.99)
+and the usual Verlet method becomes
+xj+1 = xj + T ′(pj) + T ′(pj+1)
+2
+∆t
+pj+1 = pj −V ′[xj + T ′(pj) ∆t/2, tj+1/2] ∆t,
+(26.100)
+preserving the second-order accuracy of the methods in the explicitly time-dependent case.
+
+
+--- [PDF PAGE 1150] ---
+1150
+Chapter 26. Split-Operator Methods
+26.5
+Exercises
+Problem 26.1
+Verify the factorizations of Eqs. (26.6) and (26.7) using the BCH formula.
+Problem 26.2
+Justify the following statement: despite the diﬀerent local errors, the error in the evolution of the
+quantum state according to the two splittings, Eqs. (26.6) and (26.7), after many steps is approximately
+the same.
+Problem 26.3
+Why do only the even-order error terms appear in the Richardson expansion (26.26)?
+Problem 26.4
+Verify that the Richardson-extrapolation formulae (26.27), (26.28), (26.29), and (26.30) are correct
+and have the advertised accuracy.

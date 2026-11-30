@@ -1,0 +1,305 @@
+\chapter{光电探测}
+
+在第 2 章中，我们讨论过经典光的相干性——例如它在经典 Hanbury-Brown–Twiss 实验中的含义。现在，我们用量子电磁场理论重新审视这个实验，看看量子预言与经典场预言之间最鲜明的分歧。这种分歧，恰恰出现在只含一两个光子的弱光场中。
+
+\section{光子计数}
+
+先建立一套处理探测器与量子电磁场相互作用的形式体系。\footnote{此处我们遵循 Roy J. Glauber, ``The Quantum Theory of Optical Coherence,'' \textit{Physical Review} \textbf{130}, 2529 (1963) (doi: 10.1103/PhysRev.130.2529).} 回顾量子化电场的表达式 [式~(8.61)]：
+\begin{equation}
+\vb{E}(\vb{r}, t) = -\sum_{\vb{k}, \zeta} \sqrt{\frac{\hbar\omega_k}{2\varepsilon_0}}\, \vb{f}_{\vb{k}, \zeta}(\vb{r}) a_{\vb{k}, \zeta}(t) + \text{H.c.},
+\end{equation}
+也可将这两项分别记为 $\vb{E}^{(+)}$ 和 $\vb{E}^{(-)}$，把光场的湮灭分量单独分离出来：
+\begin{equation}
+\vb{E}^{(+)}(\vb{r}, t) = -\sum_{\vb{k}, \zeta} \sqrt{\frac{\hbar\omega_k}{2\varepsilon_0}}\, \vb{f}_{\vb{k}, \zeta}(\vb{r}) a_{\vb{k}, \zeta}(t).
+\end{equation}
+一次光电探测事件，可以看作光场状态的一次跃迁 $\ket{i} \longrightarrow \ket{f}$：$\ket{i}$ 是探测前光场的初态，$\ket{f}$ 是探测后系统的末态——它在时刻 $t$ 从光场模式 $(\vb{k}, \zeta)$ 中移走了一个光子。这一过程的跃迁振幅正比于
+\begin{equation}
+\bra{f} U(t + 0^+, t - 0^+) \ket{i} \propto \bra{f} a_{\vb{k}, \zeta}(t) \ket{i}.
+\end{equation}
+计入光场的空间分布后，则有
+\begin{equation}
+\bra{f} U(t + 0^+, t - 0^+) \ket{i} \propto \bra{f} \vu{\varepsilon}_\zeta \cdot \vb{E}^{(+)}_{\vb{k}, \zeta}(\vb{r}, t) \ket{i},
+\end{equation}
+这里只取模式求和中的单个相关项，$\vu{\varepsilon}_\zeta$ 是该模式在探测器处的单位偏振矢量。当然，也可以把整个光场都放进矩阵元中：
+\begin{equation}
+\bra{f} U(t + 0^+, t - 0^+) \ket{i} \propto \bra{f} \vu{\varepsilon} \cdot \vb{E}^{(+)}(\vb{r}, t) \ket{i}.
+\end{equation}
+因为按 $\ket{f}$ 的定义，矩阵元里只有一个湮灭算符会真正起作用。这里我们还省去了偏振矢量的下标，让 $\vu{\varepsilon}$ 表示探测器所敏感的偏振方向。探测到一个光子的概率，等于各跃迁振幅模平方之和——每个振幅对应从某一模式中失去一个光子的末态，而不同模式相互正交，这些末态彼此可区分：
+\begin{align}
+P(t) &\propto \sum_f \left| \bra{f} \vu{\varepsilon} \cdot \vb{E}^{(+)}(\vb{r}, t) \ket{i} \right|^2 \nonumber \\
+&= \sum_f \bra{i} \vu{\varepsilon}^* \cdot \vb{E}^{(-)} \ket{f} \bra{f} \vu{\varepsilon} \cdot \vb{E}^{(+)} \ket{i} \nonumber \\
+&= \bra{i} \vu{\varepsilon}^* \cdot \vb{E}^{(-)}\, \vu{\varepsilon} \cdot \vb{E}^{(+)} \ket{i}.
+\end{align}
+初态 $\ket{i}$ 是任意的；对初态做系综平均，这一期望值同样适用于混合态。再对偏振求和，便得到光电探测概率：
+\begin{equation}
+P(t) \propto \expval{E^{(-)}_\alpha(\vb{r}, t) E^{(+)}_\alpha(\vb{r}, t)},
+\end{equation}
+其中隐含了对偏振指标 $\alpha$ 的求和。
+
+由这个光电探测概率，我们自然引出一个场关联函数——\textbf{一阶相干度}（degree of first-order coherence）：
+\begin{equation}
+G^{(1)}(\vb{r}_1, t_1, \vb{r}_2, t_2) := \expval{E^{(-)}_\alpha(\vb{r}_1, t_1) E^{(+)}_\alpha(\vb{r}_2, t_2)}.
+\end{equation}
+它正是经典场关联函数的量子对应——式~(2.23) 中见过它的归一化形式，决定了干涉实验的条纹可见度。留意关联函数与探测概率里场算符的排列顺序，一般形式为
+\begin{equation}
+\expval{a^\dagger a}.
+\end{equation}
+这种排列称为\textbf{正规序}（normal ordering），即所有湮灭算符都排在产生算符右侧。这一顺序至关重要：在真空态下，$\bra{0} a^\dagger a \ket{0} = 0$ 给出零探测概率与零关联，符合真空的物理性质；若顺序颠倒，就会得出“从真空中探测到光子”的荒谬结论。
+
+类似地，在 $(\vb{r}, t)$ 和 $(\vb{r}', t')$ 处各探测到一个光子的联合概率振幅为
+\begin{equation}
+\bra{f} U(t + 0^+, t - 0^+) \ket{i} \propto \bra{f} \vu{\varepsilon}_\zeta \cdot \vb{E}^{(+)}_{\vb{k}, \zeta}(\vb{r}', t')\, \vu{\varepsilon}_\zeta \cdot \vb{E}^{(+)}_{\vb{k}, \zeta}(\vb{r}, t) \ket{i}.
+\end{equation}
+同样对其取模平方、对所有末态求和并涵盖任意偏振，便得到联合光电探测概率：
+\begin{equation}
+P(t) \propto \expval{E^{(-)}_\alpha(\vb{r}, t) E^{(-)}_\alpha(\vb{r}', t') E^{(+)}_\alpha(\vb{r}', t') E^{(+)}_\alpha(\vb{r}, t)},
+\end{equation}
+其中仍隐含对 $\alpha$ 的求和。这促使我们进一步定义高阶关联函数——\textbf{二阶相干度}（degree of second-order coherence）：
+\begin{equation}
+G^{(2)}(\vb{r}_1, t_1, \vb{r}_2, t_2) := \expval{E^{(-)}_\alpha(\vb{r}_1, t_1) E^{(-)}_\alpha(\vb{r}_2, t_2) E^{(+)}_\alpha(\vb{r}_2, t_2) E^{(+)}_\alpha(\vb{r}_1, t_1)}.
+\end{equation}
+它是经典光强关联函数（如 $\expval{I(t)I(t+\tau)}$，见式~(2.68) 的归一化形式）的量子对应。注意这些联合期望值依然处于正规序，具有 $\expval{a_1^\dagger a_2^\dagger a_2 a_1}$ 的一般形式；因此，除非光场中至少存在两个可供探测的光子，否则联合期望值必然为零。这里略去了一个细节：$E^{(+)}_\alpha(\vb{r}_1, t_1)$ 与 $E^{(+)}_\alpha(\vb{r}_2, t_2)$ 严格来说只在两个时空点同处一条光锥时才对易。不过实际测量中两个探测器通常分别监测分束器的不同输出端，互不干扰，因此这并不成问题。
+
+\section{分束器}
+
+在这里，\textbf{分束器}（beam splitter）就是把两个输入模式（或“光束”）变换为两个输出模式的光学元件。第 12.1.2 节已经讨论过分束器，但它在下面至关重要，我们换一套稍有不同的记号再梳理一遍。记第一、第二输入端的光场分别为 $E^{(+)}_1$ 和 $E^{(+)}_2$，反射系数与透射系数则用 $r, t$（对应 $E^{(+)}_1$）和 $r', t'$（对应 $E^{(+)}_2$）表征。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch16_fig1.png}
+  \caption{分束器对两个输入模式 $E_1^{(+)}$ 和 $E_2^{(+)}$ 的反射与透射变换示意图。}
+  \label{fig:ch16-fig1}
+\end{figure}
+
+若分束器无损耗，它必定对两个输入模式施加一个幺正变换，可用矩阵
+\begin{equation}
+U = \begin{pmatrix} t & r' \\ r & t' \end{pmatrix}
+\end{equation}
+表示，将输出模式与输入模式联系起来：
+\begin{equation}
+\begin{pmatrix} E_{\text{out}, 1} \\ E_{\text{out}, 2} \end{pmatrix} = U \begin{pmatrix} E_1 \\ E_2 \end{pmatrix}.
+\end{equation}
+幺正性限制了 $U$ 的形式。固定全局相位后，一般 $2 \times 2$ 幺正矩阵可写为
+\begin{equation}
+U = \begin{pmatrix} t & -r^* \\ r & t^* \end{pmatrix}.
+\end{equation}
+由此立刻得到
+\begin{equation}
+|r|^2 + |t|^2 = 1,
+\end{equation}
+体现了分束器的无损耗性质；同时还有
+\begin{equation}
+r' = -r^*, \qquad t' = t^*,
+\end{equation}
+说明从两侧入射时的反射系数和透射系数只差相位因子（这些相位已在一定程度上任意固定）。
+
+若只考虑同频的单色输入与输出光场，由式~(16.2) 可知，电场算符 $E^{(+)}$ 与降算符 $a$ 只差一个对各模式都相同的常数因子。于是量子力学中的分束器变换可以直接写成算符形式：
+\begin{equation}
+\begin{pmatrix} b_1 \\ b_2 \end{pmatrix} = U \begin{pmatrix} a_1 \\ a_2 \end{pmatrix} = \begin{pmatrix} t & -r^* \\ r & t^* \end{pmatrix} \begin{pmatrix} a_1 \\ a_2 \end{pmatrix},
+\end{equation}
+其中 $a_{1,2}$ 为输入模式的湮灭算符，$b_{1,2}$ 为输出模式的湮灭算符。
+
+\section{单光子与分束器的碰撞}
+
+考虑单光子入射到分束器上的情形，我们在分束器的每个输出端各放一个探测器。在合理近似下，仍按式~(16.18) 将输入和输出场视为单色场。若初始时输入端 1 有一个单光子，初态为
+\begin{equation}
+\ket{1, 0} = a_1^\dagger \ket{0, 0},
+\end{equation}
+其中 $\ket{n, m}$ 表示两个输入模式的联合 Fock 态。反解分束器变换，用输出算符表示输入算符：
+\begin{equation}
+\begin{pmatrix} a_1 \\ a_2 \end{pmatrix} = U^\dagger \begin{pmatrix} b_1 \\ b_2 \end{pmatrix} = \begin{pmatrix} t^* & r^* \\ -r & t \end{pmatrix} \begin{pmatrix} b_1 \\ b_2 \end{pmatrix},
+\end{equation}
+因此
+\begin{equation}
+a_1 = t^* b_1 + r^* b_2,
+\end{equation}
+即
+\begin{equation}
+a_1^\dagger = t b_1^\dagger + r b_2^\dagger.
+\end{equation}
+将其代入初态以消去输入场算符，便得到分束器后的输出态：
+\begin{equation}
+\ket{\psi}_{\text{out}} = \left( t b_1^\dagger + r b_2^\dagger \right) \ket{0, 0} = t \ket{1, 0} + r \ket{0, 1}.
+\end{equation}
+输出态成了一个纠缠态——单光子分别处于两个输出模式的叠加态。
+
+接下来的结论几乎不言自明：由联合光电探测概率的表达式，两个探测器的联合探测概率为
+\begin{equation}
+P(t) \propto \expval{b_1^\dagger b_2^\dagger b_2 b_1} = 0.
+\end{equation}
+对上述输出态而言，这显然为零，因为总共只有一个光子。实验上要制备精确的单光子输入态并不容易，实际常采用高度衰减的经典场（相干态），形式为 $\ket{0} + \varepsilon \ket{1}$（其中 $\varepsilon \ll 1$）。若该光场来自非线性晶体——激光场在其中通过参量下转换（parametric downconversion）产生关联光子对——那么在另一输出端探测到一个光子，就能“预告”（herald）分束器装置中存在一个单光子。这样一来，测量本身就把相干态转化成了单光子态。当然，实际情形还会因“偶然”符合计数（极小概率下同时产生两对光子）、有限探测时间以及“暗计数”（探测器中热涨落引发的虚假光电探测事件）而变得复杂。即便如此，这一实验依然可行，而且是展示电磁场量子本性的最简单实验之一：\footnote{P. Grangier, G. Roger and A. Aspect, ``Experimental Evidence for a Photon Anticorrelation Effect on a Beam Splitter: A New Light on Single-Photon Interferences,'' \textit{Europhysics Letters} \textbf{1}, 173 (1986) (doi: 10.1209/0295-5075/1/4/004); J. J. Thorn, M. S. Neel, V. W. Donato, G. S. Bergreen, R. E. Davies, and M. Beck, ``Observing the quantum behavior of light in an undergraduate laboratory,'' \textit{American Journal of Physics} \textbf{72}, 1210 (2004) (doi: 10.1119/1.1737397).} 经典场可以任意分割，所以无论经典场多弱，经典 Hanbury-Brown–Twiss 实验总能给出符合信号；而用归一化二阶相干度衡量，该实验的量子版本违背了经典不等式~(2.72)，因为 $g^{(2)}$ 可以远小于 1。
+
+\section{双光子干涉}
+
+\subsection{简单理论}
+
+现在考虑两个光子入射到分束器上的情形。同样先将光场视为单色且全同，借此建立光电探测模型。一般有两种情形需要考虑。第一种情形是两个光子从同一输入端（取输入端 1）入射，此时输入态为
+\begin{equation}
+\ket{2, 0} = \frac{(a_1^\dagger)^2}{\sqrt{2}} \ket{0, 0}.
+\end{equation}
+再次利用 $a_1^\dagger = t b_1^\dagger + r b_2^\dagger$ 消去输入算符，输出态为
+\begin{equation}
+\ket{\psi}_{\text{out}} = \frac{\left( t b_1^\dagger + r b_2^\dagger \right)^2}{\sqrt{2}} \ket{0, 0},
+\end{equation}
+展开即得
+\begin{equation}
+\ket{\psi}_{\text{out}} = t^2 \ket{2, 0} + \sqrt{2} rt \ket{1, 1} + r^2 \ket{0, 2}.
+\end{equation}
+这一结果毫不意外：两个光子均透射、一个透射以及零个透射的概率分别为 $|t|^4$、$2|rt|^2$ 和 $|r|^4$，正好就是两个独立经典粒子服从二项分布的透射概率，单粒子的“成功概率”为 $|t|^2$。
+
+然而，第二种情形——两个输入端各入射一个光子——就截然不同了。此时输入态为
+\begin{equation}
+\ket{1, 1} = a_1^\dagger a_2^\dagger \ket{0, 0}.
+\end{equation}
+仍用 $a_1^\dagger = t b_1^\dagger + r b_2^\dagger$ 消去 $a_1^\dagger$；至于 $a_2^\dagger$，由分束器逆变换有
+\begin{equation}
+a_2^\dagger = -r^* b_1^\dagger + t^* b_2^\dagger.
+\end{equation}
+于是输出态为
+\begin{equation}
+\ket{\psi}_{\text{out}} = \left( t b_1^\dagger + r b_2^\dagger \right) \left( -r^* b_1^\dagger + t^* b_2^\dagger \right) \ket{0, 0},
+\end{equation}
+全部展开后得到：
+\begin{equation}
+\ket{\psi}_{\text{out}} = -r^* t \ket{2, 0} + \left( |t|^2 - |r|^2 \right) \ket{1, 1} + r t^* \ket{0, 2}.
+\end{equation}
+区别在于 $\ket{1, 1}$ 项出现了相消干涉。在经典情形下，两个光子均进入输出端 1 的概率为 $|rt|^2$，均进入输出端 2 的概率同样如此；其余情况（每个输出端各一个光子）的概率则为 $1 - 2|rt|^2 = |r|^4 + |t|^4$。经典和量子两种情形下，符合探测（每个输出端各一个光子）的概率都在 50:50 分束器（$|r| = |t| = 1/\sqrt{2}$）处取最小值，但经典最小值是 $1/2$，量子最小值却为零。这正是双光子之间的量子干涉效应——它禁止两个光子从分束器的不同输出端离开。
+
+光子这种倾向于“粘在一起”的特性，鲜明地体现了量子电磁场的玻色子本性。若换成费米子，态的反对称性反而会给出完全相反的预言：符合计数将以概率 1 发生，因为每个输出端必须各占一个粒子；经典预言则介于两者之间。从这个角度看，玻色子情形也可理解为两个非符合结果发生相长干涉，提高了双光子聚在一起的概率——这与第 4.4.4.1 节中讨论的交换相互作用是一致的。这一效应以首次实验演示者的名字命名为 \textbf{Hong–Ou–Mandel 效应}。\footnote{C. K. Hong, Z. Y. Ou, and L. Mandel, ``Measurement of subpicosecond time intervals between two photons by interference,'' \textit{Physical Review Letters} \textbf{59}, 2044 (1987) (doi: 10.1103/PhysRevLett.59.2044).}
+
+\subsection{相干效应}
+
+虽然 Hong–Ou–Mandel 效应源于干涉，但它对两个输入光子的相对相位并不敏感——改变 $\pi$ 的相对相位并不会让干涉发生剧烈反转，这和普通干涉仪截然不同。要看清其中缘由，必须放宽输入光为严格单色光的理想化假设。\footnote{此处我们遵循 H. Fearn and R. Loudon, ``Theory of two-photon interference,'' \textit{Journal of the Optical Society of America B} \textbf{6}, 917 (1989) (doi: 10.1364/JOSAB.6.000917).}
+
+\subsubsection{量子光束}
+
+再次回顾电磁场的湮灭部分：
+\begin{equation}
+\vb{E}^{(+)}(\vb{r}, t) = -\sum_{\vb{k}, \zeta} \sqrt{\frac{\hbar\omega_k}{2\varepsilon_0}}\, \vb{f}_{\vb{k}, \zeta}(\vb{r}) a_{\vb{k}, \zeta}(t).
+\end{equation}
+把光当作一束“光束”（如激光输出）时，可以认为波矢 $\vb{k}$ 沿某一特定方向（不妨取 $x$ 方向）传播。于是 $k_y = k_z = 0$，模式集合简化为一维。回顾三维光场计算中连续极限下的替换规则：
+\begin{equation}
+\sum_{\vb{k}} \longrightarrow \frac{V}{(2\pi)^3} \int_{\text{全空间}} \dd^3 k,
+\end{equation}
+因为 $\vb{k}$ 空间任意方向上的模式间距都是 $2\pi/L$（其中 $L^3 = V$）。随后，量子化体积 $V$ 与自由空间模式函数
+\begin{equation}
+\vb{f}_{\vb{k}, \zeta}(\vb{r}) = \vu{\varepsilon}_{\vb{k}, \zeta} \frac{\ee^{\ii \vb{k} \cdot \vb{r}}}{\sqrt{V}}
+\end{equation}
+模平方中的 $1/V$ 因子相互抵消。在一维情形下，取光束沿正 $x$ 轴传播，类似地有
+\begin{equation}
+\sum_{k_x \ge 0} \longrightarrow \frac{L}{2\pi} \int_0^\infty \dd k.
+\end{equation}
+对光场的二阶计算而言，只要把求和换成积分、乘上离散化因子 $L/(2\pi)$ 的平方根，并假设偏振沿特定方向 $\vu{\varepsilon}$，便得到量子化光场的表达式：
+\begin{equation}
+\vb{E}^{(+)}(\vb{r}, t) = -\vu{\varepsilon} \int_0^\infty \dd\omega \sqrt{\frac{\hbar\omega}{4\pi\varepsilon_0 c A}}\, a(\omega) \ee^{\ii (kx - \omega t)}.
+\end{equation}
+这里更换了积分变量 $\omega = \omega_k = ck$，定义了模式截面积 $A = V/L$，并显式写出了模式湮灭算符的时间依赖性。连续极限下的对易关系为 $[a(\omega), a^\dagger(\omega')] = \delta(\omega - \omega')$。若光束为窄带光，$a(\omega)$ 描述的激发便集中在某个“激光频率” $\omega_L$ 附近；因子 $\sqrt{\omega}$ 在该谱宽内变化缓慢，可直接用 $\sqrt{\omega_L}$ 代替，从而得到量子化准单色光束的表达式：
+\begin{equation}
+\vb{E}^{(+)}(\vb{r}, t) = -\vu{\varepsilon} \sqrt{\frac{\hbar\omega_L}{4\pi\varepsilon_0 c A}} \int_0^\infty \dd\omega\, a(\omega) \ee^{\ii (kx - \omega t)}.
+\end{equation}
+这本质上就是单色模式算符 $a(\omega)$ 的傅里叶变换。
+
+\subsubsection{脉冲湮灭算符}
+
+上式表明，准单色光束的含时电场算符表现为场算符 $a(\omega)$ 的一维傅里叶变换。受此启发，我们定义脉冲激发的产生算符：
+\begin{equation}
+A^\dagger(\alpha) := \int_0^\infty \dd\omega\, \alpha(\omega) a^\dagger(\omega),
+\end{equation}
+其中 $\alpha(\omega)$ 是激发的频谱，按如下方式归一化：
+\begin{equation}
+\int_0^\infty \dd\omega\, |\alpha(\omega)|^2 = 1.
+\end{equation}
+由于光束是准单色的，谱宽远小于 $\omega_L$（如激光场），积分下限可以延拓到 $-\infty$，使得
+\begin{equation}
+\int_{-\infty}^\infty \dd\omega\, |\alpha(\omega)|^2 \approx 1.
+\end{equation}
+这样，$A^\dagger(\alpha)\ket{0}$ 就与 $a^\dagger(\omega)$ 类似，代表一个归一化的单光子态，只不过是不同频率的叠加态。仿照准单色电场算符的形式，定义时间包络（脉冲包络）：
+\begin{equation}
+\alpha(t) := \frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty \dd\omega\, \alpha(\omega) \ee^{-\ii\omega t}.
+\end{equation}
+直接代入不难验证
+\begin{equation}
+\int_{-\infty}^\infty \dd t\, |\alpha(t)|^2 = 1,
+\end{equation}
+所以 $A^\dagger(\alpha)$ 产生的包络函数同样是归一化的。
+
+\subsubsection{探测}
+
+在同一窄带近似下，可以用归一化的含时湮灭算符（脉冲湮灭算符）来代替完整电场：
+\begin{equation}
+a(t) := \frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty \dd\omega\, a(\omega) \ee^{-\ii\omega t}.
+\end{equation}
+它与完整电场成正比，只是略去了空间坐标 $x$ 的依赖——对真空传播而言，空间相位可以吸收到时间相位因子中。这里无需对湮灭算符预设任何特定频率依赖；事实上，描述探测过程正需要这个算符。对宽带探测器而言，该算符对应在时刻 $t$ 湮灭一个光子；若探测器带宽有限，则意味着湮灭时刻存在一定不确定性。用它替代光电探测概率中的完整电场，再对探测时间区间 $T$ 积分，便求得探测到的总（平均）光子数：
+\begin{equation}
+\expval{N} = \int_0^T \dd t\, \expval{a^\dagger(t) a(t)}.
+\end{equation}
+这里把正比号换成了等号。其标度是恰当的——取含 $n$ 个激发的态 $\ket{n}$ 并假设探测时间 $T$ 足够长（且激发产生于 $t=0$ 之后），即可验证这一点。类似地，由联合光电探测概率可以写出两个探测器光计数的平均互关联：
+\begin{equation}
+\expval{N_1 N_2} = \int_0^T \dd t \int_0^T \dd t'\, \expval{a_1^\dagger(t) a_2^\dagger(t') a_2(t') a_1(t)}.
+\end{equation}
+和平均光子数一样，这一表达式也已恰当归一化；对下面要讨论的双光子输入态而言，它在足够长的探测时间内给出的正是联合探测概率。
+
+\subsubsection{相干性的干涉}
+
+回到双光子干涉问题。包含两个（可能不同的）准单色光子的输入态为
+\begin{equation}
+\ket{1, 1} = A_1^\dagger(\alpha_1) A_2^\dagger(\alpha_2) \ket{0, 0},
+\end{equation}
+下标 $A_\beta^\dagger$ 标记产生算符作用的模式，这推广了单色情形下的 $\ket{1, 1} = a_1^\dagger a_2^\dagger \ket{0, 0}$。假设分束器与频率无关且无色散，同样的分束器变换依然成立：
+\begin{align}
+A_1^\dagger(\alpha_1) &= t B_1^\dagger(\alpha_1) + r B_2^\dagger(\alpha_1), \nonumber \\
+A_2^\dagger(\alpha_2) &= -r^* B_1^\dagger(\alpha_2) + t^* B_2^\dagger(\alpha_2),
+\end{align}
+这就把输入算符 $A_\beta^\dagger$ 与输出算符 $B_\beta^\dagger$ 联系了起来（$B_\beta^\dagger$ 的定义方式与 $A_\beta^\dagger$ 完全相同）。代入输入态，即得输出态：
+\begin{align}
+\ket{\psi}_{\text{out}} = \Big[ &-r^* t B_1^\dagger(\alpha_1) B_1^\dagger(\alpha_2) + |t|^2 B_1^\dagger(\alpha_1) B_2^\dagger(\alpha_2) \nonumber \\
+&- |r|^2 B_2^\dagger(\alpha_1) B_1^\dagger(\alpha_2) + r t^* B_2^\dagger(\alpha_1) B_2^\dagger(\alpha_2) \Big] \ket{0, 0}.
+\end{align}
+只有中间两项对应每个输出模式各占一个光子，因此只有它们对 $\expval{N_1 N_2}$ 有贡献。
+
+要计算探测器互关联，只需考察探测后的态：
+\begin{equation}
+b_2(t') b_1(t) \ket{\psi}_{\text{out}} = b_2(t') b_1(t) \left[ |t|^2 B_1^\dagger(\alpha_1) B_2^\dagger(\alpha_2) - |r|^2 B_2^\dagger(\alpha_1) B_1^\dagger(\alpha_2) \right] \ket{0, 0},
+\end{equation}
+同样只保留中间两项。该态中各部分分别对应两个模式；例如，涉及模式 1 中波包 1 的部分为
+\begin{align}
+b_1(t) B_1^\dagger(\alpha_1) \ket{0} &= \frac{1}{\sqrt{2\pi}} \int \dd\omega \int \dd\omega'\, b(\omega) \ee^{-\ii\omega t} \alpha_1(\omega') b^\dagger(\omega') \ket{0} \nonumber \\
+&= \frac{1}{\sqrt{2\pi}} \int \dd\omega \int \dd\omega'\, \delta(\omega - \omega') \alpha_1(\omega') \ee^{-\ii\omega t} \ket{0} \nonumber \\
+&= \frac{1}{\sqrt{2\pi}} \int \dd\omega\, \alpha_1(\omega) \ee^{-\ii\omega t} \ket{0} \nonumber \\
+&= \alpha_1(t) \ket{0},
+\end{align}
+第一步用了 $b_1(t)$ 与 $B_1^\dagger(\alpha_1)$ 的定义，第二步用了对易关系 $b(\omega) b^\dagger(\omega') \ket{0} = [b(\omega), b^\dagger(\omega')] \ket{0} = \delta(\omega - \omega') \ket{0}$，最后一步用了脉冲包络 $\alpha(t)$ 的定义。其余部分只需重新标记指标即可依样得出。最终，取探测后态的模平方，写出互关联：
+\begin{align}
+\expval{N_1 N_2} &= \int_0^T \dd t \int_0^T \dd t'\, \expval{b_1^\dagger(t) b_2^\dagger(t') b_2(t') b_1(t)} \nonumber \\
+&= \int_0^T \dd t \int_0^T \dd t'\, \left| |t|^2 \alpha_1(t) \alpha_2(t') - |r|^2 \alpha_2(t) \alpha_1(t') \right|^2.
+\end{align}
+展开绝对值的平方：两项各自的平方具有时间依赖 $|\alpha_1(t)|^2 |\alpha_2(t')|^2$，因脉冲轮廓已归一化，积分后分别给出 $|t|^4$ 和 $|r|^4$；其余两个交叉项为 $-|r|^2 |t|^2 \alpha_1(t) \alpha_2^*(t) \alpha_1^*(t') \alpha_2(t') + \text{c.c.}$，积分后合并成
+\begin{equation}
+-2 |r|^2 |t|^2 \left| \int \dd t\, \alpha_2^*(t) \alpha_1(t) \right|^2.
+\end{equation}
+合并各项，最终得到双光子互关联：
+\begin{equation}
+\expval{N_1 N_2} = |r|^4 + |t|^4 - 2 |r|^2 |t|^2 \left| \int \dd t\, \alpha_2^*(t) \alpha_1(t) \right|^2.
+\end{equation}
+由于脉冲轮廓已归一化，该积分的模至多为 1，因此整体结果自动非负。
+
+最后一项正是两个输入脉冲的重叠积分。对全同且完全重叠的脉冲，该积分为 1，于是
+\begin{equation}
+\expval{N_1 N_2} = |r|^4 + |t|^4 - 2 |r|^2 |t|^2 = \left( |r|^2 - |t|^2 \right)^2,
+\end{equation}
+回到了单色理论的简单结果。若两个脉冲在时间上相隔很远，重叠积分为零，便退化为可区分脉冲的经典预期：
+\begin{equation}
+\expval{N_1 N_2} = |r|^4 + |t|^4.
+\end{equation}
+最后，若两个输入脉冲全同但彼此延迟了时间 $\tau$，即 $\alpha_2(t) = \alpha_1(t - \tau)$，则
+\begin{equation}
+\expval{N_1 N_2} = |r|^4 + |t|^4 - 2 |r|^2 |t|^2 \left| \int \dd t\, \alpha^*(t) \alpha(t + \tau) \right|^2,
+\end{equation}
+此时干涉项化简为输入脉冲的一阶相干度（归一化自相关函数）。在普通干涉仪里，一阶相干度只调制干涉条纹的可见度；在 Hong–Ou–Mandel 实验中，它却代表了全部的干涉效应。因此，作为时间延迟 $\tau$ 的函数，符合概率会呈现一个“凹陷”，称为 \textbf{Hong–Ou–Mandel 凹陷}，其轮廓就是脉冲场的自相关函数（类似于脉冲与自身的卷积）。对对称分束器（$|r|=|t|=1/\sqrt{2}$）与高斯脉冲包络而言，符合计数 $\expval{N_1 N_2}$ 在 $\tau = 0$ 处降至 $0$，在 $|\tau|$ 远大于脉冲相干时间时趋近经典值 $0.5$。该凹陷的宽度与光场的相干长度同量级——窄线宽激光对应的凹陷很宽，脉冲激光则要窄得多。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.65\textwidth]{figures/ch16_fig2.png}
+  \caption{对称分束器与高斯脉冲包络下的 Hong–Ou–Mandel 干涉凹陷：符合计数 $\expval{N_1 N_2}$ 随时间延迟 $\tau$ 的变化曲线。}
+  \label{fig:ch16-fig2}
+\end{figure}

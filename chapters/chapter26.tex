@@ -1,0 +1,500 @@
+\chapter{分裂算符法}
+
+算符分裂法（operator splitting）是一种使系统演化在数值上易于处理的通用技术。\footnote{Hans De Raedt, ``Product Formula Algorithms for Solving the Time Dependent Schr\"odinger Equation,'' \textit{Computer Physics Reports} \textbf{7}, 1 (1987).} 一般而言，系统的演化（如运动方程）可以用算符来表达（比如线性系统的矩阵）。如果该算符能近似拆成几个极易计算的因子，算符分裂法就派上了用场。按薛定谔方程演化的量子系统尤其适合这一招，因为它的幺正时间演化算符往往正好能拆成几个简单算符的乘积。
+
+\section{幺正演化算符的分裂}
+
+考虑一维势场 $V(x)$ 中粒子的薛定谔方程：
+\begin{equation}
+    i\hbar \partial_t \psi(x,t) = H \psi(x,t) = \left[\frac{p^2}{2m} + V(x)\right] \psi(x,t),
+\end{equation}
+其中照常有
+\begin{equation}
+    p = -i\hbar \partial_x.
+\end{equation}
+下面发展分裂算符指数法，用来求该薛定谔方程的含时解 $\psi(x,t)$。对不含时哈密顿量，波函数在步长 $\Delta t$ 内的演化为
+\begin{equation}
+    \psi(x, t+\Delta t) = e^{-i H \Delta t / \hbar} \psi(x,t).
+\end{equation}
+通常很难直接算 $H$ 的矩阵指数，因为它在位置表象和动量表象下一般都不是对角的。不过，就像粒子哈密顿量那样，它往往具有
+\begin{equation}
+    H(x,p) = T(p) + V(x)
+\end{equation}
+的形式，恰好拆成两部分，各自在位置表象或动量表象下是对角的。由任意算符 $A$ 和 $B$ 的 Baker–Campbell–Hausdorff（BCH）展开\footnote{R. M. Wilcox, ``Exponential Operators and Parameter Differentiation in Quantum Physics,'' \textit{Journal of Mathematical Physics} \textbf{8}, 962 (1967).}：
+\begin{equation}
+    e^A e^B = \exp\left( A + B + \frac{1}{2}[A,B] + \frac{1}{12}[A,[A,B]] + \frac{1}{12}[[A,B],B] + \cdots \right),
+\end{equation}
+可以看出
+\begin{equation}
+    e^{-i H \Delta t / \hbar} = e^{-i T(p) \Delta t / \hbar} e^{-i V(x) \Delta t / \hbar} + O(\Delta t^2).
+\end{equation}
+对称化分裂的精度更高：
+\begin{equation}
+    e^{-i H \Delta t / \hbar} = e^{-i V(x) \Delta t / 2\hbar} e^{-i T(p) \Delta t / \hbar} e^{-i V(x) \Delta t / 2\hbar} + O(\Delta t^3).
+\end{equation}
+这里的误差均在渐近意义下理解，因为 BCH 展开未必收敛。采用精度更高的第二种对称分裂，波函数从 $\psi(x,t)$ 推进到 $\psi(x,t+\Delta t)$ 的数值步骤如下：\footnote{此类分裂算符傅里叶变换算法最早由 J. A. Fleck, Jr., J. R. Morris, and M. D. Feit (1976) 以及 M. D. Feit, J. A. Fleck, Jr., and A. Steiger, \textit{Journal of Computational Physics} \textbf{47}, 412 (1982) 提出。}
+\begin{enumerate}
+    \item 计算空间部分的半步演化：
+    \begin{equation}
+        \psi(x) \longrightarrow e^{-i V(x) \Delta t / 2\hbar} \psi(x).
+    \end{equation}
+    该指数算符在位置表象中是对角的，因此计算非常简单。
+    \item 计算新波函数的傅里叶变换 $\varphi(p)$：
+    \begin{equation}
+        \psi(x) \longrightarrow \varphi(p) = \mathcal{F}[\psi(x)].
+    \end{equation}
+    借助快速傅里叶变换（FFT）数值算法，这一步可以高效完成。
+    \item 施加演化算符的“漂移”部分：
+    \begin{equation}
+        \varphi(p) \longrightarrow e^{-i T(p) \Delta t / \hbar} \varphi(p).
+    \end{equation}
+    该指数算符在动量表象中是对角的，因此同样容易计算。
+    \item 计算更新后波函数的逆傅里叶变换 $\psi(x)$：
+    \begin{equation}
+        \varphi(p) \longrightarrow \psi(x) = \mathcal{F}^{-1}[\varphi(p)].
+    \end{equation}
+    \item 最后，回到势能算符对角的位置表象，计算空间部分的后半步演化：
+    \begin{equation}
+        \psi(x) \longrightarrow e^{-i V(x) \Delta t / 2\hbar} \psi(x).
+    \end{equation}
+\end{enumerate}
+将这一过程按时间步长 $\Delta t$ 重复执行多步，直至达到所需的最终时刻。每一步的局部误差为 $O(\Delta t^3)$，但由于到达最终时刻所需的步数为 $O(\Delta t^{-1})$，最终解的全局误差为 $O(\Delta t^2)$。
+
+注意，这种对称化分裂适用于更一般的分解情形。例如，分解
+\begin{equation}
+    H = H_1 + H_2 + H_3
+\end{equation}
+导致如下算符分裂：
+\begin{equation}
+    e^{-i H \Delta t / \hbar} = e^{-i H_1 \Delta t / 2\hbar} e^{-i H_2 \Delta t / 2\hbar} e^{-i H_3 \Delta t / \hbar} e^{-i H_2 \Delta t / 2\hbar} e^{-i H_1 \Delta t / 2\hbar} + O(\Delta t^3).
+\end{equation}
+可以证明，对于 $H$ 分解为任意有限项 $H_j$ 的情形，这种对称算符分裂都具有 $O(\Delta t^3)$ 的误差；而且即便每个 $H_j$ 的演化只能以 $O(\Delta t^3)$ 的误差近似计算，整体精度依然得以保持。
+
+\section{含时势}
+
+为了处理含时势 $V(x,t)$，时间演化算符的形式保持不变，只需作如下替换：
+\begin{equation}
+    V(x) \Delta t \longrightarrow \int_t^{t+\Delta t} \dd t'\, V(x, t'),
+\end{equation}
+因为从第 4.2.1 节可知，若假定哈密顿量在不同时刻彼此对易，则从时刻 $t$ 到 $t+\Delta t$ 的幺正时间演化算符具有如下形式：
+\begin{equation}
+    U(t+\Delta t, t) = \exp\left[ -\frac{i}{\hbar} \int_t^{t+\Delta t} \dd t'\, H(t') \right].
+\end{equation}
+最简单的近似是取
+\begin{equation}
+    \int_t^{t+\Delta t} \dd t'\, V(x, t') = V(x, \tau) \Delta t + O(\Delta t^2),
+\end{equation}
+其中 $\tau$ 可以取区间 $[t, t+\Delta t]$ 内的任意时刻而不改变近似的阶数（$\tau = t + \Delta t/2$ 的情形除外，下面会讨论）。然而这样做会损失精度，因为因子分解后的幺正演化算符变为
+\begin{equation}
+    \exp\left[ -\frac{i}{\hbar} \int_t^{t+\Delta t} \dd t'\, H(t') \right] = e^{-i V(x,\tau) \Delta t / 2\hbar} e^{-i T(p) \Delta t / \hbar} e^{-i V(x,\tau) \Delta t / 2\hbar} + O(\Delta t^2).
+\end{equation}
+更好的做法是对 $V(x,t)$ 的积分采用二阶精度的近似，例如梯形法则：
+\begin{equation}
+    \int_t^{t+\Delta t} \dd t'\, V(x, t') = \frac{[V(x,t) + V(x,t+\Delta t)] \Delta t}{2} + O(\Delta t^3).
+\end{equation}
+该式给出精度更高的分裂：
+\begin{equation}
+    \exp\left[ -\frac{i}{\hbar} \int_t^{t+\Delta t} \dd t'\, H(t') \right] = e^{-i [V(x,t)+V(x,t+\Delta t)] \Delta t / 4\hbar} e^{-i T(p) \Delta t / \hbar} e^{-i [V(x,t)+V(x,t+\Delta t)] \Delta t / 4\hbar} + O(\Delta t^3).
+\end{equation}
+然而，如果改用更简单的分裂
+\begin{equation}
+    \exp\left[ -\frac{i}{\hbar} \int_t^{t+\Delta t} \dd t'\, H(t') \right] = e^{-i V(x,t+\Delta t) \Delta t / 2\hbar} e^{-i T(p) \Delta t / \hbar} e^{-i V(x,t) \Delta t / 2\hbar} + O(\Delta t^3),
+\end{equation}
+即在两个空间半步中分别在时间区间的起点和终点处计算势能，结果具有相同阶数的精度。这一分裂可由 BCH 展开推出：
+\begin{equation}
+    e^{h A_1} e^{h B} e^{h A_2} = \exp\left( h(A_1 + A_2 + B) + \frac{h^2}{2}[A_1 - A_2, B] + \frac{h^2}{2}[A_1, A_2] + O(h^3) \right) = e^{h(A+B)} + O(h^3),
+\end{equation}
+其中最后一个等号成立的条件是 $A_1 + A_2 = A + O(h^2)$、$A_1 - A_2 = O(h)$ 且 $[A_1, A_2] = 0$。注意到在上述一阶方法中取 $\tau = t + \Delta t/2$ 对应于积分的中点法则：
+\begin{equation}
+    \int_t^{t+\Delta t} \dd t'\, V(x, t') = V(x, t+\Delta t/2) \Delta t + O(\Delta t^3).
+\end{equation}
+因此，我们也可以采用
+\begin{equation}
+    \exp\left[ -\frac{i}{\hbar} \int_t^{t+\Delta t} \dd t'\, H(t') \right] = e^{-i V(x, t+\Delta t/2) \Delta t / 2\hbar} e^{-i T(p) \Delta t / \hbar} e^{-i V(x, t+\Delta t/2) \Delta t / 2\hbar} + O(\Delta t^3),
+\end{equation}
+或者
+\begin{equation}
+    \exp\left[ -\frac{i}{\hbar} \int_t^{t+\Delta t} \dd t'\, H(t') \right] = e^{-i T(p) \Delta t / 2\hbar} e^{-i V(x, t+\Delta t/2) \Delta t / \hbar} e^{-i T(p) \Delta t / 2\hbar} + O(\Delta t^3),
+\end{equation}
+作为对称的二阶分裂格式。
+
+\section{Richardson 外推}
+
+下面引入通用的 Richardson 外推（Richardson extrapolation）\footnote{L. F. Richardson, ``On the Approximate Arithmetical Solution by Finite Differences of Physical Problems Involving Differential Equations, with an Application to the Stresses in a Masonry Dam,'' \textit{Proc. R. Soc. Lond. A} \textbf{83}, 335 (1910).}来构造高阶近似。前面看到，对称分裂的全局误差为 $O(\Delta t^2)$，比局部截断误差低一阶。按 Richardson 拟设，数值解的全局误差展开为
+\begin{equation}
+    \tilde{\psi}_{\Delta t}(x,t) - \psi(x,t) = e_2(x,t) \Delta t^2 + e_4(x,t) \Delta t^4 + e_6(x,t) \Delta t^6 + \cdots,
+\end{equation}
+其中 $\psi(x,t)$ 是精确解，$\tilde{\psi}_{\Delta t}(x,t)$ 是步长 $\Delta t$ 算出的数值解，$e_n(x,t)$ 与步长 $\Delta t$ 无关。这里只出现偶数次幂项——论证留作习题，该展开对二阶对称分裂确实成立。因此，只需用几个不同步长（如 $\Delta t, \Delta t/2, \Delta t/3$）算出时刻 $t$ 的解，再做适当的线性组合消掉低阶误差，就能得到更高阶的全局算法。例如，结合 $\Delta t$ 和 $\Delta t/2$ 可得四阶方法：
+\begin{equation}
+    \frac{4}{3} \tilde{\psi}_{\Delta t/2}(x,t) - \frac{1}{3} \tilde{\psi}_{\Delta t}(x,t) = \psi(x,t) + O(\Delta t^4).
+\end{equation}
+被消掉的误差项 $e_2$ 也可顺手估计：
+\begin{equation}
+    \frac{4}{3}\left[ \tilde{\psi}_{\Delta t}(x,t) - \tilde{\psi}_{\Delta t/2}(x,t) \right] = \Delta t^2 e_2(x,t) + O(\Delta t^4).
+\end{equation}
+结合 $\Delta t$、$\Delta t/2$ 和 $\Delta t/3$ 则得六阶方法：
+\begin{equation}
+    \frac{1}{24} \tilde{\psi}_{\Delta t}(x,t) - \frac{16}{15} \tilde{\psi}_{\Delta t/2}(x,t) + \frac{81}{40} \tilde{\psi}_{\Delta t/3}(x,t) = \psi(x,t) + O(\Delta t^6),
+\end{equation}
+被消掉的最低阶误差项 $e_4$ 同样可以估计：
+\begin{equation}
+    -\frac{13}{24} \tilde{\psi}_{\Delta t}(x,t) + \frac{32}{3} \tilde{\psi}_{\Delta t/2}(x,t) - \frac{81}{8} \tilde{\psi}_{\Delta t/3}(x,t) = \Delta t^4 e_4(x,t) + O(\Delta t^6).
+\end{equation}
+这些公式的来路很直接：把不同步长下的 Richardson 展开按 $\Delta t$ 幂次写成线性方程组，联立解出“真解”和误差系数即可。更高阶当然也写得出来，但阶数高到一定程度后计算代价就得不偿失了。
+
+据此，我们可以按如下步骤构造四阶［即全局误差为 $O(\Delta t^4)$］方法：
+\begin{enumerate}
+    \item 从时刻 $t$ 的模拟态 $\tilde{\psi}(x,t)$ 出发。
+    \item 利用 $O(\Delta t^3)$ 算符分裂，以单步 $\Delta t$ 计算 $\tilde{\psi}(x, t+\Delta t)$，记为 $\tilde{\psi}_{\Delta t}(x, t+\Delta t)$。
+    \item 利用相同的算符分裂，以两步 $\Delta t/2$ 计算 $\tilde{\psi}(x, t+\Delta t)$，记为 $\tilde{\psi}_{\Delta t/2}(x, t+\Delta t)$。
+    \item 将两个结果线性组合得到更新后的态：
+    \begin{equation}
+        \tilde{\psi}(x, t+\Delta t) = \frac{4}{3} \tilde{\psi}_{\Delta t/2}(x, t+\Delta t) - \frac{1}{3} \tilde{\psi}_{\Delta t}(x, t+\Delta t) + O(\Delta t^4).
+    \end{equation}
+\end{enumerate}
+然后迭代此过程直至达到目标时刻，最终解的全局误差即为 $O(\Delta t^4)$。六阶（以及更高阶）方法是该过程的直接推广。高阶方法的优势在于，在给定步长下可以获得更高的精度，从而在给定精度目标下允许更大的步长（理想情况下计算量更小）。另一方面，二阶方法是幺正的（即显式保持 $\psi$ 的范数不变），而四阶和六阶 Richardson 方法则不是幺正的。
+
+\subsection{数值测试}
+
+为了说明这些方法，我们在谐振子问题上进行测试，其哈密顿量为
+\begin{equation}
+    H = \frac{p^2}{2} + \frac{x^2}{2},
+\end{equation}
+初始采用高斯波包，宽度 $\sigma_x = \sigma_p = 1/\sqrt{2}$（采用 $\hbar = 1$ 的单位制），波包中心初始位于 $x_0 = 0$、$p_0 = 20$。网格包含 $1024$ 个格点，动量范围为 $\pm p_{\max} = \pm 16\sqrt{2\pi}$，格点间距 $\Delta p = \sqrt{2\pi}/32$（位置网格具有相同的范围和间距）。将演化至时刻 $t = 4\pi$（即两个完整振荡周期）的波包与初始波包相比较——根据精确解，二者应当完全相等。定义均方根（rms）误差作为步长 $\Delta t$ 的函数：
+\begin{equation}
+    \delta\psi_{\mathrm{rms}} = \frac{1}{N} \sqrt{\sum_{j=1}^N \left|\hat{\varphi}_j - \varphi_j\right|^2},
+\end{equation}
+其中 $\varphi(p)$ 是精确的动量空间波函数，$\varphi_j \equiv \varphi(p_j)$ 是格点上的精确值，$p_j$ 是第 $j$ 个格点的动量，$\hat{\varphi}_j$ 是 $\varphi_j$ 的数值近似，$N$ 是格点数。
+
+把二阶、四阶和六阶方法的实测误差与 $\Delta t^2$、$\Delta t^4$、$\Delta t^6$ 标度律一比，规律很清楚：二阶方法在误差相当大之前都稳稳贴着 $\Delta t^2$ 标度；四阶方法在误差足够小时同样服从 $\Delta t^4$ 标度，但步长较大时会明显偏离——此时泰勒展开的高阶项已不可忽略，Richardson 步也远非幺正；而步长太小时，舍入误差（会随步数增多而累积）又会压过截断误差，破坏四阶标度。相同步长下，四阶方法精度远超二阶。六阶方法定性行为与四阶相似，同样有大步长不稳定和小步长舍入误差的限制，但在中间的“合理”步长区间精度更高，在最佳“甜蜜点”处能达到比四阶更低的误差。
+
+不过高阶方法每步的子步更多，单步耗时也更长。以未经特殊优化的 Octave 实现为例，若按 CPU 运行时间来衡量误差（如图~\ref{fig:ch26-fig1} 所示），在高精度目标下，高阶方法省下的机时往往高达数个数量级。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch26_fig1.png}
+  \caption{二阶、四阶与六阶分裂算符法在谐振子演化问题中的均方根误差随 CPU 时间的变化曲线。}
+  \label{fig:ch26-fig1}
+\end{figure}
+
+\section{幺正演化方法}
+
+构造高阶且显式幺正的分裂算符方法是完全可行的。先从不含时哈密顿量的情形出发，将幺正演化算符 $U(t+\Delta t, t) \equiv U(\Delta t)$ 的二阶近似写为
+\begin{equation}
+    \tilde{U}(\Delta t) \equiv \tilde{U}^{(2)}(\Delta t) := e^{-i V(x) \Delta t / 2\hbar} e^{-i T(p) \Delta t / \hbar} e^{-i V(x) \Delta t / 2\hbar} = U(\Delta t) + O(\Delta t^3).
+\end{equation}
+其思想是寻找有序乘积，使其给出幺正演化算符的 $m$ 阶近似：
+\begin{equation}
+    \tilde{U}^{(m)}(\Delta t) = \prod_j \tilde{U}(s_j \Delta t) = U(\Delta t) + O(\Delta t^{m+1}),
+\end{equation}
+即寻找给出更高精度近似（$m > 2$）的算符乘积。显然，这些近似算符仍然是幺正的。
+
+\subsection{层级构造}
+
+实现这一目标有多种策略，其中一种特别有用的是层级构造（hierarchical construction）。\footnote{Masuo Suzuki, ``Fractal Decomposition of Exponential Operators with Applications to Many-Body Theories and Monte Carlo Simulations,'' \textit{Physics Letters A} \textbf{146}, 319 (1990); G. Dattoli, L. Giannessi, M. Quattromini, and A. Torre, \textit{Physica D} \textbf{111}, 129 (1998).} 给定 $(m-1)$ 阶近似 $\tilde{U}^{(m-1)}(\Delta t)$，可以取
+\begin{equation}
+    \tilde{U}^{(m)}(\Delta t) = \prod_{j=1}^r \tilde{U}^{(m-1)}(s_j \Delta t)
+\end{equation}
+来构造 $m$ 阶近似，只要步长因子 $s_j$ 满足如下两个条件：
+\begin{equation}
+    \sum_{j=1}^r s_j = 1, \qquad \sum_{j=1}^r s_j^m = 0.
+\end{equation}
+第一个条件保证近似算符的总效果是将系统演化一个时间步长 $\Delta t$（因为它是 $r$ 个子步的复合）。第二个条件保证 $m$ 阶误差项相互抵消，这可以通过将精确演化算符写为
+\begin{equation}
+    U(\Delta t) = e^{-i H \Delta t / \hbar} = \prod_{j=1}^r \exp\left( -\frac{i H}{\hbar} s_j \Delta t \right) = \tilde{U}^{(m)}(\Delta t) + O(\Delta t^{m+1})
+\end{equation}
+并代入 $(m-1)$ 阶近似
+\begin{equation}
+    \exp\left( -\frac{i H}{\hbar} s_j \Delta t \right) = \tilde{U}^{(m-1)}(s_j \Delta t) + g_m(H/\hbar)(s_j \Delta t)^m + O(\Delta t^{m+1})
+\end{equation}
+来验证，其中 $g_m$ 是表示第 $m$ 阶未控制误差的待定函数。由此可得
+\begin{equation}
+    U(\Delta t) = \prod_{j=1}^r \tilde{U}^{(m-1)}(s_j \Delta t) + g_m(H/\hbar) \sum_{j=1}^r (s_j \Delta t)^m + O(\Delta t^{m+1}) = \tilde{U}^{(m)}(\Delta t) + O(\Delta t^{m+1}),
+\end{equation}
+可见只要满足上述两个条件，$m$ 阶误差项即消失。
+
+事实上，回想前面关于全局误差展开仅含 $\Delta t$ 偶数次幂的论证，类似地，若 $U(\Delta t)$ 和 $\tilde{U}^{(m)}(\Delta t)$ 是幺正的，且分裂满足时间反演对称性：
+\begin{equation}
+    \tilde{U}^{(m)}(\Delta t) \tilde{U}^{(m)}(-\Delta t) = 1,
+\end{equation}
+则 $\tilde{U}^{(m)}(\Delta t)$ 的局部截断误差仅包含 $\Delta t$ 的奇数次幂。因此，只要分解是对称的，递推方法每次便提高两阶：
+\begin{equation}
+    \tilde{U}^{(m+1)}(\Delta t) = \prod_{j=1}^r \tilde{U}^{(m-1)}(s_j \Delta t),
+\end{equation}
+前提是除上述两个条件外，还满足对称性条件
+\begin{equation}
+    s_j = s_{r-j+1}
+\end{equation}
+对所有 $j$ 成立。
+
+为构造具体方法，可采用三因子对称分裂：
+\begin{equation}
+    \tilde{U}^{(2m)}(\Delta t) = \tilde{U}^{(2m-2)}(s\Delta t) \tilde{U}^{(2m-2)}[(1-2s)\Delta t] \tilde{U}^{(2m-2)}(s\Delta t),
+\end{equation}
+其中 $s$ 满足
+\begin{equation}
+    2 s^{2m-1} + (1 - 2s)^{2m-1} = 0.
+\end{equation}
+要求 $s$ 为实根，解得
+\begin{equation}
+    s = \frac{1}{2 - 2^{1/(2m-1)}}.
+\end{equation}
+由此得到四阶方法：\footnote{M. Creutz and A. Gocksch, \textit{Phys. Rev. Lett.} \textbf{63}, 9 (1989); H. Yoshida, \textit{Phys. Lett. A} \textbf{150}, 262 (1990); E. Forest and R. D. Ruth, \textit{Physica D} \textbf{43}, 105 (1990); J. Candy and W. Rozmus, \textit{J. Comput. Phys.} \textbf{92}, 230 (1991); A. Bandrauk and H. Shen, \textit{Chem. Phys. Lett.} \textbf{176}, 428 (1991).}
+\begin{equation}
+    \tilde{U}^{(4)}(\Delta t) = \tilde{U}^{(2)}(s_4 \Delta t) \tilde{U}^{(2)}[(1-2s_4)\Delta t] \tilde{U}^{(2)}(s_4 \Delta t),
+\end{equation}
+其中令 $m=2$ 得
+\begin{align}
+    s_4 &= \frac{1}{2 - \sqrt[3]{2}} \approx 1.3512\,0719\,1959\,6576\,3405, \\
+    1 - 2s_4 &= \frac{-\sqrt[3]{2}}{2 - \sqrt[3]{2}} \approx -1.7024\,1438\,3919\,3152\,6810.
+\end{align}
+类似地，迭代此过程得到六阶方法：
+\begin{equation}
+    \tilde{U}^{(6)}(\Delta t) = \tilde{U}^{(4)}(s_6 \Delta t) \tilde{U}^{(4)}[(1-2s_6)\Delta t] \tilde{U}^{(4)}(s_6 \Delta t),
+\end{equation}
+其中令 $m=3$ 得
+\begin{align}
+    s_6 &= \frac{1}{2 - \sqrt[5]{2}} \approx 1.1746\,7175\,8089\,3633\,8450, \\
+    1 - 2s_6 &= \frac{-\sqrt[5]{2}}{2 - \sqrt[5]{2}} \approx -1.3493\,4351\,6178\,7267\,6899.
+\end{align}
+当然，更高阶方法的系数也可以直接算出。
+
+把它们和 Richardson 外推比一比：四阶时，两者都要调用 3 次不同步长的 $\tilde{U}^{(2)}(\Delta t)$，FFT 次数也一样；到了六阶，Richardson 只需 6 次，幺正层级法却要 9 次。可见阶数越高，硬保幺正性的计算代价越明显。幺正性天然锁死了守恒量，通常很受欢迎；但反过来，非幺正方法也有它的妙处——波函数范数的偏离正好能当成整体精度的免费体检指标。
+
+\subsubsection{减小子步长间隔的高阶方法}
+
+基于三项幺正递推的方法有一个潜在问题：步长因子总是“过冲”（oversteps），即
+\begin{equation}
+    s_{2m} > 1, \qquad 1 - 2s_{2m} < -1,
+\end{equation}
+因此中间必须走一个较长的“后退”步来补偿前进的步长。这种大步长之间的抵消可能会引起稳定性和精度问题。通过付出额外的计算量，可以构造步长更小的层级分解。例如，五因子对称分解：
+\begin{equation}
+    \tilde{U}^{(2m)}(\Delta t) = \tilde{U}^{(2m-2)}(s\Delta t) \tilde{U}^{(2m-2)}(s\Delta t) \tilde{U}^{(2m-2)}[(1-4s)\Delta t] \tilde{U}^{(2m-2)}(s\Delta t) \tilde{U}^{(2m-2)}(s\Delta t),
+\end{equation}
+其中 $s$ 满足
+\begin{equation}
+    4 s^{2m-1} + (1 - 4s)^{2m-1} = 0,
+\end{equation}
+显式解为
+\begin{equation}
+    s = \frac{1}{4 - 4^{1/(2m-1)}},
+\end{equation}
+步长因子满足界限
+\begin{equation}
+    \frac{1}{3} < s_{2m} < \frac{1}{2}, \qquad |1 - 4s_{2m}| < \frac{2}{3}.
+\end{equation}
+具体而言，四阶时的取值为
+\begin{align}
+    s_4 &= \frac{1}{4 - \sqrt[3]{4}} \approx 0.4144\,9077\,1794\,3757\,3714, \\
+    1 - 4s_4 &= \frac{-\sqrt[3]{4}}{4 - \sqrt[3]{4}} \approx -0.6579\,6308\,7177\,5029\,4856,
+\end{align}
+六阶时的取值为
+\begin{align}
+    s_6 &= \frac{1}{4 - \sqrt[5]{4}} \approx 0.3730\,6582\,7733\,2728\,2478, \\
+    1 - 4s_6 &= \frac{-\sqrt[5]{4}}{4 - \sqrt[5]{4}} \approx -0.4922\,6331\,0933\,0912\,9910.
+\end{align}
+在四阶时，该方法需要 5 次 $\tilde{U}^{(2)}(\Delta t)$（而 Richardson 法和三因子幺正法只需 3 次）；在六阶时，需要 25 个幺正因子（三因子法为 9 个，Richardson 法为 6 个）。因此必须权衡其优势与额外的时间开销。
+
+\subsubsection{高阶极小乘积方法}
+
+也可以跳过层级构造，直接以 $\tilde{U}^{(2)}(\Delta t)$ 的乘积形式搜索高阶方法，通过直接计算 BCH 展开中的误差项来减少因子个数。例如，可以构造七因子的六阶对称分裂：
+\begin{equation}
+    \tilde{U}^{(6)}(\Delta t) = \tilde{U}^{(2)}(w_3 \Delta t) \tilde{U}^{(2)}(w_2 \Delta t) \tilde{U}^{(2)}(w_1 \Delta t) \tilde{U}^{(2)}(w_0 \Delta t) \tilde{U}^{(2)}(w_1 \Delta t) \tilde{U}^{(2)}(w_2 \Delta t) \tilde{U}^{(2)}(w_3 \Delta t).
+\end{equation}
+决定 $w_j$ 的方程通常很复杂，需数值求解。Yoshida 给出的一个解为
+\begin{align}
+    w_1 &\approx -1.1776\,7998\,4178\,87, \\
+    w_2 &\approx \phantom{-}0.2355\,7321\,3359\,357, \\
+    w_3 &\approx \phantom{-}0.7845\,1361\,0477\,560,
+\end{align}
+且 $w_0 = 1 - 2(w_1 + w_2 + w_3)$。该方法有 7 个幺正因子，而同阶 Richardson 外推需 6 个。
+
+类似地，还可以构造 15 因子的八阶对称分裂：
+\begin{equation}
+    \tilde{U}^{(8)}(\Delta t) = \tilde{U}^{(2)}(w_7 \Delta t) \cdots \tilde{U}^{(2)}(w_1 \Delta t) \tilde{U}^{(2)}(w_0 \Delta t) \tilde{U}^{(2)}(w_1 \Delta t) \cdots \tilde{U}^{(2)}(w_7 \Delta t),
+\end{equation}
+例如：
+\begin{align}
+    w_1 &\approx \phantom{-}0.3117\,9081\,2418\,427, & w_5 &\approx -1.0645\,8714\,7891\,83, \\
+    w_2 &\approx -1.5594\,6803\,8214\,47, & w_6 &\approx \phantom{-}1.3693\,4946\,4168\,71, \\
+    w_3 &\approx -1.6789\,6928\,2596\,40, & w_7 &\approx \phantom{-}0.6290\,3065\,0210\,433, \\
+    w_4 &\approx \phantom{-}1.6633\,5809\,9633\,15,
+\end{align}
+且 $w_0 = 1 - 2(w_1 + w_2 + w_3 + w_4 + w_5 + w_6 + w_7)$。该分裂有 15 个幺正因子，而同阶 Richardson 外推需 10 个。
+
+\subsubsection{含时势的高阶处理}
+
+上述高阶幺正乘积方法同样适用于含时势，只需在构成高阶方法的每个基本因子中作替换
+\begin{equation}
+    V(x) \Delta t \longrightarrow \int_t^{t+\Delta t} \dd t'\, V(x, t'), \qquad \tilde{U}^{(2)}(\Delta t) \longrightarrow \tilde{U}^{(2)}(t+\Delta t, t),
+\end{equation}
+并正确定义每个因子对应的时间区间。\footnote{A. Bandrauk and H. Shen, ``Exponential split operator methods for solving coupled time-dependent Schr\"odinger equations,'' \textit{Journal of Chemical Physics} \textbf{99}, 1185 (1993).} 事实上，我们可以直接采用具有时间反演对称性的二阶分裂作为基本因子：
+\begin{equation}
+    \tilde{U}^{(2)}(t+\Delta t, t) = e^{-i V(x, t+\Delta t) \Delta t / 2\hbar} e^{-i T(p) \Delta t / \hbar} e^{-i V(x, t) \Delta t / 2\hbar} = U(t+\Delta t, t) + O(\Delta t^3).
+\end{equation}
+例如，四阶辛方法变为
+\begin{equation}
+    \tilde{U}^{(4)}(t+\Delta t, t) = \tilde{U}^{(2)}(t+s_4\Delta t, t) \tilde{U}^{(2)}[t+(1-s_4)\Delta t, t+s_4\Delta t] \tilde{U}^{(2)}(t+\Delta t, t+(1-s_4)\Delta t),
+\end{equation}
+其余高阶方法以完全相同的方式推广。
+
+\subsubsection{数值测试：四阶方法}
+
+采用与 Richardson 外推测试相同的谐振子问题，比较三种四阶方法：Richardson 外推法、幺正层级法以及幺正减小子步法。作为步长的函数，Richardson 法和减小子步法明显优于层级法，其中减小子步幺正法的精度最高；两种幺正方法在大步长下均无不稳定性，而 Richardson 法在舍入误差方面表现最佳。从 CPU 时间的角度来看，尽管减小子步法复杂度更高，其表现依然相当出色，而 Richardson 法在高精度区域以微弱优势成为 CPU 效率最高的方法。
+
+\subsubsection{数值测试：六阶方法}
+
+类似地，比较四种六阶算法：Richardson 外推、幺正层级法、幺正减小子步法和幺正极小乘积法。在给定精度下，减小子步法允许使用最大的步长，但因其每步包含 25 个二阶子步，单步开销最大。按 CPU 时间比较时，减小子步法与其他幺正方法相比依然颇具竞争力，而在高精度区域 Richardson 法仍略胜一筹。在更复杂的问题中，减小子步幺正法的稳定性优势可能使其成为首选，但 Richardson 外推无疑是一种普遍实用且简单的方法。
+
+\subsection{非线性薛定谔方程}
+
+我们还可以考虑具有如下势能形式的非线性薛定谔方程：
+\begin{equation}
+    V(x, \psi, t) = V(x,t) + g |\psi(x,t)|^2,
+\end{equation}
+它在薛定谔方程中引入三次非线性项。Gross–Pitaevskii 方程（GPE）正是这种形式，用于描述玻色–爱因斯坦凝聚体的演化：非线性项刻画二体碰撞导致的能量移动，相当于一个正比于凝聚体数密度的附加空间势。我们可以将二阶算符取为
+\begin{equation}
+    \tilde{U}^{(2)}(t+\Delta t, t) = e^{-i V[x,\psi(x,t+\Delta t), t+\Delta t] \Delta t / 2\hbar} e^{-i T(p) \Delta t / \hbar} e^{-i V[x,\psi(x,t), t] \Delta t / 2\hbar} = U(t+\Delta t, t) + O(\Delta t^3).
+\end{equation}
+难点在于最左边的因子里用到了未知的 $\psi(x, t+\Delta t)$，因此这是个隐式格式。最直接的办法是函数迭代：先用部分演化的波函数作初猜
+\begin{equation}
+    \psi_{\mathrm{guess}}(x,t) = e^{-i T(p) \Delta t / \hbar} e^{-i V[x,\psi(x,t), t] \Delta t / 2\hbar} \psi(x,t),
+\end{equation}
+算出 $\psi(x, t+\Delta t)$，再作为新初猜反复迭代至收敛。
+
+不过，至少在低阶时事情其实更简单。\footnote{A. D. Bandrauk and H. Shen, \textit{J. Phys. A} \textbf{27}, 7147 (1994); J. Javanainen and J. Ruostekoski, \textit{J. Phys. A} \textbf{39}, L179 (2006).} 注意到
+\begin{equation}
+    |\psi(x, t+\Delta t)|^2 = |U(t+\Delta t, t) \psi(x,t)|^2 = |\psi(x,t)|^2 + O(\Delta t^2).
+\end{equation}
+既然 $|\psi(x,t)|^2$ 在指数里总乘着 $\Delta t$，就算只迭代一次——直接拿 $\psi_{\mathrm{guess}}(x,t)$ 顶替 $\psi(x, t+\Delta t)$——整体阶数也不会掉，这就成了求解 GPE 的显式二阶格式。文献表明，这种显式策略同样适用于构造四阶方法；至于更高阶方法，则应检验解对迭代次数的敏感性。
+
+\subsection{辛积分}
+
+上述高阶幺正方法在经典力学模拟哈密顿系统轨迹时同样至关重要。在这一语境下，方法守恒的不是波函数范数，而是相空间体积，并且对于自治哈密顿系统，它们能更好地保持总能量守恒。\footnote{进一步阅读参见 D. Donnelly and E. Rogers, ``Symplectic integrators: An introduction,'' \textit{American Journal of Physics} \textbf{73}, 938 (2005).} 例如在天体力学中，需要获得牛顿方程的高精度长期解而不引入虚假阻尼效应。
+
+回顾第 4.4.3.2 节，哈密顿方程可写为
+\begin{equation}
+    \partial_t z_\alpha = \{z_\alpha, H\}_{\mathrm{P}} = \Omega_{\alpha\beta} \frac{\partial H}{\partial z_\beta},
+\end{equation}
+其中 $\{f,g\}_{\mathrm{P}}$ 是泊松括号，$2N$ 个正则共轭坐标合并为
+\begin{equation}
+    z_\alpha := (x_1, \dots, x_N, p_1, \dots, p_N),
+\end{equation}
+$\Omega_{\alpha\beta}$ 为正则余辛形式（canonical cosymplectic form）：
+\begin{equation}
+    (\Omega_{\alpha\beta}) := \begin{pmatrix} 0_n & I_n \\ -I_n & 0_n \end{pmatrix},
+\end{equation}
+其中 $I_n$ 是 $n\times n$ 单位矩阵，$0_n$ 是 $n\times n$ 零矩阵。将泊松括号写成微分算符：
+\begin{equation}
+    \partial_t z_\alpha = D_H z_\alpha, \qquad D_H f(z) = \{f, H\}_{\mathrm{P}} = \frac{\partial f}{\partial z_\alpha} \Omega_{\alpha\beta} \frac{\partial H}{\partial z_\beta},
+\end{equation}
+或写成矢量形式 $\partial_t z = D_H z$，其形式解为
+\begin{equation}
+    z(t) = e^{D_H t} z(0).
+\end{equation}
+
+现在专论一维自由度（高维推广直接）。若哈密顿量分裂为 $H(x,p) = T(p) + V(x)$，则泊松括号算符具有显式形式
+\begin{equation}
+    D_H = T'(p) \partial_x - V'(x) \partial_p =: D_T + D_V,
+\end{equation}
+这是两个非对易算符之和。因此我们可以完全沿用前述理论，将短时间演化算符 $\exp(D_H \Delta t)$ 分裂为 $\exp(D_T \Delta t)$ 和 $\exp(D_V \Delta t)$ 的乘积。其中动能部分演化为
+\begin{equation}
+    e^{D_T \Delta t} z(t) = e^{\Delta t\, T'(p)\partial_x} \begin{pmatrix} x(t) \\ p(t) \end{pmatrix} = \begin{pmatrix} x(t) + T'[p(t)]\Delta t \\ p(t) \end{pmatrix},
+\end{equation}
+势能部分演化为
+\begin{equation}
+    e^{D_V \Delta t} z(t) = e^{-\Delta t\, V'(x)\partial_p} \begin{pmatrix} x(t) \\ p(t) \end{pmatrix} = \begin{pmatrix} x(t) \\ p(t) - V'[x(t)]\Delta t \end{pmatrix}.
+\end{equation}
+由于每个算符的作用都可以显式写出，此处无需像量子情形那样在算符之间做傅里叶变换，而各种分裂依然给出相同阶数的数值方法。
+
+\subsubsection{Euler–Cromer 方法}
+
+最简单的分裂是一阶分裂：
+\begin{equation}
+    e^{D_H \Delta t} = e^{D_T \Delta t} e^{D_V \Delta t} + O(\Delta t^2),
+\end{equation}
+显式写为映射即
+\begin{align}
+    x_{j+1} &= x_j + T'(p_{j+1}) \Delta t, \\
+    p_{j+1} &= p_j - V'(x_j) \Delta t,
+\end{align}
+其中 $x_j := x(j\Delta t)$，$p_j := p(j\Delta t)$。这就是 Euler–Cromer 方法。它是一阶精度且半隐式的，但迭代极为简便：只需先算新的 $p_{j+1}$，再算 $x_{j+1}$。该映射是正则变换，因为它保持余辛形式不变：
+\begin{equation}
+    \Omega_{\alpha\beta} = \frac{\partial (z_{j+1})_\alpha}{\partial (z_j)_\mu} \Omega_{\mu\nu} \frac{\partial (z_{j+1})_\beta}{\partial (z_j)_\nu}.
+\end{equation}
+由雅可比矩阵
+\begin{equation}
+    \frac{\partial (z_{j+1})}{\partial (z_j)} = \begin{pmatrix} 1 - T''(p_{j+1})V''(x_j)\Delta t^2 & T''(p_{j+1})\Delta t \\ -V''(x_j)\Delta t & 1 \end{pmatrix}
+\end{equation}
+直接相乘可验证 $\Omega_{\alpha\beta}$ 不变，且雅可比行列式恒为 $1$：
+\begin{equation}
+    \det\frac{\partial (z_{j+1})}{\partial (z_j)} = 1,
+\end{equation}
+这显式表明相空间面积守恒。因此这种映射是辛映射，该格式是辛积分器（symplectic integrator）。对于近似谐振运动，Euler–Cromer 方法产生有界的能量误差，而普通 Euler 方法会产生渐近增长的误差。交换算符顺序可得另一种一阶辛算法：
+\begin{align}
+    x_{j+1} &= x_j + T'(p_j) \Delta t, \\
+    p_{j+1} &= p_j - V'(x_{j+1}) \Delta t.
+\end{align}
+
+\subsubsection{Verlet 方法}
+
+利用对称分裂即可直接构造二阶辛方法：
+\begin{equation}
+    e^{D_H \Delta t} = e^{D_V \Delta t/2} e^{D_T \Delta t} e^{D_V \Delta t/2} + O(\Delta t^3) = \left[ e^{D_V \Delta t/2} e^{D_T \Delta t/2} \right] \left[ e^{D_T \Delta t/2} e^{D_V \Delta t/2} \right] + O(\Delta t^3),
+\end{equation}
+它对应于半步 Euler–Cromer 映射与半步“逆”Euler–Cromer 映射的复合。消去中间半步后得到
+\begin{align}
+    x_{j+1} &= x_j + T'[p_j - V'(x_j)\Delta t/2]\Delta t, \\
+    p_{j+1} &= p_j - \frac{V'(x_j) + V'(x_{j+1})}{2}\Delta t.
+\end{align}
+对于重要的“粒子”情形 $T(p) = p^2/2$，映射化为速度 Verlet 方法（velocity Verlet method）：
+\begin{align}
+    x_{j+1} &= x_j + p_j \Delta t - \frac{1}{2} V'(x_j) \Delta t^2, \\
+    p_{j+1} &= p_j - \frac{V'(x_j) + V'(x_{j+1})}{2}\Delta t.
+\end{align}
+若将“漂移”算符放在首尾两端，则得到原始 Verlet 方法：\footnote{Loup Verlet, ``Computer `Experiments' on Classical Fluids. I. Thermodynamical Properties of Lennard-Jones Molecules,'' \textit{Physical Review} \textbf{159}, 98 (1967).}
+\begin{align}
+    x_{j+1} &= x_j + \frac{T'(p_j) + T'(p_{j+1})}{2}\Delta t, \\
+    p_{j+1} &= p_j - V'[x_j + T'(p_j)\Delta t/2]\Delta t,
+\end{align}
+当 $T(p) = p^2/2$ 时化为
+\begin{align}
+    x_{j+1} &= x_j + \frac{p_j + p_{j+1}}{2}\Delta t, \\
+    p_{j+1} &= p_j - V'(x_j + p_j \Delta t/2)\Delta t.
+\end{align}
+这两种二阶近似均源于积分的中点法则与梯形法则：
+\begin{equation}
+    \int_t^{t+\Delta t} f(t')\,\dd t' = f(t+\Delta t/2)\Delta t + O(\Delta t^3) = \frac{f(t)+f(t+\Delta t)}{2}\Delta t + O(\Delta t^3).
+\end{equation}
+
+\subsubsection{高阶方法}
+
+由于 Verlet 方法具有时间反演对称性，其局部截断误差仅含 $\Delta t$ 的奇数次幂（全局误差仅含偶数次幂）。因此，前面针对分裂算符傅里叶变换法建立的所有高阶推广技术均可直接应用于 Verlet 方法，只需将每次调用 $\tilde{U}^{(2)}(s\Delta t)$ 替换为步长为 $s\Delta t$ 的一次 Verlet 步即可（例如四阶三步法依次取步长 $s_4\Delta t$、$(1-2s_4)\Delta t$ 和 $s_4\Delta t$）。
+
+\subsubsection{含时势}
+
+显式含时的 $N$ 自由度哈密顿系统在形式上等价于 $N+1$ 自由度的自治哈密顿系统，但直接推广含时格式仍很实用。对于 Euler–Cromer 方法，直接将势能取在 $t_j$ 时刻即可：
+\begin{align}
+    x_{j+1} &= x_j + T'(p_{j+1})\Delta t, \\
+    p_{j+1} &= p_j - V'(x_j, t_j)\Delta t.
+\end{align}
+对于 Verlet 方法，类比含时幺正分裂，速度 Verlet 方法变为
+\begin{align}
+    x_{j+1} &= x_j + T'[p_j - V'(x_j, t_j)\Delta t/2]\Delta t, \\
+    p_{j+1} &= p_j - \frac{V'(x_j, t_j) + V'(x_{j+1}, t_{j+1})}{2}\Delta t,
+\end{align}
+普通 Verlet 方法变为
+\begin{align}
+    x_{j+1} &= x_j + \frac{T'(p_j) + T'(p_{j+1})}{2}\Delta t, \\
+    p_{j+1} &= p_j - V'[x_j + T'(p_j)\Delta t/2, t_{j+1/2}]\Delta t,
+\end{align}
+在显式含时情形下仍保持二阶精度。
+
+\section{习题}
+
+\begin{enumerate}[label=\textbf{习题 26.\arabic*}]
+    \item 利用 BCH 公式验证一阶分裂与二阶对称分裂的因子分解式。
+    \item 论证以下陈述：尽管一阶分裂与二阶对称分裂的局部误差不同，但在经过许多时间步之后，二者演化量子态所产生的误差近似相同。
+    \item 为什么 Richardson 展开中只出现偶数阶误差项？
+    \item 验证四阶与六阶 Richardson 外推公式及其误差估计公式的正确性，并确认其达到所宣称的精度阶数。
+\end{enumerate}

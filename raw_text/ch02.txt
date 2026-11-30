@@ -1,0 +1,3199 @@
+
+--- [PDF PAGE 61] ---
+Chapter 2
+Classical Coherence
+Coherence theory is concerned with characterizing light, especially its ﬂuctuation properties that inﬂuence
+how it will act in an interference-type experiment. This is covered to some extent by the spectral proﬁle of
+the ﬁeld, which is one of the themes here, but isn’t the full story. Obviously things will get more interesting in
+the quantum case, but it is important to establish some classical results immediately so we can characterize
+atomic radiation.
+Let’s now consider an interference experiment that involves a range of frequencies.
+Recalling the
+interference of two monochromatic plane waves, we can write the superposition of the two waves as
+E(+)
+sum(r, t) = E(+)
+10 ei(kz−ωt) + E(+)
+20 ei(kz−ωt)eiφ.
+(2.1)
+Here, φ is a relative phase diﬀerence between the two waves. Recall that we are just writing the positive-
+frequency components, so that the physical ﬁelds also must include the negative-frequency parts.
+The intensity of the superposition is
+Isum = ⟨|Esum × Hsum|⟩= 1
+η
+D
+(Esum)2E
+.
+(2.2)
+Writing this out explicitly in terms of the component ﬁelds,
+Isum = 1
+η
+
+E(+)
+10 ei(kz−ωt) + E(+)
+20 ei(kz−ωt)eiφ + E(−)
+10 e−i(kz−ωt) + E(−)
+20 e−i(kz−ωt)e−iφ2
+.
+(2.3)
+The optical terms of the form exp(±i2ωt) vanish in the time average, so we obtain
+Isum = 2
+η E(−)
+10 E(+)
+10 + 2
+η E(−)
+20 E(+)
+20 + 2
+η E(−)
+10 E(+)
+20 eiφ + 2
+η E(−)
+20 E(+)
+10 e−iφ
+= I1 + I2 +
+2
+η E(−)
+10 E(+)
+20 eiφ + c.c.
+
+.
+(2.4)
+Again, the interference is in the terms with the relative phase φ.
+Suppose that the phase diﬀerence represents a diﬀerence in optical path length, in the form of a time
+delay τ. Then φ = −ωτ, and so
+Isum = I1 + I2 +
+2
+η E(−)
+10 E(+)
+20 e−iωτ + c.c.
+
+.
+(2.5)
+Now let’s handle the case of multiple frequencies. To simplify things, we’ll assume that the two waves have
+equal amplitude and come from a common source. Then the intensity density at frequency ω is
+Isum(ω) = 2I(ω) +
+2
+η |E(+)
+0
+(ω)|2e−iωτ + c.c.
+
+.
+(2.6)
+
+
+--- [PDF PAGE 62] ---
+62
+Chapter 2. Classical Coherence
+Note that the notation here is a little funny; the frequency-dependent quantities I(ω) and E(+)(ω) don’t have
+the respective dimensions of intensity and electric ﬁeld; rather, I(ω) dω and |E(+)(ω)|2 dω are the intensity
+and (squared) electric ﬁeld, respectively, in the frequency interval between ω and ω + dω.
+Now we can sum over all frequencies to ﬁnd the total intensity:
+Itotal =
+Z ∞
+0
+Isum(ω) dω
+= 2
+Z ∞
+0
+I(ω) dω +
+2
+η
+Z ∞
+0
+|E(+)
+0
+(ω)|2e−iωτ dω + c.c.
+
+.
+(2.7)
+Note that the frequency integral ranges only over positive frequencies; we’ve already accounted for the
+negative frequencies by including the complex conjugate terms. Thus the intensity spectrum Isum(ω) is a
+one-sided spectrum, which is common when working with intensities and powers. We can now recognize the
+second integral in the last expression as a “one-sided” Fourier transform of |E(+)
+0
+(ω)|2, where we recall the
+normalization convention for ω-t Fourier transforms:
+f(t) = 1
+2π
+Z ∞
+−∞
+˜f(ω) e−iωt dω,
+˜f(ω) =
+Z ∞
+−∞
+f(t) eiωt dt.
+(2.8)
+(ω-t Fourier transform)
+But what is this, when we don’t know the general form of the electric ﬁeld?
+2.1
+Wiener–Khinchin Theorem
+Recall the convolution theorem for functions f and g (see Section 17.1.2):
+F[f ∗g] = F[f]F[g].
+(2.9)
+Writing out the convolution integral explicitly,
+(f ∗g)(t) =
+Z ∞
+−∞
+f(t′) g(t −t′) dt′ = F −1 [F[f]F[g]] .
+(2.10)
+If we make the particular choice g(t) = f ∗(−t), then
+F[g(t)] = F[f ∗(−t)] =
+Z ∞
+−∞
+f ∗(−t) eiωt dt =
+Z ∞
+−∞
+f ∗(t) e−iωt dt = (F[f(t)])∗.
+(2.11)
+Thus, Eq. (2.10) becomes
+Z ∞
+−∞
+f(t′) f ∗(t′ −t) dt′ = F −1 hF[f]
+2i
+.
+(2.12)
+Inverting the transform and letting t′ −→t′ + t, we obtain the Wiener–Khinchin theorem:
+F
+Z ∞
+−∞
+f ∗(t′) f(t + t′) dt′
+
+= |F[f]|2 .
+(2.13)
+(Wiener–Khinchin theorem)
+The function on the left-hand side,
+Z ∞
+−∞
+f ∗(t) f(t + τ) dt,
+(2.14)
+(autocorrelation function)
+is the autocorrelation function of f(t). Essentially, it compares f to itself but shifted by an amount τ by
+computing an overlap integral. We can understand the right-hand side by noting that F[f] is the spectrum
+of f, and so |F[f]|2 is the energy spectral density of f. Essentially, the energy spectrum is the square of
+the usual spectrum, with the phase information removed. This is consistent with the notion of energy going
+
+
+--- [PDF PAGE 63] ---
+2.2 Optical Wiener–Khinchin Theorem
+63
+as the square of a signal amplitude. Thus, the Wiener–Khinchin theorem states that the Fourier transform
+of the autocorrelation function gives the energy spectrum.
+There is one subtle point to these deﬁnitions: for some signals, such as steady optical signals, the
+correlation integral diverges:
+Z ∞
+−∞
+f ∗(t) f(t + τ) dt −→∞.
+(2.15)
+In this case, we should consider a time average instead of the normal integral. For an averaging time of T,
+⟨f ∗(t) f(t + τ)⟩T := 1
+T
+Z T/2
+−T/2
+f ∗(t) f(t + τ) dt.
+(2.16)
+For bounded signals, this integral is guaranteed to converge. To be physically sensible, T should be a suitably
+long observation time (e.g., long enough to resolve the frequency spectrum). For such signals, we can write
+the Wiener–Khinchin theorem as
+F [⟨f ∗(t) f(t + τ)⟩T ] = F ∗[f] FT [f].
+(2.17)
+Here we have deﬁned a ﬁnite-time Fourier transform by
+FT [f] := 1
+T
+Z T/2
+−T/2
+f(t) eiωt dt.
+(2.18)
+Deﬁning this seems a bit funny, but it avoids problems with singular spectra. Now the Wiener–Khinchin
+theorem says that the Fourier transform of the (time-averaged) correlation function is the power spectral
+density, or the energy spectral density per unit time. For a stationary process, the correlation function is
+independent of t (generally for a suﬃciently long averaging time T). Then we can extend the averaging time
+T −→∞. Denoting this long-time averaging limit as
+⟨f ∗(t) f(t + τ)⟩= ⟨f ∗(t) f(t + τ)⟩T →∞,
+(2.19)
+we can thus write the Wiener–Khinchin theorem as
+F [⟨f ∗(t) f(t + τ)⟩] = lim
+T →∞
+1
+T
+
+Z T/2
+−T/2
+f(t) eiωt dt
+
+2
+.
+(Wiener–Khinchin theorem, time-average form)
+(2.20)
+Again, the right-hand side is the power spectral density, and in this form it is more clear that this is the
+energy density per unit time.
+2.2
+Optical Wiener–Khinchin Theorem
+In terms of stationary optical ﬁelds, the Wiener–Khinchin theorem (2.20) becomes
+Z ∞
+0
+I(ω) e−iωτ dω = 2
+η ⟨E(−)(t)E(+)(t + τ)⟩.
+(optical Wiener–Khinchin theorem)
+(2.21)
+This is because the intensity density I(ω) = ⟨|S|⟩is the time-averaged power spectral density of the optical
+ﬁeld. Note that from the inverse Fourier transform, there is conventionally a factor of 1/2π, but it is missing
+here because it is already implicitly included in I(ω). We can see this from the boundary condition at τ = 0,
+which gives the total intensity:
+Z ∞
+0
+I(ω) dω = 2
+η ⟨E(−)(t)E(+)(t)⟩= 2
+η
+D
+|E(+)(t)|2E
+.
+(2.22)
+
+
+--- [PDF PAGE 64] ---
+64
+Chapter 2. Classical Coherence
+In optics, as in statistics and other ﬁelds, it is conventional to deﬁne a normalized correlation function
+g(1)(τ) := ⟨E(−)(t)E(+)(t + τ)⟩
+⟨E(−)(t)E(+)(t)⟩
+,
+(degree of ﬁrst-order temporal coherence)
+(2.23)
+so that
+2
+η ⟨E(−)(t)E(+)(t + τ)⟩=
+Z ∞
+0
+I(ω) dω
+
+g(1)(τ).
+(2.24)
+The normalization is such that g(1)(τ = 0) = 1.
+That is, a correlation value of unity indicates perfect
+correlation. Note that we could just as well have written the correlation function as ⟨E(+)(t + τ)E(−)(t)⟩,
+but it turns out that the order of E(+) and E(−) matters in quantum mechanics, so we’ll be careful to stick
+to the form in Eq. (2.23). Notice also that from the deﬁnition of g(1)(τ), the correlation function is subject
+to the constraint
+g(1)(−τ) = [g(1)(τ)]∗.
+(2.25)
+(time symmetry of correlation function)
+In quantum optics, g(1)(τ) is called the degree of ﬁrst-order temporal coherence. The light is said to
+be coherent if |g(1)(τ)|2 = 1, incoherent if |g(1)(τ)|2 = 0, and partially coherent otherwise (for τ̸ = 0).
+This function can be generalized to include spatial correlation by
+g(1)(r1, t1, r2, t2) :=
+⟨E(−)(r1, t1)E(+)(r2, t2)⟩
+p
+⟨|E(+)(r1, t1)|2⟩⟨|E(+)(r2, t2)|2⟩
+,
+(degree of ﬁrst-order coherence)
+(2.26)
+which is the degree of ﬁrst-order coherence. We will focus on the case (2.23) of temporal coherence.
+Returning to the interference result of Eq. (2.7), we ﬁnd
+Itotal = 2
+Z ∞
+0
+Isum(ω) dω +
+2
+η
+Z ∞
+0
+|E(−)
+0
+(ω)|2e−iωτ dω + c.c.
+
+=
+Z ∞
+0
+I(ω) dω
+ n
+2 +
+h
+g(1)(τ) + c.c.
+io
+,
+(2.27)
+and thus
+Itotal = 2
+Z ∞
+0
+I(ω) dω
+ n
+1 + Re
+h
+g(1)(τ)
+io
+.
+(interferometer signal in terms of g(1)(τ))
+(2.28)
+It is worth keeping in mind that the form (2.13) is still relevant for pulsed ﬁelds, in which case the result
+here is modiﬁed so that the coeﬃcient in front is the integrated power rather than intensity.
+2.2.1
+Michelson Interferometer
+One example where the interference result (2.28) arises directly—and thus where the optical Wiener–Khinchin
+theorem is very useful—is in the Michelson interferometer. The interferometer splits and interferes the beam
+with itself, and the path-length diﬀerence τ varies with the displacement of one of the mirrors.
+Eo(+)o(t)
+detector
+·Eo(-)o(t)ooEo(+)o(to+ot)‚ + c.c.
+vary t
+
+
+--- [PDF PAGE 65] ---
+2.2 Optical Wiener–Khinchin Theorem
+65
+The photodetector at the output measures the time average of the product of the ﬁelds, up to an overall
+constant, and thus measures g(1)(τ), just as in Eq. (2.28).
+The Michelson interferometer thus gives a method for measuring the spectrum of an optical ﬁeld. The
+idea is then to digitize the output of the photodetector as a function of the mirror displacement, eﬀectively
+recording Re[g(1)(τ)]. Computing the Fourier transform of the signal on the computer gives the spectrum
+I(ω). (Note that I(ω) is real, and so the imaginary parts of g(1)(τ) don’t contribute to the spectrum.) This
+is the technique behind, for example, Fourier-transform infrared (FTIR) spectroscopy.
+2.2.2
+Example: Monochromatic Light
+As a simple example, let’s compute the correlation function for monochromatic light and verify that the
+Wiener–Khinchin theorem makes sense. Let’s take a monochromatic wave of the form
+E(+)(t) = E(+)
+0
+e−iω0t.
+(2.29)
+The correlation function is
+D
+E(−)(t)E(+)(t + τ)
+E
+=
+E(+)
+0
+
+2
+e−iω0τ.
+(2.30)
+In normalized form, this function becomes
+g(1)(τ) = e−iω0τ.
+(2.31)
+Thus, a wave with harmonic time dependence leads to a harmonic correlation function. This is true inde-
+pendent of the phase of the input ﬁeld; that is, the correlation function does not reﬂect any extra phase in
+E(+)
+0
+.
+The power spectrum is easy to calculate via the Wiener–Khinchin theorem:
+F
+hD
+E(−)(t)E(+)(t + τ)
+Ei
+=
+E(+)
+0
+
+2
+F
+
+e−iω0τ
+=
+E(+)
+0
+
+2
+δ(ω −ω0).
+(2.32)
+Again, the harmonic time dependence produces a single frequency in the power spectrum. Of course, with
+our convention of positive and negative frequencies, there would be a matching δ(ω + ω0) component, but
+this is already included in the one-sided spectrum I(ω).
+Let’s now compute the power spectrum directly, using Eq. (2.17). The normal spectrum is
+F
+h
+E(+)(t)
+i
+= E(+)
+0
+δ(ω −ω0).
+(2.33)
+The ﬁnite-time transform is
+FT
+h
+E(+)(t)
+i
+= 1
+T
+Z T/2
+−T/2
+E(+)
+0
+ei(ω−ω0)t dt = E(+)
+0
+sinc [(ω −ω0)T/2] .
+(2.34)
+Note that the value of the sinc function is 1 at ω = ω0. Thus, the spectrum is
+F ∗h
+E(+)(t)
+i
+FT
+h
+E(+)(t)
+i
+= E(−)
+0
+δ(ω −ω0)E(+)
+0
+sinc [(ω −ω0)T/2] =
+E(+)
+0
+
+2
+δ(ω −ω0).
+(2.35)
+This result is consistent with Eq. (2.32). Note that without being careful with ﬁnite-time transforms, we
+would run into something bad involving the square of a δ-function.
+2.2.3
+Spectrum of Atomic Radiation
+With this formalism, it is straightforward to analyze the spectrum of the scattered light from the Lorentz
+atom. If the atom is brieﬂy excited, then the amplitude of the ﬁeld decays exponentially with time. The
+autocorrelation function does the same, and the Fourier transform of a decaying exponential is a Lorentzian
+lineshape (see Problem 2.1). Thus, the radiated spectrum has the form
+s(ω) =
+γ/2π
+(ω0 −ω)2 + (γ/2)2 .
+(2.36)
+
+
+--- [PDF PAGE 66] ---
+66
+Chapter 2. Classical Coherence
+(Actually, this turns out to be the spectrum s+(ω) that we will deﬁne below, corresponding to a coherence
+function g(1)(τ) = e−iω0τe−γτ/2.) On the other hand, if the atom is driven by a monochromatic ﬁeld, the
+dipole oscillates sinusoidally in steady state at the driving frequency ωL (say of the driving laser), rather than
+the atomic resonance frequency. In this case, the radiated spectrum is monochromatic: s(ω) = δ(ω −ωL).
+The above broadened spectrum is a transient eﬀect that is swamped by this “elastic” peak (elastic since the
+scattered light has the same frequency as the incident light).
+2.2.4
+Normalized One- and Two-Sided Spectra
+Now we will be a bit more precise about the nature of the spectrum, to avoid confusion with diﬀerent possible
+conventions for the power spectrum. First, it’s convenient to deﬁne a normalized spectral density (lineshape
+function)
+s(ω) :=
+I(ω)
+Z ∞
+0
+I(ω) dω
+.
+(2.37)
+(normalized spectral density)
+Note that this spectrum extends only over positive frequencies, as the intensity spectrum I(ω) corresponded
+to physical frequency components. Examining the inverse Fourier transform, we combine Eqs. (2.21) and
+(2.24) to obtain
+g(1)(τ) =
+Z ∞
+0
+s(ω) e−iωτ dω.
+(ﬁrst-order coherence in terms of normalized, one-sided spectral density)
+(2.38)
+However, the usual inverse Fourier transform has an integral extending over both positive and negative
+frequencies. We can obtain something of this form by considering the real part of the correlation function,
+Re
+
+g(1)(τ)
+
+= g(1)(τ) +
+
+g(1)(τ)
+∗
+2
+= g(1)(τ) + g(1)(−τ)
+2
+= 1
+2
+Z ∞
+0
+s(ω) e−iωτ dω + 1
+2
+Z ∞
+0
+s(ω) eiωτ dω,
+(2.39)
+so that if we deﬁne a two-sided spectrum s↔(ω) (for all ω ∈R) via
+s↔(ω) :=
+
+
+
+s(ω)/2
+(ω > 0)
+s(ω)
+(ω = 0)
+s(−ω)/2
+(ω < 0),
+(two-sided spectrum in terms of one-sided spectrum)
+(2.40)
+which satisﬁes
+s↔(−ω) = s↔(ω),
+(2.41)
+(symmetry of two-sided spectrum)
+we obtain
+Re
+
+g(1)(τ)
+
+=
+Z ∞
+−∞
+s↔(ω) e−iωτ dω.
+(ﬁrst-order coherence in terms of two-sided spectrum)
+(2.42)
+We have lost the imaginary part, but only the real part can contribute to a physical result: g(1)(τ) must
+always be accompanied by its conjugate, as we saw in the interference experiment.
+
+
+--- [PDF PAGE 67] ---
+2.2 Optical Wiener–Khinchin Theorem
+67
+Inverting this last relation, we have
+s↔(ω) = 1
+2π
+Z ∞
+−∞
+Re
+h
+g(1)(τ)
+i
+eiωτ dτ
+= 1
+2π
+Z ∞
+−∞
+g(1)(τ) cos ωτ dτ
+= 1
+2π
+Z ∞
+0
+g(1)(τ) cos ωτ dτ + c.c.
+(ω ∈R).
+(two-sided spectral density in terms of ﬁrst-order coherence)
+(2.43)
+The one-sided spectrum can then be written in terms of the double-sided spectrum as
+s(ω) =
+
+
+
+s↔(ω) + s↔(−ω) = 2s↔(ω)
+(ω > 0)
+s↔(ω)
+(ω = 0)
+0
+(ω < 0),
+(two-sided spectrum in terms of one-sided spectrum)
+(2.44)
+so that the one-sided spectrum simply concentrates all the power at positive and negative frequencies on
+the positive side. Of course, this cannot be done for any spectrum, but the power spectral density—the
+Fourier transform of the coherence function—has a special structure due to the symmetry of the correlation
+function. Thus, we can write the one-sided spectrum as
+s(ω) = 1
+π
+Z ∞
+−∞
+Re
+h
+g(1)(τ)
+i
+eiωτ dτ
+= 1
+π
+Z ∞
+−∞
+g(1)(τ) cos ωτ dτ
+= 1
+π
+Z ∞
+0
+g(1)(τ) cos ωτ dτ + c.c.
+(ω ≥0)
+(one-sided spectral density in terms of ﬁrst-order coherence)
+(2.45)
+in terms of the coherence function. Combining Eqs. (2.42) and (2.44), we then ﬁnd
+Re
+
+g(1)(τ)
+
+=
+Z ∞
+0
+s(ω) cos ωτ dω
+(ﬁrst-order coherence in terms of one-sided spectrum)
+(2.46)
+for the reverse transformation.
+Finally, note that it can be more convenient to associate spectra separately with g(1)(τ) and its con-
+jugate, by deﬁning
+s±(ω) := 1
+4π
+Z ∞
+−∞
+g(1)(τ) e±iωτ dτ = 1
+4π
+Z ∞
+0
+g(1)(τ) e±iωτ dτ + c.c.
+(ω ∈R),
+(component spectral densities in terms of ﬁrst-order coherence)
+(2.47)
+so that
+s+(ω) = s−(−ω).
+(2.48)
+(symmetry of component spectra)
+Then the relations
+s↔(ω) = s+(ω) + s−(ω) = s+(ω) + s+(−ω)
+(ω ∈R)
+s(ω) = 2[s+(ω) + s−(ω)] = 2[s+(ω) + s+(−ω)]
+(ω ≥0)
+(component spectral densities in terms of ﬁrst-order coherence)
+(2.49)
+recover the total spectra (2.43) and (2.45), respectively.
+
+
+--- [PDF PAGE 68] ---
+68
+Chapter 2. Classical Coherence
+2.3
+Visibility
+The example in Eq. (2.31) of the correlation function for a monochromatic wave is special in the sense that
+the correlation function does not decay with τ. This is important, because the correlation function is the
+magnitude of the interference terms. To quantify this better, we can deﬁne the fringe visibility as
+V := Imax −Imin
+Imax + Imin
+,
+(2.50)
+(fringe visibility)
+where Imax and Imin are the maximum and minimum intensities achieved for phase variations on the order
+of several π. For example, complete interference results in intensity variation from 0 to some maximum, and
+so V = 1. For no interference, the intensity does not vary with phase and so V = 0. Partial coherence is
+represented by intermediate values of the visibility.
+Writing out the explicit phase of the correlation function,
+g(1)(τ) = |g(1)(τ)|eiφ(τ),
+(2.51)
+and so Eq. (2.28) becomes
+Itotal = 2
+Z ∞
+0
+I(ω) dω
+ h
+1 + |g(1)(τ)| cos φ(τ)
+i
+.
+(2.52)
+The cosine varies from −1 to 1, so the visibility is just the magnitude of the correlation function:
+V = |g(1)(τ)|.
+(2.53)
+(visibility in terms of coherence)
+For monochromatic light, V = 1. Actually, this is only true if the amplitudes of the input waves are equal.
+For two monochromatic waves of unequal amplitude, the visibility becomes
+V = 2√I1I2
+I1 + I2
+.
+(2.54)
+(monochromatic, unbalanced interference)
+The important thing to note is that for interference of monochromatic light, the visibility is independent of
+τ.
+2.4
+Coherence Time, Coherence Length, and Uncertainty Measures
+As we have just seen, a peculiarity of monochromatic light is that the coherence does not decay with τ. In
+the generic case, where light is composed of a range of frequencies, the visibility drops as the phase diﬀerence
+increases, since g(1)(τ) −→0 as τ −→∞. Intuitively, this is because as light waves with diﬀerent wavelengths
+propagate, the monochromatic components tend to dephase. Mathematically, we can express this as an
+uncertainty relationship. Recall from Section 2.2.4 that the coherence Re[g(1)(τ)] and the normalized (two-
+sided) spectral density (lineshape function) form a Fourier-transform pair. Actually, 2πs↔(ω) is the second
+half of the pair, due to the form of the transforms (2.42) and (2.43): recall that in the ω-t convention, there
+is normally a factor of 1/2π in front of the inverse-transform integral, as in Eqs. (2.8).
+Thus, if we deﬁne the root-mean-square (rms) widths of these two functions, regarding Re[g(1)(τ)]2
+and [s↔(ω)]2 as (unnormalized) probability distributions, we can write down an uncertainty relation, as
+in quantum mechanics:
+δωrms δτrms ≥1
+2.
+(2.55)
+(rms uncertainty relation)
+For many distributions, we can say that the equality is more or less satisﬁed to
+δωrms δτrms ∼1
+2,
+(2.56)
+
+
+--- [PDF PAGE 69] ---
+2.4 Coherence Time, Coherence Length, and Uncertainty Measures
+69
+and thus see that the “widths” of g(1)(τ) and s↔(ω) are inversely related. The problem is that for some
+useful functions in optics, these uncertainties can diverge (e.g., for Lorentzian functions) or vary by orders
+of magnitude. The uncertainty inequality is always satisﬁed, of course, but as a practical relation for the
+temporal and frequency widths, this is less useful.
+Thus we will adopt other uncertainty conventions in time and frequency1 We can deﬁne the coherence
+time as the power-equivalent width of the correlation function:
+δτ :=
+Z ∞
+−∞
+Re
+h
+g(1)(τ)
+i
+2
+dτ.
+(coherence time, power-equivalent width)
+(2.57)
+The idea here is to ﬁrst note that g(1)(τ = 0) = 1. Thus the width δτ is the width of a box of unit height,
+with the same area as |Re[g(1)(τ)]|2. That is, δτ is the width of a unit-height box signal with the same power
+as |Re[g(1)(τ)]|2.
+t
+Reo[go(1)o(t)]2
+dt
+1
+same area
+We’ll take a slightly diﬀerent convention for the width of the frequency spectrum. Let’s deﬁne the average
+value of the one-sided normalized spectrum as
+¯s =
+Z ∞
+0
+s2(ω) dω = 2
+Z ∞
+−∞
+s 2
+↔(ω) dω.
+(2.58)
+That is, we’re regarding s(ω) as a probability distribution (because it has the appropriate normalization),
+and then we’re calculating the expectation value of s(ω) with respect to itself. Then we’ll deﬁne the eﬀective
+frequency width by the reciprocal of the average value:
+δω := (¯s)−1 =
+Z ∞
+0
+s2(ω) dω
+−1
+.
+(2.59)
+(spectral width)
+Thus, δω is the width of the box function of unit area and height ¯s.
+w
+so(w)
+dw
+s-
+unit area
+Note that we have constructed the diagram as if s(ω) is two-sided, but the argument carries through for the
+one-sided case as well, being careful to keep track of factors of 2. The deﬁnitions for δτ and δω look like
+inverses, but they’re really quite diﬀerent because of the diﬀerent normalizations of the two functions.
+The big advantage of these deﬁnitions is that they are related in a simple way. We can write
+δτ δω =
+Z ∞
+−∞
+Re
+h
+g(1)(τ)
+i
+2
+dτ
+2
+Z ∞
+−∞
+s 2
+↔(ω) dω
+.
+(2.60)
+1as in Max Born and Emil Wolf, Principles of Optics, 7th (expanded) ed. (Cambridge, 1999).
+
+
+--- [PDF PAGE 70] ---
+70
+Chapter 2. Classical Coherence
+We can use Parseval’s theorem to evaluate this ratio, which states that the signal power is equivalently
+measured in either the time or frequency basis:
+Z ∞
+−∞
+|f(t)|2 dt = 1
+2π
+Z ∞
+−∞
+ ˜f(ω)
+2 dω.
+(2.61)
+(Parseval’s theorem)
+Noting again that Re[g(1)(τ)] and 2πs↔(ω) form a Fourier-transform pair, and recalling the factor of two
+for using the one-sided spectrum, we can use this to write
+δτ δω = π.
+(2.62)
+(uncertainty relation)
+This “uncertainty relation” is a strict equality, valid for any functions as long as the measures exist and are
+ﬁnite. Neat, eh?
+The point of all this is, for time (optical path length) delays larger than the coherence time δτ, the
+fringe visibility is mostly gone. This coherence time corresponds to a physical path length diﬀerence
+ℓc := c δτ,
+(2.63)
+(coherence length)
+which is called the coherence length.
+Here are some examples.
+For a He-Ne laser, the laser line width is δν = δω/2π ∼1 GHz.
+This
+corresponds to a coherence time of δτ ∼1 ns, or a coherence length ℓc ∼30 cm. On the other hand for a
+light bulb that spans the visible wavelength range of 400-700 nm, the line width is
+δν ∼ν δλ
+λ
+= c δλ
+λ2 = 300 THz.
+(2.64)
+This gives a coherence time δτ ∼3 fs and a coherence length ℓc ∼1 µm. So in fact it is possible to see
+interference of white light in a Michelson, but it’s very diﬃcult because the path lengths must be matched
+to µm accuracy. On the other hand, it’s much easier to observe interference or record a hologram with light
+from a He-Ne laser, because it remains coherent on the scale of about a foot.
+2.5
+Interference Between Two Partially Coherent Sources
+In general, we can now look at the interference pattern between two partially coherent sources, represented
+by the two ﬁelds E(+)
+1
+(t) and E(+)
+2
+(t). The second ﬁeld has an adjustable time delay of τ. Then the intensity
+of the superposition of these waves is
+I = 2
+η
+DE(+)
+1
+(t) + E(+)
+2
+(t + τ)
+
+E
+= 2
+η
+DE(+)
+1
+(t)
+
+E
++ 2
+η
+DE(+)
+2
+(t + τ)
+
+E
++
+2
+η
+DE(−)
+1
+(t)E(+)
+2
+(t + τ)
+
+E
++ c.c.
+
+= I1 + I2 + 2
+p
+I1I2 Re
+h
+g(1)
+12 (τ)
+i
+,
+(2.65)
+where g(1)
+12 (τ) is the normalized cross-correlation function:
+g(1)
+12 (τ) :=
+DE(−)
+1
+(t)E(+)
+2
+(t + τ)
+
+E
+DE(−)
+1
+(t)E(+)
+2
+(t)
+
+E
+.
+(2.66)
+(normalized cross-correlation)
+Again, the visibility is
+V = 2√I1I2
+I1 + I2
+g(1)
+12 (τ)
+ .
+(2.67)
+(visibility for two diﬀerent ﬁelds)
+This tells us that very diﬀerent beams, resulting in little correlation, don’t interfere very well.
+
+
+--- [PDF PAGE 71] ---
+2.6 Second-Order Coherence
+71
+2.6
+Second-Order Coherence
+The degree of second-order coherence is the autocorrelation function for the intensity, rather than the
+ﬁeld. We can deﬁne this function as
+g(2)(τ) := ⟨E(−)(t)E(−)(t + τ)E(+)(t + τ)E(+)(t)⟩
+⟨E(−)(t)E(+)(t)⟩
+2
+.
+(degree of second-order coherence)
+(2.68)
+Classically, this expression becomes
+g(2)(τ) = ⟨I(t)I(t + τ)⟩
+⟨I⟩2
+.
+(2.69)
+For the ﬁrst-order coherence, we had that 0 ≤|g(1)(τ)| ≤1, since E(+)(t) is always at least as correlated with
+E(+)(t) as with E(+)(t + τ), but this constraint is somewhat diﬀerent for g(2)(τ), because the normalization
+convention is somewhat diﬀerent.
+First let’s consider the variance of I(t), which is manifestly nonnegative:
+
+I(t) −⟨I(t)⟩
+2
+≥0.
+(2.70)
+Multiplying this out, this constraint becomes
+⟨I2(t)⟩≥⟨I(t)⟩2,
+(2.71)
+which implies the boundary condition
+g(2)(0) = ⟨I2⟩
+⟨I⟩2 ≥1
+(2.72)
+(classical bunching constraint)
+for the second-order coherence. There is no corresponding upper bound, and this argument fails for τ̸ = 0.
+This inequality is classical, and we will see that it is possible for a quantum ﬁeld to violate this condition
+(see Section 5.7.5 or Problem 8.12). This inequality eﬀectively provides a boundary between quantum and
+classical statistical behavior.
+We can also start with the inequality
+h
+I(t) −I(t + τ)
+i2
+≥0,
+(2.73)
+which when multiplied out yields
+I2(t) + I2(t + τ) ≥2I(t) I(t + τ).
+(2.74)
+Taking the time average of this relation then gives
+⟨I2(t)⟩≥⟨I(t)I(t + τ)⟩.
+(2.75)
+This implies
+g(2)(0) ≥g(2)(τ),
+(2.76)
+(classical constraint)
+so the second-order coherence is a nonincreasing function, at least in the vicinity of τ = 0.
+The second-order coherence is related to how “concentrated” or “bunched” the intensity function is.
+For example, a monochromatic wave has I(t) = I, which gives g(2) = 1. Again, the monochromatic wave
+is coherent at second order. Note that we can generalize the correlation functions in an obvious way to
+arbitrarily high order, where it turns out that a monochromatic wave always takes on the value unity and is
+thus coherent to all orders. However, the ﬁrst- and second-order degrees of coherence are the most important
+and relevant for experiments.
+
+
+--- [PDF PAGE 72] ---
+72
+Chapter 2. Classical Coherence
+For the opposite extreme of a periodic train of short pulses,
+I(t) = A
+X
+n
+δ(t −nT),
+(2.77)
+we can see that
+⟨I⟩= A
+T
+(2.78)
+and
+⟨I2⟩= A2
+T
+X
+n
+δ(τ −nT),
+(2.79)
+so that
+g(2)(τ) = T
+X
+n
+δ(τ −nT).
+(2.80)
+Note that in deriving Eq. (2.79), we have used the relation
+Z
+δ(t)δ(t + τ) dt = lim
+m→∞
+Z
+me−πm2t2δ(t + τ) dt = lim
+m→∞me−πm2τ 2 = δ(τ),
+(2.81)
+where we have used the deﬁnition of the delta function as a limit of a sequence of normalized Gaussians of
+decreasing width. This relation also makes sense as a convolution, since the delta function is the identity
+kernel of the convolution operation. Thus, we see that very large values of g(2)(τ) correspond to temporally
+concentrated intensity. This is the classical manifestation of photon bunching.
+2.6.1
+Thermal Light
+To model light from a thermal source, we will assume that E(+)(t) ﬂuctuates as a stationary Gaussian random
+process. That is, E(+)(t) is a complex Gaussian random variable whose statistics are time-independent, and
+E(+)(t) is correlated with the itself at other times as required by the power spectrum.
+Gaussian random processes are fundamental in modeling noisy systems, as they allow for tremendous
+simpliﬁcations. We will call Z a complex Gaussian random variable if Z = X + iY , where X and Y
+are independent and identically distributed Gaussian random variables. The joint probability density of X
+and Y is
+f(x, y) =
+1
+2πσ2 e−(x2+y2)/2σ2,
+(2.82)
+if we assume that ⟨X⟩= ⟨Y ⟩= 0. Then we can write the probability density of Z as
+f(z) =
+1
+2πσ2 e−|z|2/2σ2
+=
+1
+πσ 2
+z
+e−|z|2/σ 2
+z ,
+(2.83)
+where
+σ 2
+z = ⟨|Z|2⟩= 2σ2
+(2.84)
+is the variance of Z. Generalizing this to N complex Gaussian variables Z1, . . . , ZN, the probability density
+becomes
+f(zα) =
+1
+πN det Sαβ
+e−z∗
+α(S−1)αβzβ,
+(2.85)
+where summations are implied by repeated indices, and
+Sαβ := ⟨ZαZ∗
+β⟩
+(2.86)
+
+
+--- [PDF PAGE 73] ---
+2.6 Second-Order Coherence
+73
+is the covariance matrix. For such complex Gaussian variables, one can show that high-order moments
+factor as2
+⟨Z∗
+α1Z∗
+α2 · · · Z∗
+αN ZβM · · · Zβ1⟩=
+X
+all N!
+pairings
+⟨Z∗
+α1Zβ1⟩⟨Z∗
+α2Zβ2⟩· · · ⟨Z∗
+αN ZβN ⟩
+(Gaussian moment factorization)
+(2.87)
+if M = N, with the moment vanishing otherwise. We can always factor high-order moments because the
+Gaussian distribution (2.85) itself only depends on the quadratic moments.
+In particular, we need the
+factorization for the fourth-order moment
+⟨Z∗
+1Z∗
+2Z2Z1⟩= ⟨Z∗
+1Z1⟩⟨Z∗
+2Z2⟩+ ⟨Z∗
+1Z2⟩⟨Z∗
+2Z1⟩
+= ⟨|Z1|2⟩⟨|Z2|2⟩+ |⟨Z∗
+1Z2⟩|2.
+(2.88)
+Applying this to the second-order coherence function (2.68), we ﬁnd the important relation
+g(2)(τ) = 1 + |g(1)(τ)|2,
+(2.89)
+(thermal-ﬁeld coherence constraint)
+which again is valid for light with Gaussian ﬂuctuations in the ﬁeld. Recalling that g(1)(0) = 1, we now have
+the boundary condition g(2)(0) = 2 for thermal light. Additionally, g(1)(τ) −→0 as τ −→∞, so g(2)(τ) −→1
+as τ −→∞.
+t
+go(2)o(t)
+0
+1
+2
+The correlation function thus drops from 2 to 1 with τ, as shown here for light with a Gaussian power
+spectrum (in addition two the Gaussian ﬂuctuations). Thus, thermal light exhibits some degree of bunching.
+2.6.2
+Experiment of Hanbury Brown and Twiss
+One important feature of the second-order coherence function is that it can be measured with a reasonably
+simple setup, the famous Hanbury-Brown–Twiss apparatus.3
+A simpliﬁed schematic of this type of
+apparatus is shown here.
+delay
+t
+Eo(+)o(t)
+detector
+detector
+An input ﬁeld is divided by a beam splitter, and the two components are monitored by two photodetectors.
+The two detector signals are fed into a signal multiplier (mixer), though only after a variable time delay is
+added to one of the signals. The mixer signal is fed through a low-pass ﬁlter, which can be thought of as a
+integrator with a running time average.
+2see Leonard Mandel and Emil Wolf, Optical Coherence and Quantum Optics (Cambridge, 1995), p. 38.
+3R. Hanbury Brown and R. Q. Twiss, “Correlation Between Photons in Two Coherent Beams of Light,” Nature 177, 27
+(1956).
+
+
+--- [PDF PAGE 74] ---
+74
+Chapter 2. Classical Coherence
+This setup, because it eﬀectively correlates the two intensities, seems to give the g(2)(τ) function as its
+output signal directly. But the detectors are generally ac-coupled, so that the detectors monitor I(t) −⟨I⟩.
+Then the output signal of the mixer is
+Vmixer ∝[I(t) −⟨I⟩][I(t + τ) −⟨I⟩],
+(2.90)
+and the output signal of the low-pass ﬁlter is
+Vlow-pass ∝⟨[I(t) −⟨I⟩][I(t + τ) −⟨I⟩]⟩= ⟨I(t)I(t + τ)⟩−⟨I⟩2.
+(2.91)
+After proper normalization, we can see that the output is just g(2)(τ) −1. Thus, for thermal light this setup
+should give some signal for τ = 0 that decays to zero for large delays.
+The setup here makes it somewhat intuitive how the quantum ﬁeld will violate the inequality (2.72).
+If the quantum ﬁeld arrives as a stream of separated, individual photons, then at any given time, only one
+of the photodetectors can “click.” That is, a single photon causes a detection event on one detector or the
+other, but necessarily not both. This implies that g(2)(τ = 0) can go to zero in such a situation. This is the
+phenomenon of antibunching.
+The treatment here is simpliﬁed, since taking into account the response time of the detectors compli-
+cates things considerably. The original experiment used the same idea to measure the spatial correlation of
+intensities, which can be used to measure the size of the optical source. This has important applications,
+for example, in astronomy, where the signals from two separated telescopes can be mixed in the same way.
+In such a stellar interferometry arrangement, the measured correlation function gives a measure of the
+diameter of the distant star. For our purposes, the quantum-mechanical version of this experiment that we
+will return to later demonstrates some of the uniquely quantum-mechanical features of light.
+2.7
+Phase Noise
+2.7.1
+Spectra of Phase and Frequency Fluctuations
+An important form of noise in oscillators and lasers is phase noise, for example where the time dependence
+of a signal has the form
+f(t) ∼cos[ω0t + φ(t)],
+(2.92)
+where φ(t) is a stochastic process. The total phase of this signal is φtotal = ω0t+φ(t), and the instantaneous
+frequency is just the time derivative of the phase:
+ω(t) = dφtotal
+dt
+= ω0 + dφ(t)
+dt
+.
+(2.93)
+Thus, the phase noise translates into frequency noise as well.
+Given a signal with time dependence of the form exp[−iφ(t)], let us deﬁne an unnormalized, one-sided
+spectral density of phase ﬂuctuations via
+Sφ(ω) :=
+Z ∞
+−∞
+⟨φ(t) φ(t + τ)⟩cos ωτ dτ
+(ω ≥0),
+(spectral density of phase ﬂuctuations (one-sided))
+(2.94)
+in analogy with Eq. (2.45). Correspondingly, if we are instead interested in the spectral density of frequency
+ﬂuctuations
+Sω(ω) :=
+Z ∞
+−∞
+
+ ˙φ(t) ˙φ(t + τ)
+
+cos ωτ dτ
+(ω ≥0).
+(spectral density of frequency ﬂuctuations (one-sided))
+(2.95)
+These spectra are related by
+Sω(ω) = ω2Sφ(ω)
+(phase to frequency spectrum conversion)
+(2.96)
+
+
+--- [PDF PAGE 75] ---
+2.7 Phase Noise
+75
+(see Problem 2.4). Thus, for example, if φ(t) is a random-walk process, then ˙φ is a white-noise process, so
+that Sω(ω) is independent of frequency (i.e., φ(t) ∝W(t) is a Wiener process, whose derivative gives white
+noise, as in Chapter 17). Inverting the above relations, we ﬁnd
+⟨φ(t) φ(t + τ)⟩= 1
+π
+Z ∞
+0
+Sφ(ω) cos ωτ dω,
+(phase correlation in terms of phase spectral density)
+(2.97)
+as we ﬁnd by analogy to Eqs. (2.45) and (2.46), noting the diﬀerence in the 2π factor. Also,
+⟨φ(t) φ(t + τ)⟩= 1
+π
+Z ∞
+0
+Sω(ω)cos ωτ
+ω2
+dω,
+(phase correlation in terms of freqency spectral density)
+(2.98)
+as follows from Eq. (2.96)
+2.7.2
+Variance of Phase Fluctuations
+A useful quantity to consider is the variance of the phase ﬂuctuation in a time τ. Thus, we deﬁne
+∆φ(τ) := φ(t + τ) −φ(t),
+(2.99)
+which we may regard as independent of t in a statistical sense, under the assumption of a stationary process.
+Then
+D
+[∆φ(τ)]2E
+= 2
+
+φ2(t)
+
+−2⟨φ(t)φ(t + τ)⟩
+= 2
+π
+Z ∞
+0
+Sω(ω)(1 −cos ωτ)
+ω2
+dω,
+(2.100)
+where we used Eq. (2.98). Thus, we have the result
+D
+[∆φ(τ)]2E
+= 4
+π
+Z ∞
+0
+Sω(ω)sin2(ωτ/2)
+ω2
+dω.
+(variance of phase ﬂuctuations related to frequency-noise spectrum)
+(2.101)
+Note that this integral gives a ﬁnite result even for white noise, which has an unnormalized spectrum, due
+to the 1/ω2 factor, but it diverges for a “1/f” spectrum.
+2.7.3
+Spectrum of the Signal
+Supposing the phase of a signal ﬂuctuates, with a particular spectrum of frequency ﬂuctuations. What is
+the eﬀect on the spectrum of the signal itself?4 Suppose that we have an optical signal of the form
+E(+)(t) ∼e−iω0te−iφ(t)
+(2.102)
+(technically, we could be mixing positive- and negative-frequency components, but this doesn’t really matter).
+We then want the correlation function
+g(1)(τ) ∼
+D
+E(−)(t) E(+)(t + τ)
+E
+,
+(2.103)
+which when normalized looks like
+g(1)(τ) = e−iω0τD
+e−i∆φ(τ)E
+.
+(2.104)
+Making the assumption that ∆φ(τ) represents Gaussian noise (which, from the central-limit theorem, is
+guaranteed essentially provided that the variance of ∆φ(τ) is ﬁnite), we can rewrite this as
+g(1)(τ) = e−iω0τe−⟨[∆φ(τ)]2⟩/2.
+(2.105)
+4D. S. Elliott, Rajarshi Roy, and S. J. Smith, “Extracavity laser band-shape and bandwidth modiﬁcation,” Physical Review
+A 26, 12 (1982) (doi: 10.1103/PhysRevA.26.12).
+
+
+--- [PDF PAGE 76] ---
+76
+Chapter 2. Classical Coherence
+(See Problem 2.5 for the intermediate steps here.) Now using Eqs. (2.45) for the one-sided, normalized
+spectrum,
+s(ω) = 1
+π
+Z ∞
+−∞
+g(1)(τ) cos ωτ dτ
+= 1
+π
+Z ∞
+−∞
+dτ cos ω0τ cos ωτ e−⟨[∆φ(τ)]2⟩/2
+= 2
+π
+Z ∞
+0
+dτ cos ω0τ cos ωτ e−⟨[∆φ(τ)]2⟩/2,
+(2.106)
+and so
+s(ω) = 2
+π
+Z ∞
+0
+dτ cos ω0τ cos ωτ exp
+
+−2
+π
+Z ∞
+0
+Sω(ω′)sin2(ω′τ/2)
+ω′2
+dω′
+
+(ω ≥0).
+(spectrum of the signal)
+(2.107)
+Thus, we have the spectral density for the signal itself, in terms of the spectral density for the frequency
+ﬂuctuations. This is the spectrum that is more likely to be analyzed, e.g., on a spectrum analyzer (the
+phase- or frequency-ﬂuctuation spectra would be observed directly only with a phase or frequency detector,
+for example, using a phase-locked loop to track the signal).
+2.7.3.1
+Example: White Noise
+Suppose we take the simple case of a ﬂat, white-noise frequency-ﬂuctuation spectrum:
+Sω(ω′) = γ.
+(2.108)
+Then the exponent in Eq. (2.107) is
+−2
+π
+Z ∞
+0
+Sω(ω′)sin2(ω′τ/2)
+ω′2
+dω′ = −2γ
+π
+Z ∞
+0
+dω′ sin2(ω′τ/2)
+ω′2
+= −γ|τ|
+2 .
+(2.109)
+So
+s(ω) = 2
+π
+Z ∞
+0
+dτ cos ω0τ cos ωτ e−γ|τ|/2
+= 1
+π
+Z ∞
+0
+dτ [cos(ω −ω0)τ + cos(ω + ω0)τ] e−γτ/2
+=
+ 1
+2π
+Z ∞
+0
+dτ ei(ω−ω0)τ−γτ/2 + c.c.
+
++ (ω0 −→−ω0)
+= 1
+2π
+
+1
+−i(ω −ω0) + γ/2 + c.c.
+
++ (ω0 −→−ω0),
+(2.110)
+and thus
+s(ω) =
+γ/2π
+(ω −ω0)2 + (γ/2)2 +
+γ/2π
+(ω + ω0)2 + (γ/2)2 ,
+(heterodyne spectrum, white frequency noise)
+(2.111)
+which is a properly normalized, one-sided Lorentzian spectrum with a full width at half maximum of
+γ (the second term being the negative-frequency “mirror image” of the positive-frequency Lorentzian).
+2.8
+Optical Linewidth Measurements
+2.8.1
+Photodetection Spectrum
+The spectrum analyzer measures the power spectrum of the detector photocurrent Idet(t), which by the
+Wiener–Khinchin theorem is the Fourier transform of the autocorrelation function
+Ganalyzer(τ) =
+1
+Zin
+⟨Idet(t) Idet(t + τ)⟩,
+(2.112)
+
+
+--- [PDF PAGE 77] ---
+2.8 Optical Linewidth Measurements
+77
+where Zin is the input impedance of the spectrum analyzer (typically 50 Ω), which yields the appropriate
+units of power. The photocurrent is related to the optical intensity at the detector by
+Idet(t) = ηIAdetI(t),
+(2.113)
+where I(t) is the optical intensity, averaged over the detector surface, Adet is the detector area, and ηI is the
+detector response (with units of A/W). Recalling that intensity is related to ﬁeld by I = 2|E(+)|/η0, where
+η0 = 1/ǫ0c is the impedance of free space (377 Ω), we can thus write
+Ganalyzer(τ) = 4η 2
+I A 2
+det
+η 2
+0 Zin
+D
+E(−)
+det (t) E(−)
+det (t + τ) E(+)
+det (t + τ) E(+)
+det (t)
+E
+,
+(2.114)
+where E(+)
+det (t) is the optical ﬁeld at the detector. Thus, we ﬁnd
+Sanalyzer(ω) = 4η 2
+I A 2
+det
+πη 2
+0 Zin
+Z ∞
+−∞
+dτ
+D
+E(−)
+det (t) E(−)
+det (t + τ) E(+)
+det (t + τ) E(+)
+det (t)
+E
+eiωτ
+(2.115)
+for the spectrum-analyzer signal, where we introduce the factor of π to match the normalization convention
+of Eq. (2.45). This ensures that the integrated spectrum gives the total measured electrical power (at least
+the ac part, since we dropped the dc components), which is just Ganalyzer(τ = 0). We can then also write
+Sanalyzer(ω) = 8η 2
+I A 2
+det
+πη 2
+0 Zin
+Z ∞
+0
+dτ
+D
+E(−)
+det (t) E(−)
+det (t + τ) E(+)
+det (t + τ) E(+)
+det (t)
+E
+cos ωτ,
+(detected signal on spectrum analyzer)
+(2.116)
+due to the even symmetry of the correlation function. Spectrum analyzers typically use normal (not angular)
+frequencies, so we can write
+Sanalyzer(ν) = 16η 2
+I A 2
+det
+η 2
+0 Zin
+Z ∞
+−∞
+dτ
+D
+E(−)
+det (t) E(−)
+det (t + τ) E(+)
+det (t + τ) E(+)
+det (t)
+E
+cos 2πντ,
+(detected signal on spectrum analyzer)
+(2.117)
+where using the transformation S(ω) dω = S(ν) dν (with ω = 2πν) introduces an overall factor of 2π here.
+2.8.2
+Heterodyne Spectroscopy
+In a heterodyne measurement, we beat two independent lasers together, but assume they are statistically
+identical—otherwise, it is not possible to attribute unbalanced ﬂuctuations to the proper laser.
+laser 1
+laser 2
+detector
+Then the signal ﬁeld is the superposition of the two ﬁelds,
+E(+)
+det (t) = √η1E(+)
+1
+(t) + √η2E(+)
+2
+(t),
+(2.118)
+where η1 and η2 are the intensity transmission coeﬃcients through the beam splitter and any other optical
+components from the respective laser source to the detector. Then we may write the ﬁelds as
+E(+)
+1
+(t) = E(+)
+01 e−iω1t−iφ1(t),
+E(+)
+2
+(t) = E(+)
+02 e−iω2t−iφ2(t),
+(2.119)
+
+
+--- [PDF PAGE 78] ---
+78
+Chapter 2. Classical Coherence
+where again the phase noises on the two lasers are independent but statistically identical. We also assume
+the two lasers have nearly the same center frequency, so we deﬁne the detuning
+∆:= ω2 −ω1,
+|∆| ≪ω1, ω2.
+(2.120)
+However, we also assume that the frequency width induced by the phase ﬂuctuations is small compared to
+|∆|. Now we must substitute this expression into the correlation function (2.114), noting that of the 16 total
+terms, the 10 that rotate in time with frequencies that are optical or |∆| will simply average to zero in the
+relatively slow spectrum-analyzer response time. Thus, we have
+Ganalyzer(τ) ∝η 2
+1 |E(+)
+01 |4 + η 2
+2 |E(+)
+02 |4 + 2η1η2|E(+)
+01 E(+)
+02 |2 + η1η2|E(+)
+01 E(+)
+02 |2D
+e−i∆τ+i∆φ1(τ)−i∆φ2(τ) + c.c.
+E
+,
+(2.121)
+where the phase increments ∆φ1,2(τ) = φ1,2(t + τ) −φ1,2(t) are deﬁned as before. We will also assume the
+dc components to be blocked (not to mention far enough away from the spectrum of interest that we can
+ignore them, since we have assumed ∆to be a suﬃciently large radio frequency), so that
+Ganalyzer(τ) ∝η2
+0η1η2I1I2
+4
+D
+e−i∆τ+i∆φ1(τ)−i∆φ2(τ) + c.c.
+E
+,
+(2.122)
+where I1,2 are the (stationary) output intensities of the two lasers. We can again use the relation for Gaussian
+phase increments,
+D
+e−i∆φ(τ)E
+= e−⟨[∆φ(τ)]2⟩/2,
+(2.123)
+as in Eq. (2.105), so that
+Ganalyzer(τ) ∝η2
+0η1η2I1I2
+4
+
+e−i∆τe−⟨[∆φ1(τ)−∆φ2(τ)]2⟩/2 + c.c.
+
+= η2
+0η1η2I1I2
+4
+
+e−i∆τe−⟨[∆φ(τ)]2⟩+ c.c.
+
+= η2
+0η1η2I1I2
+2
+cos ∆τ e−⟨[∆φ(τ)]2⟩,
+(2.124)
+where we have used the independence of ∆φ1(τ) and ∆φ2(τ), and used the statistical identity to write
+∆φ1(τ) = ∆φ2(τ) =: ∆φ(τ). Then the spectrum-analyzer signal is
+Sanalyzer(ω) = 4η1η2η 2
+I A 2
+detI1I2
+πZin
+Z ∞
+0
+dτ cos ∆τ cos ωτ exp
+
+−4
+π
+Z ∞
+0
+Sω(ω′)sin2(ω′τ/2)
+ω′2
+dω′
+
+,
+(heterodyne beat signal on spectrum analyzer)
+(2.125)
+where we have used Eq. (2.101) for the mean-square phase increment. Note that this spectrum has the same
+form as the spectrum of the optical signal in Eq. (2.107), except that ω0 is replaced by ∆, and there is a
+factor of two in the exponent, meaning that the spectral part of the Fourier transform is squared. This
+means that the spectrum on the analyzer is the actual optical spectrum, but convolved with itself. This
+broadens the apparent line to a degree that depends on the precise form of the line shape.
+We can rewrite the main result here as
+Sanalyzer(ν) = 8η1η2η 2
+I A 2
+detI1I2
+Zin
+Z ∞
+0
+dτ cos 2πδντ cos 2πντ exp
+
+−1
+π3
+Z ∞
+0
+Sν(ν′)sin2(πν′τ)
+ν′2
+dν′
+
+,
+(heterodyne beat signal on spectrum analyzer)
+(2.126)
+in terms of the more experimentally relevant frequency ν. Here, we have rewritten the spectrum of frequency
+ﬂuctuations as Sω(ω) dω = Sν(ν) dν, and the frequency diﬀerence as ∆= 2πδν. In either case, we may also
+obtain the normalized forms of the (one-sided) spectra by dividing by Ganalyzer(τ = 0) = 2η1η2η 2
+I A 2
+detI1I2/Zin
+(again, after removing dc terms).
+
+
+--- [PDF PAGE 79] ---
+2.8 Optical Linewidth Measurements
+79
+2.8.2.1
+Example: White Noise in Heterodyne Spectroscopy
+Returning to the white-noise example in Section 2.7.3.1,
+Sω(ω′) = γ,
+(2.127)
+the exponent in Eq. (2.125) is
+−4
+π
+Z ∞
+0
+Sω(ω′)sin2(ω′τ/2)
+ω′2
+dω′ = −4γ
+π
+Z ∞
+0
+dω′ sin2(ω′τ/2)
+ω′2
+= −γ|τ|.
+(2.128)
+This is the same result as in Section 2.7.3.1, with the replacement γ −→γ/2. Then the normalized form of
+Eq. (2.125) is
+sanalyzer(ω) = 2
+π
+Z ∞
+0
+dτ cos ∆τ cos ωτ e−γ|τ|,
+(2.129)
+carries through to the same result with the same rescaling of γ, so that
+sanalyzer(ω) =
+γ/π
+(ω −ω0)2 + γ2 +
+γ/π
+(ω + ω0)2 + γ2 ,
+(heterodyne spectrum, white frequency noise)
+(2.130)
+which is a properly normalized, one-sided Lorentzian spectrum with a full width at half maximum of 2γ.
+This is what we expect for a self-convolution of a Lorentzian distribution.
+2.8.3
+Self-Heterodyne Spectroscopy
+Heterodyne spectroscopy is conceptually simple, but it may be that two identical copies of a laser are
+not available. An alternative approach in this case is to beat the output of a laser with a time-delayed
+and frequency-shifted version of itself.5 If the delay is long compared to the coherence time, then this is
+something like a heterodyne of two independent sources. The setup is shown here; the beam is split by an
+acousto-optic modulator (AOM), with the zeroth order beam coupling into a ﬁber for a delay, and the ﬁrst
+order being shifted by the AOM frequency ωm.
+laser
+AOM
+detector
+w0
+w0
+w0o+owm
+ﬁber delay td
+The ﬁber is assumed to cause a well-deﬁned time delay of the undiﬀracted beam, of around 5 µs for a 1 km
+ﬁber. (A ﬁber delay of the ﬁrst-order beam just amounts to taking a negative τd.) For delays achievable in
+5The results derived here were developed, e.g., in P. Gallion, F. J. Mendieta, and R. Leconte, “Single-frequency laser phase-
+noise limitation in single-mode optical-ﬁber coherent-detection systems with correlated ﬁelds,” Journal of the Optical Society
+of America 72, 1167 (1982) (doi: 10.1364/JOSA.72.001167); Philippe B. Gallion and Guy Debarge, “Quantum Phase Noise
+and Field Correlation in Single Frequency Semiconductor Laser Systems,” IEEE Journal of Quantum Electronics QE-20,
+343 (1984) (doi: 10.1109/JQE.1984.1072399); Linden B. Mercer, “1/f Frequency Noise Eﬀects on Self-Heterodyne Linewidth
+Measurements,” Journal of Lightwave Technology 9, 485 (1991) (doi: 10.1109/50.76663); Hanne Ludvigsen, Mika Tossavainen,
+and Matti Kaivola, “Laser linewidth measurements using self-homodyne detection with short delay,” Optics Communications
+155, 180 (1998) (doi: 10.1016/S0030-4018(98)00355-1).
+
+
+--- [PDF PAGE 80] ---
+80
+Chapter 2. Classical Coherence
+a ﬁber (∼km), though, there will in general be some residual level of correlation to deal with, which will be
+reﬂected in the spectrum. The combined ﬁeld at the detector is
+E(+)
+det (t) = √η1E(+)(t) + √η2E(+)(t −τd),
+(2.131)
+where τd is the delay due to the ﬁber (we will ignore the other small delays in the optical system). We will
+assume the undelayed ﬁeld to be shifted in frequency by the acousto-optic modulator by an amount ωm, and
+the delayed ﬁeld to be unshifted. Thus, writing out the explicit ﬁeld phases, we have
+E(+)
+det (t) = √η1E(+)
+0
+e−i(ω0+ωm)t−iφ(t) + √η2E(+)
+0
+e−iω0(t−τd)−iφ(t−τd).
+(2.132)
+Comparing to Eq. (2.119), we see that this problem is equivalent to the heterodyne case, but with the
+replacements E(+)
+01,02 −→E(+)
+0
+, φ1(t) −→φ(t), φ2(t) −→φ(t −τd) −iω0τd, ω1 −→ω0 + ωm, and ω2 −→ω0.
+Thus, adapting Eq. (2.122) for the correlation signal after the dc block, we have for the present case
+Ganalyzer(τ) ∝η2
+0η1η2I 2
+0
+4
+D
+eiωmτ+i[φ(t+τ)−φ(t)]−i[φ(t−τd+τ)−φ(t−τd)] + c.c.
+E
+.
+(2.133)
+Again using Eq. (2.123), we have
+Ganalyzer(τ) ∝η2
+0η1η2I 2
+0
+4
+
+eiωmτe−⟨{[φ(t+τ)−φ(t)]−[φ(t−τd+τ)−φ(t−τd)]}2⟩/2 + c.c.
+
+.
+(2.134)
+The phase expectation value can then be transformed (Problem 2.6) so that
+Ganalyzer(τ) ∝η2
+0η1η2I 2
+0
+4
+
+eiωmτe−⟨[∆φ(τ)]2⟩−⟨[∆φ(τd)]2⟩+⟨[∆φ(τ+τd)]2⟩/2+⟨[∆φ(τ−τd)]2⟩/2 + c.c.
+
+= η2
+0η1η2I 2
+0
+2
+cos ωmτ e−⟨[∆φ(τ)]2⟩−⟨[∆φ(τd)]2⟩+⟨[∆φ(τ+τd)]2⟩/2+⟨[∆φ(τ−τd)]2⟩/2.
+(2.135)
+Using Eq. (2.101), we then ﬁnd (see Problem 2.7)
+Ganalyzer(τ)∝η2
+0η1η2I 2
+0
+2
+cos ωmτ exp
+
+−8
+π
+Z ∞
+0
+Sω(ω′)sin2(ω′τ/2) sin2(ω′τd/2)
+ω′2
+dω′
+
+.
+(2.136)
+Thus, the spectrum (2.116) is
+Sanalyzer(ω) = 4η1η2η 2
+I A 2
+detI 2
+0
+πZin
+Z ∞
+0
+dτ cos ωmτ cos ωτ exp
+
+−8
+π
+Z ∞
+0
+Sω(ω′)sin2(ω′τ/2) sin2(ω′τd/2)
+ω′2
+dω′
+
+,
+(self-heterodyne beat signal on spectrum analyzer)
+(2.137)
+which is essentially the same as the heterodyne signal (2.125), if we identify ωm = ∆and note the extra
+factor of 2 sin2(ωτd/2) in the integrand, due to the extra coherence in beating the signal with a time-delayed
+version of itself. Note that this factor reduces to unity if it is replaced by its average value, which we expect
+if this coherence is lost. For example, in the limit of large τd, this factor is a rapidly oscillating function of ω.
+So long as the oscillations are rapid on the scale of the structure of the spectrum and of the relevant values
+of τ (i.e., τd is much larger than the coherence time of the signal), it is a good approximation to replace this
+factor by unity, so that this expression collapses to the pure heterodyne result. Finally, we can again write
+the main result as
+Sanalyzer(ν) = 8η1η2η 2
+I A 2
+detI 2
+0
+Zin
+Z ∞
+0
+dτ cos 2πνmτ cos 2πντ exp
+
+−2
+π3
+Z ∞
+0
+Sν(ν′)sin2(πν′τ) sin2(πν′τd)
+ν′2
+dν′
+
+,
+(self-heterodyne beat signal on spectrum analyzer)
+(2.138)
+in terms of the more experimentally relevant frequency ν = ω/2π.
+
+
+--- [PDF PAGE 81] ---
+2.8 Optical Linewidth Measurements
+81
+2.8.3.1
+Example: White Noise in Self-Heterodyne Spectroscopy
+Returning once again to the white-noise example in Section 2.7.3.1,
+Sω(ω′) = γ,
+(2.139)
+the exponent in Eq. (2.137) is
+−8
+π
+Z ∞
+0
+Sω(ω′)sin2(ω′τ/2) sin2(ω′τd/2)
+ω′2
+dω′ = −8γ
+π
+Z ∞
+0
+dω′ sin2(ω′τ/2) sin2(ω′τd/2)
+ω′2
+= −γ
+
+|τ| + |τd| −|τ −τd|
+2
+−|τ + τd|
+2
+
+.
+(2.140)
+which follows most easily by comparing Eq. (2.135) with Eq. (2.124), noting that we adapt the result
+simply by making several time-oﬀset copies of the heterodyne-exponent result. Then the normalized form of
+Eq. (2.137) is
+sanalyzer(ω) = 2
+π
+Z ∞
+0
+dτ cos ωmτ cos ωτ exp
+
+−γ
+
+|τ| + |τd| −|τ −τd|
+2
+−|τ + τd|
+2
+
+.
+(2.141)
+Now since τ ≥0 and the exponent is an even function of τd, we can write
+τ + |τd| −|τ −τd|
+2
+−|τ + τd|
+2
+=
+ τ + |τd| −(|τd| −τ)/2 −(τ + |τd|)/2 = τ
+(τ < |τd|)
+τ + |τd| −(τ −|τd|)/2 −(τ + |τd|)/2 = |τd|
+(τ > |τd|).
+(2.142)
+Thus,
+sanalyzer(ω) = 2
+π
+Z |τd|
+0
+dτ cos ωmτ cos ωτ e−γτ + 2
+π e−γ|τd|
+Z ∞
+|τd|
+dτ cos ωmτ cos ωτ
+= 2
+π
+Z |τd|
+0
+dτ cos ωmτ cos ωτ
+
+e−γτ −e−γ|τd|
++ 2
+π e−γ|τd|
+Z ∞
+0
+dτ cos ωmτ cos ωτ
+= 1
+π
+Z τd
+0
+dτ [cos(ω −ωm)τ + cos(ω + ωm)τ]
+
+e−γτ −e−γ|τd|
++ 1
+π e−γ|τd|
+Z ∞
+0
+dτ [cos(ω −ωm)τ + cos(ω + ωm)τ]
+= 1
+π
+Z τd
+0
+dτ cos(ω −ωm)τ
+
+e−γτ −e−γ|τd|
++ 1
+π e−γ|τd|
+Z ∞
+0
+dτ cos(ω −ωm)τ
++ (ωm −→−ωm).
+(2.143)
+
+
+--- [PDF PAGE 82] ---
+82
+Chapter 2. Classical Coherence
+Then using the integral representation of the delta function for the second integral and evaluating the ﬁrst
+integral,
+sanalyzer(ω) =
+"
+1
+2π
+Z |τd|
+0
+dτ
+
+ei(ω−ωm)τ−γτ −ei(ω−ωm)τ−γ|τd|
++ c.c.
+#
++ e−γ|τd|δ(ω −ωm) + (ωm −→−ωm)
+= 1
+2π
+"
+ei(ω−ωm)|τd|−γ|τd| −1
+i(ω −ωm) −γ
+−
+ ei(ω−ωm)|τd| −1
+
+e−γ|τd|
+i(ω −ωm)
++ c.c.
+#
++ e−γ|τd|δ(ω −ωm) + (ωm −→−ωm)
+=
+γ/π
+(ω −ωm)2 + γ2 + 1
+2π
+ei(ω−ωm)|τd|−γ|τd|
+i(ω −ωm) −γ
+−ei(ω−ωm)|τd|−γ|τd|
+i(ω −ωm)
++ c.c.
+
++ e−γ|τd|δ(ω −ωm) + (ωm −→−ωm)
+=
+γ/π
+(ω −ωm)2 + γ2 + e−γ|τd|
+2π
+ ei(ω−ωm)|τd|
+i(ω −ωm) −γ + c.c.
+
+−e−γ|τd| sin[(ω −ωm)|τd|]
+π(ω −ωm)
++ e−γ|τd|δ(ω −ωm) + (ωm −→−ωm)
+=
+γ/π
+(ω −ωm)2 + γ2
+
+1 −e−γ|τd|
+
+cos[(ω −ωm)|τd|] −(ω −ωm)
+γ
+sin[(ω −ωm)|τd|]
+
+−e−γ|τd| sin[(ω −ωm)|τd|]
+π(ω −ωm)
++ e−γ|τd|δ(ω −ωm)
++ (ωm −→−ωm),
+(2.144)
+and so
+sanalyzer(ω) =
+γ/π
+(ω −ωm)2 + γ2
+
+1 −e−γ|τd|
+
+cos[(ω −ωm)|τd|] +
+γ
+(ω −ωm) sin[(ω −ωm)|τd|]
+
++ e−γ|τd|δ(ω −ωm)
++ (ωm −→−ωm).
+(self-heterodyne spectrum, white frequency noise)
+(2.145)
+The ﬁrst term here is a modiﬁed Lorentzian spectrum, where oscillations in frequency are superimposed on
+the Lorentzian envelope. These oscillations become ﬁner and smaller with increasing |τd|, and vanish in the
+limit |τd| −→∞, when we recover the heterodyne result (Lorentzian with a full width at half maximum of
+2γ). The other terms likewise vanish in this limit. The delta-function term is the most obvious result of
+residual correlations between the optical signal and its time-delayed copy. Recalling that the correlation
+goes away exponentially with the delay, this is equivalent to an ensemble of optical signals that are exactly
+monochromatic and phase coherent, except for a phase jump at a time τ to a completely random phase, where
+τ is a random time with exponential probability distribution. Then the light tends to correlate perfectly at
+short time delays, and not at all for long ones; the exponential function here is just what we expect in the
+ensemble average, so the correlation decays away exponentially on the time scale of the coherence time.
+The spectrum is plotted below for several coherence times, including the heterodyne (τd −→∞)
+Lorentzian limit. The oscillations in the tails are only slightly visible, but what is clearly evident is a strong
+impact on the apparent width of the line.
+
+
+--- [PDF PAGE 83] ---
+2.8 Optical Linewidth Measurements
+83
+gtdoáo"
+gtdo=o4
+gtdo=o3
+gtdo=o2
+gtdo=o1
+(w-wm)/g
+-20
+20
+0
+pgso(w)
+1
+0
+On a logarithmic vertical scale, the eﬀects near the line center are mitigated, but the oscillations in the tails
+are more apparent.
+gtdoáo"
+gtdo=o4
+gtdo=o3
+gtdo=o2
+gtdo=o1
+(w-wm)/g
+-20
+20
+0
+pgsoo(w)
+100
+10-3
+Both plots were made under the assumption of a narrow line, γ ≫ωm, so that we can ignore the contribution
+of the component centered at −ωm (γ should also implicitly be small compared to the optical frequency).
+2.8.3.2
+Calculation of General Self-Heterodyne Spectra
+In both the heterodyne and self-heterodyne setups, the Fourier-tranform integral to obtain the measured
+spectrum cannot be done analytically for arbitrary frequency-noise spectra, and thus they must be carried
+out numerically. For narrow spectral (laser) lines, the width of the line is much smaller than the optical
+frequency, and thus we can ignore any counterrotating terms in the spectrum (that is, any terms in the
+self-heterodyne spectrum centered about −ωm). For example, we can then rewrite the (normalized) self-
+heterodyne spectrum (2.137) as
+sanalyzer(ω) = 1
+π
+Z ∞
+0
+dτ cos[(ω −ωm)τ] exp
+
+−8
+π
+Z ∞
+0
+Sω(ω′)sin2(ω′τ/2) sin2(ω′τd/2)
+ω′2
+dω′
+
+= 1
+2π
+Z ∞
+−∞
+dτ ei∆τ exp
+
+−8
+π
+Z ∞
+0
+Sω(ω′)sin2(ω′τ/2) sin2(ω′τd/2)
+ω′2
+dω′
+
+,
+(2.146)
+
+
+--- [PDF PAGE 84] ---
+84
+Chapter 2. Classical Coherence
+where ∆:= ω −ωm. In general, the mean-square phase integral in the exponent must be computed (analyt-
+ically, in the ideal case), and then the resulting exponential function must be transformed in the remaining
+integral, which is just a Fourier transform, giving a centered spectrum about ω = ωm.
+2.8.3.3
+Self-Heterodyne Spectrum of 1/f Noise
+As an example, consider a frequency-noise spectrum consisting of white-noise and 1/f-noise components:
+Sω(ω) = γ + k
+ω .
+(model for semiconductor-laser frequency noise)
+(2.147)
+This spectrum can accurately model phase noise in semiconductor lasers, for example.6
+Let’s start by
+calculating the mean-square phase increment, from Eq. (2.101):
+D
+[∆φ(τ)]2E
+= 4
+π
+Z ∞
+0
+Sω(ω)sin2(ωτ/2)
+ω2
+dω
+= 4
+π
+Z ∞
+0
+
+γ + k
+ω
+ sin2(ωτ/2)
+ω2
+dω.
+(2.148)
+We have already seen [Eq. (2.109)] that the white-noise part leads to γ|τ|. Now we still need to evaluate the
+1/f part, however:
+D
+[∆φ(τ)]2E
+= γ|τ| + 4k
+π
+Z ∞
+0
+dω sin2(ωτ/2)
+ω3
+.
+(2.149)
+Unfortunately, though, this integral has a 1/ω divergence at ω = 0. This essentially means we have non-
+Gaussian statistics, and our assumption of Gaussian noise has broken down. Nevertheless, we will proceed
+with the self-homodyne spectrum, which involves an extra factor of sin2(ωτd/2) and thus has no divergence.
+Recall from Eq. (2.135) that the presence of this extra factor is equivalent to considering the combination
+
+[∆φ(τ)]2
++
+
+[∆φ(τd)]2
+−
+
+[∆φ(τ + τd)]2
+2
+−
+
+[∆φ(τ −τd)]2
+2
+.
+(2.150)
+Note in particular that the delta function we saw in the Lorentzian spectrum is a general feature of self-
+heterodyne spectra: as τ −→∞, this combination tends to reduce to
+
+[∆φ(τd)]2
+, which is a constant oﬀset
+that yields a delta function at ω = ωm in the Fourier transform.
+In the self-heterodyne case, the integral in the exponential can be carried out, with the result
+8
+π
+Z ∞
+0
+Sω(ω′)sin2(ω′τ/2) sin2(ω′τd/2)
+ω′2
+dω′
+= γ
+
+|τ| + |τd| −|τ −τd|
+2
+−|τ + τd|
+2
+
+−k
+4π
+
+2τ 2 log τ 2 + 2τ 2
+d log τ 2
+d −(τ + τd)2 log(τ + τd)2 −(τ −τd)2 log(τ −τd)2
+.
+(2.151)
+6Linden B. Mercer, “1/f Frequency Noise Eﬀects on Self-Heterodyne Linewidth Measurements,” Journal of Lightwave
+Technology 9, 485 (1991) (doi: 10.1109/50.76663).
+
+
+--- [PDF PAGE 85] ---
+2.8 Optical Linewidth Measurements
+85
+Here, we have used
+Z ∞
+x
+dω sin2(ωτ/2)
+ω3
+= 1
+2
+Z ∞
+x
+dω 1 −cos ωτ
+ω3
+=
+1
+4x2 −τ 2
+2
+Z ∞
+xτ
+dω cos ω
+ω3
+=
+1
+4x2 −cos xτ
+4x2
++ τ 2
+2
+Z ∞
+xτ
+dω sin ω
+ω2
+=
+1
+4x2 −cos xτ
+4x2
++ τ sin xτ
+4x
++ τ 2
+4
+Z ∞
+xτ
+dω cos ω
+ω
+=
+1
+4x2 −cos xτ
+4x2
++ τ sin xτ
+4x
+−τ 2
+4 Ci(xτ)
+= cτ 2 −τ 2
+4 log xτ + O(x2),
+(2.152)
+where Ci(x) is the cosine integral [see Eq. (13.27)], and c is a constant whose value is unimportant. In the
+combination of terms we have in (2.150), both the c terms and the x-dependence of the logarithms cancel,
+avoiding any dc divergences. Putting the exponent (2.151) into Eq. (2.146), we have
+sanalyzer(ω) = 1
+2π
+Z ∞
+−∞
+dτ ei∆τe−γ min{|τ|,|τd|}|τ|kτ 2/π|τd|kτ 2
+d/π|τ + τd|−k(τ+τd)2/2π|τ −τd|−k(τ−τd)2/2π.
+(self heterodyne signal for white and 1/f noise)
+(2.153)
+This is a Fourier transform, which is straightforward to calculate numerically. Note again that as τ −→∞,
+the correlation function becomes the constant value e−γτd|τd|kτ 2
+d/π. It may be convenient to subtract this
+away before the Fourier transform to avoid dealing with the delta function in the spectrum. But note that this
+amplitude diverges with τd—the heterodyne limit is problematic, as we have already discussed. Physically,
+the 1/f spectrum must be cut oﬀat low frequencies, as we will discuss in the next section. An alternative
+strategy for handling the delta function is to include an explicit cutoﬀof the tail of the integrand:
+sanalyzer(ω)
+= 1
+2π
+Z ∞
+−∞
+dτ ei∆τe−γ min{|τ|,|τd|}−δωRBτ/2|τ|kτ 2/π|τd|kτ 2
+d/π|τ + τd|−k(τ+τd)2/2π|τ −τd|−k(τ−τd)2/2π.
+(self heterodyne signal for white and 1/f noise, with Lorentzian resolution bandwidth)
+(2.154)
+Here, δωRB is the resolution bandwidth (full width at half maximum) of the spectrum analyzer, assuming a
+Lorentzian bandpass ﬁlter. For a Gaussian ﬁlter shape to model the resolution bandwidth, we instead have
+sanalyzer(ω)
+= 1
+2π
+Z ∞
+−∞
+dτ ei∆τe−γ min{|τ|,|τd|}−(δωRBτ)2/16 log 2|τ|kτ 2/π|τd|kτ 2
+d/π|τ + τd|−k(τ+τd)2/2π|τ −τd|−k(τ−τd)2/2π,
+(self heterodyne signal for white and 1/f noise, with Gaussian resolution bandwidth)
+(2.155)
+where now δωRB is the Gaussian resolution bandwidth (full width at half maximum).
+In the frequency
+domain, these cutoﬀs convolve the spectrum with a Lorentzian or Gaussian, respectively, of width δωRB,
+eliminating the delta function and most closely emulating the results of a physical measurement.
+2.8.3.4
+Observation Time and Linewidth of 1/f Noise
+For 1/f noise, we have seen that the self-heterodyne spectrum can be calculated, but there is a divergence
+in the heterodyne limit. In fact, the width of the self-heterodyne line increases with the delay time τd.
+Eﬀectively, this is the time over which the self-heterodyne apparatus monitors the frequency ﬂuctuations of
+the laser, and this is why the 1/f divergence is cut oﬀin the self-heterodyne spectrum (2.137), where there is
+an extra factor of sin2(ω′τd/2) in the exponent, compared with the heterodyne spectrum (2.125). The point
+
+
+--- [PDF PAGE 86] ---
+86
+Chapter 2. Classical Coherence
+is that over any ﬁnite observation time Tobs, the lowest (problematic) frequencies in the 1/f spectrum cannot
+contribute; roughly speaking, only frequencies above the cutoﬀfrequency ωc = 2π/Tobs can contribute to the
+observed line width.
+To understand the problem more speciﬁcally here, consider again the case of white frequency noise,
+Sω(ω) = γ.
+(2.156)
+Recall that this noise causes the frequency of the laser to ﬂuctuate about its center value ω0 with a Lorentzian
+distribution. But recall that the spectrum of phase ﬂuctuations diverges at zero frequency,
+Sφ(ω) = γ
+ω2 .
+(2.157)
+The phase, being the integral of the frequency, diﬀuses in a random walk, and does not remain near a
+particular phase, and is thus not a stationary noise process. The arbitrarily large dc noise essentially
+means that the time-averaged phase is not a well-deﬁned quantity. In the same way, for 1/f noise, the
+divergence indicates that the time-averaged frequency is not a well-deﬁned quantity: the center frequency
+itself can wander, and it wanders farther the longer it is observed. Physically, this is the case for lasers
+whose frequencies can drift over long times due to pressure and temperature ﬂuctuations, relaxing material
+stresses, and mechanical vibration and creep. Thus, it may not be surprising that the spectral linewidth of a
+laser depends on the time scale over which it is observed, and we are seeing that this is the case when there
+is a 1/f component to the frequency-noise spectrum.
+To account for the time of observation,7 we must revise the calculation of Section 2.7.2 of the variance
+of the phase ﬂuctuations.
+There, we computed the mean-square phase ﬂuctuation ⟨[∆φ(τ)]2⟩, with the
+measurement (time average) taken over all times (this is equivalent to the variance since ⟨∆φ(τ)⟩= 0).
+Here, we will take the angle brackets to denote a time average taken over a ﬁnite time T. We will also now
+explicitly compute the variance, since ⟨∆φ(τ)⟩is not necessarily zero when the average is taken over a ﬁnite
+time interval:
+Var [∆φ(τ)]t =
+D
+[∆φ(t, t + τ)]2E
+T −⟨∆φ(t, t + τ)⟩2
+T
+= 1
+T
+Z T/2
+−T/2
+dt [∆φ(t, t + τ)]2 −
+ 
+1
+T
+Z T/2
+−T/2
+dt ∆φ(t, t + τ)
+!2
+.
+(2.158)
+Here, we are using the more general notation ∆φ(t, t+τ) := φ(t+τ)−φ(t) for the phase increment, and the
+subscript t indicates that the time-averaging interval (measurement interval) is centered around time t. The
+subscript T on the angle brackets denote the ﬁnite-time average, which we will write out explicitly below
+(the absence of this subscript still denotes the limit T −→∞). However, this ﬁnite-time average should
+be averaged over all time (or equivalently, averaged over the ensemble of all possible noise realizations), to
+obtain the ﬁnite-time statistical variance:
+Var [∆φ(τ)] = 1
+T
+*Z t+T/2
+t−T/2
+dt′ [∆φ(t′, t′ + τ)]2
++
+−1
+T 2
+* Z t+T/2
+t−T/2
+dt′ ∆φ(t′, t′ + τ)
+!2+
+= 1
+T
+Z t+T/2
+t−T/2
+dt′ D
+[∆φ(t, t + τ)]2E
+−1
+T 2
+*Z t+T/2
+t−T/2
+dt′
+Z t+T/2
+t−T/2
+dt′′ ∆φ(t′, t′ + τ)∆φ(t′′, t′′ + τ)
++
+=
+D
+[∆φ(τ)]2E
+−1
+T 2
+Z ∞
+−∞
+dt′
+Z ∞
+−∞
+dt′′ fT (t′ −t)∆φ(t′, t′ + τ)∆φ(t′′, t′′ + τ)fT (t′′ −t)
+
+.
+(2.159)
+Here, we have deﬁned fT (t) to be the unit-pulse function of duration T (i.e., fT (t) = 1 for t between −T/2
+and T/2, and fT (t) = 0 otherwise). Thus, fT (t)/T is a unit-area pulse function. Computing the Fourier
+7L. S. Cutler and C. L. Searle, “Some aspects of the theory and measurement of frequency ﬂuctuations in frequency stan-
+dards,” Proceedings of the IEEE 54, 136 (1966) (doi: 10.1109/PROC.1966.4627).
+
+
+--- [PDF PAGE 87] ---
+2.8 Optical Linewidth Measurements
+87
+transform of this pulse function, we ﬁnd
+Z ∞
+−∞
+dt′ fT (t′ −t)
+T
+eiωt′ = 1
+T
+Z t+T/2
+t−T/2
+dt′ eiωt′
+=
+1
+iωT
+
+eiω(t+T/2) −eiω(t−T/2)
+= eiωt sin(ωT/2)
+ωT/2
+= eiωt sinc(ωT/2),
+(2.160)
+where sinc x := (sin x)/x. Then inverting the Fourier transform, we ﬁnd
+fT (t′ −t)
+T
+= 1
+2π
+Z ∞
+−∞
+dω e−iω(t′−t) sinc(ωT/2),
+(2.161)
+Then we can use this result twice in Eq. (2.159):
+Var [∆φ(τ)] =
+D
+[∆φ(τ)]2E
+−
+1
+(2π)2
+ Z ∞
+−∞
+dω
+Z ∞
+−∞
+dω′
+Z ∞
+−∞
+dt′
+Z ∞
+−∞
+dt′′ ∆φ(t′, t′ + τ)∆φ(t′′, t′′ + τ)
+× e−iω(t′−t)sinc(ωT/2) e−iω′(t′′−t)sinc(ω′T/2)
+
+=
+D
+[∆φ(τ)]2E
+−
+1
+(2π)2
+lim
+T ′→∞
+1
+T ′
+Z ∞
+−∞
+dω
+Z ∞
+−∞
+dω′
+Z ∞
+−∞
+dt′
+Z ∞
+−∞
+dt′′
+Z T ′/2
+−T ′/2
+dt ∆φ(t′, t′ + τ)
+× ∆φ(t′′, t′′ + τ) e−iω(t′−t)sinc(ωT/2) e−iω′(t′′−t)sinc(ω′T/2)
+=
+D
+[∆φ(τ)]2E
+−
+1
+(2π)2
+lim
+T ′→∞
+1
+T ′
+Z ∞
+−∞
+dω
+Z ∞
+−∞
+dω′
+Z T ′/2
+−T ′/2
+dt′
+Z ∞
+−∞
+dt′′
+Z ∞
+−∞
+dt ∆φ(t′, t′ + τ)
+× ∆φ(t′′, t′′ + τ) ei(ω+ω′)t e−iωt′ e−iω′t′′ sinc(ωT/2) sinc(ω′T/2).
+(2.162)
+We now get a factor of 2πδ(ω + ω′) from the t integration, which takes care of the ω′ integral:
+Var [∆φ(τ)] =
+D
+[∆φ(τ)]2E
+−1
+2π
+lim
+T ′→∞
+1
+T ′
+Z ∞
+−∞
+dω
+Z T ′/2
+−T ′/2
+dt′
+Z ∞
+−∞
+dt′′ ∆φ(t′, t′ + τ)∆φ(t′′, t′′ + τ)
+× e−iω(t′−t′′) sinc2(ωT/2)
+=
+D
+[∆φ(τ)]2E
+−1
+2π
+Z ∞
+−∞
+dω lim
+T ′→∞
+
+1
+T ′
+Z T ′/2
+−T ′/2
+dt′ ∆φ(t′, t′ + τ) e−iωt′
+
+2
+sinc2(ωT/2).
+(2.163)
+Now we use the Wiener–Khinchin theorem in the form of Eq. (2.20),
+Var [∆φ(τ)] =
+D
+[∆φ(τ)]2E
+−1
+2π
+Z ∞
+−∞
+dω
+Z ∞
+−∞
+dt′⟨∆φ(t, t + τ)∆φ(t + t′, t + t′ + τ)⟩eiωt′
+sinc2(ωT/2),
+(2.164)
+where S∆φ(ω) is the (one-sided) power spectral density corresponding to the signal ∆φ(τ). We can work out
+the phase expectation value here as
+⟨∆φ(t, t + τ)∆φ(t + t′, t + t′ + τ)⟩= 2⟨φ(t)φ(t + t′)⟩−⟨φ(t)φ(t + t′ + τ)⟩−⟨φ(t)φ(t −t′ + τ)⟩
+= 1
+π
+Z ∞
+0
+Sω(ω)2 cos ωt′ −cos[ω(τ + t′)] −cos[ω(τ −t′)]]
+ω2
+dω
+= 2
+π
+Z ∞
+0
+Sω(ω)cos ωt′ −cos ωt′ cos ωτ
+ω2
+dω
+= 4
+π
+Z ∞
+0
+Sω(ω)cos ωt′ sin2(ωτ/2)
+ω2
+dω
+= 2
+π
+Z ∞
+−∞
+Sω(|ω|)sin2(ωτ/2)
+ω2
+e−iωt′ dω,
+(2.165)
+
+
+--- [PDF PAGE 88] ---
+88
+Chapter 2. Classical Coherence
+where we have used Eq. (2.98) to evaluate the correlation functions. Then the variance becomes
+Var [∆φ(τ)] =
+D
+[∆φ(τ)]2E
+−1
+π2
+Z ∞
+−∞
+dω
+Z ∞
+−∞
+dt′
+Z ∞
+−∞
+dω′Sω(|ω′|)sin2(ω′τ/2)
+ω′2
+ei(ω−ω′)t′sinc2(ωT/2)
+=
+D
+[∆φ(τ)]2E
+−2
+π
+Z ∞
+−∞
+dω Sω(|ω|)sin2(ωτ/2)
+ω2
+sinc2(ωT/2)
+=
+D
+[∆φ(τ)]2E
+−4
+π
+Z ∞
+0
+dω Sω(ω)sin2(ωτ/2)
+ω2
+sinc2(ωT/2).
+(2.166)
+Finally, using Eq. (2.101) for the inﬁnite-time variance ⟨[∆φ(τ)]2⟩, we obtain
+Var [∆φ(τ)]T = 4
+π
+Z ∞
+0
+dω Sω(ω)sin2(ωτ/2)
+ω2
+
+1 −sinc2
+ωT
+2
+
+(2.167)
+as its generalization for ﬁnite observation times.
+Now we must be a bit more careful in interpreting the observation time. In an observation time Tobs,
+the ﬁeld is measured over this time interval and then used to construct the correlation function (and thus the
+spectrum). To construct the correlation function at delay τ, only a time of Tobs −|τ| is actually useable in the
+correlation-function time average, and delays |τ| > Tobs are nonsensical. Thus, we should take T = Tobs −τ
+in Eq. (2.167), with the rsult
+Var [∆φ(τ)]Tobs = 4
+π
+Z ∞
+0
+dω Sω(ω)sin2(ωτ/2)
+ω2
+
+1 −sinc2
+ω(Tobs −|τ|)
+2
+
+.
+(variance of phase ﬂuctuations related to frequency-noise spectrum)
+(2.168)
+Note that this is the same as Eq. (2.101), except for the replacement
+Sω(ω) −→Sω(ω)
+
+1 −sinc2
+ω(Tobs −|τ|)
+2
+
+,
+(replacement to account for observation time)
+(2.169)
+where the sinc2 part came from the square of the ﬁnite-time-mean ﬂuctuation. This correction factor scales
+as ω2 as ω −→0, and so also serves to cut oﬀthe dc divergence due to the 1/f noise spectrum.
+The normalized, one-sided spectrum of the laser, including the observation time Tobs, is thus given by
+Eq. (2.107) as
+s(ω) = 1
+2π
+Z Tobs
+−Tobs
+dτ ei∆τ
+
+1 −|τ|
+Tobs
+
+exp
+
+−2
+π
+Z ∞
+0
+Sω(ω′)sin2(ω′τ/2)
+ω′2
+
+1 −sinc2
+ω′(Tobs −|τ|)
+2
+
+dω′
+
+,
+(spectrum of the signal, including observation time)
+(2.170)
+where ∆= ω −ω0, and we are assuming a narrow spectral line compared to the central frequency ω0, and
+we are only interested in small detunings ∆≪ω0, in analogy with Eq. (2.146). We have also introduced a
+factor of 1 −|τ|/Tobs in the integral here, which bears some explanation. When we construct the temporal
+correlation function (2.114) for the intensity power spectrum, this is a ﬁnite-time average over the observation
+time Tobs, as in Eq. (2.16). But the intensity signal I(t) itself is windowed within the observation time, so the
+overlap I(t)I(t+τ) is only nonzero over the time interval Tobs−|τ|. Thus, the correlation function itself should
+be modiﬁed for the ﬁnite observation time by multiplying by (Tobs −|τ|)/Tobs, with the 1/Tobs coming from
+the time average, and the correlation function is zero if |τ| > Tobs. In terms of the spectrum, the observation
+time imposes a rectangular temporal window, which is equivalent to convolution with sinc (ωTobs/2) in the
+spectrum. However, we have just argued that in the correlation function, the windowing function is the
+triangular pulse (Tobs −|τ|)/Tobs, which is essentially the self-convolution of the rectangular pulse (since the
+pulse is symmetric under time reversal). The eﬀect of this in the power spectrum is a convolution with
+the Fourier transform of the triangle pulse, which is sinc2(ωTobs/2). For very short observation times, the
+correlation function is constant over the observation time, and thus the spectrum is just sinc (ωTobs/2).
+Asymptotically, then for small Tobs, we expect the spectrum to have an angular FWHM of 4α/Tobs, where
+α ≈1.39156 is the positive solution of sinc x = 1/2.
+
+
+--- [PDF PAGE 89] ---
+2.8 Optical Linewidth Measurements
+89
+As a simple example, consider once again the case of white noise, Sω(ω) = γ, with a ﬁnite observation
+time:
+s(ω) = 1
+2π
+Z Tobs
+−Tobs
+dτ ei∆τ
+
+1 −|τ|
+Tobs
+
+exp
+
+−2γ
+π
+Z ∞
+0
+dω′ sin2(ω′τ/2)
+ω′2
+
+1 −sinc2
+ω′(Tobs −|τ|)
+2
+
+= 1
+2π
+Z Tobs
+−Tobs
+dτ ei∆τ
+
+1 −|τ|
+Tobs
+
+× exp
+"
+−
+γ
+12 (Tobs −|τ|)2
+h
+(2|τ| −Tobs)3 −|2|τ| −Tobs|3 + 2(Tobs −|τ|)3i#
+.
+(2.171)
+Notice that the exponent reduces to exp(−γτ/2) as Tobs −→∞, as it should. The width of this spectrum is
+plotted here.
+goTobs
+10-2
+103
+10-1
+100
+101
+102
+(full width at half maximum)/g
+103
+10-1
+100
+101
+102
+(321/2ologo2)o/goTobs
+Note that for γTobs < 1, the Fourier-broadened asymptotic result for small observation times is a good
+approximation.
+For large observation times, the width converges to γ as appropriate for the long-time
+Lorentzian shape of the line.
+For intermediate observation times, there is a more complicated step-like
+dependence on the width, due to the fringes of varying width in the spectrum from the convolution with
+sinc2(ωTobs/2).
+Note that the fringes cause some apparent narrowing of the spectrum for intermediate
+observation times, compared to the Lorentzian result.
+As a second example, consider 1/f noise, Sω(ω) = k/ω, with a ﬁnite observation time:
+s(ω) = 1
+2π
+Z Tobs
+−Tobs
+dτ ei∆τ
+
+1 −|τ|
+Tobs
+
+exp
+
+−2k
+π
+Z ∞
+0
+dω′ sin2(ω′τ/2)
+ω′3
+
+1 −sinc2
+ω′(Tobs −|τ|)
+2
+
+= 1
+2π
+Z Tobs
+−Tobs
+dτ ei∆τ
+
+1 −|τ|
+Tobs
+
+exp
+
+−2k
+π
+
+−7τ 2
+48 −τ 2
+24
+
+τ 2
+(Tobs −|τ|)2 + 6
+
+log |τ|
++
+(2τ −Tobs)4
+48(Tobs −|τ|)2 log
+2|τ| −Tobs
+
+−(Tobs −|τ|)2
+24
+log (Tobs −|τ|) +
+T 4
+obs
+48(Tobs −|τ|)2 log Tobs
+
+= 1
+2π
+Z Tobs
+−Tobs
+dτ ei∆τ
+
+1 −|τ|
+Tobs
+
+e7kτ 2/24π |τ|kτ 2(6+τ 2/(Tobs−|τ|)2)/12π
+×
+2|τ| −Tobs
+
+−k(2|τ|−Tobs)4/24π(Tobs−|τ|)2
+(Tobs −|τ|)k(Tobs−|τ|)2/12π T −kT 4
+obs/24π(Tobs−|τ|)2
+obs
+.
+(2.172)
+The width of this spectrum is plotted below as Tobs varies:
+
+
+--- [PDF PAGE 90] ---
+90
+Chapter 2. Classical Coherence
+k1/2oTobs
+10-2
+103
+10-1
+100
+101
+102
+(full width at half maximum)/k1/2
+103
+10-1
+100
+101
+102
+(321/2ologo2)o/k1/2oTobs
+The behavior here is similar to the white-noise case, but as Tobs increases, the spectral width continues to in-
+crease. Again, for small Tobs, the width matches the Fourier-broadened asymptotic result. For large Tobs, the
+heuristic arguments (for a diﬀerent model of the cutoﬀ) lead to the asymptotic scaling8 of (log βk1/2Tobs)1/2
+(for some constant β), which is very slow divergence in the line width.
+We have essentially used the convolution theorem in deriving the ﬁnite-observation-time spectrum,
+where the windowing function fT (t)/T appeared as its Fourier transform as a high-pass ﬁlter in the frequency-
+noise spectrum, as well as in the form of its self-convolution as a windowing function for the correlation
+function. Of course, any other windowing function f(t) may be used here, so long as it represents a unit-area
+pulse, and then, for example, the square of its Fourier transform will appear in place of sinc2. Since f(t) is
+normalized, the correction factor will always vanish at ω = 0, taking care of the divergence due to the 1/f
+noise. A non-square windowing function could better model the observation time inherent in the scanning
+of a spectrum analyzer, for example, where f(t) would be a scaled version of the response function of the
+ﬁnal low-pass ﬁlter. For example, for a Gaussian window ∝exp[−(4 log 2)t2/T 2
+obs] with a full width at half
+maximum of Tobs, Eq. (2.170) is modiﬁed to read
+s(ω) = 1
+2π
+Z ∞
+−∞
+dτ ei∆τ exp
+
+−(2 log 2)t2
+T 2
+obs
+
+× exp
+
+−2
+π
+Z ∞
+0
+Sω(ω′)sin2(ω′τ/2)
+ω′2
+
+1 −exp
+
+−T 2
+obsω′2
+16 log 2
+
+dω′
+
+.
+(spectrum of the signal, including Gaussian-window observation time)
+(2.173)
+The windowing function exp[−(4 log 2)t2/2T 2
+obs] that appears here has exp[−T 2
+obsω2/8 log 2] as its Fourier
+transform. If we compare this to the spectral resolution function exp[−(4 log 2) ω2/δω2] of the spectrum
+analyzer, where δω is the (full width at half maximum) resolution bandwidth, then the resolution bandwidth
+is given in terms of the observation time by δω =
+√
+2(4 log 2)/Tobs ≈4/Tobs. For white noise, we can write
+this as a Fourier transform,
+s(ω) = 1
+2π
+Z ∞
+−∞
+dτ ei∆τ exp
+
+−(2 log 2)t2
+T 2
+obs
+
+× exp
+
+−γ
+2
+
+|τ| erfc
+√4 log 2 |τ|
+Tobs
+
+−
+Tobs
+√4π log 2
+
+2−4τ 2/T 2
+obs −1
+
+,
+(spectrum of the signal, Gaussian-window observation time, white noise)
+(2.174)
+where γ is as usual the long-time Lorenztian width. The behavior of this width is similar to the rectangular-
+window observation case, except that the function is smoother (there are no fringes associated with the
+8Gianni Di Domenico, Stéphane Schilt, and Pierre Thomann, “Simple approach to the relation between laser frequency noise
+and laser line shape,” Applied Optics 49, 4801 (2010) (doi: 10.1364/AO.49.004801).
+
+
+--- [PDF PAGE 91] ---
+2.8 Optical Linewidth Measurements
+91
+Gaussian convolution) and has a less pronounced dip. The short-time asymptotic form also has a slightly
+diﬀerent coeﬃcient: 4
+√
+2 log 2/Tobs.
+goTobs
+10-2
+103
+10-1
+100
+101
+102
+(full width at half maximum)/g
+103
+10-1
+100
+101
+102
+(321/2ologo2)o/goTobs
+For 1/f noise, the expression is
+s(ω) = 1
+2π
+Z ∞
+−∞
+dτ ei∆τ exp
+
+−(2 log 2)τ 2
+T 2
+obs
+
+× exp
+
+−kτ 2
+3πT 2
+obs
+
+(log 2)τ 2
+2F2
+
+1, 1; 5
+2, 3; −(4 log 2)τ 2
+T 2
+obs
+
+−3T 2
+obs
+4
+
+γ −3 + log (16 log 2)τ 2
+T 2
+obs
+
+,
+(spectrum of the signal, Gaussian-window observation time, 1/f noise)
+(2.175)
+where here γ is Euler’s constant, and 2F2(a1, a2; b1, b2; z) is a generalized hypergeometric function. The be-
+havior is similar to the rectangular-window observation case, but again smoother and with a less pronounced
+minimum.
+k1/2oTobs
+10-2
+103
+10-1
+100
+101
+102
+(full width at half maximum)/k1/2
+103
+10-1
+100
+101
+102
+(321/2ologo2)o/k1/2oTobs
+The asymptotic scaling for small Tobs is the same as for the white-noise case, and the scaling for large Tobs
+appears to match the rectangular-window observation case.
+
+
+--- [PDF PAGE 92] ---
+92
+Chapter 2. Classical Coherence
+2.9
+Exercises
+Problem 2.1
+In the classical model of spontaneous emission, an atom impulsively excited at t = 0 gives rise to
+radiation in the far-ﬁeld of
+E(+)(r, t) = E(+)
+0
+r
+[(ˆε · ˆr)ˆr −ˆε]e−(γ/2)t−iω0trΘ(tr),
+(2.176)
+where tr = t−r/c is the retarded time, and Θ(t) is the Heaviside step function. Compute the ﬁrst- and
+second-order degrees of temporal coherence for this ﬁeld, and then show that the radiated spectrum
+s(ω) is a Lorentzian lineshape with a full width at half maximum of γ.
+Problem 2.2
+In molecular spectroscopy, Fourier-transform infrared (FTIR) spectroscopy is an important technique.
+The basic idea is to use a Michelson interferometer to measure the correlation function g(1)(τ) of
+some input (infrared) ﬁeld on a detector, which is then digitized. The experimenter takes the Fourier
+transform on the computer to give the spectrum. This in principle gives the same spectral information
+as a grating spectrometer, which uses a diﬀraction grating and an aperture to limit the light so that
+only a certain range of frequencies hits the detector at any time; scanning the grating position gives
+the direct spectrum.
+(a) Give a (qualitative) argument to justify the following statement: in the infrared, thermal detector
+noise is signiﬁcant, so for a given measurement time the FTIR method gives an improved signal/noise
+ratio compared to the grating method. Assume the same detector is used in both setups.
+(b) Give a diﬀerent (qualitative) argument to justify the following statement: for small detector noise,
+a grating spectrometer system is superior to an FTIR-type system if it is important to have a large
+dynamic range in the measured spectrum.
+Problem 2.3
+Consider the Young double-slit experiment, where two slits are illuminated with classical, coherent
+light. The setup produces interference fringes on a distant screen due to the variation in path-length
+diﬀerence to the two slits. The fringe visibility V for a single detector is the one we deﬁned in class, and
+V = 1 for coherent light. We can deﬁne a two-detector fringe visibility for simultaneous detection
+by
+V (2) := G(2)
+max −G(2)
+min
+G(2)
+max + G(2)
+min
+,
+(2.177)
+where
+G(2)(x1, x2, τ = 0) :=⟨I(x1, t)I(x2, t)⟩
+(2.178)
+is the unnormalized intensity correlation function for simultaneous detection at two points x1 and x2
+on the screen (x is the direction across the fringes).
+(a) What is V (2) for this double-slit experiment?
+(b) Suppose a “phase scrambler” is placed in front of one slit to randomize the phase of its transmitted
+wave. How are V and V (2) changed?
+Problem 2.4
+Given a signal with time dependence of the form exp[−iφ(t)], a (one-sided) phase-ﬂuctuation spectrum
+deﬁned by
+Sφ(ω) :=
+Z ∞
+−∞
+⟨φ(t) φ(t + τ)⟩cos ωτ dτ,
+(2.179)
+
+
+--- [PDF PAGE 93] ---
+2.9 Exercises
+93
+and a (one-sided) frequency-ﬂuctuation spectrum deﬁned by
+Sω(ω) :=
+Z ∞
+−∞
+
+ ˙φ(t) ˙φ(t + τ)
+
+cos ωτ dτ,
+(2.180)
+show that the spectra are related by
+Sω(ω) = ω2Sφ(ω).
+(2.181)
+Qualitatively, what conditions must be satisﬁed for this relation to hold?
+Problem 2.5
+Given a Gaussian random variable X with zero mean and variance σ2, show that
+
+e−iX
+= e−σ2/2.
+(2.182)
+Problem 2.6
+Suppose we deﬁne the exponent A of Eq. (2.134) by
+A :=
+
+[φ(t) −φ(t + τ) −φ(t −τd) + φ(t + τ −τd)]2
+.
+(2.183)
+Show that
+A = 2
+
+[∆φ(τ)]2
++ 2
+
+[∆φ(τd)]2
+−
+
+[∆φ(τ + τd)]2
+−
+
+[∆φ(τ −τd)]2
+.
+(2.184)
+Do not make any assumptions about whether ∆φ(τ) is correlated at diﬀerent times t, or about the
+probability density of ∆φ(τ), other than the fact that the variances above are well-deﬁned and that
+⟨∆φ(τ)⟩= 0.
+Problem 2.7
+Fill in the steps between Eq. (2.135),
+Ganalyzer(τ)∝η2
+0η1η2I 2
+0
+2
+cos ωmτ e−⟨[∆φ(τ)]2⟩−⟨[∆φ(τd)]2⟩+⟨[∆φ(τ+τd)]2⟩/2+⟨[∆φ(τ−τd)]2⟩/2,
+(2.185)
+and Eq. (2.136),
+Ganalyzer(τ)∝η2
+0η1η2I 2
+0
+2
+cos ωmτ exp
+
+−8
+π
+Z ∞
+0
+Sω(ω′)sin2(ω′τ/2) sin2(ω′τd/2)
+ω′2
+dω′
+
+.
+(2.186)
+
+
+--- [PDF PAGE 94] ---

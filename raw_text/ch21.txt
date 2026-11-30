@@ -1,0 +1,4359 @@
+
+--- [PDF PAGE 955] ---
+Chapter 21
+Path-Integral Calculation of Casimir
+Energies
+21.1
+Scalar Theory
+So far, in Chapters 13 and 14, we have developed two methods for computing atom–surface interactions:
+explicit mode summation with dipole-approximation atom–ﬁeld coupling (with the assumption of perfectly
+conducting boundaries), and the more general Green-tensor formalism, which can handle dielectrics. Both
+of these approaches are diﬃcult when the geometry of the surface is not highly symmetric, and it is useful
+to develop methods amenable to numerical computation in such cases.
+Here we will develop the path-integral, or world-line method for computing more general Casimir
+forces (including forces between macroscopic bodies, not just the Casimir–Polder eﬀect). The original for-
+mulation of this method1 is for the scalar ﬁeld, which is unphysical, but a simple way to introduce the
+method. The method amounts to a Monte–Carlo solution of a path integral, and is thus quite diﬀerent from
+the approaches we have covered up to now. In evaluating the path integrals, we will make extensive use of
+the results on stochastic processes that we have developed in Chapter 17.
+21.1.1
+Quantum Scalar Field
+We will take the scalar ﬁeld φ(r) to be deﬁned by the Lagrangian
+L = ℏ2
+2
+Z
+ddr
+
+(∂tφ)2 −c2(∇φ)2 −m2c4
+ℏ2 φ2
+
+(21.1)
+in d spatial dimensions, which includes coupling to a mass m (for the analogous mass coupling in the
+electromagnetic ﬁeld, see Problem 8.16). Note that we are in mks units, where φ2 has dimenions of inverse
+volume, and ℏ/mc is the Compton length. The Lagrangian thus has overall dimensions of square energy. As
+a model for interactions with material bodies, we can consider a space-dependent mass,
+m(r) = m0 + δm(r),
+(21.2)
+where m0 is the “asymptotic” value of the mass function, representing the mass of the ﬁeld, and the deviation
+δm(r) models the eﬀects of the material bodies. Then as
+m2(r) = m 2
+0 + 2m0δm(r) + δm2(r),
+(21.3)
+1Holger Gies, Kurt Langfeld, and Laurent Moyaerts, “Casimir eﬀect on the worldline,” Journal of High Energy Physics 06,
+018 (2003) (doi: 10.1088/1126-6708/2003/06/018). For an overview of preceding work on world lines, see Christian Schubert,
+“An Introduction to the Worldline Technique for Quantum Field Theory Calculations,” Acta Physica Polonica B 27, 3965
+(1996), arXiv.org preprint hep-th/9610108v2; C. Schubert, “Perturbative quantum ﬁeld theory in the string-inspired formalism,”
+Physics Reports 355, 73 (2001) (doi: 10.1016/S0370-1573(01)00013-8), arXiv.org preprint hep-th/0101036v2.
+
+
+--- [PDF PAGE 956] ---
+956
+Chapter 21. Path-Integral Calculation of Casimir Energies
+we can deﬁne a background “potential” function V (r) such that
+V (r) := 1
+2
+h
+2m0δm(r) + δm2(r)
+i
+c4,
+(21.4)
+which also has dimensions of squared energy. In this case, we can write the Lagrangian as
+L = 1
+2
+Z
+d3r
+h
+ℏ2(∂tφ)2 −ℏ2c2(∇φ)2 −m 2
+0 c4φ2 −2V (r) φ2i
+,
+(model scalar-ﬁeld Lagrangian)
+(21.5)
+Again, the potential will ultimately represent the macroscopic bodies of the Casimir eﬀect, but there is no
+simple correspondence to the usual ǫ(r) of the electromagnetic ﬁeld.
+The conjugate momentum to φ is
+π(r) := δL
+δ ˙φ = ℏ2∂tφ(r).
+(21.6)
+Thus, the Hamiltonian is
+H = π ˙φ −L
+= 1
+2
+Z
+d3r
+π2
+ℏ2 + ℏ2c2(∇φ)2 + m 2
+0 c4φ2 + 2V (r) φ2
+
+.
+(21.7)
+Hamilton’s equations give the ﬁrst-order-in-time evolution in terms of the two coupled ﬁelds φ and π,
+∂tφ = π/ℏ2
+∂tπ = ℏ2c2∇2φ −m 2
+0 c4φ −2V (r) φ,
+(21.8)
+while after decoupling these equations, we ﬁnd the inhomogeneous wave equation
+
+∇2 −1
+c2 ∂2
+t
+
+φ =
+m 2
+0 c2
+ℏ2
++
+2
+ℏ2c2 V (r)
+
+φ
+(21.9)
+(scalar-ﬁeld wave equation)
+for uncoupled but second-order-in-time evolution.
+In quantum mechanics, we simply regard the conjugate π(r) and φ(r) ﬁelds to be operators. That is,
+envision a harmonic oscillator at each r representing the amplitude of the ﬁeld there. Then the operator φ(r)
+acts as the operator x ∝(a + a†) for that particular oscillator (but note that this x refers to the temporal part
+of the ﬁeld, giving the local, time-dependent amplitude). Correspondingly, π(r) acts as the local conjugate
+(quadrature) operator p ∝(a −a†) at that point in space. (More on this in Section 21.1.4.2.)
+Normally we will take the background mass m0 to be zero for a massless scalar ﬁeld, but we can note
+here that we can simply absorb any nonzero mass into an overall constant oﬀset in V (r). Henceforth, we
+will not write an explicit mass m0, although the treatment here can cover massive scalar ﬁelds as well.
+21.1.2
+Partition Function
+We ultimately want the energy associated with the various conﬁgurations of V (r), which is speciﬁed by the
+Hamiltonian. A general way to get at the energy is to consider the partition function,
+Z := Tr
+
+e−βH
+.
+(21.10)
+where β := 1/kBT for temperature T and Boltzmann constant kB. Expressing this in terms of the basis |n⟩
+of energy eigenstates (of energy En),
+Z =
+X
+n
+⟨n|e−βH|n⟩=
+X
+n
+e−βEn.
+(21.11)
+
+
+--- [PDF PAGE 957] ---
+21.1 Scalar Theory
+957
+Recall that according to the Boltzmann distribution in statistical mechanics, each term here represents the
+relative probability of occupying state |n⟩, and the partition function is the sum of these relative probabilities,
+and thus gives the proper probability normalization.
+That is, the probability of occupying state |n⟩is
+e−βEn/Z. Then the energy expectation value is
+E ≡⟨H⟩=
+X
+n
+e−βEn
+Z
+En = −1
+Z ∂β
+X
+n
+e−βEn = −1
+Z ∂βZ
+(21.12)
+or
+E = −∂β log Z.
+(21.13)
+(energy in terms of partition function)
+Thus, we will seek to compute log Z, and thereby compute the Casimir energy.
+Generally speaking, the Casimir energy is the energy associated with the vacuum (i.e., the eﬀect is
+due not to real photons, but rather only to virtual photons). In the zero-temperature limit, the vacuum is
+occupied with unit probability, which we can see from the partition function, where the ground-state-energy
+term dominates the other ones as β −→∞:
+lim
+β→∞Z = e−βE0.
+(21.14)
+Thus, diﬀerentiating the partition function directly yields the ground-state energy. Of course, we can also
+derive temperature-dependent corrections to the ground-state energy with this method.
+21.1.2.1
+Free Energy
+When we consider ﬁnite-temperature eﬀects (e.g., in Section 21.1.6), rather than considering the energy E,
+we will need to compute the Helmholtz free energy
+F := E −TS,
+(21.15)
+(Helmholtz free energy)
+where T is the temperature and S is the entropy. To see why, recall the ﬁrst law of thermodynamics,
+dE = dQ −dW,
+(21.16)
+which gives the small change in internal energy E in terms of the a small heat dQ transferred to the system
+and the work dW done by the system (commonly written P dV in terms of pressure and volume). Since the
+entropy change is dS = dQ/T, we can rewrite the ﬁrst law as
+−dW = dE −T dS = dF,
+(21.17)
+where we assume the diﬀerential dF to be at constant temperature. Thus, at constant temperature, we can
+interpret the free energy F as the relevant Casimir potential, as its change represents the work involved in
+rearranging the material bodies. (We use −dW here as the work done on the system by rearranging the
+bodies, rather than the work dW done by the system.) If we regard the work as being due to moving one of
+the bodies through a small displacement dr against a force F, we have
+dW = F · dr,
+(21.18)
+and thus
+F = −∇F.
+(21.19)
+(force and free energy)
+That is, the thermodynamic force on the body (at constant temperature) is given by the gradient of the free
+energy, taken with respect to a coordinate that represents the position of the body.
+To put F in terms of the partition function, we can begin with
+E = F + TS = F −T ∂F
+∂T ,
+(21.20)
+
+
+--- [PDF PAGE 958] ---
+958
+Chapter 21. Path-Integral Calculation of Casimir Energies
+where the temperature derivative is taken with no work (e.g., constant volume). Then
+E = −T 2∂T
+F
+T
+
+,
+(21.21)
+and using Eq. (21.13), with (−1/kT 2)∂β = ∂T ,
+F = −kBT log Z = −1
+β log Z.
+(free energy in terms of partition function)
+(21.22)
+Note that in the zero-temperature limit, we can see from Eq. (21.14) that
+lim
+β→∞log Z = −βE0,
+(21.23)
+and thus for zero temperature, both F and E give the ground-state energy E0. That E and F coincide at
+T = 0 is also obvious from the deﬁnition (21.15).
+21.1.2.2
+Partition-Function Renormalization
+As we have seen, the Casimir energy is divergent, and must be renormalized by subtracting away the energy
+without coupling between the bodies. We will revisit this issue later when discussing particular examples,
+but for now we note that we will need a subtraction of the form
+E −E0 = −∂β log Z
+Z0
+,
+(21.24)
+(renormalized Casimir energy)
+where E0 represents the ﬁeld, for example, with V (r) = 0 or any other appropriate reference conﬁguration of
+the ﬁeld. The main point here is that overall factors in the partition function (such as normalization factors)
+will cancel in renormalization, and so we are free to drop such factors along the way without changing the
+ﬁnal result. Of course, a similar renormalization applies to the free energy in the case of nonzero temperature.
+21.1.3
+Path Integral of the Quantum Field
+Now it is convenient to introduce a basis of eigenstates of the ﬁeld operator φ, which must sum to the
+identity:
+Z
+dφ |φ⟩⟨φ| = 1.
+(21.25)
+The labels φ(r) for these states correspond to something like the set of all classical ﬁelds of a localized
+excitation, of all possible amplitudes. We can then write the partition-function trace in (21.10) in this basis:
+Z =
+Z
+dφ ⟨φ|e−βH|φ⟩.
+(21.26)
+Note that in the notation here, a volume integration is implied,
+Z
+dφ ≡
+Z
+ddr dφ(r),
+(21.27)
+where d is the number of spatial dimensions (i.e., normally d = 3), to obtain a scalar integration result.
+Now if we split β into N pieces ∆β := β/N, we can insert identities in between each of the split exponential
+factors:
+Z =
+Z
+dφ ⟨φ|e−∆βH
+Z
+dφN−1|φN−1⟩⟨φN−1|
+
+· · · e−∆βH
+Z
+dφ2|φ2⟩⟨φ2|
+
+e−∆βH
+Z
+dφ1|φ1⟩⟨φ1|
+
+e−∆βH|φ⟩
+=
+Z
+dφ ⟨φ|
+
+
+
+N−1
+Y
+j=1
+Z
+dφj
+
+e−∆βH|φj⟩⟨φj|
+
+
+e−∆βH|φ⟩.
+(21.28)
+
+
+--- [PDF PAGE 959] ---
+21.1 Scalar Theory
+959
+This is the same procedure that we used for the quantum-mechanical path integral in Section 20.1.1, but
+generalized to the quantum-ﬁeld case. Then if we take
+φ0 ≡φN ≡φ,
+(21.29)
+in analogy to the endpoint identiﬁcation (20.127), we can rewrite the partition function as
+Z =
+Z
+N
+Y
+j=1
+dφj ⟨φj|e−∆βH|φj−1⟩.
+(21.30)
+Introducing the shorthand for the path-integral volume element
+Dφ :=
+N
+Y
+j=1
+dφj =
+N
+Y
+j=0
+dφj δ(φN −φ0),
+(21.31)
+(ﬁeld path-integration element)
+we then have
+Z =
+Z
+Dφ
+N
+Y
+j=1
+⟨φj|e−∆βH|φj−1⟩,
+(21.32)
+(ﬁeld path integral)
+where the path integral is periodic due to the identiﬁcation |φN⟩≡|φ0⟩.
+21.1.3.1
+Momentum Projectors and Imaginary Time
+The path integral (21.32) that we have written down so far can be interpreted as something like the propa-
+gation of the ﬁeld state through many small increments ∆β in imaginary time. This observation motivates
+the next step in the calculation. An exponential evolution operator generates ﬁrst-order evolution in time,
+but the scalar-ﬁeld evolution, as we have seen, is second-order in time, or ﬁrst-order if we consider coupling
+to the conjugate π ﬁeld. This is also a sensible step since the Hamiltonian, and thus the evolution operator,
+involves both ﬁelds. Now we write out the evolution operator explicitly using Eq. (21.7) (with m0 = 0):
+e−∆βH = exp
+
+−∆β
+2
+Z
+d3r π2
+ℏ2
+
+exp
+
+−∆β
+2
+Z
+d3r
+h
+ℏ2c2(∇φ)2 + 2V (r) φ2i
++ O(∆β2).
+(21.33)
+Notice that we have split the exponential into the conjugate parts; we are assuming the limit of vanishingly
+small ∆β, so we can ignore the higher-order corrections here. Concentrating on a single factor in Eq. (21.32),
+we can insert the identity in terms of the basis of momentum-ﬁeld eigenstates |π⟩for each such factor:
+⟨φj|e−∆βH|φj−1⟩
+=
+Z
+dπj⟨φj|πj⟩⟨πj|e−∆βH|φj−1⟩
+=
+Z
+dπj⟨φj|πj⟩⟨πj| exp
+
+−∆β
+2ℏ2
+Z
+d3r π2
+
+exp
+
+−∆β
+2
+Z
+d3r
+h
+ℏ2c2(∇φ)2 + 2V (r) φ2i
+|φj−1⟩
+=
+Z
+dπj⟨φj|πj⟩⟨πj|φj−1⟩exp
+
+−∆β
+2ℏ2
+Z
+d3r π 2
+j
+
+exp
+
+−∆β
+2
+Z
+d3r
+h
+ℏ2c2(∇φj−1)2 + 2V (r) φ 2
+j−1
+i
+.
+(21.34)
+Note that the φj−1 in the potential term could be just as written in terms of any combination of φj and φj−1.
+The inner products correspond to inner products of conjugate-variable eigenstates, e.g., ⟨x|p⟩= eipx/ℏ/
+√
+2πℏ,
+so
+⟨φj|e−∆βH|φj−1⟩
+∝
+Z
+dπj exp
+Z
+d3r
+ i
+ℏπj(φj −φj−1) −∆β
+2ℏ2 π2
+j
+
+exp
+
+−∆β
+2
+Z
+d3r
+h
+ℏ2c2(∇φj−1)2 + 2V (r) φ 2
+j−1
+i
+.
+(21.35)
+
+
+--- [PDF PAGE 960] ---
+960
+Chapter 21. Path-Integral Calculation of Casimir Energies
+Focusing on the momentum-dependent factor, we can carry out the momentum integral explicitly. First we
+complete the square,
+Z
+dπj exp
+Z
+d3r
+ i
+ℏπj(φj −φj−1) −∆β
+2ǫ0
+π2
+j
+
+=
+Z
+dπj exp
+"
+−∆β
+2ℏ2
+Z
+d3r
+
+πj −i ℏ
+∆β (φj −φj−1)
+2#
+exp
+
+−1
+2
+Z
+d3r(φj −φj−1)2
+∆β
+
+,
+(21.36)
+again keeping only terms to order ∆β in splitting the exponential. We can evaluate the Gaussian integral
+in analogy to
+Z ∞+iη
+−∞+iη
+exp
+ −αx2
+dx =
+Z ∞
+−∞
+exp
+ −αx2
+dx =
+rπ
+α
+(Re[α] > 0),
+(21.37)
+since shifting the contour in the imaginary direction in the complex plane does not aﬀect the integral’s value
+(due to analyticity of the Gaussian). The πj integral thus gives an overall factor that is independent of the
+ﬁelds, so we can drop it from the partition function. We can return the remaining quadratic factor, merging
+it into the remaining exponential in Eq. (21.35):
+⟨φj|e−∆βH|φj−1⟩∝exp
+
+−∆β
+2
+Z
+d3r
+(φj −φj−1)2
+∆β2
++ ℏ2c2(∇φj−1)2 + 2V (r) φ 2
+j−1
+
+.
+(21.38)
+Now the partition function (21.32) contains the product of many such factors. Taking the limit ∆β −→dβ,
+and taking ˜β := ℏcβ to be the “Boltzmann length,”
+Z =
+Z
+Dφ exp
+
+−1
+2ℏc
+Z
+d˜β d3r
+
+ℏ2c2(∂˜βφ)2 + ℏ2c2(∇φ)2 + 2V (r) φ2
+.
+(ﬁeld path integral, β-integral form)
+(21.39)
+Here, we have deﬁned the derivative corresponding to the (j −1) ﬁeld:
+∂˜βφj−1 := φj −φj−1
+∆˜β
+.
+(21.40)
+There is no other dependence on φ in the kinetic term, so there is no concern with ordering or a “space”-
+dependent mass.
+Note that the partition function now has the form
+Z =
+Z
+Dφ exp
+ i
+ℏ
+Z
+dt L(φ, ∂tφ)
+
+t−→−i ˜β/c
+,
+(21.41)
+where L is the Lagrangian (21.5). This has the form of the (coherent) path-integral propagator, but with
+the imaginary-time replacement t →−i˜β/c = −iℏβ, which converts the unitary-evolution integral into a
+diﬀusive path integral. This is the Wick rotation of the path integral, referring to the eﬀective change
+from a Minkowski to Euclidian metric via the change in minus sign of the temporal term in the quadratic
+form of the Lagrangian.
+21.1.4
+Reduction of the Hilbert Space
+Because we are dealing with a linear system (i.e., a quadratic Hamiltonian), we can simplify the above path
+integral greatly. This is fortunate, as a path integral with ﬁeld integration variables is not necessarily an
+easy thing to handle.
+21.1.4.1
+Evaluation of the Gaussian Functional Integral
+First, note that we have an exponentiated quadratic form in the partition function,
+Z =
+Z
+Dφ exp
+
+−1
+2ℏc
+Z
+d˜β d3r φ(r, ˜β)
+
+−ℏ2c2∂2
+˜β −ℏ2c2∇2 + 2V (r)
+
+φ(r, ˜β)
+
+,
+(21.42)
+
+
+--- [PDF PAGE 961] ---
+21.1 Scalar Theory
+961
+where we have integrated by parts in the derivative terms. We thus have a (functional) Gaussian integral,
+which we can always do. To do this, we note that the functional integral is the extension of the ﬁnite-
+dimensional Gaussian integral,
+Z
+dz1 · · · dzN exp
+
+−1
+2zα
+ S−1
+αβ zβ
+
+= (2π)N/2q
+det(Sαβ).
+(21.43)
+Here, Sαβ =⟨zαzβ⟩, where the expectation value is taken with respect to the normalized Gaussian function,
+and we can always assume the matrix in such a quadratic form to be symmetric. Thus, it is diagonalized by
+an orthogonal transformation, and making this transformation, the integral is of the form
+Z
+dz1 · · · dzN exp
+"
+−1
+2
+X
+α
+z 2
+α
+σ 2
+α
+#
+= (2π)N/2
+N
+Y
+α=1
+σα,
+(21.44)
+where the σ 2
+α are the eigenvalues of Sαβ, and we have carried out the N independent Gaussian integrals.
+The eigenvalue product then just becomes the determinant.
+Applying this argument to the functional case, we drop the constant factors and thus write
+Z =
+r
+det
+
+c2 −ℏ2∂2
+˜β −ℏ2∇2
++ 2V
+−1
+,
+(21.45)
+or
+log Z = −1
+2 log det
+
+c2 −ℏ2∂2
+˜β −ℏ2∇2
++ 2V
+
+.
+(21.46)
+Also noting that for any symmetric matrix A,
+log det A = Tr log A,
+(21.47)
+(which is clear in the diagonal case, where the log of the eigenvalue product is the sum of the eigenvalue
+logarithms, and follows in the general case by an orthogonal transformation), we can ﬁnally write
+log Z = −1
+2Tr log
+
+c2 −ℏ2∂2
+˜β −ℏ2∇2
++ 2V
+
+.
+(trace-log form of partition function)
+(21.48)
+Thus we have resolved the functional integral into an evaluation of the trace (or equivalently, determinant)
+of an operator. Recall that in dropping overall factors from Z, this expression is only meaningful in the
+context of renormalization. Note that it is common in ﬁeld theory to use units where ℏ= c = 1, and not to
+bother with the factor of 2 in the potential term, where we would ﬁnd
+log Z = −1
+2Tr log
+
+−∂2
+˜β −∇2 + V
+
+.
+(21.49)
+We would obtain this same form by removing a factor ℏ2c2 from the log, and absorbing the factor 2/ℏ2c2
+into the potential (whereupon it would gain the dimensions of inverse squared length). However, we will
+keep the units as written in (21.48) to better connect to the relativistic particle, and the utility of the factor
+of 2 will become apparent soon.
+Now, observe that the operator in Eq. (21.48) is just the (scaled) operator for the wave equation (21.9),
+∂2
+t
+c2 −∇2 +
+2
+ℏ2c2 V (r)
+
+φ(r, t) = 0,
+(21.50)
+but under the same thermal-time replacement t −→i˜β/c = iℏβ:
+
+−∂2
+˜β −∇2 +
+2
+ℏ2c2 V (r)
+
+φ(r, ˜β) = 0.
+(21.51)
+
+
+--- [PDF PAGE 962] ---
+962
+Chapter 21. Path-Integral Calculation of Casimir Energies
+The (classical) Green function G(r, t; r′, t′) for the scalar ﬁeld is deﬁned to be the solution of the wave
+equation corresponding to a perturbation localized to the spacetime point (r′, t′):
+ ℏ2∂2
+t −ℏ2c2∇2 + 2V
+
+G(r, t; r′, t′) = δ3(r −r′)δ(t −t′).
+(scalar-ﬁeld Green function)
+(21.52)
+Note that G can be deﬁned up to an arbitrary factor, and we have made one particular choice here. We can
+think of G(r, t; r′, t′) as a matrix element of an operator G, expressed in a basis of space-time states |r, t⟩,
+so that the deﬁning equation for the Green operator is
+ ℏ2∂2
+t −ℏ2c2∇2 + 2V
+
+G = 1,
+(21.53)
+or
+G =
+1
+ℏ2∂2
+t −ℏ2c2∇2 + 2V .
+(21.54)
+Thus, in terms of the Green function, the partition function (21.48) can be written
+log Z = 1
+2Tr log ˜G,
+(Green-function form of partition function)
+(21.55)
+where
+˜G = G|t−→i ˜β/c
+(21.56)
+is the imaginary-time Green operator.
+21.1.4.2
+Digression: Second Quantization and Mode Summation
+In computing Casimir energies, at zero temperature we are just summing the zero-point energies of all
+the ﬁeld modes, or rather the diﬀerences in the zero-point energies when comparing diﬀerent boundary
+conﬁgurations. Here we will connect our expressions thus far to the mode-summation picture to gain some
+intuition into what we are doing.
+To begin, though, we will be more precise about the quantum ﬁeld modes by explicitly quantizing the
+scalar ﬁeld. The time and space dependence of the scalar wave equation (21.9) are separable if we take
+φ(r, t) =
+
+φ(r) e−iωt + H.c.
+
+,
+(21.57)
+which gives the Helmholtz-like equation
+
+−∇2 +
+2
+ℏ2c2 V (r)
+
+fj(r) = ω 2
+j
+c2 fj(r),
+(21.58)
+where we use j as a mode index, the eigenvalue of the jth mode is ω 2
+j /c2, and we label the mode functions
+by fj, normalized so that
+Z
+d3r |fj(r)|2 = 1.
+(21.59)
+This is the normal-mode decomposition of the scalar ﬁeld. We can quantize the normal modes by changing
+the time dependence e−iωt of the mode to an annihilation operator, so that we obtain the quantized normal-
+mode operators
+φj =
+1
+p
+2ℏωj
+[fj(r) aj + H.c.] ,
+(21.60)
+(quantum normal-mode ﬁelds)
+where we have chosen the overall constant to make the Hamiltonian come out nicely below. The quantized
+conjugate normal-mode operators are given by (21.6) as
+πj = −iℏ
+r
+ℏωj
+2
+[fj(r) aj −H.c.] ,
+(quantum normal-mode momentum ﬁelds)
+(21.61)
+
+
+--- [PDF PAGE 963] ---
+21.1 Scalar Theory
+963
+with second-quantized ﬁeld operators
+φ =
+X
+j
+φj,
+π =
+X
+j
+πj.
+(21.62)
+(quantized ﬁeld operators)
+Then noting that the eigenvalue equation (21.58) implies
+φj
+
+−∇2 +
+2
+ℏ2c2 V (r)
+
+φj = ω 2
+j
+c2 φ 2
+j ,
+(21.63)
+we can put the mode operators (21.62) into the Hamiltonian (21.7) to obtain
+H = 1
+2
+Z
+ddr
+π2
+ℏ2 + φ
+
+−ℏ2c2∇2 + 2V (r)
+
+φ
+
+= 1
+2
+X
+j
+Z
+ddr
+"
+π 2
+j
+ℏ2 + ℏ2c2φj
+
+−∇2 +
+2
+ℏ2c2 V 2(r)
+
+φj
+#
+= 1
+2
+X
+j
+Z
+ddr
+"
+π 2
+j
+ℏ2 + ℏ2ω 2
+j φ 2
+j
+#
+= 1
+2
+X
+j
+Z
+ddr ℏωj
+h
+a†
+jaj + aja†
+j
+i
+|fj(r)|2
+= 1
+2
+X
+j
+ℏωj
+h
+2a†
+jaj + 1
+i
+,
+(21.64)
+or ﬁnally,
+H =
+X
+j
+ℏωj
+
+a†
+jaj + 1
+2
+
+,
+(21.65)
+which is a sum of harmonic oscillators for each normal mode. In deriving this, we used the fact that only
+terms like a†
+jaj and aja†
+j could contribute to the Hamiltonian, simplifying the algebra, and that [a, a†] = 1
+for a harmonic oscillator. In particular, at zero temperature, the ﬁeld is in the vacuum state, and the ﬁeld
+energy is
+E = ⟨0|H|0⟩=
+X
+j
+ℏωj
+2 ,
+(mode summation for vacuum energy)
+(21.66)
+which is the sum of all zero-point energies of the (classical) normal modes. (Again, this quantity is obviously
+divergent, and must be regularized by computing the diﬀerence in this quantity between two conﬁgurations.)
+Alternately, we can leave the spatial integration in (21.64), to write the Hamiltonian as
+H =
+X
+j
+Z
+ddr |fj(r)|2 ℏωj
+
+a†
+jaj + 1
+2
+
+,
+(21.67)
+where the integrand represents an energy density of the ﬁeld. We can deﬁne an energy density at zero
+temperature as the vacuum expectation value of the integrand, or
+E (r) =
+X
+j
+ℏωj
+2
+|fj(r)|2 ,
+(mode summation for vacuum energy density)
+(21.68)
+which is again a sum over zero-point energies, weighted by the local value of the corresponding (squared) nor-
+malized mode function. The energy density here can provide an intuitive way to think about Casimir–Polder
+eﬀects, where an atom “samples” the local energy density of the ﬁeld, which has some spatial dependence
+due to the combination of all the mode functions.
+
+
+--- [PDF PAGE 964] ---
+964
+Chapter 21. Path-Integral Calculation of Casimir Energies
+21.1.4.3
+Digression Part II: Mode Summation of the Functional Determinant
+Recall from Eq. (21.45) or (21.55) that we have a partition function that is basically the determinant of the
+Green operator:
+Z =
+p
+det ˜G.
+(21.69)
+In terms of the eigenvalues λj of ˜G, this becomes
+Z =
+s Y
+j
+λj,
+(21.70)
+and then the logarithm changes this into an eigenvalue sum:
+log Z = 1
+2
+X
+j
+log λj.
+(21.71)
+In the zero-temperature limit, the zero-point energy is proportional to log Z, as we see from Eq. (21.14).
+However, here we have a sum of logarithms of eigenvalues, while the energy mode sum (21.66) is a sum of
+(square roots of) eigenvalues, without the same logarithm. It is not so obvious that we are still doing the
+same mode summation, so we will work out the determinant directly in terms of its eigenvalues to recover
+the former mode sum.
+The key here, of course, is that the eigenvalues ωj of the wave operator are not the same as the
+eigenvalues of the Green operator. We will work with the inverse Green operator in imaginary time,
+˜G−1 ∝−∂2
+˜β −∇2 +
+2
+ℏ2c2 V,
+(21.72)
+which has the form of the wave operator in Eq. (21.58), but with the extra, imaginary-time dimension ˜β.
+This is a free, scalar wave in this dimension (in the sense of not coupling to the potential V ), but is bounded
+in extent from 0 to ℏβ, with periodic boundary conditions, as we will justify in more detail in Section 21.1.6.
+Thus, denoting the eigenvalues of ˜G by λn,j, we can write (up to a constant factor)
+c2
+λn,j
+=
+2πn
+ℏβ
+2
++ ω 2
+j ,
+(21.73)
+where the ﬁrst term on the right-hand side gives the squared frequency that respects the periodic boundary
+conditions (where n ∈Z), and the second term comes from Eq. (21.58). Then using these eigenvalues in
+Eq. (21.70), we have
+Z =
+∞
+Y
+n=−∞
+Y
+j
+"2πn
+ℏβ
+2
++ ω 2
+j
+#−1/2
+,
+(21.74)
+where we are dropping overall factors of c. Noting that the function is even in n, we can combine the negative
+and positive n in the product to ﬁnd
+Z =
+Y
+j
+1
+ωj
+∞
+Y
+n=1
+"2πn
+ℏβ
+2
++ ω 2
+j
+#−1
+.
+(21.75)
+In working with the eigenvalues of the Green operator (21.72) with the extra dimension, we expect there to
+be many more eigenvalues than we had from the wave operator, an expectation that is of course conﬁrmed
+by the extra mode index n here. Therefore, this quantity should be even more divergent than the mode
+sum we seek. We will be careful to normalize against the free extra dimension, or in other words we will
+normalize the partition function by the partition function of the inverse Green operator −∂2
+˜β to mitigate the
+eﬀects of the extra degree of freedom here. Thus, we will work with
+Z
+Z(−∂2
+˜β ) =
+Y
+j
+1
+ωj
+∞
+Y
+n=1
+2πn
+ℏβ
+2
+2πn
+ℏβ
+2
++ ω 2
+j
+=
+Y
+j
+"
+ωj
+∞
+Y
+n=1
+1 +
+ℏωjβ
+2πn
+2#−1
+,
+(21.76)
+
+
+--- [PDF PAGE 965] ---
+21.1 Scalar Theory
+965
+noting that we exclude the zero-eigenvalue mode that would otherwise cause problems in the sum. Using
+the product identity
+sinh z = z
+∞
+Y
+j=1
+"
+1 +
+ z
+πj
+2#
+,
+(21.77)
+we ﬁnd
+Z
+Z(−∂2
+˜β ) =
+Y
+j
+ 2
+ℏβ sinh
+ℏωjβ
+2
+−1
+.
+(21.78)
+Then using 1/ sinh x = 2/(ex −e−x) = 2e−x/(1 −e−2x), the partition function becomes
+Z
+Z(−∂2
+˜β ) =
+Y
+j
+ℏβ
+ e−ℏωjβ/2
+1 −e−ℏωjβ
+
+.
+(21.79)
+The bracketed quantity here is the standard form of the partition function for a quantum harmonic oscillator
+of frequency ωj, and the overall factors of ℏβ correspond to overall energy oﬀsets that are discarded in
+renormalization. Dropping factors of 2/ℏβ and computing the log of the partition function, we ﬁnd
+log
+Z
+Z(−∂2
+˜β ) = −
+X
+j
+log sinh
+ℏωjβ
+2
+
+.
+(21.80)
+Using ∂x log sinh x = coth x, we can then diﬀerentiate the log of the partition function to ﬁnd the energy:
+E = −∂β log
+Z
+Z(−∂2
+˜β ) =
+X
+j
+ℏωj
+2
+coth
+ℏωjβ
+2
+
+.
+(mode-summation energy, thermal state)
+(21.81)
+In the zero-temperature limit, we use limx→∞coth x = 1 to obtain
+E0 =
+X
+j
+ℏωj
+2 ,
+(21.82)
+which is the same mode sum that we obtained in Eq. (21.66). Eq. (21.81) then gives the generalization of
+this mode-sum energy for ﬁnite temperatures.
+21.1.4.4
+Integral Representation of the Logarithm
+Now to continue with the path-integral construction, we implement a transformation2 that allows us to
+transform the partition function into another path integral. We can write the integral identity
+˜G =
+Z ∞
+0
+dT exp
+
+−T
+˜G
+
+(21.83)
+for the Green operator, and then consider the variation of the inverse, δ( ˜G−1), using this integral form:
+δ( ˜G−1) ˜G = δ( ˜G−1)
+Z ∞
+0
+dT exp
+
+−T
+˜G
+
+= −δ
+Z ∞
+0
+dT
+T
+exp
+
+−T
+˜G
+
+.
+(21.84)
+It is worth emphasizing here that we are regarding ˜G−1 as the “independent variable” here of the variation.
+The left-hand side is the same as δ log( ˜G−1) = −δ log ˜G, so removing the variations, we have
+log ˜G =
+Z ∞
+0
+dT
+T
+exp
+
+−T
+˜G
+
+.
+(21.85)
+2This transformation was used, e.g., by Julian Schwinger, “On Gauge Invariance and Vacuum Polarization,” Physical Review
+82, 664 (1951) (doi: 10.1103/PhysRev.82.664). Thus, T is often called the Schwinger proper time or the Fock–Schwinger
+proper time, after the earlier work of V. Fock, Proper time in classical and quantum mechanics Physikalische Zeitschrift der
+Sowjetunion 12, 404 (1937), reprinted in Selected Works: V. A. Fock, L. D. Faddev, L. A. Khalﬁn, and I. V. Komarov, Eds.
+(Chapman & Hall, 2004), p. 421 (doi: 10.1201/9780203643204.ch10b).
+
+
+--- [PDF PAGE 966] ---
+966
+Chapter 21. Path-Integral Calculation of Casimir Energies
+The partition function (21.55) then becomes
+log Z = 1
+2
+Z ∞
+0
+dT
+T
+Tr
+
+exp
+
+−T
+˜G
+
+.
+(21.86)
+Technically, this integral is divergent at T = 0, but this divergence is cured if we consider any diﬀerence
+between two such integrals, as we can see:
+lim
+ǫ−→0
+Z ∞
+ǫ
+dT
+T e−AT −
+Z ∞
+ǫ
+dT
+T e−BT
+
+= −log A
+B .
+(21.87)
+Here, note that the subtraction removes the singularity at T = 0, and the result follows from applying
+Eq. (21.85). In terms of the partition function (21.86), this means it is now time to explicitly renormalize
+it, as we discussed in Section 21.1.2.2:
+log Z
+Z0
+= 1
+2
+Z ∞
+0
+dT
+T
+Tr
+
+exp
+
+−T
+˜G
+
+−exp
+
+−T
+˜G0
+
+.
+(21.88)
+Here, Z0 and ˜G0 are respectively the partition and Green functions corresponding to a background potential
+V0. Writing out the Green function explicitly,
+log Z
+Z0
+= 1
+2
+Z ∞
+0
+dT
+T
+Tr
+
+exp
+h
+−T
+
+c2 −ℏ2∂2
+˜β −ℏ2∇2
++ 2V
+i
+−exp
+h
+−T
+
+c2 −ℏ2∂2
+˜β −ℏ2∇2
++ 2V0
+i 
+.
+(renormalized partition function, four-dimensional form)
+(21.89)
+The choice of V0 depends on the context of the problem, but could correspond to the scalar-ﬁeld mass or
+even V0 = 0. (In the case of multiple interacting objects, the background potential typically corresponds to
+moving all objects to arbitrarily large separation.)
+To simplify this expression for log Z somewhat before proceeding, we can rescale T −→2T /ℏ2c2, with
+the result
+log Z = 1
+2
+Z ∞
+0
+dT
+T
+Tr
+
+exp
+
+−T
+
+−1
+2∂2
+˜β −1
+2∇2 +
+V
+ℏ2c2
+ 
+.
+(partition function, four-dimensional form, rescaled Green operator)
+(21.90)
+To keep the expressions simple, we are suppressing the renormalization term, with the understanding that
+the resulting expressions only make sense as a diﬀerence between comparable material conﬁgurations.
+We can now carry out the ˜β integral as follows. First, we note that we can express the trace above in
+terms of the space-time basis |r, ˜β⟩, e.g., we can write
+log Z = 1
+2
+Z
+d3r d˜β
+Z ∞
+0
+dT
+T
+⟨r, ˜β|
+
+exp
+
+−T
+
+−1
+2∂2
+˜β −1
+2∇2 + ˜V
+
+|r, ˜β⟩,
+(21.91)
+where ˜V is shorthand for V/ℏ2c2. If we focus on the ˜β-dependent factor, we have a Gaussian integral,
+Z ℏcβ
+0
+d˜β ⟨˜β| exp
+T
+2 ∂2
+˜β
+
+|˜β⟩=
+Z ℏcβ
+0
+d˜β
+Z
+dξ ⟨˜β| exp
+T
+2 ∂2
+˜β
+
+|ξ⟩⟨ξ|˜β⟩
+=
+Z ℏcβ
+0
+d˜β
+Z
+dξ exp
+
+−T
+2ℏ2 ξ2
+
+|⟨˜β|ξ⟩|2
+=
+1
+2πℏ
+Z
+dξ exp
+
+−T
+2ℏ2 ξ2
+ Z ℏcβ
+0
+d˜β
+= ℏcβ
+2πℏ
+r
+2πℏ2
+T
+=
+ℏcβ
+√
+2πT
+,
+(21.92)
+
+
+--- [PDF PAGE 967] ---
+21.1 Scalar Theory
+967
+where we have introduced the conjugate “frequency” ξj to ˜βj, and we have again used the one-dimensional,
+normalized plane-wave state ⟨x|p⟩= eipx/ℏ/
+√
+2πℏ. Then we have the simpliﬁed expression
+log Z = ℏcβ
+√
+8π
+Z ∞
+0
+dT
+T 3/2 Tr
+
+exp
+
+−T
+
+−1
+2∇2 + ˜V
+ 
+,
+(unrenormalized partition function, three-dimensional form)
+(21.93)
+or using Eq. (21.24) to obtain the energy, we have
+E = −ℏc
+√
+8π
+Z ∞
+0
+dT
+T 3/2 Tr
+
+exp
+
+−T
+
+−1
+2∇2 + ˜V
+ 
+,
+(unrenormalized scalar-ﬁeld Casimir energy, three-dimensional form)
+(21.94)
+where now the trace is only over the spatial states. Again, this expression for the energy must be renormalized
+by comparison between two sensible conﬁgurations to obtain a ﬁnite and physically relevant result.
+21.1.4.5
+Particle Path Integral
+Now the idea is to repeat the path-integration construction of Section 21.1.3, but with ordinary coordinate
+states. This, of course, follows closely the procedure in Section 20.1. First, we continue the trace in terms
+of the spatial basis |r⟩:
+E = −ℏc
+√
+8π
+Z
+d3r
+Z ∞
+0
+dT
+T 3/2 ⟨r|
+
+exp
+
+−T
+
+−1
+2∇2 + ˜V
+ 
+|r⟩.
+(21.95)
+Dividing the “proper-time” variable T into N small bits, and inserting space-time identities, we have
+Z
+d3r ⟨r| exp
+
+−T
+
+−1
+2∇2 + ˜V
+
+|r⟩=
+Z
+d3r ⟨r|
+
+
+
+N−1
+Y
+j=1
+Z
+d3rj
+
+e−∆T (−∇2/2+ ˜V )|rj⟩⟨rj|
+
+
+e−∆T (−∇2/2+ ˜V )|r⟩
+=
+Z
+N
+Y
+j=1
+d3rj ⟨rj| exp
+
+−∆T
+
+−1
+2∇2 + ˜V
+
+|rj−1⟩
+=
+Z
+r(T )=r(0)
+Dr
+N
+Y
+j=1
+⟨rj| exp
+
+−∆T
+
+−1
+2∇2 + ˜V
+
+|rj−1⟩,
+(21.96)
+where we are again using the notation
+r0 ≡rN ≡r,
+(21.97)
+and
+Dr :=
+N
+Y
+j=1
+ddrj =
+N
+Y
+j=0
+ddrj δd(rN −r0).
+(21.98)
+(path-integration element)
+Now in each matrix element, we can split the exponential by dropping a negligible, O(∆T 2) term, and then
+insert a momentum-basis identity:
+⟨rj| exp
+
+−∆T
+
+−1
+2∇2 + ˜V
+
+|rj−1⟩= ⟨rj|e∆T ∇2/2e−∆T ˜V |rj−1⟩
+=
+Z
+ddpj ⟨rj|pj⟩⟨pj|e∆T ∇2/2e−∆T ˜V (rj−1)|rj−1⟩
+=
+Z
+ddpj⟨rj|pj⟩⟨pj|e−∆T p 2
+j /2ℏ2e−∆T ˜V (rj−1)|rj−1⟩
+=
+1
+(2πℏ)d
+Z
+ddpj eipj·(rj−rj−1)/ℏe−∆T p 2
+j /2ℏ2e−∆T ˜V (rj−1).
+(21.99)
+
+
+--- [PDF PAGE 968] ---
+968
+Chapter 21. Path-Integral Calculation of Casimir Energies
+Here, we have introduced the conjugate momentum pj to rj, and we have also introduced the number d of
+spatial dimensions (i.e., typically d = 3). Completing the squares and carrying out the Gaussian integrals
+(recalling that imaginary parts of the integration variable can be shifted away),
+⟨rj| exp
+
+−1
+2∆T
+ −∇2 + ˜V
+
+|rj−1⟩
+=
+1
+(2πℏ)d
+Z
+ddpj eipj·(rj−rj−1)/ℏ−∆T p 2
+j /2ℏ2e−∆T ˜V (rj−1)
+=
+1
+(2πℏ)d
+Z
+ddpj e−(∆T /2ℏ2)[pj−i(rj−rj−1)ℏ/∆T ]2e−(rj−rj−1)2/2∆T e−∆T ˜V (rj−1)
+=
+1
+(2πℏ)d
+Z
+ddpj e−(∆T /2ℏ2)p 2
+j e−(rj−rj−1)2/2∆T −∆T ˜V (rj−1)
+=
+1
+(2π∆T )d/2 exp
+(
+−∆T
+"
+1
+2
+rj −rj−1
+∆T
+2
++ ˜V (rj−1)
+#)
+,
+(21.100)
+where we have ignored O(∆T 2) terms. Then assembling all the factors in Eq. (21.96),
+Z
+ddr ⟨r| exp
+
+−T
+
+−1
+2∇2 + ˜V
+
+|r⟩
+=
+1
+(2π∆T )Nd/2
+Z
+r(T )=r(0)
+Dr
+N
+Y
+j=1
+exp
+(
+−∆T
+"
+1
+2
+rj −rj−1
+∆T
+2
++ ˜V (rj−1)
+#)
+=
+1
+(2π∆T )Nd/2
+Z
+r(T )=r(0)
+Dr exp
+"
+−
+Z T
+0
+dτ
+(∂τr)2
+2
++ ˜V (r)
+#
+.
+(21.101)
+As in the ﬁeld path integral, the exponentiated integral is a shorthand for the product of many close-to-unity
+exponential factors. The choice here of rj−1 (instead of rj, or some combination) is of course not unique, and
+as we know from Section 20.4, the time-slicing choice here corresponds to a particular choice of stochastic
+calculus (here, It¯o calculus). This turns out to be of no consequence for this problem, because there is no
+curvature or space-dependent mass—all the explicit space dependence here is in the potential. It is, however,
+a more important distinction in the electromagnetic case.
+Then, for the sake of completeness, we can write out the Casimir energy (21.95) as
+E = −ℏc
+√
+8π
+Z ∞
+0
+dT
+T 3/2 η(T )
+Z
+r(T )=r(0)
+Dr(τ) exp
+"
+−
+Z T
+0
+dτ
+(∂τr)2
+2
++ V (r)
+ℏ2c2
+#
+,
+(scalar-ﬁeld Casimir energy (unrenormalized))
+(21.102)
+where we have renamed the divergent factor η(T ) = (2π∆T )−Nd/2, and it is important to remember that this
+expression is only sensible after renormalization by subtracting the analogous background energy in terms
+of V0. Notice that the T and τ (proper-time) variables that we have introduced in fact have dimensions of
+squared length.
+21.1.4.6
+Monte-Carlo Integration and Stochastic “Loops”
+Now we convert this integral into a Monte-Carlo average, suitable for evaluation on a computer. We motivate
+the basic idea as follows (as in Section 20.3.1): suppose f(x) is a normalized, nonnegative (probability)
+distribution; then we may rewrite an integral involving f(x) as an expectation value,
+Z
+dx f(x) g(x) =
+
+
+g(x)
+
+f(x),
+(21.103)
+where the double-bracket expectation value is an average over the distribution f(x). Computationally, this
+allows us to throw random deviates xn, chosen from the distribution f(x), and simply average the values
+g(xn) to obtain an estimate for the integral.
+
+
+--- [PDF PAGE 969] ---
+21.1 Scalar Theory
+969
+In the integral (21.102), we would like to choose the factor
+exp
+"
+−
+Z T
+0
+dτ (∂τr)2
+2
+#
+(21.104)
+as the probability distribution. To normalize it, we note the equivalence
+Z
+d3r ⟨r| exp
+T
+2 ∇2
+
+|r⟩= η(T )
+Z
+r(T )=r(0)
+Dr exp
+"
+−
+Z T
+0
+dτ (∂τr)2
+2
+#
+,
+(21.105)
+which follows from Eq. (21.101) by removing the potential. Thus, we can work out the normalization of this
+factor, following the procedure of Eq. (21.92):
+⟨r| exp
+T
+2 ∇2
+
+|r⟩=
+Z
+ddp ⟨r| exp
+T
+2 ∇2
+
+|p⟩⟨p|r⟩
+=
+Z
+ddp exp
+
+−T
+2ℏ2 p2
+
+|⟨r|p⟩|2
+=
+1
+(2πℏ)d
+Z
+ddp exp
+
+−T
+2ℏ2 p2
+
+=
+1
+(2πℏ)d
+2πℏ2
+T
+d/2
+=
+1
+(2πT )d/2 .
+(21.106)
+Note that we have not computed the remaining integral with respect to r, which would cause this result
+to diverge; this could be interpretated as something like the energy density at any point may be ﬁnite, but
+the total background energy diverges, as we expect. Recalling that this is the same integration variable as
+r0 = rN in the path integral, we can then identify the normalization
+Z
+D′r exp
+"
+−
+Z T
+0
+dτ (∂τr)2
+2
+#
+=
+1
+η(T )⟨r| exp
+T
+2 ∇2
+
+|r⟩=
+1
+η(T )(2πT )d/2
+(21.107)
+and again, we are only integrating over all the intermediate path coordinates:
+D′r =
+N−1
+Y
+j=1
+ddrj.
+(21.108)
+Thus, to convert to a Monte-Carlo average, we should replace this part of the integral with an expectation
+value over this distribution, and tack on the factor on the right-hand side of Eq. (21.106) to compensate for
+the normalization of the probability distribution. Thus, Eq. (21.102) becomes
+E = −
+ℏc
+2(2π)D/2
+Z ∞
+0
+dT
+T 1+D/2
+Z
+ddx0
+**
+exp
+"
+−
+1
+ℏ2c2
+Z T
+0
+dτ V [x(τ)]
+#++
+x(τ)
+,
+(scalar-ﬁeld Casimir energy, Monte-Carlo form)
+(21.109)
+where we have introduced the total number of spacetime dimensions D := 1+d (i.e., such that typically D =
+4; recall that we normalized the timelike dimension separately, but in contributes to the overall normalization
+in the same way as the spacelike dimensions). We have also changed the remaining integration over r to x0.
+Here, the expectation value is taken over functions x(τ) chosen according to the (unnormalized) Gaussian
+probability density
+exp
+"
+−
+Z T
+0
+dτ (∂τx)2
+2
+,
+#
+(21.110)
+
+
+--- [PDF PAGE 970] ---
+970
+Chapter 21. Path-Integral Calculation of Casimir Energies
+subject to the closure condition x(0) = x(T ) = x0. Recall that this is shorthand for the discrete version,
+where points in 3N-dimensional Cartesian space are chosen according to the Gaussian probability density
+for the increments
+N
+Y
+j=1
+exp
+"
+−(xj −xj−1)
+2∆T
+2#
+,
+(21.111)
+again where x0 = xN = r is the beginning and termination point of the “path” here, which is also the spatial
+integration variable in (21.102).
+Now let’s take a closer look at the interpretations of Eqs. (21.102) and (21.109).
+To simplify the
+discussion, we’ll also take V = 0 for the moment. In Eq. (21.102), we have a many-dimensional spatial
+integral (Nd dimensions, in the limit of large N), where the integrand has Gaussian velocity-weighting
+factors of the form
+exp
+(xj −xj−1)2
+2∆T
+
+.
+(21.112)
+Thus, successive positions (separated by ∆T in “time”) in the discrete form of the parameterized many-
+dimensional coordinate x(τ) must be close together—of the order of
+√
+∆T or less—otherwise the contribution
+of that particular point x(τ) to the integral is negligible. As such, only a very small fraction of all possible
+x(τ)—essentially, those that correspond to continuous paths in the large-N limit—can possible contribute
+to the integral.
+In Eq. (21.109), the idea is to make the integral much easier to evaluate. We focus only on those paths
+that whose amplitudes are not destroyed by the factor (21.112), by using precisely these factors to determine
+which paths to choose (at random). The coordinates rj and rj−1 [equivalently, r(τ) and r(τ −∆T )] are
+separated by a random distance of variance ∆T (in each direction). Because the ﬁrst and last points in this
+stochastic path are identical, and this is a stochastic “loop.” The path is a continuous random walk, where
+the components of x(τ) have the form
+x(τ) = x0 +
+√
+T B
+ τ
+T
+
+,
+(21.113)
+with B(t) a vector Brownian bridge, having scalar Brownian bridges Bj(t) as its d components. Recall
+from Section 17.7 that Brownian bridges are the continuous limits of Gaussian random walks that return to
+their initial point, B(1) = B(0). The paths x(τ) themselves are the world lines in this quantum-Monte-
+Carlo calculation, being parameterized by the “proper time” T . In any case, for the evaluation of the Casimir
+energy in Eq. (21.109), we must still weight each path according to the Gaussian potential factor for both
+the conﬁguration potential V (r) and the background potential V0(r). Rather than discuss these abstractly,
+we will illustrate the calculation of Casimir potentials in this formalism with a couple of simple examples.
+21.1.5
+Analytic Evaluation of Scalar Casimir Energies
+21.1.5.1
+Strong-Coupling Limit: Atom–Plane Interaction
+To compute the Casimir–Polder interaction of an atom with a conducting plane, we will ﬁrst note that this
+theory does not incorporate dispersion, so we will stick to a perfectly conducting plane, and we will not expect
+to get the crossover from z−3 to z−4 behavior, as this requires dispersion of the atom (frequency-dependent
+polarizability). Also, to compute the interaction with the perfectly conducting plane, we will consider the
+“strong-coupling limit” of V (r) −→∞at any location of the conducting body (V (r) = 0 elsewhere outside
+the body). For concreteness, we may write
+V (r) = χΘ(z −d),
+(21.114)
+where the coupling parameter χ −→∞, Θ(x) is the Heaviside function, the boundary of the plane is given
+by z = d, and the atom is situated at the origin so that d is also the atom–mirror separation.
+d
+
+
+--- [PDF PAGE 971] ---
+21.1 Scalar Theory
+971
+Recall [see Eq. (1.60)] that the dipole potential for an atom interacting via its induced dipole moment
+with an electric ﬁeld has the form Vdipole = −(1/2)α0E2, where α0 is the dc polarizability. Again, we are
+ignoring dispersion here, so we are implicitly assuming that the atomic polarizability satisﬁes α(ω) = α0. In
+this case, we do not have a steady ﬁeld, so we should interpret the squared electric ﬁeld as an expectation
+value in the vacuum [as we did in Section 13.6 for the atomic dipole moment in the near-ﬁeld Casimir–Polder
+potential; see also the discussion leading up to Eq. (13.201)]:
+Vdipole = −1
+2α0
+
+E2
+.
+(21.115)
+Now we must connect this expression to the Casimir energy in Eq. (21.109). First, note that the vacuum
+energy density of the electromagnetic ﬁeld at any particular point has the similar form
+E (r) = ǫ0
+
+E2(r)
+
+.
+(21.116)
+We can compare this expression to the energy density that we can deduce from Eq. (21.109), by noting that
+the spatial integral represents an energy integrated over the energy density, and also taking the renormal-
+ization to be against vacuum, V0(r) = 0:
+E (r) −E0(r) = ℏc
+8π2
+Z ∞
+0
+dT
+T 3
+**
+1 −exp
+"
+−
+Z T
+0
+dτ ˜V [x(τ)]
+#++
+x(τ)
+.
+(21.117)
+As usual, we take x(0) = x(τ) = r, which we in turn take to be the origin, where the atom is located.
+Combining the above three expressions, we can then write
+Vdipole = −ℏcα0
+16π2ǫ0
+Z ∞
+0
+dT
+T 3
+**
+1 −exp
+"
+−
+Z T
+0
+dτ ˜V [x(τ)]
+#++
+x(τ)
+(21.118)
+for the world-line form of the Casimir–Polder potential. In this form, the potential is completely general,
+speciﬁed in terms of an arbitrary potential V (r) and an atomic location r as the source point for the paths.
+Actually, in the above argument for the interpreting the spatial integrand of the total energy (21.109)
+as the energy density, we should be more careful: there are many other functions whose integral could add
+up to the right energy. To see this more directly, note that we can trace through the whole derivation again,
+starting with a Lagrangian density L (r) that samples the ﬁelds at only one point in space,
+L =
+Z
+d3r L (r),
+(21.119)
+and then carrying through the derivation with L instead of L. We can ﬁx the Lagrangian density uniquely
+by starting with a partition-function “density” analogous to Eq. (21.10),
+Z(r) := Tr
+h
+e−βH (r) d3ri
+,
+(21.120)
+where H (r) is the Hamiltonian density, deﬁned by
+H =:
+Z
+d3r H (r).
+(21.121)
+The conjugate ﬁelds are deﬁned with respect to the full Hamiltonian H, as the ﬁelds must respect global
+boundary conditions. Note that we can decompose the total partition function into the partition density by
+
+
+--- [PDF PAGE 972] ---
+972
+Chapter 21. Path-Integral Calculation of Casimir Energies
+writing out the trace,
+Z =
+X
+n
+⟨n|e−βH|n⟩
+=
+X
+n
+⟨n| exp
+
+−β
+Z
+d3r H (r)
+
+|n⟩
+=
+X
+n
+⟨n|
+Y
+r
+exp
+ −βH (r) d3r
+
+|n⟩
+=
+Y
+r
+X
+n
+⟨n| exp
+ −βH (r) d3r
+
+|n⟩,
+(21.122)
+where the product is over all points in space (as the integral is a sum over all points in space), and the last
+step follows by inserting identities of the form P
+n′ |n′⟩⟨n′| in terms of energy eigenstates. Then we have
+log Z =
+Z
+d3r log Z(r),
+(21.123)
+where we have dropped an additive constant (log d3r) on the right-hand side. Because we log Z to compute
+the energy, we see that the energy density simply integrates to the total energy, in terms of the logarithms of
+the corresponding partition functions. Furthermore, Z(r) clearly only represents the ﬁeld energy at a single
+point r, so it produces the proper energy density. Everything in the derivation then carries through with
+R
+d˜β d3r replaced by
+R
+d˜β up through Eq. (21.42). At this point, the functional determinants and traces
+refer only to ˜β, and no longer to r. Thus, the expression of the trace in Eq. (21.91) in terms of a Euclidean
+space-time integral is just a time (˜β) integral, and the result in deriving the path integral is just the spatial
+integrand of (21.109), as desired. That is to say, the spatial integral in the total energy (21.109) is exactly
+the spatial integral that appears in the Hamiltonian (21.7).
+Coming back to the planar-mirror case, this expression is extremely simple to interpret in the strong-
+coupling limit.
+If the path touches the surface, then the argument in the exponential of Eq. (21.117)
+diverges negatively, so the exponential vanishes, and the overall contribution of that path to the expectation
+value is unity. Otherwise, the contribution of a non-touching path simply vanishes (as a direct result of
+renormalization, since these paths instead contribute to the Lamb shift). Then the z-coordinate of the path
+is the only one relevant to the calculation, and we must only keep track if its maximum excursion sup[z(τ)]
+takes it past z = d. We can write this as an average over Heaviside functions of the paths as
+Vdipole = −ℏcα0
+16π2ǫ0
+Z ∞
+0
+dT
+T 3
+
+Θ
+n
+sup[z(τ)] −d
+o
+x(τ)
+= −ℏcα0
+16π2ǫ0
+Z ∞
+0
+dT
+T 3
+
+Θ
+n√
+T sup[B(t)] −d
+o
+B(t)
+,
+(21.124)
+where we have transformed to the scale-independent, standard Brownian bridge B(t), and t = τ/T ∈[0, 1].
+Thus, we see that the renormalization simply cuts oﬀthe lower (divergent) end of the integral. To evaluate
+this analytically, we will implement the cutoﬀseparately for each path:
+Vdipole = −ℏα0
+16π2ǫ0
+Z ∞
+d2/ sup2[B(t)]
+dT
+T 3
+
+B(t)
+= −ℏcα0
+32π2ǫ0
+**sup2[B(t)]
+d2
+2++
+B(t)
+= −
+ℏcα0
+32π2ǫ0d4
+
+{sup[B(t)]}4
+
+B(t)
+.
+(21.125)
+In scaling out the path sizes, we see that the z−4 scaling of the Casimir–Polder force is built into the path
+scale and the T −3 dependence of the integral.
+The path statistics enter here simply to give an overall
+
+
+--- [PDF PAGE 973] ---
+21.1 Scalar Theory
+973
+constant factor. As it turns out, the maximum, one-sided excursion x = sup[B(t)] (over t ∈[0, 1]) has a
+well-deﬁned probability density [Eq. (17.383)]:
+f(x) = 4xe−2x2
+(x ≥0).
+(21.126)
+The fourth moment of this distribution is 1/2 [from Eq. (17.385)].
+Putting in this value for the fourth
+moment, we ﬁnd the scalar result
+Vdipole = −
+ℏcα0
+64πǫ0πd4 = −
+3ℏcα0
+(4πǫ0)8πd4
+1
+6
+
+,
+(Casimir–Polder potential, perfectly conducting plane, scalar result)
+(21.127)
+The asymptotic expression for the electromagnetic ﬁeld in the limit of large z was [see Eq. (13.60)]
+VCP = −
+ℏcα0
+(4πǫ0)8πd4 ,
+(Casimir–Polder potential, perfectly conducting plane, far-ﬁeld electromagnetic result)
+(21.128)
+which is the same except for the factor of 1/6. Again, since we are ignoring dispersion, it is most sensible to
+compare to the far-ﬁeld result, where only the dc atomic polarizability contributes. While the scalar result
+does not quite agree with the electromagnetic Casimir–Polder potential, the scalar result does reproduce
+the contribution of only the TE modes to the total potential; the factor of 1/6 here is the same factor that
+appears in Eq. (13.181). This is sensible, since TE modes at a planar surface behave as scalar waves, since the
+polarization is the same for the incident, reﬂected, and transmitted waves, and eﬀectively the polarization
+drops out of the calculation. By contrast, the polarization is diﬀerent for the same three components of TM
+waves, and the scalar result does not capture this extra complexity.
+21.1.5.2
+Strong-Coupling Limit: Atomic Interaction with Two Planes
+Next, we consider the slightly more complicated case of an atom interacting with two parallel, conducting
+planes. The atom is situated at z = 0, with the barriers at z = −a and z = L −a.
+L
+a
+We consider only the case of the atom between the two planes, as if the atom is not in between them, the
+potential is simply the one-plane potential due to the nearer surface.
+To evaluate the potential here, we need the probability that a stochastic path touches either surface.
+This is equivalent to the problem of calculating the escape probability of a Brownian bridge outside the interval
+deﬁned by [−a, L−a]. We have already calculated this before, and the result for a standard Brownian bridge
+is [Eq. (17.415)]
+Pescape = e−2a2 +
+∞
+X
+j=1
+h
+e−2(jL−a)2 + e−2(jL+a)2 −2e−2j2L2i
+.
+(21.129)
+However, we have paths x(τ), which by their deﬁnition are equivalent to Brownian bridges B2T (t) running
+in time from 0 to 2T , for which the escape probability is given by scaling all squared lengths by this “time
+interval”:
+Pescape(T ) = e−2a2/T +
+∞
+X
+j=1
+h
+e−2(jL−a)2/T + e−2(jL+a)2/T −2e−2j2L2/T i
+.
+(21.130)
+This is precisely the path average in Eq. (21.118), since the path average is of a function that is unity
+whenever the bridge escapes (touches either plane), and 0 otherwise. Thus, Eq. (21.118) becomes
+Vdipole = −ℏcα0
+16π2ǫ0
+Z ∞
+0
+dT
+T 3
+
+e−2a2/T +
+∞
+X
+j=1
+
+e−2(jL−a)2/T + e−2(jL+a)2/T −2e−2j2L2/T 
+
+,
+(21.131)
+
+
+--- [PDF PAGE 974] ---
+974
+Chapter 21. Path-Integral Calculation of Casimir Energies
+and using the integral result
+Z ∞
+0
+dx e−a/x
+x3
+= 1
+a2 ,
+(21.132)
+we ﬁnally have
+Vdipole = −ℏcα0
+64π2ǫ0
+
+1
+a4 +
+∞
+X
+j=1
+
+1
+(jL −a)4 +
+1
+(jL + a)4 −
+2
+j4L4
+
+
+(Casimir–Polder potential between two conducting planes)
+(21.133)
+Note that the ﬁrst term here agrees with the single-plate result (21.127), while the other terms represent
+“reﬂected images” due to the other mirror; all the other terms vanish in the single-plane limit L −→∞.
+Note also that this result is invariant under the replacement a −→L −a, as it must be. The a-independent
+term here technically doesn’t inﬂuence the atomic potential, and can be dropped in the renormalization,
+though we will keep it here for illustrative purposes. Also, note the similarity of the summation structure to
+the frequency and lifetime shifts of a Lorentz atom between two parallel, planar conductors (Problem 1.3).
+Finally, note that we can use the summation formula
+∞
+X
+j=1
+1
+(j + x)4 = ψ(3)(1 + x)
+6
+,
+(21.134)
+where ψ(n)(x) is a polygamma function, which is the nth derivative of the digamma function ψ(x) := ∂xΓ(x)
+[and Γ(x) is the gamma function], along with the limiting value ψ(3)(1) = 6ζ(4) = π4/15. The summation
+formula follows by diﬀerentiating the series formula3
+ψ(1 + x) = −γ +
+∞
+X
+j=1
+x
+j(j + x) = −γ +
+∞
+X
+j=1
+1
+j −
+1
+j + x
+
+(21.135)
+(which technically is invalid when x is a negative integer, but this won’t be a problem here). Thus, we have
+Vdipole = −ℏcα0
+64π2ǫ0
+ 1
+a4 −
+π4
+45L4 +
+1
+6L4
+h
+ψ(3)(1 −a/L) + ψ(3)(1 + a/L)
+i
+(Casimir–Polder potential between two conducting planes)
+(21.136)
+as an analytic form for the potential of an atom between two planes, within scalar theory. Again, the L−4
+term only contributes an overall oﬀset to the atomic potential, and can be dropped.
+21.1.5.3
+Strong-Coupling Limit: Plane–Plane Interaction
+As a ﬁnal example we evaluate directly the Casimir interaction between two parallel planes separated by
+distance L, this time without any atom involved.
+L
+To do this, we return to Eq. (21.109) for the (unrenormalized) Casimir energy. As a reference, we wish
+to reference the absolute energy such that the Casimir energy vanishes as L −→∞. Thus, we will take
+V (x) to refer to the two parallel planes separated by L, and V0(x) to refer to the two parallel planes with
+arbitrarily large separation. As before, the expectation value of each exponential in Eq. (21.109) is equivalent
+to 1−Ptouch, where Ptouch is the probability of the path x(τ) to touch the surface deﬁned by the appropriate
+potential function V (x). But we have to be careful when computing the touch probabilities here. The touch
+3Milton Abramowitz and Irene A. Stegun, Handbook of Mathematical Functions (Dover, 1965), p. 259, Eq. (6.3.16).
+
+
+--- [PDF PAGE 975] ---
+21.1 Scalar Theory
+975
+probability for V (x) is straightforward: Ptouch refers to the probability to touch either plate. However, the
+touch probability for V0(x) is a bit trickier. Since we are counting the case of widely separated plates, we
+must count all the touch probabilities that are equivalent to the touching path in the V (x) case. Each path
+that touches V (x) should be compared with two background paths: one that is “near” each of the now widely
+separated plates. Thus, the path average with renormalization in Eq. (21.109) is
+h
+1 −Ptouch[V (x)]
+i
+−
+h
+1 −Ptouch[V0(x)]
+i
+= Ptouch[V0(x)] −Ptouch[V (x)]
+= P(touch 1) + P(touch 2) −P(touch 1 ∨touch 2)
+= P(touch 1 ∧touch 2).
+(21.137)
+That is, we only count paths that touch both planes; paths that touch only one plane (or neither plane)
+are dropped after renormalization. With the global minus sign in the Casimir energy, the overall energy is
+negative in this renormalization scheme (leading to an attractive two-body force).
+Now we will work out the relevant probabilities and compute the energy in two parts, representing
+the exterior and interior of the pair of planes. First, the exterior. Consider a point a exterior to the pair
+of planes. The probability for a path starting and ending at a to touch both planes is just the probability
+to touch the more distant plane, which is a distance L + a away. The probability for a standard Brownian
+bridge to cross a boundary a distance d away is [Eq. (17.380)]
+Pcross(d) = e−2d2.
+(21.138)
+Again, we are eﬀectively considering Brownian bridges over a time interval T , so the probability for the path
+x(τ) to touch the more distant surface is given by scaling d2 down by T , and then letting d −→L + a:
+P(touch 1 ∧touch 2) = e−(L+a)2/T .
+(21.139)
+The energy associated with the exterior then is just Eq. (21.109), integrated over the extent of each exterior
+region. These are equivalent, so we just count twice the result for a single region:
+(E −E0)exterior
+A
+= −ℏc
+8π2
+Z ∞
+0
+dT
+T 3
+
+2
+Z ∞
+0
+da e−2(L+a)2/T
+
+= −ℏc
+16π2
+Z ∞
+0
+da
+1
+(L + a)4
+= −
+ℏc
+32π2L3
+2
+3
+
+.
+(21.140)
+We again used the integral (21.132) to evaluate the T integral. Also, we only integrated one dimension out
+of the full volume integral in Eq. (21.109), dividing by the cross-sectional area A in lieu of performing the
+(divergent) transverse integrals. Note that while this appears to be a contribution from the “exterior” of
+the two planes, this is really an artifact of the renormalization. In the exterior region, the contributions
+in Eqs. (21.137) for touching the near plane and for touching either plane exactly cancel. The leftover is
+the contribution for touching the far plane, which is a contribution from subtracting one of the one-body
+energies. This can be viewed as an interior contribution, but from when the planes are far apart.
+For the interior contribution, we need the probability for a path to touch both surfaces. However, it is
+easier to use the probability to touch either surface, since that is the escape probability that we used above,
+Eq. (21.129). Choosing an interior point a distance a away from the two surfaces, the escape probability for
+
+
+--- [PDF PAGE 976] ---
+976
+Chapter 21. Path-Integral Calculation of Casimir Energies
+x(τ) is precisely what we used before for the atom between two planes, Eq. (21.130). Thus, what we need is
+P(touch 1 ∧touch 2) = P(touch 1) + P(touch 2) −P(touch 1 ∨touch 2)
+= e−2a2/T + e−2(L−a)2/T
+−e−2a2/T −
+∞
+X
+j=1
+h
+e−2(jL−a)2/T + e−2(jL+a)2/T −2e−2j2L2/T i
+= e−2(L−a)2/T −
+∞
+X
+j=1
+h
+e−2(jL−a)2/T + e−2(jL+a)2/T −2e−2j2L2/T i
+.
+(21.141)
+Here we have again used the single-barrier crossing probability for a Brownian bridge by rescaling the
+distance in Eq. (21.138) appropriately. Putting this probability in for the expectation value in Eq. (21.109)
+and integrating over the interior of the two planes,
+(E −E0)interior
+A
+= −
+ℏ
+8π2c3
+Z ∞
+0
+dT
+T 3
+Z L
+0
+da
+
+
+e−2(L−a)2/T −
+∞
+X
+j=1
+h
+e−2(jL−a)2/T + e−2(jL+a)2/T −2e−2j2L2/T i
+
+
+.
+(21.142)
+Again carrying out the T integral ﬁrst,
+(E −E0)interior
+A
+= −ℏc
+32π2
+Z L
+0
+da
+
+
+
+1
+(L −a)4 −
+∞
+X
+j=1
+
+1
+(jL −a)4 +
+1
+(jL + a)4 −
+2
+j4L4
+
+
+
+=
+ℏc
+32π2
+Z L
+0
+da
+
+
+
+∞
+X
+j=2
+1
+(jL −a)4 +
+∞
+X
+j=1
+
+1
+(jL + a)4 −
+2
+j4L4
+
+
+
+=
+ℏc
+32π2
+
+
+
+1
+3L3
+∞
+X
+j=2
+
+1
+(j −1)3 −1
+j3
+
++
+∞
+X
+j=1
+ 1
+3L3
+ 1
+j3 −
+1
+(j + 1)3
+
+−
+2
+j4L3
+
+
+
+=
+ℏc
+32π2L3
+∞
+X
+j=1
+2
+3
+ 1
+j3 −
+1
+(j + 1)3
+
+−2
+j4
+
+.
+(21.143)
+Here, note that the sums over 1/j3 and 1/(j + 1)3 are equivalent, except that the second sum is missing a
+term of unity. We have already found that the sum over 1/j4 is π4/90. Thus,
+(E −E0)interior
+A
+=
+ℏc
+32π2L3
+2
+3 −π4
+45
+
+.
+(21.144)
+Then we obtain the total energy by adding Eqs. (21.144) and (21.140). The common 2/3 term cancels out,
+leaving only the π4/45 term, with the result
+E −E0
+A
+= −π2ℏc
+1440L3 .
+(Casimir energy density of two conducting planes, scalar result)
+(21.145)
+Note that this energy appears as an oﬀset in the atom–two-planes potential (21.136). This result is exactly
+half of the true Casimir energy for two conducting planes,4
+E −E0
+A
+= −π2ℏc
+720L3 ,
+(Casimir energy density of two conducting planes, electromagnetic result)
+(21.146)
+suggesting that the two polarizations of the electromagnetic ﬁeld in this geometry act as two independent
+scalar ﬁelds.
+4H. B. G. Casimir, “On the attraction between two perfectly conducting plates,” Proceedings of the Koninklijke Nederlandse
+Akademie van Wetenschappen 51, 793 (1948).
+
+
+--- [PDF PAGE 977] ---
+21.1 Scalar Theory
+977
+21.1.6
+World Lines at Finite Temperature
+Thus far, we have focused on the zero-temperature limit of the scalar Casimir eﬀect. However, it is not
+diﬃcult to adapt this theory to the case of nonzero temperature.5 To do this, we return to the partition-
+function expression (21.91), and again focus on the ˜β-dependent factor, but convert it into a path integral
+rather than simply evaluating it as in Eq. (21.92). First, letting ∆T = ℏβ/N, with ˜β0 ≡˜βN ≡˜β,
+Z ℏβ
+0
+d˜β ⟨˜β| exp
+
+T ∂2
+˜β
+
+|˜β⟩=
+Z ℏβ
+0
+d˜β ⟨˜β|
+
+
+
+N−1
+Y
+j=1
+Z
+d˜βj
+h
+e∆T ∂2
+˜
+β |˜βj⟩⟨˜βj|
+i
+
+
+e∆T ∂2
+˜
+β |˜β⟩
+=
+Z
+N
+Y
+j=1
+d˜β ⟨˜βj|e∆T ∂2
+˜
+β |˜βj−1⟩
+=
+Z
+˜
+β(T )= ˜
+β(0)
+D ˜β
+N
+Y
+j=1
+⟨˜βj|e∆T ∂2
+˜
+β |˜βj−1⟩.
+(21.147)
+Here we must be somewhat careful with the integration limits. While the endpoint ˜β spans 0 to ℏcβ, the
+other ˜βj are unrestricted. Since they are merely intermediate coordinates we may deﬁne as we wish, and
+in particular we want to be able to introduce the usual momentum eigenstates (plane waves) for these
+coordinates. Again, in each matrix element, we can insert a momentum-basis identity, where ξj is conjugate
+to ˜βj, and then complete the square and carry out the Gaussian integral:
+⟨˜βj|e∆T ∂2
+˜
+β |˜βj−1⟩=
+Z
+dξj ⟨˜βj|ξj⟩⟨ξj|e∆T ∂2
+˜
+β |˜βj−1⟩
+=
+Z
+dξj ⟨˜βj|ξj⟩⟨ξj|e−∆T ξ 2
+j /ℏ2|˜βj−1⟩
+=
+1
+2πℏ
+Z
+dξj eiξj( ˜βj−˜βj−1)/ℏe−∆T ξ 2
+j /ℏ2
+=
+1
+2πℏ
+Z
+dξj e−(∆T /ℏ2)[ξj−i( ˜βj−˜βj−1)ℏ/2∆T ]2e−( ˜βj−˜βj−1)2/4∆T
+=
+1
+√
+4π∆T
+exp
+
+−(˜βj −˜βj−1)2
+4∆T 2
+
+.
+(21.148)
+Again, we should be a bit careful here, as technically this procedure doesn’t work for the conjugate momentum
+to ˜βN, because it has a discrete spectrum, corresponding to a bounded “time.” We can ﬁx this by introducing
+|ξN−1⟩again for this last matrix element, and obtain the equivalent result. Now putting this matrix element
+back into Eq. (21.147),
+Z ℏcβ
+0
+d˜β ⟨˜β| exp
+
+T ∂2
+˜β
+
+|˜β⟩=
+1
+(4π∆T )N/2
+Z
+˜
+β(T )= ˜
+β(0)
+D ˜β
+N
+Y
+j=1
+exp
+
+−(˜βj −˜βj−1)2
+4∆T 2
+
+=
+1
+(4π∆T )N/2
+Z
+˜
+β(T )= ˜
+β(0)
+D ˜β exp
+"
+−
+Z T
+0
+dτ (∂τ ˜β)2
+4
+#
+(21.149)
+As we computed in Eq. (21.92) or in Eq. (21.106), the normalization factor for this path integral is
+Z ℏcβ
+0
+d˜β ⟨˜β| exp
+
+T ∂2
+˜β
+
+|˜β⟩=
+ℏcβ
+√
+4πT
+.
+(21.150)
+Then we have shown that the path average in ˜β is normalized such that
+ ℏcβ
+√
+4πT
+−1
+1
+(4π∆T )N/2
+Z
+˜
+β(T )= ˜
+β(0)
+D ˜β exp
+"
+−
+Z T
+0
+dτ (∂τ ˜β)2
+4
+#
+= 1,
+(21.151)
+5Klaus Klingmüller and Holger Gies, “Geothermal Casimir phenomena,” Journal of Physics A: Mathematical and Theoretical
+41, 164042 (2008) (doi: 10.1088/1751-8113/41/16/164042).
+
+
+--- [PDF PAGE 978] ---
+978
+Chapter 21. Path-Integral Calculation of Casimir Energies
+and so, in switching to a path average, we are making the replacement
+Z ℏcβ
+0
+d˜β ⟨˜β| exp
+
+T ∂2
+˜β
+
+|˜β⟩−→
+ℏcβ
+√
+4πT
+ 
+˜β(τ)
+.
+(21.152)
+After diﬀerentiating log Z with respect to β to get the energy, the factor of β here disappears, and we obtain
+the same expression as before, Eq. (21.109), but with a diﬀerent interpretation: the path average is now
+with respect to four-dimensional paths, where the fourth dimension is the ˜β-direction (“time” direction).
+Of course, the potential doesn’t couple to this dimension, so we will evaluate it separately from the three
+spatial dimensions.
+To evaluate the time-dimension path integral, ﬁrst we should return to the ˜β integral, as for example in
+Eq. (21.150). Recall that ˜β entered as the “imaginary time” in the partition function (21.39), running from
+˜β = 0 to ℏβ. The dependence on ˜β comes in via the ﬁelds φ(r, ˜β), where the endpoint constraint (21.29)
+reads
+φ(r, ˜β = ℏβ) = φ(r, ˜β = 0).
+(21.153)
+Since the only dependence on ˜β is periodic with period ℏcβ, we may take ˜β itself to be a periodic coordinate,
+with period ℏcβ. This helps us to make sense of the path integral in Eq. (21.150), where recall that the
+intermediate steps in the path integral are deﬁned on an unbounded (aperiodic) coordinate.
+Thus it is
+possible for a path beginning at some ˜β to wander out of [0, ℏβ] as τ −→T , but the next-to-last and last
+points must be close [O(
+√
+∆T )] together. This can still work if the path reconnects to an “image” of ˜β
+at ˜β + nℏcβ, for some integer n. Ultimately, this is equivalent to having paths on a cylindrical manifold,
+where the ˜β direction is periodic, and the spatial dimensions are extended. Then paths can either reconnect
+directly to the same spot, as in the spatial dimensions, or reconnect by winding around the ˜β-direction.
+In the zero-temperature limit, the extent of the ˜β-direction becomes arbitrarily large, reducing space to an
+extended four-dimensional manifold.
+Now from what we know about Brownian bridges (Section 17.7), any bridge B(t) can be “deformed” to
+connect the point 0 to the point c by introducing a constant drift. The relative probability of the deformed
+bridge, or the weight of the deformed bridge compared to the standard bridge, is
+P[W(1) = c]
+P[W(1) = 0] = e−c2/2 dc/
+√
+2π
+e−02/2 dc/
+√
+2π = e−c2/2.
+(21.154)
+However, we are considering paths that are pinned at time 2T rather than 1, so we really should consider
+P[W(2T ) = c]
+P[W(2T ) = 0] = e−c2/4T .
+(21.155)
+Thus, if we normalize to the zero-temperature case, we can count all possible paths with winding num-
+ber n, and weight them by this factor, with c −→nℏcβ. We will then include the many more possible
+paths in the nonzero-temperature case, but organized by winding number, with each set mapped onto the
+zero-temperature paths, and weighted explicitly. Then the path average is only with respect to the zero-
+temperature paths, and except for these probability weights, the ˜β part of the path integral goes away. Thus,
+the path-average expression (21.156) for the (unrenormalized) Casimir energy becomes
+E = −ℏc
+32π2
+Z ∞
+0
+dT
+T 3
+ 
+∞
+X
+n=−∞
+e−n2ℏ2c2β2/4T
+! Z
+d3r
+*
+exp
+"
+−
+Z T
+0
+dτ ˜V [x(τ)]
+#+
+,
+(scalar-ﬁeld Casimir energy, nonzero temperature)
+(21.156)
+where we have not written the renormalization term to keep the expression (relatively) simple, and the
+new factor is the sum over all winding numbers. Note that this reduces to the zero-temperature case when
+β −→∞, so that only the n = 0 term survives, and the sum is replaced by unity.
+
+
+--- [PDF PAGE 979] ---
+21.2 Worldlines and the Relativistic Scalar Particle
+979
+21.1.6.1
+Example: Temperature-Dependent Atom–Planar-Conductor Potential
+With temperature dependence, we can similarly adapt the atom–surface potential (21.118) to read
+Vdipole = −ℏcα0
+64π2ǫ0
+Z ∞
+0
+dT
+T 3
+ 
+∞
+X
+n=−∞
+e−n2ℏ2c2β2/4T
+!*
+1 −exp
+"
+−
+Z T
+0
+dτ ˜V [x(τ)]
+#+
+x(τ)
+.
+(21.157)
+We will evaluate this for a planar surface in the strong-coupling limit, where the atom–surface distance is d.
+Again, the path average here is the probability of a Brownian bridge pinned at time 2T to touch the surface,
+which is exp(−d2/T ), as we argued in Eq. (21.139). Thus,
+Vdipole = −ℏcα0
+64π2ǫ0
+Z ∞
+0
+dT
+T 3
+∞
+X
+n=−∞
+e−n2ℏ2c2β2/4T e−d2/T
+= −ℏcα0
+64π2ǫ0
+Z ∞
+0
+dT
+T 3
+∞
+X
+n=−∞
+e−(n2ℏ2c2β2+4d2)/4T
+= −
+ℏcα0
+64π2ǫ0d4
+∞
+X
+n=−∞
+1
+(1 + n2ℏ2c2β2/4d2)2
+= −
+ℏcα0
+64π2ǫ0d4
+2πd
+ℏcβ
+
+coth
+2πd
+ℏcβ
+
+,
+(21.158)
+where we have again used the integral formula (21.132). Writing out the explicit temperature, our result is
+Vdipole = −
+ℏcα0
+(4πǫ0)16πd4
+2πdkBT
+ℏc
+
+coth
+2πdkBT
+ℏc
+
+.
+(atom–surface potential, nonzero T, scalar result)
+(21.159)
+As T −→0, this expression reduces to the former result (21.127), since limx→0 x coth x = 1. As T −→∞we
+use limx→∞coth x = 1 to obtain
+Vdipole = −kBTα0
+(4πǫ0)8d3
+(atom–surface potential, high T, scalar result)
+(21.160)
+Interestingly, this is half of the electromagnetic result (14.325), rather than 1/6 as in the zero-temperature
+limit.
+21.2
+Worldlines and the Relativistic Scalar Particle
+To wrap up the worldline calculation of Casimir energies of scalar particles, we will review some of the
+general theory of classical and quantum scalar particles. This will clarify some aspects of the form of the
+worldline path integral, as well as the “worldline” nomenclature for the partition-function path integral.
+21.2.1
+Action
+In general relativity, the trajectories of point particles correspond to geodesic motion. In ﬂat space, we will
+take this to mean that the proper time
+τ =
+Z
+dτ
+(21.161)
+is extremized, where in one spatial dimension,
+(dτ)2 = (dt)2 −(dx/c)2.
+(21.162)
+
+
+--- [PDF PAGE 980] ---
+980
+Chapter 21. Path-Integral Calculation of Casimir Energies
+Note that τ is deﬁned up to an arbitrary constant, unless the integral is taken between two events, in which
+case we interpret τ as a proper-time interval. This is the same as the space-time interval s up to a factor
+of c. Thus,
+τ =
+Z p
+dt2 −dx2/c2 =
+Z
+dt
+r
+1 −˙x2
+c2 .
+(21.163)
+(Usually, this geodesic principle is given in terms of the space-time interval ds, where ds2 = −dτ 2, in which
+case |ds2| enters under the square root to maintain a real integrand for “timelike” particle motion.) We will
+then take the action for the relativistic particle to be
+S = α
+Z
+dt
+r
+1 −˙x2
+c2 ,
+(21.164)
+where α is some constant (with units of energy) yet to be determined. In addition, we can add in a background
+potential V (x, t) by tacking it on as in the nonrelativistic action:6
+S =
+Z
+dt
+"
+α
+r
+1 −˙x2
+c2 −V (x, t)
+#
+.
+(21.165)
+We can then identify the bracketed quantity as the Lagrangian L(x, ˙x). Computing the conjugate momentum,
+p = ∂L
+∂˙x = −α
+
+1 −˙x2
+c2
+−1/2 ˙x
+c2 .
+(21.166)
+For this to coincide with the usual relativistic momentum, we should choose α = −mc2, and thus
+p =
+m ˙x
+q
+1 −˙x2/c2 .
+(21.167)
+The Euler–Lagrange equation
+∂L
+∂x −d
+dt
+∂L
+∂˙x = 0
+(21.168)
+then simply yields
+˙p = −∂V
+∂x ,
+(21.169)
+as we expect in the nonrelativistic limit.
+Turning to the Hamiltonian, we obtain
+H(x, p) = p ˙x −L
+= p ˙x + mc2
+r
+1 −˙x2
+c2 + V (x, t)
+=
+1
+mc2
+r
+1 −˙x2
+c2
+
+p2c2 + m2c4
+
++ V (x, t).
+(21.170)
+Solving Eq. (21.167) for ˙x gives
+˙x2
+c2 =
+p2c2
+p2c2 + m2c4 ,
+(21.171)
+or
+1 −˙x2
+c2 =
+m2c4
+p2c2 + m2c4 ,
+(21.172)
+6Herbert Goldstein, Charles Poole, and John Safko, Classical Mechanics, 3rd ed. (Addison Wesley, 2001), Section 7.9, p. 312.
+
+
+--- [PDF PAGE 981] ---
+21.2 Worldlines and the Relativistic Scalar Particle
+981
+so that the Hamiltonian (21.170) becomes
+H(x, p) =
+p
+p2c2 + m2c4 + V (x, t),
+(21.173)
+(relativistic-particle Hamiltonian)
+which is the usual expression for the relativistic energy, with an external potential included.
+Then to
+summarize, we have the relativistic action and Lagrangian
+S[x] =
+Z
+dt L(x, ˙x)
+L(x, ˙x) = −mc2
+r
+1 −˙x2
+c2 −V (x, t).
+(relativistic-particle Lagrangian and action)
+(21.174)
+Note that if T denotes the particle kinetic energy, then we can deduce T from the Hamiltonian by subtracting
+the rest mass mc2 and the potential:
+T =
+p
+p2c2 + m2c4 −mc2.
+(21.175)
+(relativistic-particle kinetic energy)
+Note that expanding to order p2 gives the usual nonrelativistic result T = p2/2m. This amounts to assuming
+the Hamiltonian is of the form
+H(x, p) = T(p) + V (x) + mc2,
+(21.176)
+(relativistic-particle Hamiltonian)
+which is a constant of the motion if V does not depend explicitly on time. This then amounts to a deﬁnition
+for T. Also, if we take the Hamiltonian H(x, p) = E to be constant, in the free-particle (V = 0) case,
+Eq. (21.173) becomes
+E2 −p2c2 = mc2,
+(21.177)
+(mass-shell condition)
+which is called the mass-shell condition.
+This appears as a constraint on the momentum, so in the
+one-dimensional case, the momentum is not an independent variable.
+In the relativistic case, note that the Lagrangian (21.174) is not of the form T −V . However, if we
+deﬁne
+˜T = −mc2
+r
+1 −˙x2
+c2 = −
+m2c4
+p
+p2c2 + m2c4 ,
+(21.178)
+then L = ˜T −V , which is as close as we will get to the “standard” nonrelativistic form for the Lagrangian.
+21.2.2
+Reparameterization Independence
+Right now, the action (21.174) is parameterized in terms of the local-time coordinate t. We can also write
+it in terms of the proper-time parameter as
+S[x, t] = −mc2
+Z
+dτ
+"r dt
+dτ
+2
+−1
+c2
+dx
+dτ
+2
+−dt
+dτ V (x, t)
+#
+.
+(21.179)
+In this form, we see that the action has a particular property. If we introduce a (bijective) function λ(τ)
+that acts as a rescaled time (possibly rescaled in a nonlinear way), then using
+dλ =
+dλ
+dτ
+
+dτ,
+(21.180)
+the action has the same form:
+S[x, t] = −mc2
+Z
+dλ
+"r dt
+dλ
+2
+−1
+c2
+dx
+dλ
+2
+−dt
+dλ V (x, t)
+#
+.
+(21.181)
+
+
+--- [PDF PAGE 982] ---
+982
+Chapter 21. Path-Integral Calculation of Casimir Energies
+The point is that the action is invariant under arbitrary rescaling of the time parameter, or that it is
+reparameterization-independent.
+Reparameterization independence is an important concept in relativity. The idea is that the action S
+should characterize the world line of a particle—the set of all space-time events occupied by the particle.
+Recall that space-time events are observer-independent, and thus manifestly independent of any coordinate
+system used to describe them. The world line itself is thus a geometric object, independent of a particular
+choice of coordinate system. Since the world line fully determines the action (and vice versa), the action
+should also be described only in terms of the world-line geometry, and it should not include any “artifacts”
+introduced by a coordinate system. Hence the importance of reparameterization independence.
+In this sense, reparameterization we have something like a gauge freedom: choosing diﬀerent proper-
+time-like parameters are analogous to diﬀerent gauge choices that lead to the same physical quantities (i.e.,
+the world line). We will see the signiﬁcance of this soon when we treat this gauge invariance explicitly in
+the action.
+21.2.3
+Quadratic Action
+The action (21.174) and Hamiltonian (21.173) are perfectly valid, and we have seen that the action has
+the advantage of being independent of the world-line parameterization. However, the obvious feature is the
+square root, which becomes awkward in some calculations, particularly when carrying the Hamiltonian over
+to quantum mechanics. Now, using a proper-time parameterization, we will seek to write down a variational
+principle that is more similar to the nonrelativistic case, hiding the awkward square root. We will begin by
+replacing Eq. (21.164) with the action principle
+S = α
+Z
+dτ = α
+Z dt2 −dx2/c2
+dτ 2
+dτ = α
+Z " dt
+dτ
+2
+−1
+c2
+dx
+dτ
+2#
+dτ = α
+Z 
+˙t2 −˙x2
+c2
+
+dτ
+(21.182)
+where we are explicitly maintaining the action integral in terms of the proper time τ instead of the local
+time t, and α is again an undetermined (and potentially a diﬀerent) constant parameter, with dimensions of
+energy. Then, while we will refrain for the moment from introducing a background potential V (x), we will
+introduce an energy oﬀset of mc2/2, with the form of a potential energy, whose purpose will become clear
+later:
+S =
+Z 
+α
+
+˙t2 −˙x2
+c2
+
+−1
+2mc2
+
+dτ.
+(21.183)
+The momentum conjugate to the spatial coordinate x is
+px = ∂L
+∂˙x = −2α
+c2 ˙x = −2α
+c2
+dx
+dτ ,
+(21.184)
+while the momentum conjugate to the local time is
+pt = ∂L
+∂˙t = 2α˙t = 2α dt
+dτ .
+(21.185)
+For the spatial momentum to coincide with the usual relativistic momentum px = m(dx/dτ), we then require
+α = −mc2
+2 .
+(21.186)
+Then the conjugate momenta are
+px = mdx
+dτ ,
+pt = −mc2 dt
+dτ .
+(21.187)
+The Euler–Lagrange equation for the action (21.183) then gives
+d2t
+dτ 2 = 0,
+d2x
+dτ 2 = 0.
+(21.188)
+(Euler–Lagrange equations)
+
+
+--- [PDF PAGE 983] ---
+21.2 Worldlines and the Relativistic Scalar Particle
+983
+The two equations together imply straight world lines. The ﬁrst equation in particular relates local time and
+proper time. In particular, it states that dt/dτ = a for some constant a. Then inverting this and writing
+dτ =
+p
+dt2 −dx2/c2, we ﬁnd 1/a =
+p
+1 −˙x2/c2, and thus
+dτ = dt
+r
+1 −˙x2
+c2 .
+(21.189)
+This is the usual relation between local and proper time. However, this came from inserting the deﬁnition
+(21.162) of the proper time, not from the dynamical equation.
+The Hamiltonian in this case is
+H = px ˙x + pt ˙t −L
+= px ˙x + pt ˙t −m
+2 ˙x2 + mc2
+2
+˙t2 + mc2
+2 ,
+(21.190)
+or in canonical coordinates,
+H(x, t, px, pt; τ) = p 2
+x
+2m −
+p 2
+t
+2mc2 + mc2
+2 .
+(21.191)
+Using the conjugate momenta (21.187) and (21.189), we can see that
+p 2
+x
+2m −
+p 2
+t
+2mc2 = −mc2
+2 ,
+(21.192)
+and thus
+H(x, t, px, pt; τ) = 0.
+(21.193)
+In the absence of the external potential, the Hamiltonian always has the value H = 0, which is characteristic
+of the “extended” phase space (including the temporal degree of freedom and the proper time as the new
+time). This is the reason for introducing the −mc2/2 in the Lagrangian; otherwise the Hamiltonian could
+have some other (arbitrary) constant value.
+Then to summarize the action and Lagrangian here (after dropping the external potential), we have
+S[x] =
+Z
+dτ L(x, t, ˙x, ˙t; τ)
+L(x, t, ˙x, ˙t; τ) = 1
+2m ˙x2 −1
+2mc2 ˙t2 −1
+2mc2,
+(relativistic-particle Lagrangian and action, proper-time parameterization)
+(21.194)
+with Hamiltonian
+H(x, t, px, pt; τ) = p 2
+x
+2m −
+p 2
+t
+2mc2 + mc2
+2 .
+(Hamiltonian, proper-time parameterization)
+(21.195)
+For this action principle, the parameterization can be changed, but an alternate parameter λ will only work
+as a parameter for the Euler–Lagrange equations, provided λ = aτ + b for some constants a and b. We can
+see this by writing out
+d2x
+dλ2 = d
+dλ
+dx
+dλ = dτ
+dλ
+d
+dτ
+dτ
+dλ
+dx
+dτ = d2x
+dτ 2 ,
+(21.196)
+where the ﬁnal equality only holds if dτ/dλ is constant. In this case λ is called an aﬃne parameter.7
+Note that had we introduced a background-potential term of the form
+R
+dτ V (x) [or
+R
+dt V (x), as in
+the square-root action (21.174)], in the action (21.183), we would have arrived at the odd-looking result
+H = V (x) in place of the null-value Hamiltonian (21.193). This says that introducing a potential in this way
+is somewhat unnatural—remember that if the Hamiltonian contains no explicit reference to a time parameter,
+then the Hamiltonian is a constant of the motion. We will see shortly how to introduce a potential in a way
+consistent with the simpler result H = 0.
+7The actions (21.174) and (21.194) impose diﬀerent requirements on reparameterizations in the free-particle case; in particular
+the former allows any parameterization, while the latter admits only aﬃne parameters. For more details, see Charles W. Misner,
+Kip S. Thorne, and John Archibald Wheeler, Gravitation (W. H. Freeman, 1973), p. 322, Boxes 13.2 and 13.3.
+
+
+--- [PDF PAGE 984] ---
+984
+Chapter 21. Path-Integral Calculation of Casimir Energies
+21.2.3.1
+Massless-Particle World Lines
+While the action (21.194) works ﬁne for massive relativistic particles, it is problematic when it comes to
+massless particles. [Note that the ﬁrst action (21.174) is similarly problematic for massless particles.] This
+is due both to the presence of the mass in the kinetic-energy terms, as well as the parameterization by the
+proper time (the change in proper time is always zero along a light cone). We can cure this by letting
+τ −→mτ/c2 in the action integral. This amounts to parameterizing the paths by λ = c2τ/m, which remains
+well-deﬁned in the limit m −→0. In this case, the action becomes
+S[x] =
+Z
+dλ Lm(x, t, ˙x, ˙t; λ),
+(21.197)
+(reparameterized action)
+where we are deﬁning the rescaled Lagrangian
+Lm(x, t, ˙x, ˙t; λ) :=
+1
+2c2 ˙x2 −1
+2
+˙t2 −m2c4
+2
+,
+(reparameterized Lagrangian)
+(21.198)
+and ˙x and ˙t now refer to derivatives with respect to λ. The rescaled version Hamiltonian (21.191) is then
+Hm(x, t, px, pt; λ) = p 2
+xc2
+2
+−p 2
+t
+2 + m2c4
+2
+,
+(reparameterized Hamiltonian)
+(21.199)
+where px = ˙x/2c2 and pt = −˙t/2. Everything here is well-deﬁned as m −→0. Note, though, that both
+Hamiltonian and Lagrangian here have dimensions of square energy. Note that from Eq. (21.193), we still
+have Hm = 0, and the Hamilton and Euler-Lagrange equations are equivalent to the ones before, but the
+Hamilton equations have a slightly diﬀerent form, owing to diﬀerent canonical momenta,
+px = 1
+c2
+dx
+dτ ,
+pt = dt
+dτ .
+(21.200)
+which are equivalent to the former momenta (21.187) under the same rescaling.
+21.2.3.2
+Variable-Mass Potential
+With this rescaled Hamiltonian, we can introduce an external potential by regarding the mass as a space-
+dependent quantity. If we allow the mass to vary in space, separating constant and variable components
+via
+m(x) = m0 + δm(x),
+(21.201)
+then we may assign the space-dependent part to a potential via
+V (x) := 1
+2
+h
+2m0δm(x) + δm2(x)
+i
+c4,
+(21.202)
+which again has dimensions of squared energy. Then the Hamiltonian (21.199) becomes
+Hm(x, t, px, pt; λ) = p 2
+xc2
+2
+−p 2
+t
+2 + m 2
+0 c4
+2
++ V (x),
+(reparameterized Hamiltonian with variable-mass potential)
+(21.203)
+and the Lagrangian (21.198) becomes
+Lm(x, t, ˙x, ˙t; λ) =
+1
+2c2 ˙x2 −1
+2
+˙t2 −m 2
+0 c4
+2
+−V (x).
+(reparameterized Lagrangian)
+(21.204)
+Now both have a suitable potential that keeps a constant (null) value of the Hamiltonian. Note that in
+implementing the mass rescaling of the proper time to obtain these functions, in the case of a space-dependent
+mass, the reparameterization had to be done on a trajectory-dependent basis.
+
+
+--- [PDF PAGE 985] ---
+21.2 Worldlines and the Relativistic Scalar Particle
+985
+Then the new Hamilton equations are
+dpx
+dτ = −∂V
+∂x ,
+dpt
+dτ = 0,
+(21.205)
+where the ﬁrst equation gives the force law, which is slightly diﬀerent from the earlier law (21.169), due to
+a diﬀerence in factor of dt/dτ, and in the background mass m0 not entering the force law here.
+21.2.4
+Constrained Action
+Now, informed by our attempts above, let’s rederive a quadratic action for the relativistic particle, but
+now keeping both a sensible m −→0 limit, and making sure the action is (generally) independent under
+reparameterizations. Thus, let’s ﬁrst start with a Lagrangian of the form (21.204),
+L(x, t, ˙x, ˙t; τ) =
+1
+2c2 ˙x2 −1
+2
+˙t2 −m2c4
+2
+,
+(21.206)
+and corresponding action
+S[x, t] = 1
+2
+Z
+dτ
+"
+1
+c2
+dx
+dτ
+2
+−
+ dt
+dτ
+2
+−m2c4
+#
+.
+(21.207)
+For simplicity, we are temporarily ignoring the external potential (i.e., lumping it into the mass m). Again,
+the problem that we saw is that this action is not generally reparameterization-independent: it is only
+independent under aﬃne parameter changes. To see this, if we introduce a new time parameter λ = λ(τ),
+such that dλ = (dλ/dτ) dτ =: ˙λ dτ, and ˙λ(d/dλ) = (d/dτ), then we have
+S[x, t] = 1
+2
+Z dλ
+˙λ
+" ˙λ2
+c2
+dx
+dλ
+2
+−˙λ2
+ dt
+dλ
+2
+−m2c4
+#
+= 1
+2
+Z
+dλ
+" ˙λ
+c2
+dx
+dλ
+2
+−˙λ
+ dt
+dλ
+2
+−1
+˙λm2c4
+#
+.
+(21.208)
+Note that this has the same form as before only if ˙λ = 1, which is a stronger requirement than λ being an
+aﬃne parameter. More generally, to preserve the form of the action, we can introduce an “einbein” function
+e(τ) in the action, so that it reads
+S[x, t, e] = 1
+2
+Z
+dτ
+"
+1
+ec2
+dx
+dτ
+2
+−1
+e
+ dt
+dτ
+2
+−em2c4
+#
+.
+(relativistic-particle action with einbein)
+(21.209)
+Now recalling that a time reparameterization is basically a gauge freedom, the “gauge transformation” here
+is that we are switching from τ to λ(τ) as the parameter, and to keep the form of the action, we must make
+the simultaneous parameter and einbein replacements
+τ −→λ(τ),
+e(τ) −→eλ[λ(τ)] := e(τ)
+dλ
+dτ
+−1
+,
+(21.210)
+(gauge freedom)
+under which the form of the action is explicitly invariant.
+As far as the action (21.209) is concerned, now e appears as an extra variable, but note that the action
+is explicitly independent of ˙e, which signals the presence of a constraint (i.e., the gauge freedom). The
+Euler-Lagrange equation for e gives
+δS
+δe = −˙x2
+e2c2 +
+˙t2
+e2 −m2c4 = 0,
+(21.211)
+which reduces to the constraint equation
+˙x2
+c2 −˙t2 + e2m2c4 = 0.
+(21.212)
+
+
+--- [PDF PAGE 986] ---
+986
+Chapter 21. Path-Integral Calculation of Casimir Energies
+That is, on any given world line, e is determined by the coordinates along the world line (in particular, the
+velocities). Solving for e,
+e =
+p˙t2 −˙x2/c2
+mc2
+,
+(21.213)
+and putting this into the action (21.209)
+S[x, t, e] = −mc2
+Z
+dτ
+q
+˙t2 −˙x2/c2.
+(21.214)
+This is identical to the ﬁrst (square-root) action (21.174), with V = 0.
+To get a bit more intuition for the constraint (21.212), ﬁrst note that the conjugate momenta from the
+action (21.209) are
+px =
+˙x
+ec2 ,
+pt = −
+˙t
+e.
+(21.215)
+Then we can write Eq. (21.212) as
+p 2
+t −p 2
+xc2 = m2c4,
+(21.216)
+(mass-shell condition)
+which is known as the mass-shell condition. From the form of the Hamiltonian (21.173) with V = 0, we
+usually identify p2c2 + m2c4 with the square of the relativistic energy E, as in Eq. (21.177), in which case
+we have the more familiar form
+E2 −p 2
+xc2 = m2c4
+(21.217)
+(mass-shell condition)
+for the mass-shell condition. In any case this acts as a constraint on pt, showing that it is not independent
+from px.
+21.2.4.1
+Gauge Fixing
+From this discussion, it seems that we may just as well “gauge ﬁx” the einbein at e = 1 and ignore it in the
+development of the action, which is essentially what we did in the ﬁrst quadratic action that we developed in
+Section 21.2.3. That is, what do we get by introducing the einbein e? The reason is the necessity of having
+the constraint (21.216), which comes from the gauge freedom of e. This is analogous to electromagnetism,
+in which it is ﬁne to ﬁx a particular gauge, but we must also make sure to implement Gauss’ law as a
+constraint—a constraint that arose from the gauge freedom of electromagnetic.
+To see that we don’t naturally get the constraint (21.216), from the gauge-ﬁxed theory, consider the
+Euler–Lagrange equations corresponding to the action (21.209). First, the x equation gives
+d
+dτ
+1
+e
+dx
+dτ
+
+= 0,
+(21.218)
+and with the momentum px in (21.215),
+dpx
+dτ = 0.
+(21.219)
+Similarly, for the temporal momentum,
+dpt
+dτ = 0.
+(21.220)
+This implies that px and pt are constants of the motion, and thus that the combination p 2
+t −p 2
+xc2 from
+Eq. (21.216) is constant. However, it does not tell us what that constant is; that comes only from an explicit
+treatment of the gauge freedom. In the gauge-ﬁxed version, this value must be supplied as extra information,
+in the form of an initial value for this constant of the motion. This can also come in the form of assuming a
+proper-time parameterization, as we did in Section 21.2.3.
+
+
+--- [PDF PAGE 987] ---
+21.2 Worldlines and the Relativistic Scalar Particle
+987
+21.2.4.2
+Terminology
+Finally, before continuing, it’s worth noting why e is called an “einbein.” The reason is that under the
+reparameterization τ −→λ, the coordinates transform like scalars:
+xµ(τ) = ˜xµ(λ).
+(21.221)
+However, from Eq. (21.210), the einbein transforms as
+e(τ) dτ = ˜e(λ) dλ,
+(21.222)
+where the twiddles indicate the λ parameterization. Then e transforms like a one-form (i.e., it transforms
+covariantly) in one dimension, hence the name “einbein.”
+21.2.4.3
+Variable-Mass Potential
+We can now introduce a variable-mass potential, as in the gauge-ﬁxed treatment of Section 21.2.3.2. Thus
+again if
+m(x) = m0 + δm(x),
+(21.223)
+and we associate the space-dependent part of the mass with a potential,
+V (x) := 1
+2
+h
+2m0δm(x) + δm2(x)
+i
+c4,
+(21.224)
+then we obtain the action
+S[x, t, e] =
+Z
+dτ L(x, t, e; τ)
+L(x, t, e; τ) =
+1
+2ec2
+dx
+dτ
+2
+−1
+2e
+ dt
+dτ
+2
+−em 2
+0 c4
+2
+−eV (x).
+(relativistic-particle action with einbein and variable mass)
+(21.225)
+Note that in doing this, we still obey the mass-shell constraint (21.216), and we do not have any awkward
+results with a nonconstant Hamiltonian value as we saw in Section section:relativistic-ptte-quadratic-action.
+Now let’s work out the Euler–Lagrange equations. The equation for the local time is the same as in
+the constant-mass case, Eq. (21.220). The x equation is more interesting, however. Writing out the result
+for ∂L/∂x −(d/dτ)∂L/∂˙x = 0,
+d
+dτ
+ 1
+ec2
+dx
+dτ
+
+= −edV (x)
+dx
+.
+(21.226)
+Using the momentum px in Eqs. (21.215), we can write this out compactly in the form
+dpx
+dτ = −edV (x)
+dx
+.
+(21.227)
+We can also write out the equation of motion in a more explicit, but less compact form, by writing out (but
+not gauge-ﬁxing) the einbein. Using the value (21.213) for e in the form
+e =
+p
+(dt/dτ)2 −(dx/dτ)2/c2
+mc2
+= dt
+dτ
+p
+1 −(dx/dt)2/c2
+mc2
+,
+(21.228)
+which is still valid provided we interpret m as the space-dependent mass, we ﬁnd
+d
+dt
+ 
+m(dx/dt)
+p
+1 −(dx/dt)2/c2
+!
+= −
+p
+1 −(dx/dt)2/c2
+mc2
+dV (x)
+dx
+.
+(21.229)
+Note that the left-hand side here is the same as in the analogous result for the square-root action with external
+potential, Eq. (21.169). However, the potential couples in slightly diﬀerently. There is a factor of mc2 on
+
+
+--- [PDF PAGE 988] ---
+988
+Chapter 21. Path-Integral Calculation of Casimir Energies
+the right-hand side, which makes the dimensions come out correctly. Also, there is a Lorentz-contraction
+factor on the right-hand side, which amounts to the same factor dt/dτ that appears in the square-root action
+(21.179). Not to mention, the mass here is space-dependent, so a better analogous expression may be to put
+the momentum on the left-hand side in terms of the mass oﬀset m0:
+d
+dt
+ 
+m0(dx/dt)
+p
+1 −(dx/dt)2/c2
+!
+= −
+p
+1 −(dx/dt)2/c2
+[m2(x)/m0]c2
+dV (x)
+dx
+.
+(21.230)
+This puts all the spatial dependence of the force on the right-hand side. In principle, then, we can choose
+a mass function m(x) to emulate whatever mass and force law we like in the square-root-action equation of
+motion, Eq. (21.169).
+Note that in this form of the action, any external potential we tack on in a parameterization-
+independent way (i.e., that includes a factor of e) has the form of a space-dependent mass. Again, the
+nonconstant Hamiltonian value as we saw in Section 21.2.3 shows that introducing an external potential in
+a form that does not modulate the mass introduces problems.
+21.2.5
+Klein–Gordon Equation
+The Klein–Gordon equation is the wave equation corresponding to the relativistic particle. The motiva-
+tion for the Klein–Gordon equation starts8 with the relativistic energy
+E =
+p
+p2c2 + m2c4.
+(21.231)
+If we take this to be the Hamiltonian, apply the usual Schrödinger equation via iℏ∂t ≡H with the momentum
+identiﬁcation p ≡−iℏ∂x (in one dimension), then we obtain
+iℏ∂tφ =
+p
+−ℏ2c2∂2
+x + m2c4 φ.
+(21.232)
+However, the square root here is awkward, as its Taylor expansion implies the presence of derivatives at all
+orders, and thus an inconveniently nonlocal wave equation.
+The Klein–Gordon alternative is to try the square of the identiﬁcation iℏ∂t ≡H, which gives −ℏ2∂2
+t ≡
+H2. The corresponding wave equation is
+
+∂2
+x −1
+c2 ∂2
+t
+
+φ =
+mc
+ℏ
+2
+φ,
+(21.233)
+(Klein–Gordon equation)
+after a bit of rearrangement. This is the Klein–Gordon equation. The cost of getting rid of the square root
+is to introduce negative-energy solutions of the form E = −
+p
+p2c2 + m2c4. These have the interpretation of
+solutions propagating backwards in time (or equivalently, antiparticles). Again, we can add in a background
+potential V (x),
+
+∂2
+x −1
+c2 ∂2
+t
+
+φ =
+m0c
+ℏ
+2
+φ +
+2
+ℏ2c2 V (x) φ,
+(Klein–Gordon equation, with background potential)
+(21.234)
+by regarding the mass m(x) to be space-dependent.
+21.2.6
+Path Integral
+One approach to developing the path integral for the Klein–Gordon equation (21.233) is to start with the
+action (21.174) corresponding to the relativistic particle, and assume that the nonrelativistic form (20.23)
+K(x, t; x0, t0) =
+Z
+Dx exp
+ i
+ℏ
+Z t
+t0
+dt L(x, ˙x)
+
+=
+Z
+Dx exp
+ i
+ℏ
+Z t
+t0
+dt S[x]
+
+(21.235)
+8James D. Bjorken and Sidney D. Drell, Relativistic Quantum Mechanics (McGraw–Hill, 1964), Chapter 1.
+
+
+--- [PDF PAGE 989] ---
+21.2 Worldlines and the Relativistic Scalar Particle
+989
+for the propagator carries over. Unfortunately, the square root in the action here is again problematic, and
+leads to non-Gaussian integrals. It is possible to pursue this, and obtain an explicit expression for the short-
+time propagator in terms of a Bessel function.9 Whether one chooses to go this way or to simply object to
+the use of the exponentiated action for this propagator,10 clearly this is not the “world-line” path integral
+that we seek here.
+21.2.6.1
+Proper-Time Path Integral
+An alternate approach to the path-integral quantization of the Klein–Gordon equation is due to Feynman.11
+Suppose that we introduce an auxiliary “energy” parameter E in in the Klein–Gordon equation (21.233),
+
+−ℏ2c2
+2
+∂2
+x + ℏ2
+2 ∂2
+t
+
+φ + m 2
+0 c4
+2
+φ + V (x) φ = Eφ,
+(21.236)
+such that we recover the original equation by setting E = 0. (Note that the mass m0 can also take the role
+of E, but introducing the extra parameter allows us to leave the eﬀective Hamiltonian for the Klein–Gordon
+equation intact.) Then deﬁning the “E-rotating” wave function by
+ϕ := φ e−iET ,
+(21.237)
+we can write the Klein–Gordon equation in terms of this variable as
+i∂T ϕ =
+
+−ℏ2c2
+2
+∂2
+x + ℏ2
+2 ∂2
+t
+
+ϕ + m 2
+0 c4
+2
+ϕ + V (x) ϕ.
+(21.238)
+This has the form of the Schrödinger equation with “time” T (which has dimensions of inverse-squared
+energy), which acts something like a “proper time” with respect to the other space-time coordinates (x, t).
+In the solution of this form of the equation, ϕ(x, t; T ) contains contributions from all values of E. Since the
+equation is linear in the wave function, we can write the solution as a superposition
+ϕ(x, t; T ) =
+Z ∞
+−∞
+dE ˜ϕ(x, t; E) e−iET ,
+(21.239)
+where we are interested only in the E = 0 component of solution ˜ϕ(x, t; E = 0), which corresponds to the
+solution of the original equation (21.233). We can obtain the component for any E by a simple Fourier
+projection:
+φ(x, t) =
+Z ∞
+−∞
+dT ϕ(x, t; T ) eiET .
+(21.240)
+The case E = 0 becomes the simple integral
+φ(x, t) =
+Z ∞
+−∞
+dT ϕ(x, t; T ),
+(21.241)
+which we can easily verify by
+φ(x, t) =
+Z ∞
+−∞
+dT
+Z ∞
+−∞
+dE ˜ϕ(x, t; E) e−iET =
+Z ∞
+−∞
+dE ˜ϕ(x, t; E) δ(E) = ˜ϕ(x, t; E = 0).
+(21.242)
+Thus, by solving the extended equation (21.238), we can in principle obtain the propagator for the Klein–
+Gordon equation (21.233).
+9Ian H. Redmount and Wai–Mo Suen, “Path integration in relativistic quantum mechanics,” International Journal of Modern
+Physics A 8, 1629 (1993) (doi: 10.1142/S0217751X93000667), arXiv.org preprint gr-qc/9210019.
+10for a rather critical account, see Arlen Anderson, “Use of exp(iS[x]) in the sum over histories,” Physical Review D 49, 4049
+(1994) (doi: 10.1103/PhysRevD.49.4049).
+11R. P. Feynman, “Mathematical Formulation of the Quantum Theory of Electromagnetic Interaction,” Physical Review 80,
+440 (1950) (doi: 10.1103/PhysRev.80.440); L. S. Schulman, Techniques and Applications of Path Integration (Wiley, 1981),
+Chapter 25.
+
+
+--- [PDF PAGE 990] ---
+990
+Chapter 21. Path-Integral Calculation of Casimir Energies
+To do this, we will be careful and use the language of Green functions and resolvent operators from
+Chapter 15. First, deﬁning the eﬀective Hamiltonian for the Klein–Gordon equation as
+H = −ℏ2c2
+2
+∂2
+x + ℏ2
+2 ∂2
+t + m 2
+0 c4
+2
++ V (x),
+(21.243)
+then the extended Klein–Gordon equation (21.236) becomes
+Hφ = Eφ.
+(21.244)
+This has the form of a time-independent Schrödinger equation, which deﬁnes a retarded, energy-domain
+Green operator (resolvent operator) via [see Eq. (15.7)]
+(E −H + i0+) ˜G+
+T (E) = 1.
+(21.245)
+The tilde here emphasizes that the Green operator is in energy space, and the T subscript is a reminder that
+this is a Green operator for the extended Hamiltonian. Similarly, Eq. (21.238) is the time-domain version of
+the extended Schrödinger equation, which we may rewrite as
+i∂T ϕ = Hϕ.
+(21.246)
+This as well deﬁnes the retarded Green function (in proper time) via [Eq. (15.14)]
+(i∂T −H)G+
+T (T , 0) = iδ(T ).
+(21.247)
+These two Green functions are related via the integral [Eq. (15.8)]
+G+
+T (E) = 1
+i
+Z ∞
+0
+dT ei(E+i0+)T /ℏG+
+T (T , 0),
+(21.248)
+which for E = 0 becomes
+˜G+
+T (E = 0) = 1
+i
+Z ∞
+0
+dT G+
+T (T , 0).
+(21.249)
+Now the propagator for the Klein–Gordon equation should satisfy Eq. (21.234) with a delta-function term
+added. Speciﬁcally, upon rescaling, we can write this as
+
+−ℏ2
+2 ∂2
+t + ℏ2c2
+2
+∂2
+x −m 2
+0 c4
+2
+−V (x)
+
+G+(t, t0) = iδ(t −t0),
+(deﬁning relation for Klein–Gordon propagator)
+(21.250)
+in analogy with Eq. (21.247). Since the operator on the left-hand side is −H, by comparison with (21.245),
+we have
+G+(t, t0) = i⟨t| ˜G+
+T (E = 0)|t0⟩.
+(21.251)
+Combination with Eq. (21.249) and writing out the position matrix elements gives the propagator for t ≥t0:
+K(x, t; x0, t0) =
+Z ∞
+0
+dT ⟨x, t|G+
+T (T , 0)|x0, t0⟩.
+(21.252)
+The matrix element on the right-hand side is the propagator for the extended Klein–Gordon equation
+(21.238). Since this is formally a Schrödinger equation, we can write this in terms of the standard non-
+relativistic propagator. Adapted to this case from Eq. (20.23), the extended propagator for this solution
+reads
+KT (x, t, T ; x0, t0, 0) =
+Z
+Dx(τ) exp
+"
+i
+Z T
+0
+dτ
+ ˙x2
+2c2 −
+˙t2
+2 −m 2
+0 c4
+2
+−V (x)
+#
+,
+(21.253)
+
+
+--- [PDF PAGE 991] ---
+21.2 Worldlines and the Relativistic Scalar Particle
+991
+where the Dx refers to integration over (x, t).
+Notice that the integrand in the exponential is just the
+Lagrangian Lm(x, t, ˙x, ˙t; λ = τ) from Eq. (21.204). Thus, we ﬁnally have
+K(x, t; x0, t0) =
+Z ∞
+0
+dT
+Z (x,t)
+(x0,t0)
+Dx(τ) exp
+"
+i
+Z T
+0
+dτ
+ ˙x2
+2c2 −
+˙t2
+2 −m 2
+0 c4
+2
+−V (x)
+#
+=
+Z ∞
+0
+dT
+Z (x,t)
+(x0,t0)
+Dx(τ) exp
+"
+i
+Z T
+0
+dτ Lm(x, t, ˙x, ˙t; τ)
+#
+(world-line Klein–Gordon propagator)
+(21.254)
+as the “world-line” path integral form for the Klein–Gordon equation.12
+Essentially, this is a path integral over world lines that travel from (x0, t0) to (x, t) in proper time T ;
+then, we integrate over all possible proper times T . In a more “string-inspired” approach, the world-line
+parameter T plays the role of a constraint, and the integral form here is eﬀectively a particular choice of
+gauge.13
+21.2.6.2
+Imaginary Time
+Imagining that we are to do statistical mechanics for the relativistic particle, by analogy with the nonrela-
+tivistic case, we can consider the propagator in imaginary (local) time:
+K(x, −iℏβ; x, 0) =
+Z ∞
+0
+dT
+Z (x,−iℏβ)
+(x0,0)
+Dx exp
+"
+i
+Z T
+0
+dτ
+(∂τx)2
+2c2
++ (∂τ ˜β)2
+2
+−m 2
+0 c4
+2
+−V (x)
+#
+.
+(21.255)
+Here, ˜β := ℏβ as usual. Further, going to imaginary proper time via the Wick rotation τ −→−iτ and
+T −→−iT ,
+˜K(x, −iℏβ; x, 0) = −i
+Z ∞
+0
+dT
+Z (x,−iℏβ)
+(x0,0)
+Dx exp
+"
+−
+Z T
+0
+dτ
+(∂τx)2
+2c2
++ (∂τ ˜β)2
+2
++ m 2
+0 c4
+2
++ V (x)
+#
+.
+(21.256)
+Note, however, that we cannot directly associate this with the partition function for the relativistic particle
+simply by tracing over x, because this identiﬁcation was based on the analogy of the nonrelativistic evolution
+operator with the partition function. In particular, in imaginary (local and proper) times t −→−it and
+τ −→−iτ, what appears is the Hamiltonian
+Hm(x, t, px, pt; τ) = p 2
+xc2
+2
++ p 2
+t
+2 + m 2
+0 c4
+2
++ V (x) = p 2
+xc2
+2
++ p 2
+t
+2 + m2c4
+2
+(21.257)
+[c.f. Eq. (21.203)]. To evaluate this, we recall that this was a reparameterized form of
+H(x, t, px, pt; τ) = p 2
+x
+2m +
+p 2
+t
+2mc2 + mc2
+2 ,
+(21.258)
+where the proper-time parameter was scaled by a factor of m/c2, with corresponding changes to the momenta
+(which we must restore to ﬁnd proper factors of the mass that are otherwise hidden). The partition function
+corresponding to the imaginary-time propagator is then the trace of exp[−βH(x, t, px, pt; τ)], which might
+seem reasonable. However, using the conjugate momenta
+px = 1
+c
+dx
+dτ ,
+pt = dt
+dτ ,
+(21.259)
+12cf. C. Schubert, “Perturbative quantum ﬁeld theory in the string-inspired formalism,” Physics Reports 355, 73 (2001) (doi:
+10.1016/S0370-1573(01)00013-8), arXiv.org preprint hep-th/0101036v2, especially Eq. (3.10), where the same propagator is
+given after evident Wick rotation and change to imaginary times.
+13Philip R. Johnson, “Relativistic Particle Trajectories from Worldline Path Integral Quantization,” Proceedings of the 2001
+Particle Accelerator Conference, 1781 (2001) (doi: 10.1109/PAC.2001.987181).
+
+
+--- [PDF PAGE 992] ---
+992
+Chapter 21. Path-Integral Calculation of Casimir Energies
+and using the conjugate momenta (21.187) and (21.189), we ﬁnd
+p 2
+x
+2m +
+p 2
+t
+2mc2 = p2
+m + mc2
+2 ,
+(21.260)
+with p = px the momentum, now referred to the local time. Thus,
+H(x, t, px, pt; τ) = p2
+m + mc2.
+(21.261)
+This means that the parameterized form was
+Hm(x, t, px, pt; τ) = p2c2 + m2c4,
+(21.262)
+which is the square of the relativistic energy. This would lead to a partition function with terms of the
+form exp(−βE 2
+n), which is not directly useful. Nevertheless, this form of the imaginary-time Green function
+enters the world-line path integral for the scalar-ﬁeld partition function, albeit with a diﬀerent weighting of
+the integral over T .
+21.3
+Exercises
+Problem 21.1
+Recalling that the mean energy is given by the partition-function derivative (21.13)
+E =⟨H⟩= −∂β log Z,
+(21.263)
+show that the second derivative
+σ 2
+E =
+
+(H −⟨H⟩)2
+= ∂2
+β log Z
+(21.264)
+gives the variance in the energy.
+What does this say about ﬂuctuations in Casimir energies at zero temperature?
+Problem 21.2
+The inhomogeneous Helmholtz equation
+
+∇2 + k2 −
+2
+ℏ2c2 V (r)
+
+ψ(r) = −f(r),
+(21.265)
+where f(r) is an arbitrary source function and V (r) is an added background-potential function, has a
+Green function (resolvent) deﬁned by [see Eq. (14.57), noting that we are ditching the ǫ0 but keeping
+the minus sign]
+
+−∇2 −k2 +
+2
+ℏ2c2 V (r)
+
+˜G(r, r′; k2) = δd(r −r′).
+(21.266)
+(See also Problem 15.2). Show that the retarded Green function has the world-line representation14
+˜G+(r, r′; k) = i
+Z ∞
+0
+dT eik2T
+Z r′
+r
+Dx(τ) exp
+"
+i
+Z T
+0
+dτ
+ ˙x2
+4 −
+2
+ℏ2c2 V (x)
+#
+,
+(21.267)
+or with the Wick rotations T −→−iT and k −→iκ to the “Euclidean” form,
+˜G+(r, r′; −iκ) = 1
+2
+Z ∞
+0
+dT e−T κ2/2
+Z r′
+r
+Dx(τ) exp
+"
+−
+Z T
+0
+dτ
+ ˙x2
+2 +
+1
+ℏ2c2 V (x)
+#
+,
+(21.268)
+after also rescaling T by a factor of 2. Both expressions should be interpreted in the renormalized sense
+of being compared to a “background-potential conﬁguration” (e.g., with V = 0). Also, write down a
+normalized (Monte-Carlo) form of the Euclidean path integral in terms of Brownian bridges.
+14Marco Schäfer, Idrish Huet, and Holger Gies, “Energy-momentum tensors with worldline numerics,” International Journal of
+Modern Physics Conference Series 14, 511 (2012) (doi: 10.1142/S2010194512007647), arXiv.org preprint quant-ph/0605180v3.
+
+
+--- [PDF PAGE 993] ---
+21.3 Exercises
+993
+Problem 21.3
+Show that the world-line form of the Casimir–Polder energy (before renormalization)
+VCP(r) =
+ℏcα0
+2(2π)D/2ǫ0
+Z ∞
+0
+dT
+T 3
+**
+exp
+"
+−
+1
+ℏ2c2
+Z T
+0
+dτ V [x(τ)]
+#++
+x(τ)
+(21.269)
+for paths in D spacetime dimensions beginning and ending at r, as is consistent with Eq. (21.118), can
+be obtained from the expression
+VCP(r) =
+ℏα0
+2πǫ0c2
+Z ∞
+0
+ds s2 ˜G+(r, r; is),
+(21.270)
+where ˜G+(r, r; is) is the retarded Green function for the Helmholtz equation from Problem 21.2, and
+s is an imaginary frequency (ω = is).
+Problem 21.4
+(a) Starting with the worldline path integral (21.109) for the Casimir energy, and using the calculation
+for the strong-coupling Casimir energy between two planar mirrors in Section 21.1.5.3, show that the
+following path integral yields the Casimir force per unit area for this conﬁguration:
+F
+A = −
+ℏc
+(2π)D/2
+Z
+dx0
+**
+Θ
+
+−min[x(τ)]
+	
+d(x0) T D/2
+min [x(τ)]
+++
+x(τ)
+.
+(21.271)
+This expression implicitly assumes two mirrors located at x = 0 and x = L, and gives the force on the
+x = L mirror. In the expression, d is the number of spatial dimensions, D = d + 1 is the spacetime
+dimension, d(x0) is the distance from the path source point x0 to the x = L mirror, and Tmin[x(τ)] is
+the smallest value of the path running time T such that the path touches the x = L mirror. Note that
+the Heaviside function “ﬁres” when the path x(τ) touches the x = 0 mirror.
+(b) How does this expression generalize to arbitrary geometries?
+
+
+--- [PDF PAGE 994] ---

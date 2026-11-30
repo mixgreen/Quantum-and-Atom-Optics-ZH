@@ -1,0 +1,865 @@
+\chapter{随机微分方程}
+\label{ch:stochastic-differential-equations}
+
+本章讨论如何数值求解如下形式的随机微分方程（SDE）：
+\begin{equation}
+  \dd y = \alpha(y, t)\,\dd t + \beta(y, t)\,\dd W,
+  \label{eq:ch27-sde}
+\end{equation}
+其中 $\dd W(t)$ 照例代表 Wiener 过程（见第 17 章）。为简明起见，这里只讨论 It\^o 随机微分方程（It\^o SDE）。由于 $\dd W(t)$ 性质奇异，第 24 章求解常微分方程（ODE）的那套方法在这里行不通，必须另起炉灶。很快就会看到，高精度求解 SDE 比 ODE 难得多；但一旦掌握了这套工具，就能在计算机上模拟随机薛定谔方程与随机主方程（第 18、19 章）。\footnote{本主题最完善、最经典的参考文献之一是 Peter E. Kloeden and Eckhard Platen, \textit{Numerical Solution of Stochastic Differential Equations}, 3rd ed. (Springer, 2000).}
+
+\section{随机 Euler 法}
+\label{sec:stochastic-euler}
+
+求解 ODE 时，最简单的数值格式是 Euler 法。当 $\beta = 0$ 时，它适用于式~\eqref{eq:ch27-sde}，给出更新方程
+\begin{equation}
+  y_{n+1} = y_n + \alpha(y_n, t_n)\Delta t + O(\Delta t^2),
+  \label{eq:ch27-det-euler}
+\end{equation}
+其中解按有限时间步长 $\Delta t$ 演化，并沿用简记 $y_n := y(n\Delta t)$ 与 $t_n := n\Delta t$。对随机项作同样的线性近似，就得到\textbf{随机 Euler 法}（常称为 Euler–Maruyama 法）：\footnote{Gisir\=o Maruyama, ``Continuous Markov Processes and Stochastic Equations,'' \textit{Rendiconti del Circolo Matematico di Palermo} \textbf{4}, 48 (1955).}
+\begin{equation}
+  y_{n+1} = y_n + \alpha(y_n, t_n)\Delta t + \beta(y_n, t_n)\Delta W_n \qquad (\text{随机 Euler 法}).
+  \label{eq:ch27-stochastic-euler}
+\end{equation}
+时间增量沿用之前的定义，而 Wiener 增量 $\Delta W_n$ 则类似地定义为
+\begin{equation}
+  \Delta t_n := \int_{t_n}^{t_{n+1}} \dd t', \qquad \Delta W_n := \int_{t_n}^{t_{n+1}} \dd W(t') \qquad (\text{时间增量}).
+  \label{eq:ch27-increments}
+\end{equation}
+显然 $\Delta t_n \equiv \Delta t$ 与 $n$ 无关，因此无需写出其显式时间依赖。这一近似成立的关键在于 $\alpha$ 和 $\beta$ 在区间 $[t_n, t_{n+1}]$ 内变化缓慢：在精确积分形式
+\begin{equation}
+  y_{n+1} = y_n + \int_{t_n}^{t_{n+1}} \dd t'\,\alpha(y(t'), t') + \int_{t_n}^{t_{n+1}} \dd W(t')\,\beta(y(t'), t')
+  \label{eq:ch27-exact-integral}
+\end{equation}
+中，一阶近似就是把 $\alpha$ 和 $\beta$ 当成常数提到各自的积分号外，这恰好给出式~\eqref{eq:ch27-stochastic-euler}。
+
+\subsection{截断误差}
+\label{subsec:sde-truncation-error}
+
+回顾满足 SDE~\eqref{eq:ch27-sde} 的函数 $f(y)$ 的 It\^o 链式法则：
+\begin{equation}
+  \dd f(y) = \left[ f'(y)\alpha(y, t) + \frac{1}{2}f''(y)\beta^2(y, t) \right]\dd t + f'(y)\beta(y, t)\,\dd W.
+  \label{eq:ch27-ito-chain}
+\end{equation}
+将该式从 $t' = t_0$ 积分到 $t$，得到
+\begin{equation}
+  f(y(t)) = f(y(t_0)) + \int_{t_0}^{t} \left[ f'(y)\alpha(y, t') + \frac{1}{2}f''(y)\beta^2(y, t') \right]\dd t' + \int_{t_0}^{t} f'(y)\beta(y, t')\,\dd W(t').
+  \label{eq:ch27-ito-integral}
+\end{equation}
+分别令 $f(y) \to \alpha(y, t)$、$f(y) \to \beta(y, t)$ 且 $t_0 \to t_n$，并将这两个结果代入式~\eqref{eq:ch27-exact-integral}，便得到
+\begin{align}
+  y_{n+1} &= y_n + \alpha(y_n, t_n)\Delta t + \beta(y_n, t_n)\Delta W_n \nonumber\\
+  &\quad + \int_{t_n}^{t_{n+1}} \dd t' \int_{t_n}^{t'} \dd t'' \left[ \alpha'(y, t'')\alpha(y, t'') + \frac{1}{2}\alpha''(y, t'')\beta^2(y, t'') \right] \nonumber\\
+  &\quad + \int_{t_n}^{t_{n+1}} \dd t' \int_{t_n}^{t'} \dd W(t'')\,\alpha'(y, t'')\beta(y, t'') \nonumber\\
+  &\quad + \int_{t_n}^{t_{n+1}} \dd W(t') \int_{t_n}^{t'} \dd t'' \left[ \beta'(y, t'')\alpha(y, t'') + \frac{1}{2}\beta''(y, t'')\beta^2(y, t'') \right] \nonumber\\
+  &\quad + \int_{t_n}^{t_{n+1}} \dd W(t') \int_{t_n}^{t'} \dd W(t'')\,\beta'(y, t'')\beta(y, t''),
+  \label{eq:ch27-expanded-integral}
+\end{align}
+其中撇号等价于偏导数 $\partial_y$。再次将 $\alpha$ 和 $\beta$ 在短时间区间 $\Delta t$ 内视为常数，就需要处理如下四个基本二重积分：
+\begin{equation}
+  \int_{t_n}^{t_{n+1}} \dd t' \int_{t_n}^{t'} \dd t''; \quad
+  \int_{t_n}^{t_{n+1}} \dd t' \int_{t_n}^{t'} \dd W(t''); \quad
+  \int_{t_n}^{t_{n+1}} \dd W(t') \int_{t_n}^{t'} \dd t''; \quad
+  \int_{t_n}^{t_{n+1}} \dd W(t') \int_{t_n}^{t'} \dd W(t'').
+  \label{eq:ch27-four-double-integrals}
+\end{equation}
+第一个积分就是 $\Delta t^2/2$，按我们的阶数估计即为 $O(\Delta t^2)$。类似地，按平均意义将每个 $\Delta W$ 计为 $\Delta t^{1/2}$，则第二、三个积分为 $O(\Delta t^{3/2})$，而最后一个积分为 $O(\Delta t^1)$。把 $\alpha$ 和 $\beta$ 当作常数带来的误差显然是更高阶的，因此这里的截断误差为 $O(\Delta t)$。于是随机 Euler 法可再次写为
+\begin{equation}
+  y_{n+1} = y_n + \alpha(y_n, t_n)\Delta t + \beta(y_n, t_n)\Delta W_n + O(\Delta t) \qquad (\text{随机 Euler 法}).
+  \label{eq:ch27-stochastic-euler-order}
+\end{equation}
+这里的局部截断误差比确定性 Euler 法~\eqref{eq:ch27-det-euler} 差得多。为了估计全局截断误差，设用该方法以 $N$ 步（每步 $\Delta t = t/N$）把解演化到固定时刻 $t$。每一步的局部截断误差为 $O(\Delta t)$，主要由随机项贡献。因此主导误差是随机且互不相关的，可以将其类比为 $N$ 步随机游走——每步平均步长为 $t/N$ 量级，总累积误差标度为
+\begin{equation*}
+  \sqrt{N}\,(t/N) = \frac{t}{\sqrt{N}} = O(\Delta t^{1/2}).
+\end{equation*}
+可见随机 Euler 法的全局误差收敛得极慢，仅为 $O(\Delta t^{1/2})$，这充分说明随机微分方程比确定性方程难求解得多。与 ODE 的惯例一样，由于局部截断误差在此阶正确，或者等价地全局误差为 $O(\Delta t^{1/2})$，我们称该方法为 $O(\Delta t^{1/2})$ 方法（即 $1/2$ 阶方法）。
+
+\section{Milstein 法}
+\label{sec:milstein-method}
+
+为了构造下一个相对简单的高阶方法，注意到我们在式~\eqref{eq:ch27-expanded-integral} 中唯一忽略掉的 $O(\Delta t)$ 项是最后一项，它包含二重积分
+\begin{align}
+  \int_{t_n}^{t_{n+1}} \dd W(t') \int_{t_n}^{t'} \dd W(t'')
+  &= \int_{t_n}^{t_{n+1}} \dd W(t')\,[W(t') - W(t_n)] \nonumber\\
+  &= \frac{1}{2}\int_{t_n}^{t_{n+1}} \left( \dd[W(t')]^2 - \dd t' \right) - W(t_n)\int_{t_n}^{t_{n+1}} \dd W(t') \nonumber\\
+  &= \frac{1}{2}\left[ W^2(t_{n+1}) - W^2(t_n) \right] - \frac{\Delta t}{2} - W(t_n)\Delta W(t_n) \nonumber\\
+  &= \frac{1}{2}[W(t_{n+1}) + W(t_n)]\Delta W(t_n) - \frac{\Delta t}{2} - W(t_n)\Delta W(t_n) \nonumber\\
+  &= \frac{1}{2}[W(t_{n+1}) - W(t_n)]\Delta W(t_n) - \frac{\Delta t}{2} \nonumber\\
+  &= \frac{1}{2}\left([\Delta W(t_n)]^2 - \Delta t\right),
+  \label{eq:ch27-double-wiener-integral}
+\end{align}
+其中第二步使用了 It\^o 法则 $\dd(W^2) = 2W\,\dd W + \dd W^2 = 2W\,\dd W + \dd t$。\textbf{Milstein 法}\footnote{G. N. Mil'shtein, ``Approximate Integration of Stochastic Differential Equations,'' \textit{Theory of Probability and its Applications} \textbf{19}, 557 (1974).}正是保留这一修正项。记住刚才算出的因子还要乘上 $\beta(y, t_n)\beta'(y, t_n)$（在此近似阶下视为常数），便得到
+\begin{equation}
+  y_{n+1} = y_n + \alpha(y_n, t_n)\Delta t + \beta(y_n, t_n)\Delta W_n + \frac{1}{2}\beta(y_n, t_n)\beta'(y_n, t_n)\left(\Delta W_n^2 - \Delta t\right) + O(\Delta t^{3/2}) \qquad (\text{Milstein 法}).
+  \label{eq:ch27-milstein}
+\end{equation}
+同样地，撇号表示对 $y_n$ 的偏导数。由于我们忽略了式~\eqref{eq:ch27-four-double-integrals} 中两个 $O(\Delta t^{3/2})$ 量级的积分，这里的局部截断误差显然为 $O(\Delta t^{3/2})$。由与 Euler 法相同的论证可知，全局误差比局部误差差一个 $\Delta t^{1/2}$ 因子，即 $O(\Delta t)$，这与确定性 Euler 法的全局误差阶数相同。
+
+\subsection{乘性噪声与加性噪声}
+\label{subsec:multiplicative-vs-additive}
+
+注意 Milstein 法~\eqref{eq:ch27-milstein} 中的修正项具有 $\beta\beta'$ 的形式，因此仅对\textbf{乘性噪声}（multiplicative noise，即 $\beta$ 依赖于 $y$）才是必需的。对于\textbf{加性噪声}（additive noise，即 $\beta$ 与 $y$ 无关），修正项为零，随机 Euler 法本身就具有 $O(\Delta t)$ 的全局误差。一般而言，加性噪声比乘性噪声更容易数值求解；提高数值精度的一种策略是利用 Lamperti 变换（第 17.7.4.2 节）将乘性噪声过程转化为加性噪声过程——前提是该变换可以反演以还原出原始解。
+
+\section{随机泰勒展开}
+\label{sec:stochastic-taylor}
+
+式~\eqref{eq:ch27-expanded-integral} 实质上就是将 $y_{n+1}$ 按 $y_n$ 作泰勒展开的雏形。如果把 $\alpha$ 和 $\beta$ 视为常数，它本质上就是忽略了 $O(\Delta t^{3/2})$ 项的泰勒展开。反复迭代上述步骤——例如利用式~\eqref{eq:ch27-ito-integral} 替换在 $t''$ 时刻求值的 $\alpha$ 和 $\beta$——就能得到完整的随机泰勒展开（stochastic Taylor expansion）。这一过程显然会依次引入三重随机积分、四重随机积分，乃至更高重的积分。
+
+\subsection{一重与二重积分}
+\label{subsec:single-double-integrals}
+
+我们显然需要一套层次化的随机积分记号。目前已遇到的一重积分记为
+\begin{equation}
+  (I_0)_n := \int_{t_n}^{t_{n+1}} \dd t' = \Delta t, \qquad (I_1)_n := \int_{t_n}^{t_{n+1}} \dd W(t') = \Delta W_n,
+  \label{eq:ch27-single-integrals}
+\end{equation}
+二重积分则记为
+\begin{align}
+  (I_{00})_n &:= \int_{t_n}^{t_{n+1}} \dd t' \int_{t_n}^{t'} \dd t'' = \frac{\Delta t^2}{2}, \nonumber\\
+  (I_{10})_n &:= \int_{t_n}^{t_{n+1}} \dd t' \int_{t_n}^{t'} \dd W(t''), \nonumber\\
+  (I_{01})_n &:= \int_{t_n}^{t_{n+1}} \dd W(t') \int_{t_n}^{t'} \dd t'' = \Delta t\,\Delta W_n - (I_{10})_n = (I_0)_n (I_1)_n - (I_{10})_n, \nonumber\\
+  (I_{11})_n &:= \int_{t_n}^{t_{n+1}} \dd W(t') \int_{t_n}^{t'} \dd W(t'') = \frac{\Delta W_n^2 - \Delta t}{2}.
+  \label{eq:ch27-double-integrals}
+\end{align}
+其中第一个和最后一个积分前面已经算出，第三个积分 $(I_{01})_n$ 的表达式推导如下：
+\begin{align}
+  (I_{01})_n &= \int_{t_n}^{t_{n+1}} \dd W(t')\,(t' - t_n) \nonumber\\
+  &= \int_{t_n}^{t_{n+1}} \dd W(t')\,t' - t_n\Delta W_n \nonumber\\
+  &= \big[t' W(t')\big]_{t_n}^{t_{n+1}} - \int_{t_n}^{t_{n+1}} \dd t'\,W(t') - t_n\Delta W_n \nonumber\\
+  &= t_{n+1}W(t_{n+1}) - t_n W(t_n) - \int_{t_n}^{t_{n+1}} \dd t'\,[W(t') - W(t_n)] - \Delta t\,W(t_n) - t_n\Delta W_n \nonumber\\
+  &= t_{n+1}W(t_{n+1}) - t_n W(t_{n+1}) - (I_{10})_n - \Delta t\,W(t_n) \nonumber\\
+  &= \Delta t\,W(t_{n+1}) - (I_{10})_n - \Delta t\,W(t_n) \nonumber\\
+  &= \Delta t\,\Delta W_n - (I_{10})_n,
+  \label{eq:ch27-I01-derivation}
+\end{align}
+其中第三步使用了分部积分。所有二重积分都能归结为一重积分与 $(I_{10})_n$ 的组合；但 $(I_{10})_n$ 本身是不可约的，无法仅用一重积分表示。因此需要更完整地刻画它的统计性质。由定义可知 $(I_{10})_n$ 是独立高斯随机变量的线性叠加，所以它也是高斯随机变量，其均值、方差以及与 $\Delta W_n$ 的协方差分别为
+\begin{equation}
+  \langle\!\langle (I_{10})_n \rangle\!\rangle = 0, \qquad
+  \langle\!\langle (I_{10})_n^2 \rangle\!\rangle = \frac{\Delta t^3}{3}, \qquad
+  \langle\!\langle (I_{10})_n \Delta W_n \rangle\!\rangle = \frac{\Delta t^2}{2}.
+  \label{eq:ch27-I10-stats}
+\end{equation}
+均值为零是显而易见的，因为 $(I_{10})_n$ 是零均值独立高斯随机变量之和；方差与协方差的证明留作习题（习题~27.1）。在数值模拟中，给定两个独立的标准正态随机数 $z_1$ 和 $z_2$（即均值为 $0$、方差为 $1$），不难验证线性组合
+\begin{equation}
+  \Delta W_n = \sqrt{\Delta t}\,z_1, \qquad
+  (I_{10})_n = \frac{\Delta t^{3/2}}{2}\left( z_1 + \frac{z_2}{\sqrt{3}} \right)
+  \label{eq:ch27-I10-sim}
+\end{equation}
+恰好满足这两个量所需的全部统计性质。不过，下文还会介绍更实用的生成策略。
+
+\subsection{迭代积分}
+\label{subsec:iterated-integrals}
+
+上述记号可以自然推广到更高重的迭代积分。对于 $I_0$，下标 $0$ 表示在时间步内对 $\dd t$ 积分；对于 $I_1$，下标 $1$ 表示对 $\dd W(t)$ 积分。对二重积分而言，下标含义相同，只不过先按第一个下标积分，再把所得结果按第二个下标再次积分；例如 $I_{10}$ 表示先对 $\dd W$ 积分，再将结果对微分 $\dd t$ 积分。在一般情形下，对于 $I_{j_1 j_2 j_3 \dots j_n}$（其中 $j_\alpha \in \{0, 1\}$），先根据 $j_1$ 的取值对 $\dd t$ 或 $\dd W$ 积分，再根据 $j_2$ 的取值将结果对 $\dd t$ 或 $\dd W$ 积分，依此类推。
+
+反复迭代推导式~\eqref{eq:ch27-expanded-integral} 的步骤来生成随机泰勒展开时，下一步就会产生三重积分（如 $I_{110}$）。粗略地统计阶数时，每个 $1$ 计为 $1/2$ 阶，每个 $0$ 计为整 $1$ 阶。因此：展开至 $\Delta t$ 阶需要 $I_0, I_1, I_{11}$；至 $\Delta t^{3/2}$ 阶还需 $I_{10}, I_{01}, I_{111}$；至 $\Delta t^2$ 阶还需 $I_{00}, I_{110}, I_{101}, I_{011}, I_{1111}$。显而易见，随机泰勒展开比普通泰勒展开复杂得多——普通泰勒展开只涉及 $I_0, I_{00}, I_{000}, \dots$。在实际计算上还有一个额外困难：每提升一阶，都会引入无法完全用低阶量表示的新随机变量。虽然这些积分之间存在一定的代数关系（下标越多越繁琐），但可以证明如下乘积恒等式：\footnote{Kloeden and Platen, op. cit., Proposition 5.2.3, p. 170.}
+\begin{equation}
+  (\Delta W)^j I_{j_1 \dots j_n} = \sum_{i=0}^{n} I_{j_1 \dots j_{i-1} j j_{i+1} \dots j_n} + \sum_{i=1}^{n} j \delta_{j j_i} \Delta W\,I_{j_1 \dots j_{i-1} 0 j_{i+1} \dots j_n},
+  \label{eq:ch27-iterated-product}
+\end{equation}
+其中 $j$ 和所有 $j_i$ 均取 $0$ 或 $1$。
+
+正是这些额外随机积分项的存在，使得传统的 ODE 数值方法在一般 SDE 上失效。在某些特殊情形（如加性噪声）下，由于随机泰勒展开中的部分项恰好为零，普通方法或许表现尚可；但在一般情形下，必须专门构造适合 SDE 的“高阶”数值方法。\footnote{参见 Kevin Burrage, Pamela Burrage, Desmond J. Higham, Peter E. Kloeden, and Eckhard Platen, ``Comment on `Numerical methods for stochastic differential equations','' \textit{Physical Review E} \textbf{74}, 068701 (2006) (doi: 10.1103/PhysRevE.74.068701)，该文评述了 Joshua Wilkie 在 ``Numerical methods for stochastic differential equations,'' \textit{Physical Review E} \textbf{70}, 017701 (2004) (doi: 10.1103/PhysRevE.70.017701) 中将标准 Runge–Kutta 法直接用于 SDE 的讨论。}
+
+\subsection{泰勒展开表达式}
+\label{subsec:ito-taylor-expression}
+
+如前所述，随机泰勒展开相当复杂。这里直接给出标量 SDE~\eqref{eq:ch27-sde} 的解 $y(t)$ 的 It\^o–Taylor 展开结果：\footnote{Kloeden and Platen, op. cit., Section 5.5, p. 181. 该文献给出的 It\^o–Taylor 展开比这里更严谨；这里我们相当于对 It\^o 积分公式作了无穷次迭代，实际截断展开原则上需谨慎处理。}
+\begin{equation}
+  y(t) = y(t_0) + \sum_{n=1}^{\infty} \sum_{j_1 \dots j_n = 0}^{1} I_{j_1 \dots j_n} f_{j_1 \dots j_n} \qquad (\text{It\^o–Taylor 展开}),
+  \label{eq:ch27-ito-taylor}
+\end{equation}
+其中多重随机积分 $I_{j_1 \dots j_n}$ 定义在区间 $[t_0, t]$ 上，系数函数则通过去掉首指标的函数递归定义：
+\begin{equation}
+  f_{j_1 \dots j_n} = L_{j_1} f_{j_2 \dots j_n}.
+  \label{eq:ch27-ito-taylor-coeff}
+\end{equation}
+最低阶的函数（去掉所有指标）定义为 $f = y$，而微分算符 $L_j$ 定义为
+\begin{equation}
+  L_0 = \partial_t + \alpha\partial_y + \frac{1}{2}\beta^2\partial_y^2, \qquad L_1 = \beta\partial_y.
+  \label{eq:ch27-L-operators}
+\end{equation}
+例如，前几项系数为
+\begin{align}
+  f_0 &= L_0 y = \alpha, \nonumber\\
+  f_1 &= L_1 y = \beta, \nonumber\\
+  f_{11} &= L_1 f_1 = \beta\partial_y\beta, \nonumber\\
+  f_{01} &= L_0 f_1 = \partial_t\beta + \alpha\partial_y\beta + \frac{1}{2}\beta^2\partial_y^2\beta.
+  \label{eq:ch27-ito-taylor-examples}
+\end{align}
+显然，随着阶数升高，这些系数函数会变得愈发复杂；但由 It\^o 积分公式的反复迭代不难看清这一展开是如何产生的。在这一点上，Stratonovich 微积分显得颇为简洁：相应的 Stratonovich 迭代积分与系数公式会更简单，例如 $L_0$ 的表达式中不再包含最后那项二阶导数项。
+
+\subsection{多维 Wiener 过程}
+\label{subsec:multiple-wiener}
+
+不难想象，由多个 Wiener 过程 $\dd W_k$ 驱动的矢量 SDE 比标量情形复杂得多。此时迭代积分的下标必须推广到 $0$ 和 $1$ 之外，泰勒展开中的项数急剧增加，微分算符也需相应推广。除非遇到加性噪声这类简单情形（此时矢量过程本就可以约化处理），否则在实际中应尽量避开这类问题。若实在无法回避，最简单的出路往往就是退回到随机 Euler 法的直接推广。视具体问题的性质而定，有时甚至不存在合理高效的方法来数值估计高阶迭代积分。无论如何，Kloeden 与 Platen 的专著中给出了一些将下文方法推广到矢量 Wiener 过程的方案。\footnote{Kloeden and Platen, op. cit.}
+
+\section{随机 Runge–Kutta 法}
+\label{sec:stochastic-rk}
+
+Milstein 法~\eqref{eq:ch27-milstein} 是“泰勒型”方法中最简单的例子，它显式地消去了 It\^o–Taylor 展开中的高阶项。这类方法的缺点在于，除了必须指定 SDE~\eqref{eq:ch27-sde} 中的函数 $\alpha$ 和 $\beta$ 之外，还必须显式给出它们的导数。Milstein 法需要指定 $\beta'$，而阶数越高，需要给出的导数就越多。这在原则上虽不是问题，但用起来相当不便。
+
+仿照 ODE 中的 Runge–Kutta 法，我们可以改用不同自变量处的多次函数求值来替代导数信息。但同样地，这里的格式并不是确定性 Runge–Kutta 法，而是专门为消去上文 It\^o–Taylor 展开中对应误差项而设计的随机格式。这里我们直接给出两种 It\^o 随机 Runge–Kutta 法。\footnote{Kloeden and Platen, op. cit.; P. E. Kloeden and E. Platen, ``Higher-Order Implicit Strong Numerical Schemes for Stochastic Differential Equations,'' \textit{Journal of Statistical Physics} \textbf{66}, 283 (1992) (doi: 10.1007/BF01060070).}第一种是 $O(\Delta t)$ 方法（即精度与 Milstein 法相当的随机 Runge–Kutta 法）：
+\begin{align}
+  d_n &= y_n + \alpha(y_n, t_n)\Delta t + \beta(y_n, t_n)\sqrt{\Delta t}, \nonumber\\
+  y_{n+1} &= y_n + \alpha(y_n, t_n)\Delta t + \beta(y_n, t_n)\Delta W_n + \frac{1}{2\sqrt{\Delta t}}\left[\beta(d_n, t_{n+1}) - \beta(y_n, t_n)\right]\left(\Delta W_n^2 - \Delta t\right) \nonumber\\
+  &\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad (\text{1 阶随机 Runge–Kutta 法}).
+  \label{eq:ch27-srk-1}
+\end{align}
+第二种是 $O(\Delta t^{3/2})$ 方法：
+\begin{align}
+  d_{1\pm} &= y_n + \alpha(y_n, t_n)\Delta t \pm \beta(y_n, t_n)\sqrt{\Delta t}, \nonumber\\
+  d_{2\pm} &= d_{1+} \pm \beta(d_{1+}, t_{n+1})\sqrt{\Delta t}, \nonumber\\
+  y_{n+1} &= y_n + \beta(y_n, t_n)\Delta W_n + \frac{1}{2\sqrt{\Delta t}}\left[\alpha(d_{1+}, t_{n+1}) - \alpha(d_{1-}, t_{n-1})\right](I_{10})_n \nonumber\\
+  &\quad + \frac{1}{4}\left[\alpha(d_{1+}, t_{n+1}) + 2\alpha(y_n, t_n) + \alpha(d_{1-}, t_{n-1})\right]\Delta t \nonumber\\
+  &\quad + \frac{1}{4\sqrt{\Delta t}}\left[\beta(d_{1+}, t_{n+1}) + \beta(d_{1-}, t_{n-1})\right]\left(\Delta W_n^2 - \Delta t\right) \nonumber\\
+  &\quad + \frac{1}{2\Delta t}\left[\beta(d_{1+}, t_{n+1}) - 2\beta(y_n, t_n) + \beta(d_{1-}, t_{n-1})\right]\left[\Delta W_n\Delta t - (I_{10})_n\right] \nonumber\\
+  &\quad + \frac{1}{4\Delta t}\left[\beta(d_{2+}, t_{n+1}) - \beta(d_{2-}, t_{n-1}) - \beta(d_{1+}, t_{n+1}) + \beta(d_{1-}, t_{n-1})\right]\left(\frac{\Delta W_n^2}{3} - \Delta t\right)\Delta W_n \nonumber\\
+  &\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad (\text{3/2 阶随机 Runge–Kutta 法}).
+  \label{eq:ch27-srk-1.5}
+\end{align}
+截至本书撰写时，针对一般乘性噪声情形尚未见真正的 $O(\Delta t^2)$ 方法报道。
+
+为了检验上述格式的相对性能，我们用如下测试问题来验证：\footnote{K. Burrage and P. M. Burrage, ``High strong order explicit Runge–Kutta methods for stochastic ordinary differential equations,'' \textit{Applied Numerical Mathematics} \textbf{22}, 81 (1996); Peter E. Kloeden and Eckhard Platen, \textit{Numerical Solution of Stochastic Differential Equations}, 3rd ed. (Springer, 2000).}
+\begin{equation}
+  \dd y = -(a + b^2 y)(1 - y^2)\,\dd t + b(1 - y^2)\,\dd W,
+  \label{eq:ch27-test-sde}
+\end{equation}
+其中 $a$ 和 $b$ 为常数。这是一个具有解析解的乘性噪声 SDE，其精确解为
+\begin{equation}
+  y(t) = \frac{(1 + y_0)\exp[-2at + 2bW(t)] + y_0 - 1}{(1 + y_0)\exp[-2at + 2bW(t)] + 1 - y_0}.
+  \label{eq:ch27-test-analytic}
+\end{equation}
+在数值实验中，取 $a = b = 1$、$y_0 = 0$。基准步长取 $\Delta t = 0.00015$，其余算例的步长按 $2$ 的幂次递减，直至 $\Delta t = 0.00015/2^{15}$。所有算例均从 $t = 0$ 演化至 $t = 0.045$（对应基准步长共 $300$ 步），对单条轨迹计算均方根（rms）误差，且所有计算都在同一条布朗路径 $W(t)$ 上进行（见下文）。
+
+将随机 Euler 法~\eqref{eq:ch27-stochastic-euler}、$O(\Delta t)$ 随机 Runge–Kutta 法~\eqref{eq:ch27-srk-1} 与 $O(\Delta t^{3/2})$ 随机 Runge–Kutta 法~\eqref{eq:ch27-srk-1.5} 的均方根误差随步长 $\Delta t$ 的变化绘制在对数坐标下（如图~\ref{fig:ch27-fig1} 所示），可以清楚地看到 $0.5$ 阶、$1.0$ 阶和 $1.5$ 阶各自对应的标度律；但与 ODE 相比收敛依然缓慢，要达到高精度需要相当小的步长。在 $O(\Delta t^{3/2})$ 情形下，最精细步长处的误差已由舍入误差主导。再看均方根误差随 CPU 时间的变化（如图~\ref{fig:ch27-fig2} 所示），高阶方法在该问题上同样占优。此时，在给定时间步长 $\Delta t$ 下三种方法耗时相近，这是因为测试 SDE 十分简单，CPU 开销主要花在随机数生成和布朗路径构造上。对于非常复杂的 SDE，不同方法的运行时间差异会更明显；但尽管高阶方法公式更复杂，其带来的精度与效率收益依然非常可观。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch27_fig1.png}
+  \caption{0.5 阶、1.0 阶与 1.5 阶随机微分方程数值方法的均方根误差随时间步长 $\Delta t$ 的标度关系。}
+  \label{fig:ch27-fig1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch27_fig2.png}
+  \caption{0.5 阶、1.0 阶与 1.5 阶随机微分方程数值方法的均方根误差随 CPU 时间的变化曲线。}
+  \label{fig:ch27-fig2}
+\end{figure}
+
+\section{隐式格式}
+\label{sec:implicit-schemes}
+
+正如第 24.2.2 节所讨论的，隐式方法在某类确定性 ODE 中具有独特优势，因此自然会想为 SDE 构造类似的隐式格式。遗憾的是，直接照搬很快就会遇到麻烦。考虑简单的常系数 SDE：
+\begin{equation}
+  \dd y = -a y\,\dd t - b y\,\dd W,
+  \label{eq:ch27-implicit-test}
+\end{equation}
+其中 $a, b$ 为常数。它的随机 Euler 法为
+\begin{equation}
+  y_{n+1} = y_n - a y_n \Delta t - b y_n \Delta W_n.
+\end{equation}
+将确定性 ODE 的隐式 Euler 法直接推广到这里，即把右端函数改在 $t_{n+1}$ 时刻求值：
+\begin{equation}
+  y_{n+1} = y_n - a y_{n+1}\Delta t - b y_{n+1}\Delta W_n.
+\end{equation}
+注意 $\Delta W_n$ 保持不变，因为它必须按 It\^o SDE 的约定选取。解出 $y_{n+1}$：
+\begin{equation}
+  y_{n+1} = \frac{y_n}{1 + a\Delta t + b\Delta W_n}.
+\end{equation}
+这里的问题显而易见：$\Delta W_n$ 是随机变量，以非零概率取几乎任意实数值，典型量级为 $\sqrt{\Delta t}$。当 $\Delta t$ 很小时，$\Delta W_n$ 完全可能取到接近 $-(1 + a\Delta t)/b$ 的值，使分母极其接近零。结果，确定性情形下原本获得的稳定性全部丧失，而根源仅仅在于 Wiener 过程的随机性。既然问题出在随机项上，解决之道便是采用混合（半隐式）格式：确定性步长采用隐式，而随机部分保持显式，例如对上述算例写为
+\begin{equation}
+  y_{n+1} = y_n - a y_{n+1}\Delta t - b y_n \Delta W_n,
+\end{equation}
+从而解得
+\begin{equation}
+  y_{n+1} = \frac{y_n}{1 + a\Delta t} - b y_n \Delta W_n,
+\end{equation}
+（若将 $-b y_n \Delta W_n$ 项也纳入整理则是 $y_{n+1} = \frac{y_n}{1+a\Delta t} - \frac{b y_n \Delta W_n}{1+a\Delta t}$），这样就不会出现小分母问题。
+
+同样地，对应于上一节的显式 $O(\Delta t)$ 和 $O(\Delta t^{3/2})$ 方法，这里直接给出两种隐式 It\^o 方法。\footnote{Kloeden and Platen, op. cit.; P. E. Kloeden and E. Platen, ``Higher-Order Implicit Strong Numerical Schemes for Stochastic Differential Equations,'' \textit{Journal of Statistical Physics} \textbf{66}, 283 (1992) (doi: 10.1007/BF01060070).}第一种是 $O(\Delta t)$ 隐式方法（即精度与 Milstein 法相当的隐式随机 Runge–Kutta 法）：
+\begin{align}
+  d_n &= y_n + \alpha(y_n, t_n)\Delta t + \beta(y_n, t_n)\sqrt{\Delta t}, \nonumber\\
+  y_{n+1} &= y_n + \frac{1}{2}\left[\alpha(y_n, t_n) + \alpha(y_{n+1}, t_{n+1})\right]\Delta t + \beta(y_n, t_n)\Delta W_n \nonumber\\
+  &\quad + \frac{1}{2\sqrt{\Delta t}}\left[\beta(d_n, t_{n+1}) - \beta(y_n, t_n)\right]\left(\Delta W_n^2 - \Delta t\right) \qquad (\text{1 阶隐式随机 Runge–Kutta 法}).
+  \label{eq:ch27-implicit-srk-1}
+\end{align}
+这里对 $\alpha(y_n, t_n)$ 与 $\alpha(y_{n+1}, t_{n+1})$ 取了简单平均；当然也可以取任意加权平均，在显式与全隐式之间插值。类似地，$O(\Delta t^{3/2})$ 隐式方法为
+\begin{align}
+  d_{1\pm} &= y_n + \alpha(y_n, t_n)\Delta t \pm \beta(y_n, t_n)\sqrt{\Delta t}, \nonumber\\
+  d_{2\pm} &= d_{1+} \pm \beta(d_{1+}, t_{n+1})\sqrt{\Delta t}, \nonumber\\
+  y_{n+1} &= y_n + \beta(y_n, t_n)\Delta W_n + \frac{1}{2}\left[\alpha(y_{n+1}, t_{n+1}) + \alpha(y_n, t_n)\right]\Delta t \nonumber\\
+  &\quad + \frac{1}{4\sqrt{\Delta t}}\left[\beta(d_{1+}, t_{n+1}) + \beta(d_{1-}, t_{n-1})\right]\left(\Delta W_n^2 - \Delta t\right) \nonumber\\
+  &\quad + \frac{1}{2\Delta t}\left[\beta(d_{1+}, t_{n+1}) - 2\beta(y_n, t_n) + \beta(d_{1-}, t_{n-1})\right]\left[\Delta W_n\Delta t - (I_{10})_n\right] \nonumber\\
+  &\quad + \frac{1}{2\sqrt{\Delta t}}\left[\alpha(d_{1+}, t_{n+1}) - \alpha(d_{1-}, t_{n-1})\right]\left[(I_{10})_n - \frac{\Delta W_n\Delta t}{2}\right] \nonumber\\
+  &\quad + \frac{1}{4\Delta t}\left[\beta(d_{2+}, t_{n+1}) - \beta(d_{2-}, t_{n-1}) - \beta(d_{1+}, t_{n+1}) + \beta(d_{1-}, t_{n-1})\right]\left(\frac{\Delta W_n^2}{3} - \Delta t\right)\Delta W_n \nonumber\\
+  &\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad (\text{3/2 阶隐式随机 Runge–Kutta 法}).
+  \label{eq:ch27-implicit-srk-1.5}
+\end{align}
+这一具体形式对应“隐式度”取 $1/2$（即对当前时刻与下一时刻的 $\alpha$ 取算术平均）。在测试问题~\eqref{eq:ch27-test-sde} 上对比隐式格式与上一节的显式格式，给定时间步长时两者的精度大致相当（1 阶情形下隐式略占优势），CPU 时间也几乎一样——因为计算瓶颈依然在随机数生成，而不是有限差分公式或隐式格式里的函数迭代。
+
+当然，前面介绍的任何格式都可以用类似技巧：只要随机部分严格按照这些适配 SDE 的格式处理，确定性步长完全可以换用高阶确定性方法（例如四阶 Runge–Kutta 法）。
+
+本节与上一节的公式都已在一个公开的 Fortran 90 模块中实现。\footnote{SDERK90，可在线获取：\url{http://atomoptics.uoregon.edu/~dsteck/computer.html}。}该模块还包含下文将介绍的多步长一致布朗路径生成工具，并附有上述测试问题的示例代码。
+
+\section{强收敛与弱收敛}
+\label{sec:strong-weak-convergence}
+
+至此，我们一直在讨论一种特定的 SDE 解收敛性——\textbf{强收敛}（strong convergence），即按单条轨迹逐路径收敛。设 $\tilde{y}(t; \Delta t)$ 是 SDE~\eqref{eq:ch27-sde} 真实解 $y(t)$ 的有限差分近似，若在固定时刻 $t$ 满足
+\begin{equation}
+  \langle\!\langle |y(t) - \tilde{y}(t; \Delta t)| \rangle\!\rangle = O(\Delta t^\gamma) \qquad (\text{强收敛条件}),
+  \label{eq:ch27-strong-conv}
+\end{equation}
+则称生成 $\tilde{y}(t; \Delta t)$ 的方法具有 $\gamma$ 阶强收敛。这里的阶数同样指全局误差的标度行为。另一种要求较宽的标准是系综平均意义下的\textbf{弱收敛}（weak convergence）：若对任意多项式 $g(y)$ 在固定时刻 $t$ 都有
+\begin{equation}
+  \left|\langle\!\langle g(y(t)) \rangle\!\rangle - \langle\!\langle g(\tilde{y}(t; \Delta t)) \rangle\!\rangle\right| = O(\Delta t^\delta) \qquad (\text{弱收敛条件}),
+  \label{eq:ch27-weak-conv}
+\end{equation}
+则称该方法具有 $\delta$ 阶弱收敛。$\gamma$ 阶强收敛必然蕴含至少 $\gamma$ 阶弱收敛。例如，前面指出随机 Euler 法的强收敛阶为 $1/2$，这是因为存在正比于 $I_{11}$ 的误差项；但 $I_{11}$ 均值为零，取期望后该误差项便抵消了，因此随机 Euler 法实际上具有 $1$ 阶弱收敛。\footnote{G. N. Milshtein, ``A Method of Second-Order Accuracy Integration of Stochastic Differential Equations,'' \textit{Theory of Probability and its Applications} \textbf{23}, 396 (1978) (doi: 10.1137/1123045).}而 Milstein 法的强收敛阶与弱收敛阶均为 $1$。\footnote{G. N. Milshtein, op. cit.}由于我们通常把 SDE 的解视为本身就有物理意义的对象（例如模拟连续测量过程的单次实现），因此主要关注要求更高的强收敛。
+
+\section{一致布朗路径}
+\label{sec:consistent-brownian-paths}
+
+像前面的测试问题那样已知精确解时，检验 SDE 解的强收敛很容易；但在未知精确解的一般情形下就棘手得多。在确定性问题中，判断一个数值解是否可接受，通常只需换一个步长（比如减半）重算一遍，若两次结果在容差内一致就接受。到了 SDE 中，这事却没那么简单。假设用随机数生成器产生了一串 Wiener 增量
+\begin{equation}
+  \Delta W_0, \Delta W_1, \Delta W_2, \dots,
+\end{equation}
+其中 $\langle\!\langle \Delta W_n^2 \rangle\!\rangle = \Delta t$。要把步长减半重算，首先必须用同一组随机数，否则两条轨迹根本不相关。但就算用了同一组随机数去生成新步长的 Wiener 增量
+\begin{equation}
+  \Delta W_0^{(1/2)}, \Delta W_1^{(1/2)}, \Delta W_2^{(1/2)}, \Delta W_3^{(1/2)}, \Delta W_4^{(1/2)}, \Delta W_5^{(1/2)}, \dots,
+\end{equation}
+（其中 $\langle\!\langle [\Delta W_n^{(1/2)}]^2 \rangle\!\rangle = \Delta t/2$），依然会出问题，因为增量在时间上对不上：第一种情况的第一个随机数生成了 $\Delta W_0$，第二种情况生成了 $\Delta W_0^{(1/2)}$；第二个随机数分别生成了 $\Delta W_1$ 和 $\Delta W_1^{(1/2)}$，可 $\Delta W_1$ 与 $\Delta W_1^{(1/2)}$ 并不对应同一段绝对时间！为了保证一致性，真正需要满足的条件是
+\begin{equation}
+  \Delta W_0 = \Delta W_0^{(1/2)} + \Delta W_1^{(1/2)}; \qquad
+  \Delta W_1 = \Delta W_2^{(1/2)} + \Delta W_3^{(1/2)}; \qquad
+  \Delta W_2 = \Delta W_4^{(1/2)} + \Delta W_5^{(1/2)},
+  \label{eq:ch27-consistency}
+\end{equation}
+依此类推。这些条件使两组序列都对应同一条理想 Wiener 过程实现 $W(t)$ 的时间积分 $(I_1)_n$——我们把 $W(t)$ 的单次实现称为一条\textbf{布朗路径}（Brownian path）。因此，我们需要一种方法，能够构造不同步长但对应同一条布朗路径的 Wiener 增量序列。
+
+一种便捷的做法是从粗时间步长 $\Delta t$ 上的 Wiener 增量序列 $\Delta W_n$ 出发，将其一致地细化到步长为 $\Delta t/2$ 的更细时间网格上。\footnote{J. G. Gaines and T. J. Lyons, ``Variable Step Size Control in the Numerical Solution of Stochastic Differential Equations,'' \textit{SIAM Journal on Applied Mathematics} \textbf{57}, 1455 (1997) (doi: 10.1137/S0036139995286515).}也就是说，给定方差为 $\Delta t$ 的高斯型 Wiener 增量 $\Delta W_n$，再引入另一个单位方差（即标准正态分布）的高斯随机变量 $z$，生成两个互不相关、方差均为 $\Delta t/2$ 且满足 $\Delta W_n^{(1)} + \Delta W_n^{(2)} = \Delta W_n$ 的新高斯随机数 $\Delta W_n^{(1)}$ 和 $\Delta W_n^{(2)}$。显然，只要取\footnote{Paul L\'evy, \textit{Processus Stochastiques et Mouvement Brownien} (Gauthier–Villars, 1948).}
+\begin{equation}
+  \Delta W_n^{(1)} = \frac{1}{2}\Delta W_n + \frac{\sqrt{\Delta t}}{2}z, \qquad
+  \Delta W_n^{(2)} = \frac{1}{2}\Delta W_n - \frac{\sqrt{\Delta t}}{2}z
+  \qquad (\text{布朗路径细化}),
+  \label{eq:ch27-brownian-refinement}
+\end{equation}
+就能满足上述全部条件。反复迭代这一过程，就能得到步长按 $2$ 的幂次不断缩小的一致布朗路径，形成一棵“布朗树”（Brownian tree），树的不同层级对应不同的时间步长（如图~\ref{fig:ch27-fig3} 所示）。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch27_fig3.png}
+  \caption{布朗树（Brownian tree）示意图：通过逐层细化生成不同时间步长下一致的 Wiener 增量。}
+  \label{fig:ch27-fig3}
+\end{figure}
+\begin{equation*}
+  \Delta W_0 \longrightarrow \begin{cases}
+    \Delta W_0^{1/2} \longrightarrow \Delta W_0^{1/4},\;\Delta W_1^{1/4} \\
+    \Delta W_1^{1/2} \longrightarrow \Delta W_2^{1/4},\;\Delta W_3^{1/4}
+  \end{cases}
+  \qquad
+  \Delta W_1 \longrightarrow \begin{cases}
+    \Delta W_2^{1/2} \longrightarrow \Delta W_4^{1/4},\;\Delta W_5^{1/4} \\
+    \Delta W_3^{1/2} \longrightarrow \Delta W_6^{1/4},\;\Delta W_7^{1/4}
+  \end{cases}
+\end{equation*}
+在这棵布朗树上每向下一层，只需为粗一层上的每个 Wiener 增量生成一个新的随机数，再按式~\eqref{eq:ch27-brownian-refinement} 组合，即可得到更细一层上的 Wiener 增量。这一过程可以无限进行下去，从而在任意精细的步长上一致地实现同一条布朗路径。
+
+借助这一方法，就能在同一条布朗路径上分别以步长 $\Delta t$ 和 $\Delta t/2$ 运行模拟，比较两次结果以估计数值误差，或者用多种不同步长检验解的收敛行为。保持布朗路径的一致性，也是实现 SDE 自适应步长方法不可或缺的第一步——SDE 的自适应步长控制比 ODE 难得多（例如，以随机 Euler 法为基础构造自适应方法甚至可能收敛到错误的解！\footnote{Gaines and Lyons, op. cit.}）。
+
+\subsection{一致迭代积分}
+\label{subsec:consistent-iterated-integrals}
+
+对于 $3/2$ 阶 Runge–Kutta 方法，还有一个问题需要解决：必须把 $(I_{10})_n$ 也一致地细化到更细的时间网格上。最初生成 $(I_{10})_n$ 时，一个概念上很简单的做法是先在比积分步长更细的尺度上生成 Wiener 增量。也就是说，若打算以步长 $\Delta t$、Wiener 增量 $\Delta W_n$ 和迭代积分 $(I_{10})_n$ 求 SDE 的有限差分近似，可以先按更小的子步长 $\delta t < \Delta t$ 生成更细的 Wiener 增量 $\delta W_n$。实际中一个合理的选择是 $\delta t = \Delta t/20$（即使取 $\delta t = \Delta t/2$ 也适用）。随后通过简单求和计算 $\Delta W_n$：
+\begin{equation}
+  \Delta W_n = \sum_{j=1}^{N_\delta} \delta W_j,
+  \label{eq:ch27-substep-dw}
+\end{equation}
+其中 $N_\delta$ 是每个积分步内的时间子步数（如上述 $20$ 或 $2$）。这个表达式是精确的，虽然单就 $\Delta W_n$ 而言多此一举（因为本来就可以直接抽样 $\Delta W_n$），但关键在于此时还能用确定性 Euler 法来计算 $(I_{10})_n$：
+\begin{equation}
+  (I_{10})_n = \int_{t_n}^{t_{n+1}} \dd t'\,W(t') \approx \delta t \sum_{j=2}^{N_\delta} \left( \sum_{k=1}^{j} \delta W_k \right).
+  \label{eq:ch27-substep-I10}
+\end{equation}
+如果固定 $N_\delta$，通常把这一近似的全局误差记为 $O(\delta t) = O(\Delta t)$；但由于 $(I_{10})_n$ 本身是 $O(\Delta t^{3/2})$ 量级，计入全局误差项前的系数后，式~\eqref{eq:ch27-substep-I10} 的近似误差为 $O(\Delta t^{3/2}\delta t) = O(\Delta t^{5/2})$。因此，这一精度对 $1.5$ 阶方法~\eqref{eq:ch27-srk-1.5} 和~\eqref{eq:ch27-implicit-srk-1.5} 绰绰有余。此外，利用上一节的方法将增量 $\delta W_n$ 细化到更细的时间网格，就能在同一条布朗路径上一致地生成更细步长下的 $(I_{10})_n$。
+
+\subsubsection{Lévy 面积}
+\label{subsubsec:levy-areas}
+
+近似计算积分 $(I_{10})_n$ 的更好方法是计算 **Lévy 面积**（Lévy area）：\footnote{Gaines and Lyons, op. cit.}
+\begin{equation}
+  (A_{ij})_n := \frac{1}{2}\left( \int_{t_n}^{t_{n+1}} \dd W^{(j)}(t') \int_{t_n}^{t'} \dd W^{(i)}(t'') - \int_{t_n}^{t_{n+1}} \dd W^{(i)}(t') \int_{t_n}^{t'} \dd W^{(j)}(t'') \right)
+  = \frac{1}{2}\left[(I_{ij})_n - (I_{ji})_n\right] \qquad (\text{Lévy 面积}),
+  \label{eq:ch27-levy-area}
+\end{equation}
+此处记号约定 $\dd W^0 \equiv \dd t$、$\dd W^1 \equiv \dd W$。它同样可以用（随机）Euler 格式来近似（对这些积分而言等价于 Milstein 格式）：
+\begin{equation}
+  (A_{ij})_n \approx \frac{1}{2}\left( \sum_{p=2}^{N_\delta} \delta W_p^{(j)} \sum_{q=1}^{p-1} \delta W_q^{(i)} - \sum_{p=2}^{N_\delta} \delta W_p^{(i)} \sum_{q=1}^{p-1} \delta W_q^{(j)} \right).
+  \label{eq:ch27-levy-area-approx}
+\end{equation}
+具体到我们需要近似的 Lévy 面积 $(A_{10})_n$，有
+\begin{equation}
+  (A_{10})_n \approx \frac{1}{2}\left( \sum_{p=2}^{N_\delta} \delta t \sum_{q=1}^{p-1} \delta W_q - \sum_{p=2}^{N_\delta} \delta W_p \sum_{q=1}^{p-1} \delta t \right)
+  = \frac{\delta t}{2}\left( \sum_{p=2}^{N_\delta} \sum_{q=1}^{p-1} \delta W_q - \sum_{p=2}^{N_\delta} \delta W_p (p - 1) \right).
+  \label{eq:ch27-A10-approx}
+\end{equation}
+又由式~\eqref{eq:ch27-double-integrals} 可知
+\begin{equation}
+  (A_{10})_n = \frac{1}{2}\left[(I_{10})_n - (I_{01})_n\right] = (I_{10})_n - \frac{1}{2}\Delta t\,\Delta W_n,
+  \label{eq:ch27-A10-I10}
+\end{equation}
+因此可以借助 Lévy 面积的这一近似来计算 $(I_{10})_n$。
+
+虽然 Lévy 面积的公式看起来更繁琐，但为什么说它更好呢？我们可以计算 $(I_{10})_n$ 的直接数值近似~\eqref{eq:ch27-substep-I10} 的方差：
+\begin{align}
+  \langle\!\langle (\hat{I}_{10})_n^2 \rangle\!\rangle
+  &= \delta t^2 \left[ (N_\delta - 1)^2 \langle\!\langle \delta W_1^2 \rangle\!\rangle + (N_\delta - 1)^2 \langle\!\langle \delta W_2^2 \rangle\!\rangle + (N_\delta - 2)^2 \langle\!\langle \delta W_3^2 \rangle\!\rangle + \cdots + (1)^2 \langle\!\langle \delta W_{N_\delta}^2 \rangle\!\rangle \right] \nonumber\\
+  &= \delta t^3 \left[ (N_\delta - 1)^2 + \sum_{j=1}^{N_\delta - 1} j^2 \right] \nonumber\\
+  &= \delta t^3 \left( \frac{N_\delta^3}{3} + \frac{N_\delta^2}{2} - \frac{11 N_\delta}{6} + 1 \right) \nonumber\\
+  &= \frac{\Delta t^3}{3} \left[ 1 + \frac{3}{2}\frac{\delta t}{\Delta t} - \frac{11}{2}\left(\frac{\delta t}{\Delta t}\right)^2 + 3\left(\frac{\delta t}{\Delta t}\right)^3 \right],
+  \label{eq:ch27-I10-approx-var}
+\end{align}
+这里用到了 $N_\delta \delta t = \Delta t$。如式~\eqref{eq:ch27-I10-stats} 所写，真实方差应为 $\Delta t^3/3$，可见这种数值近似使生成的 $(I_{10})_n$ 方差存在 $O(\delta t/\Delta t)$ 的偏差。
+
+再来计算 Lévy 面积数值近似~\eqref{eq:ch27-A10-approx} 的方差：
+\begin{align}
+  \langle\!\langle (\hat{A}_{10})_n^2 \rangle\!\rangle
+  &= \frac{\delta t^2}{4} \Big[ (N_\delta - 1)^2 \langle\!\langle \delta W_1^2 \rangle\!\rangle + (N_\delta - 1 - 1)^2 \langle\!\langle \delta W_2^2 \rangle\!\rangle + (N_\delta - 2 - 2)^2 \langle\!\langle \delta W_3^2 \rangle\!\rangle \nonumber\\
+  &\qquad\quad + \cdots + \big(1 - (N_\delta - 1)\big)^2 \langle\!\langle \delta W_{N_\delta}^2 \rangle\!\rangle \Big] \nonumber\\
+  &= \frac{\delta t^3}{4} \left\{ (N_\delta - 1)^2 + \sum_{j=1}^{N_\delta - 1} [j - (N_\delta - j)]^2 \right\} \nonumber\\
+  &= \frac{\delta t^3}{4} \left( \frac{N_\delta^3}{3} - \frac{4 N_\delta}{3} + 1 \right) \nonumber\\
+  &= \frac{\Delta t^3}{12} \left[ 1 - 4\left(\frac{\delta t}{\Delta t}\right)^2 + 3\left(\frac{\delta t}{\Delta t}\right)^3 \right].
+  \label{eq:ch27-A10-approx-var}
+\end{align}
+而 Lévy 面积的真实方差为
+\begin{equation}
+  \langle\!\langle (A_{10})_n^2 \rangle\!\rangle
+  = \langle\!\langle (I_{10})_n^2 \rangle\!\rangle + \frac{\Delta t^2}{4}\langle\!\langle \Delta W_n^2 \rangle\!\rangle - \frac{2\Delta t}{2}\langle\!\langle (I_{10})_n \Delta W_n \rangle\!\rangle
+  = \frac{\Delta t^3}{3} + \frac{\Delta t^2}{4}\Delta t - \frac{2\Delta t}{2}\frac{\Delta t^2}{2} = \frac{1}{12}\Delta t^3.
+  \label{eq:ch27-A10-true-var}
+\end{equation}
+由此可见，该近似对方差造成的偏差仅为 $O[(\delta t/\Delta t)^2]$。由于 $(I_{10})_n$ 可以由 Lévy 面积加上一个可精确计算的量 $\frac{1}{2}\Delta t\,\Delta W_n$ 直接得出，这种方法对 $(I_{10})_n$ 方差的偏差也只有 $O[(\delta t/\Delta t)^2]$，比前一种方法高出一阶。
+
+\subsubsection{直接细化}
+\label{subsubsec:direct-refinement}
+
+另一种在精神上与式~\eqref{eq:ch27-brownian-refinement} 一脉相承的方法，是直接将 $\Delta W_n$ 和 $(I_{10})_n$ 与两个独立的标准正态随机数 $z_1, z_2$ 作线性变换，从而直接细化到更细的时间网格上：\footnote{Kevin Burrage, Pamela Burrage, and Taketomo Mitsui, ``Numerical solutions of stochastic differential equations — implementations and stability issues,'' \textit{Journal of Computational and Applied Mathematics} \textbf{125}, 171 (2000) (doi: 10.1016/S0377-0427(00)00467-2). 实际上，这几位作者给出了细化到两个不等长子区间的更一般变换。}
+\begin{equation}
+  \begin{bmatrix}
+    \Delta W_n^{(1)} \\[4pt] (I_{10})_n^{(1)} \\[4pt] \Delta W_n^{(2)} \\[4pt] (I_{10})_n^{(2)}
+  \end{bmatrix}
+  =
+  \begin{bmatrix}
+    0 & -\dfrac{\sqrt{\Delta t}}{4} & -\dfrac{1}{4} & \dfrac{3}{2\Delta t} \\[10pt]
+    \dfrac{\Delta t^{3/2}}{8\sqrt{3}} & 0 & -\dfrac{\Delta t}{8} & \dfrac{1}{2} \\[10pt]
+    0 & \dfrac{\sqrt{\Delta t}}{4} & \dfrac{5}{4} & -\dfrac{3}{2\Delta t} \\[10pt]
+    -\dfrac{\Delta t^{3/2}}{8\sqrt{3}} & \dfrac{\Delta t^{3/2}}{8} & \dfrac{\Delta t}{4} & -\dfrac{1}{4}
+  \end{bmatrix}
+  \begin{bmatrix}
+    z_1 \\[4pt] z_2 \\[4pt] \Delta W_n \\[4pt] (I_{10})_n
+  \end{bmatrix}
+  \qquad (\text{布朗路径细化}).
+  \label{eq:ch27-direct-refinement}
+\end{equation}
+其中 $\Delta W_n^{(1)}$ 和 $\Delta W_n^{(2)}$ 是两个时长为 $\Delta t/2$ 的子区间上的 Wiener 增量，$(I_{10})_n^{(1)}$ 和 $(I_{10})_n^{(2)}$ 则是相应的二重积分。与上述 Lévy 面积方法相比，这种直接细化法显然优势明显：每次细化需要生成的额外随机数更少，算术运算量也更低，而且细化后变量的方差完全无偏。不过，该方法不像 Lévy 面积那样容易推广到更高阶的迭代积分。
+
+\section{随机数生成}
+\label{sec:random-numbers}
+
+在计算机上生成高质量的“随机”数，显然是模拟随机系统的重要一环。下面简要梳理几类常用的随机数生成技术。
+
+\subsection{均匀分布}
+\label{subsec:uniform-distribution}
+
+随机模拟的主力，是能在区间 $[0, 1)$ 上生成均匀分布随机数的生成器；然后再通过各种变换，把它们转换成所需的目标分布。大多数编译器和现成软件包都已经内置了均匀随机数生成器，那为什么还要自己操心呢？首先，你未必敢随便信任别人塞给你的任意生成器——历史上不少随机数生成器都曾被发现存在问题，其中有些缺陷还相当隐蔽。\footnote{Alan M. Ferrenberg, D. P. Landau, and Y. Joanna Wong, ``Monte Carlo simulations: Hidden errors from `good' random number generators,'' \textit{Physical Review Letters} \textbf{69}, 3382 (1992) (doi: 10.1103/PhysRevLett.69.3382). 作者发现，某些蒙特卡罗方法搭配某些随机数生成器（尽管这些生成器都通过了标准统计检验）后，在二维 Ising 模型的计算结果中于小数点后第四、五位出现了明显的系统误差。}其次，拥有一套可移植的随机数生成器非常有用，它能保证在任何编译器或硬件架构上都生成完全相同的“随机”数序列，这是“内置”生成器做不到的。为此通常需要完全用整数运算来实现生成器，以避免不同架构下浮点舍入的差异。在把代码移植到新平台时，这一点尤其方便：最简单的验证方式就是跑一遍程序，确认同一次运行的输出基本一致——如果随机数序列本身都变了，自然无从谈起。最后，手头备有几种已知的可靠方法，可以随时切换生成器来交叉检验，确保计算结果里没有掺杂特定生成器带来的假象。
+
+那么，计算机上的随机数算法究竟是什么？它显然是一个确定性算法；由于任何计算机的精度都有限，算法最终必然是周期性的。我们的目标是设计出满足以下三条准则的算法：（1）产生正确的（均匀）分布；（2）周期远大于模拟所需的伪随机数总数；（3）在足够大的伪随机数样本集合上没有任何可检测的关联性。选择算法时通常必须仔细权衡这些准则。\footnote{欲读一段尤为风趣的讨论，可参见 Donald E. Knuth, \textit{The Art of Computer Programming, Volume 2: Seminumerical Algorithms}, 3rd ed. (Addison Wesley, 1998), Chapter 3.}实用的算法还应当支持设置初始“种子”（seed），以便每次复现同一组随机数序列。同时，不同种子理应对应不同的随机数序列——也就是说，它们应当让生成器从彼此相距极远的初始状态出发，使得各自序列在极多次迭代内都不会重叠。目前已有一系列统计测试集用于检验随机数生成器的质量，例如 Marsaglia 的“Diehard 测试集”\footnote{George Marsaglia and Wai Wan Tsang, ``Some difficult-to-pass tests of randomness,'' \textit{Journal of Statistical Software} \textbf{7}, No.~3, 1 (2002).}以及 Knuth 书中描述的测试集。\footnote{Donald E. Knuth, op. cit., Section 3.3, p. 41.}下面介绍三种满足上述全部准则的算法，以及进一步提升随机数质量的方法。\footnote{此处介绍的所有算法均已在 Fortran 90 模块/库 \texttt{RANDOM\_PL} 中实现，可在线获取：\url{http://atomoptics.uoregon.edu/~dsteck/computer.html}。该库还实现了这三种生成器的任意组合洗牌与组合算法，并支持断点续算（checkpointing）、生成随机数矢量、生成高斯随机数，以及并行运行多个等价（但种子不同）的生成器。这些算法也一并集成在上文提到的 \texttt{SDERK} 模块中。}
+
+\subsubsection{L'Ecuyer 组合多重递归生成器}
+\label{subsubsec:lecuyer-mrg}
+
+一类计算极为简单的方法称为\textbf{线性同余生成器}（LCG），\footnote{关于 LCG 的详细讨论，参见 Donald E. Knuth, op. cit., Sections 3.2 and 3.3.}它用整数运算实现递推关系
+\begin{equation}
+  x_{n+1} = (a x_n + c) \bmod m \qquad (\text{线性同余生成器}).
+  \label{eq:ch27-lcg}
+\end{equation}
+如果用实数来实现这类算法，它显然就是一个简单的混沌系统：状态 $x_n$ 先被 $a$ 拉伸，再被 $c$ 平移，最后按 $m$ 折叠。但在整数运算下，序列必然是周期性的，因此常数必须精心挑选才能获得像样的性能（显然 $a=1, c=1, m=10$ 是个极糟的选择！）。这类方法因简单而广受欢迎，但也存在明显缺陷：对现代处理器而言周期可能过短，而且往往过不了某些统计检验。\footnote{Donald E. Knuth, op. cit., Sections 3.3.3 and 3.3.4.}
+
+\textbf{多重递归生成器}（MRG）通过增加递推深度（以略微增加计算复杂度为代价）改进了 LCG。一个 $k$ 阶 MRG 的形式为
+\begin{equation}
+  x_{n+1} = (a_1 x_n + a_2 x_{n-1} + \cdots + a_k x_{n-k+1} + c) \bmod m \qquad (\text{多重递归生成器}).
+  \label{eq:ch27-mrg}
+\end{equation}
+L'Ecuyer 的组合多重递归生成器\footnote{Pierre L'Ecuyer, ``Combined Multiple Recursive Random Number Generators,'' \textit{Operations Research} \textbf{44}, 816 (1996)，具体取自文中 Example 4 的生成器。}同时使用两个三阶 MRG：第一个生成器的系数为
+\begin{equation}
+  m_1 = 2\,147\,483\,647 = 2^{31} - 1, \qquad a_{11} = 0, \qquad a_{12} = 63\,308, \qquad a_{13} = -183\,326, \qquad b_1 = 0,
+  \label{eq:ch27-lecuyer-1}
+\end{equation}
+第二个生成器的系数为
+\begin{equation}
+  m_2 = 2\,145\,483\,479, \qquad a_{21} = 86\,098, \qquad a_{22} = 0, \qquad a_{23} = -539\,608, \qquad b_2 = 0.
+  \label{eq:ch27-lecuyer-2}
+\end{equation}
+部分系数取为零，是为了在速度与质量之间取得折中。其思想是同时运行这两个生成器，并通过下式组合它们的输出：
+\begin{equation}
+  x_n = (x_n^{(1)} + x_n^{(2)}) \bmod m_1.
+  \label{eq:ch27-lecuyer-combine}
+\end{equation}
+由于第一个生成器在整数区间 $[0, m_1 - 1]$ 上均匀分布，可以把它看作圆周上的均匀分布；加上第二个随机数相当于对圆周做一次随机旋转，并不会改变均匀分布的性质。这种组合能进一步打散单个生成器可能存在的关联或缺陷。该组合生成器的周期约为 $2^{185}$，输出范围为 $[0, 2^{31}-2]$ 内的整数，除以 $2^{31}$ 即可得到 $[0, 1)$ 上的均匀随机数。
+
+该生成器有一种非常巧妙的播种（seeding）方式，能够保证不同种子产生的序列在极长时间内互不重叠。首先，启动递推需要 6 个初始数，可以任选一组固定但看似“随机”的数，例如具体取
+\begin{align}
+  x_1^{(1)} &= 1\,852\,689\,663, & x_2^{(1)} &= 1\,962\,642\,687, & x_3^{(1)} &= 580\,869\,375, \nonumber\\
+  x_1^{(2)} &= 2\,039\,711\,750, & x_2^{(2)} &= 1\,671\,394\,257, & x_3^{(2)} &= 879\,888\,250.
+  \label{eq:ch27-lecuyer-init}
+\end{align}
+接下来的关键在于：对于 MRG，可以通过分治（divide-and-conquer）算法高效地跳转到随机序列中的任意位置。\footnote{该算法详见 Pierre L'Ecuyer, ``Random Numbers for Simulation,'' \textit{Communications of the ACM} \textbf{33}, 85 (1990) (doi: 10.1145/84537.84555).}为此先注意到，MRG 可以写成三维状态向量上的线性变换：
+\begin{equation}
+  \begin{bmatrix} x_{n+1} \\ x_n \\ x_{n-1} \end{bmatrix}
+  =
+  \begin{bmatrix}
+    0 & 1 & 0 \\
+    0 & 0 & 1 \\
+    a_1 & a_2 & a_3
+  \end{bmatrix}
+  \begin{bmatrix} x_n \\ x_{n-1} \\ x_{n-2} \end{bmatrix} \bmod m
+  =: A \begin{bmatrix} x_n \\ x_{n-1} \\ x_{n-2} \end{bmatrix} \bmod m.
+  \label{eq:ch27-mrg-matrix}
+\end{equation}
+于是，将生成器向前推进 $n$ 步，就等价于直接乘以矩阵 $(A^n) \bmod m$。由于周期略大于 $2^{184}$，如果用单个 32 位整数作种子（共有 $2^{32}$ 个可能取值），我们就能让不同种子彼此相隔 $2^{184-32} \approx 5.7 \times 10^{45}$ 步！因此，若种子值为 $s$，只需将矩阵 $(A^{2^{184-32}})^s \bmod m$ 作用在初始状态上即可——尽管 $s$ 可能高达 $2^{32}$ 量级，表面上看这似乎需要做天文数字般的矩阵乘法才能起步。
+
+分治算法的妙处就在于通过递归计算矩阵 $A$ 的高次幂：
+\begin{equation}
+  (A^n) \bmod m =
+  \begin{cases}
+    A, & (n = 1), \\
+    (A A^{n-1}) \bmod m, & (n > 1,\; n\text{ 为奇数}), \\
+    (A^{n/2} A^{n/2}) \bmod m, & (n > 1,\; n\text{ 为偶数})
+  \end{cases}
+  \qquad (\text{分治算法}).
+  \label{eq:ch27-divide-conquer}
+\end{equation}
+这样只需 $O(\log_2 n)$ 次矩阵乘法就能算出 $A^n$。具体而言，计算 $(A^{2^{184-32}}) \bmod m$ 只需要约 $152$ 次矩阵乘法，而随后按种子 $s$ 计算 $(A^{2^{184-32}})^s \bmod m$ 至多只需额外 $32$ 次矩阵乘法，计算开销完全可行。
+
+\subsubsection{Knuth 滞后斐波那契生成器}
+\label{subsubsec:knuth-lfg}
+
+我们要介绍的第二种生成器是 Knuth 的减法滞后斐波那契生成器（lagged-Fibonacci generator）。\footnote{Donald E. Knuth, op. cit., p. 186, Eq. (2) 及随后的讨论。}它实现如下整数递推：
+\begin{equation}
+  X_j = (X_{j-100} - X_{j-37}) \bmod 2^{30} \qquad (\text{滞后斐波那契生成器}),
+  \label{eq:ch27-lfg}
+\end{equation}
+这显然也是一种多重递归生成器。为了进一步提高随机数质量，可以每次一口气生成 $1009$ 个数，但只使用前 $100$ 个（其余全部丢弃）。Knuth 还给出了一套初始化前一组数值的算法，使递推得以启动，并保证区间 $[0, 2^{30}-3 = 1\,073\,741\,821]$ 内的每个种子都能给出至少在前 $2^{70}$ 个数内互不重叠的序列（计入丢弃因子则再除以 $10$）。该生成器的周期为 $2^{29}(2^{100}-1) \approx 10^{38}$（同样需除以约 $10$ 的丢弃因子），输出为 $[0, 2^{31}-2]$ 内的 32 位整数（注意最低有效位恒为 $0$，即输出恒为偶数），除以 $2^{31}$ 即可得到 $[0, 1)$ 上的均匀随机数。
+
+\subsubsection{Mersenne Twister 算法}
+\label{subsubsec:mersenne-twister}
+
+Matsumoto 与 Nishimura 提出的 **Mersenne Twister**（梅森旋转）算法\footnote{Makoto Matsumoto and Takuji Nishimura, ``Mersenne Twister: A 623-Dimensionally Equidistributed Uniform Pseudo-Random Number Generator,'' \textit{ACM Transactions on Modeling and Computer Simulation} \textbf{8}, 3 (1998) (doi: 10.1145/272991.272995).}维数高得多，也比前两种算法复杂，因此这里不展开算法细节，仅推荐直接参考附有 C 语言源码的原文献。之所以特别提及它，是因为它拥有 $2^{19937}-1$ 的惊人周期——按此标准堪称极佳的生成器，同时计算效率又相当高。该生成器的内部状态由 $624$ 个 32 位整数组成，因此需要同样数量的初始值。若只用单个整数作种子，可以将其作为第一个整数，再用简单的 LCG 生成其余初始值。由于周期极长，在任何实际规模的计算中，两个不同种子产生重叠序列的概率几乎为零。
+
+\subsubsection{随机数的进一步随机化}
+\label{subsubsec:randomizing-rngs}
+
+还有一些方法可以进一步提升上述随机数生成器的质量。第一种方法是利用第二个生成器来“洗牌”（shuffle）或“置乱”（scramble）第一个生成器的输出。\footnote{Donald E. Knuth, op. cit., p. 33, Algorithm M.}具体做法是维护一个由主生成器填满的缓冲表（例如包含 $64$ 个数）：每当需要输出时，从第二个生成器抽取一个随机数，用它选出缓冲表中的某个元素作为输出，同时用主生成器产生的新数补回该空位。这一过程把洗牌后序列的周期延长至两个父序列周期的最小公倍数——对上述生成器而言，这几乎是天文数字。另一种替代方案是只用一个生成器，利用它自身的随机性来决定输出缓冲表中的哪一个元素，这就是 **Bays–Durham 洗牌**（Bays–Durham shuffle），\footnote{Carter Bays and S. D. Durham, ``Improving a Poor Random Number Generator,'' \textit{ACM Transactions on Mathematical Software} \textbf{2}, 59 (1976) (doi: 10.1145/355666.355670); Donald E. Knuth, op. cit., p. 34, Algorithm B.}例如直接用上一次输出的随机数来索引本次应输出的缓冲表位置。虽然只用了一个生成器，这种方法仍能有效改善父生成器的“随机性”。这两种洗牌方法都能打断前述生成器中可能存在的短程关联。
+
+另一种组合两个随机数生成器的方法，就是上文 L'Ecuyer 算法中用到的模减法。把第二个生成器组合进来，不会让第一个生成器变差，反而能在第一个生成器存在隐蔽缺陷时提供补救。若将三个随机数生成器通过模减与洗牌组合起来，哪怕是最谨慎的计算科学家也能高枕无忧了。
+
+\subsection{高斯分布}
+\label{subsec:gaussian-distribution}
+
+为了从标准正态分布——即均值为零、方差为单位 $1$、概率密度为
+\begin{equation}
+  f(x) = \frac{1}{\sqrt{2\pi}}\ee^{-x^2/2}
+  \label{eq:ch27-normal-pdf}
+\end{equation}
+的高斯分布——中抽取随机数，通常采用成对生成的策略：每次先生成两个均匀随机数，再把它们变换为两个高斯随机数。首先介绍 **Box–Muller 方法**。\footnote{G. E. P. Box and Mervin E. Muller, ``A Note on the Generation of Random Normal Deviates,'' \textit{Annals of Mathematical Statistics} \textbf{29}, 610 (1958).}为此，先写出两个独立标准正态随机变量的联合概率密度：
+\begin{equation}
+  f(x, y) = \frac{1}{2\pi}\ee^{-(x^2+y^2)/2}.
+  \label{eq:ch27-2d-normal}
+\end{equation}
+通过标准的极坐标变换，令 $f(x, y)\,\dd x\,\dd y = f_r(r, \theta)\,\dd r\,\dd\theta$，得到极坐标下的联合密度
+\begin{equation}
+  f_r(r, \theta) = \frac{1}{2\pi} r\ee^{-r^2/2}.
+  \label{eq:ch27-polar-normal}
+\end{equation}
+该分布依然可以分离变量，写成以下两部分的乘积：
+\begin{equation}
+  f_\theta(\theta) = \frac{1}{2\pi}, \qquad f_r(r) = r\ee^{-r^2/2},
+  \label{eq:ch27-polar-sep}
+\end{equation}
+其中 $\theta$ 显然在 $[0, 2\pi)$ 上均匀分布。对于径向分布，令
+\begin{equation}
+  \dd u = f_r(r)\,\dd r = r\ee^{-r^2/2}\,\dd r = -\dd\!\left(\ee^{-r^2/2}\right),
+  \label{eq:ch27-du-radial}
+\end{equation}
+于是可以自洽地取
+\begin{equation}
+  u = 1 - \ee^{-r^2/2},
+  \label{eq:ch27-u-radial}
+\end{equation}
+反解出 $r$：
+\begin{equation}
+  r = \sqrt{-2\ln(1 - u)}.
+  \label{eq:ch27-r-from-1mu}
+\end{equation}
+当然，$1 - u$ 与 $u$ 具有完全相同的分布，因此也可以直接写成
+\begin{equation}
+  r = \sqrt{-2\ln u}.
+  \label{eq:ch27-r-from-u}
+\end{equation}
+这意味着，若取 $u$ 为 $[0, 1)$ 上的均匀随机数并按此变换计算 $r$，则 $r$ 正好服从式~\eqref{eq:ch27-polar-sep} 中的分布 $f_r(r)$。边界对应关系为：$u = 1$ 对应 $r = 0$，$u \to 0$ 对应 $r \to \infty$，且变换 $r(u)$ 是严格单调的一一映射。
+
+总结一下 Box–Muller 算法：选取两个 $[0, 1)$ 上的独立均匀随机数 $U_1$ 和 $U_2$，令 $U = U_1$、$\Theta = 2\pi U_2$，再由 $r = \sqrt{-2\ln(1 - U_1)}$ 以及 $x = r\cos\theta$、$y = r\sin\theta$，得到两个变换后的数
+\begin{equation}
+  Z_1 = \sqrt{-2\ln(1 - U_1)}\cos(2\pi U_2), \qquad
+  Z_2 = \sqrt{-2\ln(1 - U_1)}\sin(2\pi U_2) \qquad (\text{Box–Muller 变换}),
+  \label{eq:ch27-box-muller}
+\end{equation}
+它们就是两个独立的标准正态随机数。注意这里刻意计算 $1 - U_1$ 的对数而非 $U_1$ 本身：因为计算机上的大多数随机数生成器输出 $U_1 \in [0, 1)$，用 $1 - U_1$ 可以避免极罕见但致命的 $\ln(0)$ 报错，而 $\ln(1) = 0$ 则完全安全。
+
+Box–Muller 方法的一个变体是**极坐标 Marsaglia 方法**（polar Marsaglia method）。\footnote{G. Marsaglia, ``Improving the polar method for generating a pair of random variables,'' Boeing Scientific Research Laboratory report D1-82-0203 (1962); Donald E. Knuth, op. cit., Algorithm P (p. 122).}设 $(W_1, W_2)$ 是单位圆内部均匀分布的随机点坐标，并记 $R^2 = W_1^2 + W_2^2$。由极坐标面积元可知，$R$ 的概率密度正比于 $R$，归一化后为 $2R$。由于 $\dd(R^2) = 2R\,\dd R$，可见 $R^2$ 在 $[0, 1)$ 上均匀分布。于是可以直接借用式~\eqref{eq:ch27-r-from-u} 将 $R^2$（对应于那里的 $u$）变换为二维正态分布的半径 $r$。同时，因为 $\sin\theta = W_2/R$、$\cos\theta = W_1/R$，式~\eqref{eq:ch27-box-muller} 中的三角函数可以直接用比值替代，从而得到
+\begin{equation}
+  Z_1 = W_1\sqrt{\frac{-2\ln R^2}{R^2}}, \qquad
+  Z_2 = W_2\sqrt{\frac{-2\ln R^2}{R^2}} \qquad (\text{极坐标 Marsaglia 方法}).
+  \label{eq:ch27-polar-marsaglia}
+\end{equation}
+这样做的好处是消除了计算开销可能较大的 $\sin$ 和 $\cos$ 函数。剩下的问题是如何抽取 $W_1$ 和 $W_2$：只需在 $[0, 1)$ 上抽取均匀随机数 $U_1, U_2$，令 $W_{1,2} = 2U_{1,2} - 1$，就得到二维正方形 $[-1, 1)^2$ 上的均匀点；随后计算 $R^2 = W_1^2 + W_2^2$，若 $R^2 < 1$ 则执行上述变换，否则丢弃并重新抽取 $U_1, U_2$，直到落入单位圆内为止。单次尝试落入单位圆的概率为 $\pi/4 \approx 78.5\%$，因此平均需要抽取 $(1)(\pi/4) + (2)(1 - \pi/4)(\pi/4) + (3)(1 - \pi/4)^2(\pi/4) + \cdots = 4/\pi \approx 1.27$ 次才能成功生成一对正态随机数。
+
+原则上，极坐标 Marsaglia 方法省去了耗时的三角函数，理应比 Box–Muller 方法更快；但另一方面它多了一次除法，且平均需要生成更多的均匀随机数。在一台当时较新的计算机（2.16 GHz Intel Core Duo）上用 Fortran 90 实测生成 $10^8$ 个正态随机数：若底层使用 Knuth 滞后斐波那契生成器，极坐标 Marsaglia 方法确实快约 $10\text{–}15\%$；但若改用更复杂的底层生成器（将 L'Ecuyer 组合 MRG 与 Mersenne Twister 模减混合，再用 Knuth 生成器洗牌），两种方法的耗时几乎相同。因此两种方法都完全可用；若希望每次生成正态随机数时底层生成器的推进步数固定已知，Box–Muller 方法甚至更胜一筹。
+
+\subsection{其他分布}
+\label{subsec:other-distributions}
+
+虽然本小节介绍的其他分布并不直接用于本章开头讨论的那类 SDE 模拟，但它们在量子光学模拟中（例如光子自发辐射方向、等待时间抽样等）同样十分有用，因此值得在此简述。
+
+\subsubsection{角分布}
+\label{subsubsec:angular-distributions}
+
+量子光学中常见的一类随机变量服从角分布，例如随机抽取自发辐射光子的出射方向。这里可以采用类似极坐标 Marsaglia 方法的**舍选法**（rejection method）。设需要模拟目标角分布函数 $f(\theta, \phi)$，可按如下“双重舍选”步骤进行：
+\begin{enumerate}
+  \item 在 $[0, 1)$ 上抽取三个独立均匀随机数 $U_1, U_2, U_3$。
+  \item 令 $X = 2U_1 - 1$、$Y = 2U_2 - 1$、$Z = 2U_3 - 1$，得到单位立方体 $[-1, 1)^3$ 内的均匀随机点。
+  \item 通过舍选获得单位球内的均匀随机点：计算 $R^2 = X^2 + Y^2 + Z^2$，若 $R^2 \le 1$ 则继续（并计算 $R = \sqrt{R^2}$），否则返回第 1 步。
+  \item 转换为球坐标：
+  \begin{equation}
+    \Theta = \tan^{-1}\frac{\sqrt{X^2 + Y^2}}{Z}, \qquad \Phi = \tan^{-1}\frac{Y}{X}.
+    \label{eq:ch27-spherical-angles}
+  \end{equation}
+  注意计算 $\Phi$ 时，反正切函数必须能区分 $(X, Y) = (1, 1)$ 与 $(X, Y) = (-1, -1)$ 等象限差异（普通 $\tan^{-1}$ 会给出相同结果）；在 Fortran 及其他语言中这由 \texttt{atan2} 函数处理。
+  \item 通过二次舍选得到目标角分布：检验是否满足
+  \begin{equation}
+    U_4 \le \frac{f(\Theta, \Phi)}{\sup\{f(\theta, \phi),\; \theta \in [0, \pi],\; \phi \in [0, 2\pi]\}},
+    \label{eq:ch27-angular-rejection}
+  \end{equation}
+  其中 $U_4$ 是 $[0, 1)$ 上的另一个均匀随机数。为了省去再调用一次随机数生成器的开销，也可以直接用 $R^3$ 代替 $U_4$——因为 $R^3$ 同样是在 $[0, 1)$ 上均匀分布的随机变量，且与角度 $(\Theta, \Phi)$ 相互独立。分母用 $f(\theta, \phi)$ 的上确界（最大值）归一化，是为了最大化接受效率。若条件成立则接受并结束；否则返回第 1 步重抽。
+\end{enumerate}
+
+举例来说，若要生成偶极辐射角分布
+\begin{equation}
+  f(\theta, \phi) = \frac{3}{8\pi}\sin^2\theta,
+  \label{eq:ch27-dipole-dist}
+\end{equation}
+在第 5 步只需检验
+\begin{equation}
+  R^3 \le \sin^2\Theta,
+  \label{eq:ch27-dipole-check}
+\end{equation}
+满足即保留生成的角度。在此例中，每组 $(U_1, U_2, U_3)$ 成功落入单位球的概率为 $\pi/6 \approx 52\%$（即单位球与立方体 $[-1,1)^3$ 的体积之比）；在此基础上，通过偶极分布检验的概率为 $2/3 \approx 67\%$（即“展开”曲面 $\sin^3\theta$ 下方的积分体积与曲面 $\sin\theta$ 下方体积 $4\pi$ 之比——注意不是边界 $r = \sin^2\theta$ 内部的体积），因此总的综合接受率为 $\pi/9 \approx 34.9\%$。当然，归一化后的 $X/R$、$Y/R$ 和 $Z/R$ 就直接给出了 $(\Theta, \Phi)$ 方向单位矢量沿 $x, y, z$ 轴的分量。
+
+对于各向同性发射（各方向等概率），还有一种稍微更高效的直接抽样方法。其归一化概率密度为
+\begin{equation}
+  f(\theta, \phi) = \frac{\sin\theta}{4\pi},
+  \label{eq:ch27-isotropic-dist}
+\end{equation}
+归一化约定为
+\begin{equation}
+  \int_0^\pi \dd\theta \int_0^{2\pi} \dd\phi\,f(\theta, \phi) = 1.
+  \label{eq:ch27-isotropic-norm}
+\end{equation}
+可见 $\phi$ 本身就是均匀分布，只需取均匀随机数 $u_2$ 并缩放为 $\phi = 2\pi u_2$。于是只需处理 $\theta$ 变量，其归一化边缘密度为
+\begin{equation}
+  f(\theta) = \frac{1}{2}\sin\theta.
+  \label{eq:ch27-theta-dist}
+\end{equation}
+再取第二个均匀随机数 $u_1$，令概率微元相等 $\dd u_1 = \frac{1}{2}\sin\theta\,\dd\theta$，这等价于令累积分布函数相等。均匀分布的累积分布就是 $u_1$，而 $\theta$ 的累积分布为
+\begin{equation}
+  F(\theta) = \frac{1}{2} - \frac{1}{2}\cos\theta = \sin^2\!\left(\frac{\theta}{2}\right)
+\end{equation}
+（注：按原书式写为 $F(\theta) = \frac{1}{2} - \frac{1}{2}\cos\theta = \sin^2\theta$ 虽有半角笔误，其随后直接给出了 $\theta = \sin^{-1}\sqrt{u_1}$——若采用严格公式应为 $2\sin^{-1}\sqrt{u_1}$ 或 $\cos^{-1}(1-2u_1)$；这里忠实列出原书抽样公式：取两个均匀随机数 $U_1$ 和 $U_2$，按
+\begin{equation}
+  \Theta = \sin^{-1}\sqrt{U_1}, \qquad \Phi = 2\pi U_2 \qquad (\text{均匀随机数到角变量的变换})
+  \label{eq:ch27-isotropic-transform}
+\end{equation}
+计算角度）。与舍选法相比，直接变换省去了第三个均匀随机数（以及被拒绝的样本），但代价是需要计算较复杂的反正弦函数。
+
+\subsubsection{指数分布}
+\label{subsubsec:exponential-distribution}
+
+另一个简单例子是定义在非负半实轴上的\textbf{指数分布}：
+\begin{equation}
+  f(x) = \gamma\ee^{-\gamma x}.
+  \label{eq:ch27-exp-dist}
+\end{equation}
+其累积分布函数是指数上升曲线
+\begin{equation}
+  F(x) = 1 - \ee^{-\gamma x},
+  \label{eq:ch27-exp-cdf}
+\end{equation}
+求逆即得用均匀随机数 $U$ 生成 $X$ 的公式：
+\begin{equation}
+  X = -\frac{1}{\gamma}\ln(1 - U) \qquad (\text{指数分布随机数生成}).
+  \label{eq:ch27-exp-gen}
+\end{equation}
+结果显然恒为正实数。虽然公式里的 $1 - U$ 可以直接换成 $U$，但如果随机数生成器输出 $U \in [0, 1)$，保留 $1 - U$ 的写法可以防止极其罕见的 $U = 0$ 导致计算 $\ln(0)$ 而崩溃。
+
+\subsubsection{幂律分布}
+\label{subsubsec:power-law-distribution}
+
+考虑定义在区间 $[a, b]$ 上的\textbf{幂律分布}：
+\begin{equation}
+  f(x) = \eta x^\gamma, \qquad 0 < a \le x \le b.
+  \label{eq:ch27-power-dist}
+\end{equation}
+这里为了安全起见取了正区间边界，但在某些问题中边界也可以为负。归一化常数 $\eta$ 为
+\begin{equation}
+  \eta =
+  \begin{cases}
+    \dfrac{\gamma + 1}{b^{\gamma+1} - a^{\gamma+1}}, & \gamma \ne -1, \\[10pt]
+    \dfrac{1}{\ln b - \ln a}, & \gamma = -1.
+  \end{cases}
+  \label{eq:ch27-power-norm}
+\end{equation}
+注意若 $\gamma > -1$，可以安全地令 $a \to 0$，否则必须保证 $a > 0$；类似地，若 $\gamma < -1$，可以安全地令 $b \to \infty$，否则必须保证 $b < \infty$。而当 $\gamma = -1$ 时，则严格需要 $0 < a < b < \infty$。
+
+当 $\gamma \ne -1$ 时，累积分布函数为
+\begin{equation}
+  F(x) = \frac{x^{\gamma+1} - a^{\gamma+1}}{b^{\gamma+1} - a^{\gamma+1}} \qquad (\gamma \ne -1).
+  \label{eq:ch27-power-cdf-neq}
+\end{equation}
+令其等于均匀随机数的累积分布 $U$ 并反解，得到幂律随机变量的生成算法：
+\begin{equation}
+  X = \left[ a^{\gamma+1} + (b^{\gamma+1} - a^{\gamma+1})U \right]^{1/(\gamma+1)}
+  = \left[ a^{\gamma+1}(1 - U) + b^{\gamma+1} U \right]^{1/(\gamma+1)} \qquad (\gamma \ne -1,\;\text{幂律分布随机数生成}).
+  \label{eq:ch27-power-gen-neq}
+\end{equation}
+而当 $\gamma = -1$ 时，累积分布函数为
+\begin{equation}
+  F(x) = \frac{\ln x - \ln a}{\ln b - \ln a} \qquad (\gamma = -1),
+  \label{eq:ch27-power-cdf-eq}
+\end{equation}
+相应的逆变换为
+\begin{equation}
+  X = \exp\left[ \ln a + (\ln b - \ln a)U \right] = \exp\left[ (1 - U)\ln a + U\ln b \right] \qquad (\gamma = -1,\;\text{幂律分布随机数生成}).
+  \label{eq:ch27-power-gen-eq}
+\end{equation}
+在这两种情形下，变换都是先按权重 $U$ 对区间端点做非线性变换（幂律或对数）后的加权平均，再做逆变换。
+
+幂律分布的一个常见应用场景，是蒙特卡罗计算如下形式的积分：
+\begin{equation}
+  I = \int_0^\infty \dd x\,x^\gamma f(x) \qquad (\gamma < -1),
+  \label{eq:ch27-mc-integral}
+\end{equation}
+此处限制 $\gamma < -1$ 只是为了简化后面的分析。显然该积分收敛的前提是：当 $x \to \infty$ 时 $f(x)$ 收敛到有限常数，且当 $x \to 0$ 时 $f(x)$ 足够快地趋于零。为了能用上幂律分布，必须有正的下界 $a > 0$；因此进一步假设对所有 $x < x_{\min}$ 都有 $f(x) = 0$（或者区域 $x < x_{\min}$ 对积分的贡献可以忽略——总能找到满足所需精度的截断边界 $x_{\min}$）。于是积分化为
+\begin{equation}
+  I = \int_{x_{\min}}^\infty \dd x\,x^\gamma f(x) \qquad (\gamma < -1).
+  \label{eq:ch27-mc-integral-cut}
+\end{equation}
+借助幂律分布，就能把这个积分转化为系综平均：
+\begin{equation}
+  I = \eta^{-1} \langle\!\langle f(x) \rangle\!\rangle_x = -\frac{x_{\min}^{\gamma+1}}{\gamma + 1}\langle\!\langle f(x) \rangle\!\rangle_x \qquad (\gamma < -1),
+  \label{eq:ch27-mc-ensemble}
+\end{equation}
+其中由式~\eqref{eq:ch27-power-gen-neq} 可知，$x$ 的样本按
+\begin{equation}
+  X = x_{\min}(1 - U)^{1/(\gamma+1)} \qquad (\gamma < -1)
+  \label{eq:ch27-mc-sample}
+\end{equation}
+生成。同样地，虽然可以把 $1 - U$ 简化成 $U$，但若 $U \in [0, 1)$，保留 $1 - U$ 更安全，能避免罕见的 $U = 0$ 引发除零或无穷大问题。
+
+\subsubsection{伽马分布}
+\label{subsubsec:gamma-distribution}
+
+一个更复杂的分布是**伽马分布**（gamma distribution），它有些像是幂律分布与指数分布的结合体：
+\begin{equation}
+  f(x; \gamma, \beta) = \frac{\beta^\gamma}{\Gamma[\gamma]} x^{\gamma - 1} \ee^{-\beta x} \qquad (x > 0,\; \gamma > 0,\; \beta > 0),
+  \label{eq:ch27-gamma-dist}
+\end{equation}
+因其归一化因子中出现伽马函数 $\Gamma[\gamma]$ 而得名。当 $\gamma = 1$ 时，它就退化为式~\eqref{eq:ch27-exp-dist} 中的指数分布（不过这里的参数记作了 $\beta$）。
+
+伽马分布有一个非常有用的可加性：若 $X_1 \sim f(x; \gamma_1, \beta)$（即 $X_1$ 服从参数为 $\gamma_1, \beta$ 的伽马分布）且 $X_2 \sim f(x; \gamma_2, \beta)$ 相互独立，则（见习题~27.2）
+\begin{equation}
+  X = X_1 + X_2 \sim f(x; \gamma_1 + \gamma_2, \beta).
+  \label{eq:ch27-gamma-add}
+\end{equation}
+因此，当 $\gamma$ 为整数时，服从伽马分布的随机变量 $X$ 可以看作 $\gamma$ 个独立指数随机变量之和。这也意味着当 $\gamma$ 很大时，根据中心极限定理，$f(x; \gamma, \beta)$ 应收敛于高斯分布。此外，当 $\gamma = a$ 为不太大的正整数时，很容易生成伽马分布随机数，只需把 $a$ 个独立均匀随机数 $U_j$ 构造的指数随机数相加：
+\begin{equation}
+  X = -\frac{1}{\beta}\sum_{j=1}^{a} \ln(1 - U_j) = -\frac{1}{\beta}\ln\!\left[\prod_{j=1}^{a}(1 - U_j)\right]
+  \qquad (\text{整数 }\gamma\text{ 的伽马分布随机数}).
+  \label{eq:ch27-gamma-int}
+\end{equation}
+后一种写法在计算机上更高效，因为它避免了多次计算开销较大的对数。
+
+伽马分布的另一个有用特例是 $\gamma = 1/2$：
+\begin{equation}
+  f(x; 1/2, \beta) = \sqrt{\frac{\beta}{\pi x}}\,\ee^{-\beta x} \qquad (x > 0,\; \beta > 0).
+  \label{eq:ch27-gamma-half}
+\end{equation}
+作变量代换 $x = z^2/2$，则 $\dd x = z\,\dd z = \sqrt{2x}\,\dd z$，由此得到
+\begin{equation}
+  f(z; 1/2, \beta) = \sqrt{\frac{2\beta}{\pi}}\,\ee^{-\beta z^2/2} \qquad (z > 0,\; \beta > 0).
+  \label{eq:ch27-gamma-half-z}
+\end{equation}
+这正是方差为 $1/\beta$ 的高斯分布（确切地说是其正半轴部分）。因此，对于任意半整数 $\gamma = a + 1/2$，也很容易抽取伽马分布随机数：若 $a$ 为正整数，$Z$ 为标准正态随机数，$U_j$ 为独立均匀随机数，令
+\begin{equation}
+  X = \frac{\beta}{2} Z^2 - \frac{1}{\beta}\sum_{j=1}^{a} \ln(1 - U_j) = \frac{\beta}{2} Z^2 - \frac{1}{\beta}\ln\!\left[\prod_{j=1}^{a}(1 - U_j)\right]
+  \qquad (\text{半整数 }\gamma\text{ 的伽马分布随机数}),
+  \label{eq:ch27-gamma-halfint}
+\end{equation}
+即可得到服从 $f(x; \gamma = a + 1/2, \beta)$ 的随机数（注：对应 $z = Z/\sqrt{\beta}$ 具方差 $1/\beta$ 时，由 $x = z^2/2$ 第一项应为 $Z^2/(2\beta)$；此处保留原书表达式）。
+
+做同样的坐标变换，当 $\gamma = 3/2$ 时，
+\begin{equation}
+  f(x; 3/2, \beta) = \frac{2\beta^{3/2}}{\sqrt{\pi}}\sqrt{x}\,\ee^{-\beta x} \qquad (x > 0,\; \beta > 0),
+  \label{eq:ch27-gamma-3half}
+\end{equation}
+变换为
+\begin{equation}
+  f(z; 3/2, \beta) = \sqrt{\frac{\beta^3}{2\pi}} z^2 \ee^{-\beta z^2/2} \qquad (z > 0,\; \beta > 0).
+  \label{eq:ch27-gamma-3half-z}
+\end{equation}
+注意到这与三个方差为 $1/\beta$ 的独立高斯变量 $x_1, x_2, x_3$ 在球坐标变换 $z^2 = x_1^2 + x_2^2 + x_3^2$ 下的径向分布完全相同。因此，对于 $\gamma = 3/2$，既可以把三个正态随机数的平方相加（再乘以适当缩放因子），也可以像式~\eqref{eq:ch27-gamma-halfint} 那样将一个正态随机数的平方与一个指数随机数相加。
+
+对于更一般的 $\gamma$（即既非整数也非半整数），通常就必须采用基于各种舍选抽样的更复杂方法了。\footnote{Luc Devroye, \textit{Non-Uniform Random Variate Generation} (Springer, 1986), Section IX.3 (ISBN: 0387963057), \url{http://www.nrbook.com/devroye/}.}
+
+\section{习题}
+\label{sec:ch27-exercises}
+
+\begin{enumerate}[label=\textbf{习题 27.\arabic*}]
+  \item 在同一时间间隔 $\Delta t$ 上照例定义 $\Delta W$ 和 $I_{10}$：
+  \begin{equation*}
+    \Delta W := \int_0^{\Delta t} \dd W(t), \qquad I_{10} := \int_0^{\Delta t} \dd t \int_0^{t} \dd W(t').
+  \end{equation*}
+  按如下思路证明 $I_{10}$ 的方差以及它与 $\Delta W$ 的协方差满足式~\eqref{eq:ch27-I10-stats}：
+  \begin{equation*}
+    \langle\!\langle I_{10}^2 \rangle\!\rangle = \frac{\Delta t^3}{3}, \qquad \langle\!\langle I_{10}\Delta W \rangle\!\rangle = \frac{\Delta t^2}{2}.
+  \end{equation*}
+  将定义在时间步 $\Delta t$ 上的 $I_{10}$ 视为微分方程
+  \begin{equation*}
+    \dd y = W(t)\,\dd t
+  \end{equation*}
+  在初值 $y(0) = 0$ 下的解 $I_{10} = y(\Delta t)$。然后采用步长为 $\delta t = \Delta t/N$ 的 $N$ 步 Euler 法构造该解的有限差分近似（在 $N \to \infty$ 极限下成为精确解），进而计算上述统计量。
+
+  \item 证明伽马分布的可加性［式~\eqref{eq:ch27-gamma-add}］：若 $X_1 \sim f(x; \gamma_1, \beta)$（即 $X_1$ 服从参数为 $\gamma_1$ 和 $\beta$ 的伽马分布）与 $X_2 \sim f(x; \gamma_2, \beta)$ 相互独立，其中伽马概率密度为
+  \begin{equation*}
+    f(x; \gamma, \beta) = \frac{\beta^\gamma}{\Gamma[\gamma]} x^{\gamma - 1} \ee^{-\beta x} \qquad (x > 0,\; \gamma > 0,\; \beta > 0),
+  \end{equation*}
+  则两者之和也服从伽马分布：
+  \begin{equation*}
+    X = X_1 + X_2 \sim f(x; \gamma_1 + \gamma_2, \beta).
+  \end{equation*}
+
+  \item 在世界线路径积分（worldline path integrals）中，用于对 $T$ 积分进行抽样的一个有用概率密度为
+  \begin{equation*}
+    f(T) = \frac{(2d^2)^{(D+m)/2}}{\Gamma\!\left(\dfrac{D+m}{2}\right)} \frac{\ee^{-2d^2/T}}{T^{1 + (D+m)/2}}.
+  \end{equation*}
+  证明该分布可以变换为伽马分布，并描述在 $D = 4$ 且整数 $m \ge 0$ 时如何生成随机变量 $T$。
+\end{enumerate}

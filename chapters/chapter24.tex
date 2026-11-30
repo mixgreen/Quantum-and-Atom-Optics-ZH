@@ -1,0 +1,441 @@
+\chapter{常微分方程}
+\label{ch:ode}
+
+本章介绍数值求解常微分方程（ODE）的基本思路，重点针对描述系统动力学演化的运动方程。这一领域浩如烟海，我们无意面面俱到，只挑几种关键又实用的方法来讲。不过在此之前，先补一点数学预备知识，好定量刻画 ODE 数值解（也就是近似解）的误差。
+
+\section{收敛性}
+\label{sec:convergence}
+
+\subsection{数列}
+\label{subsec:sequences}
+
+先从\textbf{数列}（sequence）的概念开始。实数列是一个函数 $x : \mathbb{Z}^+ \to \mathbb{R}$，其中 $\mathbb{Z}^+$ 表示正整数集。数列通常记作 $x_n$，为每个正整数指定一个实数。只要换上合适的“距离”（比如欧几里得度量），下面这套收敛性概念就能直接推广到复数列和 $n$ 元组。
+
+如果对任意 $\epsilon > 0$，都能找到 $N \in \mathbb{Z}^+$，使得所有 $n > N$ 都满足 $|x_n - x| < \epsilon$，就称数列 $x_n$ \textbf{收敛}（converge）于 $x$（记作 $x_n \to x$ 或 $\lim_{n\to\infty} x_n = x$），$x$ 称为数列 $x_n$ 的\textbf{极限}（limit）。如果数列不收敛，就称为\textbf{发散}（diverge）。发散有几种情形：若对任意 $x \in \mathbb{R}$，总存在 $N \in \mathbb{Z}^+$ 使得 $n > N$ 时恒有 $x_n > x$，则称 $x_n$ 发散到 $\infty$；同理，若相同条件下恒有 $x_n < x$，则称发散到 $-\infty$；既不收敛也不发散到 $\pm\infty$，就称为\textbf{振荡}（oscillate）。
+
+举个简单例子，我们来严格证明数列 $x_n = 1/n$ 收敛于零。任取 $\epsilon > 0$，取 $N$ 为大于 $1/\epsilon$ 的最小整数，于是 $1/N < \epsilon$。若 $n > N$，则 $|x_n - 0| = x_n = 1/n < 1/N < \epsilon$，因此 $x_n \to 0$。
+
+\subsection{大 $O$ 与小 $o$ 记号}
+\label{subsec:O-and-o}
+
+设想有两个不一定收敛的数列 $x_n$ 和 $y_n$，我们可以通过比较它们来刻画渐近行为。如果存在 $K > 0$ 和 $N \in \mathbb{Z}^+$，使得所有 $n > N$ 都满足 $|y_n / x_n| < K$，则记作
+\begin{equation}
+y_n = O(x_n),
+\end{equation}
+读作“$y_n$ 是 $x_n$ 的大 $O$”或“$y_n$ 与 $x_n$ 同阶”。另一方面，如果 $(y_n / x_n) \to 0$，说明 $y_n$ 比 $x_n$ 收敛得更快，记作
+\begin{equation}
+y_n = o(x_n),
+\end{equation}
+读作“$y_n$ 是 $x_n$ 的小 $o$”或“$y_n$ 被 $x_n$ 控制”。注意，这种等号记法容易误导人：$x_n = O(y_n)$ 并不代表 $y_n = O(x_n)$。
+
+\subsubsection{示例}
+为了说明上述定义，考虑数列 $x_n = 3 + 3n + 5n^2$。
+\begin{enumerate}
+\item $x_n = O(n^2)$，因为我们可以取 $N = 1$ 和 $K = 11$，则对任意 $n > 1 = N$，有 $x_n/n^2 = 3/n^2 + 3/n + 5 < 3 + 3 + 5 = 11 = K$。
+\item 类似地，$x_n = o(n^3)$，因为当 $n \to \infty$ 时，$x_n/n^3 = 3/n^3 + 3/n^2 + 5/n \to 0$。
+\end{enumerate}
+
+\subsection{函数的收敛性与标度行为}
+\label{subsec:function-convergence}
+
+收敛概念同样适用于函数极限。具体来说，
+\begin{equation}
+\lim_{x \to x_0} f(x) = y
+\end{equation}
+的含义是：对任意满足 $x_n \to x_0$ 的数列，都有 $f(x_n) \to y$。若恰好有 $y = f(x_0)$，则称函数 $f$ 在 $x_0$ 处\textbf{连续}（continuous）。如果只取 $x_0$ 右侧的数列（$x_n - x_0 = |x_n - x_0|$），就得到\textbf{右极限}（limit from above）：
+\begin{equation}
+\lim_{x \to x_0^+} f(x) = y_+,
+\end{equation}
+只取左侧数列（$x_0 - x_n = |x_0 - x_n|$），则给出\textbf{左极限}（limit from below）：
+\begin{equation}
+\lim_{x \to x_0^-} f(x) = y_-,
+\end{equation}
+前提是这些极限存在。当左右极限相等（$y_+ = y_-$）且等于 $f(x_0)$ 时，函数在 $x_0$ 处连续。
+
+大 $O$ 与小 $o$ 的概念同样可以推广到连续变量的函数。我们记
+\begin{equation}
+f(x) = O[g(x)] \quad \text{当 } x \to x_0,
+\end{equation}
+当且仅当对每一个收敛数列 $x_n \to x_0$，都有 $f(x_n) = O[g(x_n)]$。这等价于每个数列 $|f(x_n)/g(x_n)|$ 最终有界，即
+\begin{equation}
+\lim_{n \to \infty} \left| \frac{f(x_n)}{g(x_n)} \right| < \infty,
+\end{equation}
+也可等价写作
+\begin{equation}
+\lim_{x \to x_0} \left| \frac{f(x)}{g(x)} \right| < \infty.
+\end{equation}
+对于小 $o$，类似地记作
+\begin{equation}
+f(x) = o[g(x)],
+\end{equation}
+当且仅当对每一个发散数列 $x_n \to \infty$，都有 $f(x_n) = o[g(x_n)]$。由上述收敛定义可知，这等价于 $\lim_{x \to \infty} f(x)/g(x) = 0$。注意，这里只针对自变量趋于无穷的情形讨论函数的“小 $o$”控制关系。
+
+\subsubsection{截断误差}
+大 $O$ 记号特别适合表示截断级数展开中的误差，即\textbf{截断误差}（truncation error）。例如，将指数函数在 $x = 0$ 附近展开为
+\begin{equation}
+\ee^{-x} = 1 - x + \frac{x^2}{2!} + O(x^3).
+\end{equation}
+展开余项是 $-x^3/3!, x^4/4!, \dots$，只需一句 $O(x^3)$ 就能把所有未写出的项打包收拢，顺便给出截断误差随 $x$ 标度的估计。无穷远处的渐近展开也是同一思路。
+
+\subsubsection{示例}
+再看一个简单例子：$f(x) = 2 + 5x + 7x^2$。
+\begin{enumerate}
+\item 当 $x \to 0$ 时，$f(x) = O(x^0)$，因为 $f(x)/x^0 = 2 + 5x + 7x^2 \to 2$。
+\item 当 $x \to \infty$ 时，$f(x) = O(x^2)$，因为 $f(x)/x^2 = 2/x^2 + 5/x + 7 \to 7$。
+\item 此外，$f(x) = o(x^3)$，因为当 $x \to \infty$ 时，$f(x)/x^3 = 2/x^3 + 5/x^2 + 7/x \to 0$。
+\end{enumerate}
+
+\section{Euler 方法}
+\label{sec:euler-methods}
+
+考虑如下形式的 ODE：
+\begin{equation}
+\dot{y}(t) = f(y(t), t).
+\end{equation}
+\textbf{Euler 方法}是求解 $y(t)$ 最简单的数值格式。其基本思路是对下一步的解作泰勒展开：
+\begin{equation}
+\begin{aligned}
+y(t + \Delta t) &= y(t) + \Delta t\,\dot{y}(t) + O(\Delta t^2) \\
+&= y(t) + \Delta t\,f(y(t), t) + O(\Delta t^2).
+\end{aligned}
+\label{eq:euler-taylor}
+\end{equation}
+于是，Euler 方法直接取近似：
+\begin{equation}
+y(t + \Delta t) \approx y(t) + \Delta t\,f(y(t), t), \qquad (\text{Euler 方法})
+\label{eq:euler-method}
+\end{equation}
+用已知的 $f$ 和当前解 $y(t)$ 就能算出下一步的 $y(t + \Delta t)$。反复迭代这一步，即可依次生成 $y(t + 2\Delta t)$、$y(t + 3\Delta t)$ 等。它既简单又极易编程实现，用有限时间步长近似连续解，是\textbf{有限差分方法}（finite-difference method）的最简原型。
+
+写成更紧凑的递推记号，Euler 方法为
+\begin{equation}
+y_{n+1} = y_n + \Delta t\,f(y_n, t_n), \qquad (\text{Euler 方法})
+\end{equation}
+其中 $t_n := n\Delta t$，$y_n := y(t_n)$。
+
+同一方法可以直接推广到耦合 ODE 方程组。对形如
+\begin{equation}
+\dot{y}_\alpha(t) = f_\alpha(\vb{y}(t), t)
+\end{equation}
+的方程组，有限步更新格式为
+\begin{equation}
+y_\alpha(t + \Delta t) \approx y_\alpha(t) + \Delta t\,f_\alpha(\vb{y}(t), t),
+\end{equation}
+只是标量情形的直接推广。从原则上讲，Euler 方法通用于任何 ODE 问题，因为任意 $n$ 阶 ODE 都能拆成 $n$ 个耦合的一阶 ODE。但在实战中，往往需要更精良的算法。
+
+\subsection{局部截断误差与全局截断误差}
+\label{subsec:truncation-error}
+
+由式~\eqref{eq:euler-taylor} 直接看出，Euler 方法单步演化的误差为 $O(\Delta t^2)$，这就是它的\textbf{局部截断误差}（local truncation error）。
+
+\textbf{全局截断误差}（global truncation error）是指在固定时间区间（比如从 $0$ 到 $t$）上求解的总误差。这需要 $N = t/\Delta t$ 步；在局部误差直接累加的最坏情况下，$N$ 步累积误差为 $O(N\Delta t^2) = O(\Delta t)$。这一估计相当合理，因为每步的误差并非随机，而是与 $f(y(t), t)$ 及解 $y(t)$ 的形态存在确定关联。不管怎样，只要 $\Delta t \to 0$，数值解原则上都会收敛到真解。Euler 方法称为\textbf{一阶方法}（first-order method），意指其局部截断精确到 $\Delta t$ 的一阶，或者等价地说，全局截断误差是 $\Delta t$ 的一阶。
+
+\subsection{隐式 Euler 方法与刚性方程}
+\label{subsec:implicit-euler}
+
+作为式~\eqref{eq:euler-taylor} 展开的替代，我们也可以把 $y(t)$ 在 $t + \Delta t$ 附近展开：
+\begin{equation}
+\begin{aligned}
+y(t) &= y(t + \Delta t) - \Delta t\,\dot{y}(t + \Delta t) + O(\Delta t^2) \\
+&= y(t + \Delta t) - \Delta t\,f(y(t + \Delta t), t + \Delta t) + O(\Delta t^2).
+\end{aligned}
+\end{equation}
+移项整理后得到另一种步进格式——\textbf{隐式 Euler 方法}（implicit Euler method）：
+\begin{equation}
+y(t + \Delta t) \approx y(t) + \Delta t\,f(y(t + \Delta t), t + \Delta t). \qquad (\text{隐式 Euler 方法})
+\end{equation}
+用紧凑记号写作
+\begin{equation}
+y_{n+1} = y_n + \Delta t\,f(y_{n+1}, t_{n+1}). \qquad (\text{隐式 Euler 方法})
+\end{equation}
+它与式~\eqref{eq:euler-method} 的差别在于：导数是在推进后的时刻 $f(y(t + \Delta t), t + \Delta t)$ 求值，而非旧时刻 $f(y(t), t)$。麻烦在于，要把 $y(t)$ 推进到 $y(t + \Delta t)$，得先知道 $y(t + \Delta t)$ 本身——“隐式”之名正源于此。每步求解这一方程有多种办法，最直接的是先拿 $y(t)$ 当作 $y(t + \Delta t)$ 的初猜，代入 $f(y(t + \Delta t), t + \Delta t)$ 算出新猜测，再代回反复迭代直至收敛。这叫\textbf{不动点迭代}（fixed-point iteration），因为迭代收敛于所求的不动点。
+
+隐式 Euler 方法显然比显式版本麻烦得多，干嘛还要费这劲？答案是换取更强的\textbf{稳定性}。考虑简单模型问题
+\begin{equation}
+\dot{y} = -\alpha y,
+\end{equation}
+其中 $\alpha$ 是某个较大的正常数，其解析解为
+\begin{equation}
+y(t) = y_0 \ee^{-\alpha t}.
+\end{equation}
+（显式）Euler 方法给出的递推式为
+\begin{equation}
+y_{n+1} = y_n - \Delta t\,\alpha y_n = (1 - \alpha\Delta t) y_n.
+\end{equation}
+当 $\alpha\Delta t > 1$ 时，格式立刻出问题：若 $y_0 > 0$，$y_1$ 就会变成负数，而真解明明始终为正；数值解会绕着零点来回翻号振荡。如果 $\alpha\Delta t > 2$ 就更惨了：$y_n$ 前面的因子绝对值大于 $1$，$|y_n|$ 直接发散到 $\infty$。若 $\alpha$ 很大，步长 $\Delta t$ 必须压得极小才能稳住递推。即便在更复杂的方程组里，关心的动力学明明发生在长时标上，但为了维持数值稳定，步长却可能被某个快衰减过程卡死在极小尺度上（比如衰减速率悬殊的速率方程组）。这类系统称为\textbf{刚性系统}（stiff system）。
+
+隐式 Euler 方法在这里大显身手，递推式变为
+\begin{equation}
+y_{n+1} = y_n - \Delta t\,\alpha y_{n+1},
+\end{equation}
+解出 $y_{n+1}$ 得
+\begin{equation}
+y_{n+1} = \frac{y_n}{1 + \alpha\Delta t}.
+\end{equation}
+对任意 $\Delta t > 0$，这一格式都稳定且无振荡，比显式版本强出一大截。当然，步长取太大时精度还是会变差。通常在显式方法里，只要步长小到足以保证精度，就足以保证稳定；但如果超出显式稳定极限的步长已经能满足精度要求，隐式方法就能派上大用场。
+
+隐式 Euler 方法也叫\textbf{后向 Euler 方法}（backward Euler method），显式版本则叫\textbf{前向 Euler 方法}（forward Euler method）。这里展示的优良稳定性同样适用于更复杂的隐式格式。不过，既然已经决定付出额外开销采用隐式方法，通常值得直接选用比简单隐式 Euler 法更高级的算法。
+
+\section{Runge–Kutta 方法}
+\label{sec:runge-kutta}
+
+接下来寻找更高阶的有限差分法，使全局截断误差达到 $O(\Delta t^n)$（$n > 1$）。高阶方法当然更复杂，为何还要用它？原因很简单：达到同样精度时，高阶方法允许取更大的步长 $\Delta t$，总步数比低阶方法少得多，计算时间自然大幅节省。不仅如此，低阶方法有时根本达不到像样的精度。表面上看，Euler 方法只要把步长缩得足够小就能达到任意精度；可一旦单步增量逼近机器精度，舍入误差就会盖过截断误差，把最终精度死死卡住。高阶方法能绕开这一瓶颈——达到高精度所需的步长远大于低阶方法，用少量步幅更大的精细差分替代海量微小差分，对舍入误差迟钝得多。
+
+\subsection{二阶方法}
+\label{subsec:rk2}
+
+为了构造二阶方法，考虑将前向和后向泰勒展开写到更高阶：
+\begin{equation}
+\begin{aligned}
+y(t + \Delta t) &= y(t) + \Delta t\,\dot{y}(t) + \frac{\Delta t^2}{2!}\ddot{y}(t) + \frac{\Delta t^3}{3!}\dddot{y}(t) + \frac{\Delta t^4}{4!}y^{(4)}(t) + O(\Delta t^5), \\
+y(t - \Delta t) &= y(t) - \Delta t\,\dot{y}(t) + \frac{\Delta t^2}{2!}\ddot{y}(t) - \frac{\Delta t^3}{3!}\dddot{y}(t) + \frac{\Delta t^4}{4!}y^{(4)}(t) + O(\Delta t^5).
+\end{aligned}
+\end{equation}
+两式相减，得
+\begin{equation}
+y(t + \Delta t) - y(t - \Delta t) = 2\Delta t\,\dot{y}(t) + \frac{2\Delta t^3}{3!}\dddot{y}(t) + O(\Delta t^5).
+\end{equation}
+现在作代换 $t \to t + \Delta t$，再令 $\Delta t \to \Delta t/2$，得到
+\begin{equation}
+y(t + \Delta t) = y(t) + \Delta t\,\dot{y}(t + \Delta t/2) + \frac{\Delta t^3}{4 \cdot 3!}\dddot{y}(t + \Delta t/2) + O(\Delta t^5).
+\label{eq:midpoint-expansion}
+\end{equation}
+因此，有限差分格式
+\begin{equation}
+\begin{aligned}
+y(t + \Delta t) &\approx y(t) + \Delta t\,f(y(t + \Delta t/2), t + \Delta t/2), \\
+y_{n+1} &\approx y_n + \Delta t\,f(y_{n+1/2}, t_{n+1/2})
+\end{aligned}
+\label{eq:midpoint-ideal}
+\end{equation}
+的局部误差为 $O(\Delta t^3)$（即局部二阶精确）。它还具有一个颇为有用的性质：误差展开中所有偶数次幂项都消失了，这是因为表达式关于中点时刻 $t_{n+1/2}$ 对称。然而，该式要求我们知道中间时刻的解 $y_{n+1/2}$，而这当然是未知的，而且如果我们只是想生成采样点 $y_n$ 上的解，也未必需要它。
+
+为了处理这个中间值，我们需要构造它的近似。有多种方法可以做到这一点，每种都导出不同的算法。一种可能是先走半个 Euler 步来计算 $y_{n+1/2}$，再将结果代入式~\eqref{eq:midpoint-ideal}。注意到如下两式：
+\begin{equation}
+\begin{aligned}
+y(t + \Delta t/2) &= y(t) + (\Delta t/2)\,f(y(t), t) + O(\Delta t^2), \\
+y(t + \Delta t) &= y(t) + \Delta t\,f(y(t + \Delta t/2), t + \Delta t/2) + O(\Delta t^3),
+\end{aligned}
+\end{equation}
+我们可以写出
+\begin{equation}
+\begin{aligned}
+d_n &= y_n + (\Delta t/2)\,f(y_n, t_n) = y_{n+1/2} + O(\Delta t^2), \\
+y_{n+1} &= y_n + \Delta t\,f(d_n, t_{n+1/2}) + O(\Delta t^3),
+\end{aligned}
+\end{equation}
+因为用 $d_n$ 代替 $y_{n+1/2}$ 的误差为 $O(\Delta t^2)$，乘以额外的因子 $\Delta t$ 后总误差仍为 $O(\Delta t^3)$。这就导出了\textbf{中点法}（midpoint method），它是二阶 Runge–Kutta 方法的一个例子：
+\begin{equation}
+\begin{aligned}
+d_n &= y_n + \frac{\Delta t}{2}\,f(y_n, t_n), \\
+y_{n+1} &= y_n + \Delta t\,f(d_n, t_{n+1/2}).
+\end{aligned}
+\qquad (\text{二阶 Runge–Kutta 方法})
+\label{eq:rk2-midpoint}
+\end{equation}
+同样，其局部截断误差为 $O(\Delta t^3)$，全局截断误差为 $O(\Delta t^2)$。还有其他能达到二阶精度的 Runge–Kutta 方法，对应于对中间步的不同选取。
+
+\subsubsection{变体}
+上述二阶 Runge–Kutta 方法的选择绝非唯一。\footnote{详细论述可参阅 Arieh Iserles，《A First Course in the Numerical Analysis of Differential Equations》（Cambridge，1996）。}我们可以将二阶 Runge–Kutta 方法更一般地参数化为
+\begin{equation}
+\begin{aligned}
+d_n &= y_n + (a\Delta t)\,f(y_n, t_n), \\
+y_{n+1} &= y_n + b_1\Delta t\,f(y_n, t_n) + b_2\Delta t\,f(d_n, t_n + c\Delta t).
+\end{aligned}
+\qquad (\text{一般二阶 Runge–Kutta 方法})
+\label{eq:rk2-general}
+\end{equation}
+也就是说，$d_n$ 是以步长 $a\Delta t$ 走一个 Euler 步得到的 $y_{n+a}$，而最终解 $y_{n+1}$ 则是从 $(y_n, t_n)$ 出发的普通 Euler 步与从 $(y_{n+a}, t_{n+c})$ 出发的 Euler 步的线性组合。为了看出如何获得更多二阶方法，我们将上述演化方程作泰勒展开：
+\begin{equation}
+\begin{aligned}
+d_n &= y_n + a\Delta t\,f(y_n, t_n), \\
+y_{n+1} &= y_n + b_1\Delta t\,f(y_n, t_n) \\
+&\quad + b_2\Delta t\,f(y_n, t_n) + b_2 c\,\Delta t^2\,\partial_t f(y_n, t_n) + b_2 a\,\Delta t^2\,f(y_n, t_n)\,\partial_y f(y_n, t_n) + O(\Delta t^3).
+\end{aligned}
+\end{equation}
+与 $y_{n+1}$ 的精确泰勒展开
+\begin{equation}
+\begin{aligned}
+y_{n+1} &= y_n + \Delta t\,\dot{y}_n + \frac{\Delta t^2}{2}\ddot{y}_n + O(\Delta t^3) \\
+&= y_n + \Delta t\,f(y_n, t_n) + \frac{\Delta t^2}{2}\partial_t f(y_n, t_n) + \frac{\Delta t^2}{2}f(y_n, t_n)\,\partial_y f(y_n, t_n) + O(\Delta t^3)
+\end{aligned}
+\end{equation}
+比较，匹配直至 $O(\Delta t^2)$ 的各项，即得条件
+\begin{equation}
+b_1 + b_2 = 1, \qquad b_2 c = \frac{1}{2}, \qquad a = c. \qquad (\text{二阶 Runge–Kutta 条件})
+\end{equation}
+任何满足这三个条件的式~\eqref{eq:rk2-general} 形式的方法都是二阶的，这显然留下了很大的自由度。因此，我们可以把一般二阶方法视为由单个参数 $a$ 参数化：
+\begin{equation}
+\begin{aligned}
+d_n &= y_n + (a\Delta t)\,f(y_n, t_n), \\
+y_{n+1} &= y_n + \left(1 - \frac{1}{2a}\right)\Delta t\,f(y_n, t_n) + \frac{1}{2a}\Delta t\,f(d_n, t_n + a\Delta t).
+\end{aligned}
+\qquad (\text{一般二阶 Runge–Kutta 方法})
+\end{equation}
+中点法~\eqref{eq:rk2-midpoint} 对应于 $a = 1/2$。能够使 $O(\Delta t^3)$ 误差项系数最小的选择则是 $a = 2/3$。\footnote{Anthony Ralston, ``Runge–Kutta Methods with Minimum Error Bounds,'' \textit{Mathematics of Computation} \textbf{16}, 431 (1962).}
+
+\subsection{四阶与一般格式}
+\label{subsec:rk4}
+
+为了构造更高阶的一般格式，回想从 $y_n$ 演化到 $y_{n+1}$ 实际上是在计算从 $t_n$ 到 $t_{n+1}$ 的积分：
+\begin{equation}
+y_{n+1} = y_n + \int_{t_n}^{t_{n+1}} \dd t'\,f(y(t'), t').
+\end{equation}
+在上面构造二阶方法时，我们选择了
+\begin{equation}
+\int_{t_n}^{t_{n+1}} \dd t'\,f(y(t'), t') = f(y_{n+1/2}, t_{n+1/2})\,\Delta t + O(\Delta t^3),
+\end{equation}
+如式~\eqref{eq:midpoint-expansion} 所示。中点近似是表示该积分的最简单选择之一。当然，我们可以在区间 $(t_n, t_{n+1})$ 内选取更多采样点，以期用更高分辨率的离散和更精确地近似该积分，从而得到更高阶的方法。例如，我们可以写为
+\begin{equation}
+y_{n+1} \approx y_n + \Delta t \sum_\alpha b_\alpha f(y(t_n + c_\alpha \Delta t), t_n + c_\alpha \Delta t),
+\end{equation}
+其中系数 $b_\alpha$ 和 $c_\alpha$ 的选取应使积分近似尽可能精确。显然，求和项数越多，方法的阶数越高。而这一格式的困难依然在于中间时刻 $t_n + c_\alpha \Delta t$ 的解是未知的，必须进行数值估计。
+
+沿用二阶情形的思路，我们为每一个中间解写出近似表达式，然后计算这些中间解的线性组合以获得 $y_{n+1}$ 的精确估计。取 $c_1 = 0$ 以将（已知的）初始点包含在线性组合中，便可写出 Runge–Kutta 方法的一般形式：
+\begin{equation}
+\begin{aligned}
+d_1 &= y_n, \\
+d_2 &= y_n + a_{21}\Delta t\,f(y_n, t_n), \\
+d_3 &= y_n + a_{31}\Delta t\,f(y_n, t_n) + a_{32}\Delta t\,f(d_2, t_n + c_2\Delta t), \\
+d_4 &= y_n + a_{41}\Delta t\,f(y_n, t_n) + a_{42}\Delta t\,f(d_2, t_n + c_2\Delta t) + a_{43}\Delta t\,f(d_3, t_n + c_3\Delta t), \\
+&\;\;\vdots \\
+d_m &= y_n + \Delta t \sum_{\alpha=1}^{m-1} a_{m\alpha} f(d_\alpha, t_n + c_\alpha \Delta t), \\
+y_{n+1} &= y_n + \Delta t \sum_{\alpha=1}^{m} b_\alpha f(d_\alpha, t_n + c_\alpha \Delta t).
+\end{aligned}
+\label{eq:rk-general-d}
+\end{equation}
+这组公式通常改写为如下形式：
+\begin{equation}
+\begin{aligned}
+k_1 &= \Delta t\,f(y_n, t_n), \\
+k_2 &= \Delta t\,f(y_n + a_{21}k_1, t_n + c_2\Delta t), \\
+k_3 &= \Delta t\,f(y_n + a_{31}k_1 + a_{32}k_2, t_n + c_3\Delta t), \\
+k_4 &= \Delta t\,f(y_n + a_{41}k_1 + a_{42}k_2 + a_{43}k_3, t_n + c_4\Delta t), \\
+&\;\;\vdots \\
+k_m &= \Delta t\,f\left(y_n + \sum_{\alpha=1}^{m-1} a_{m\alpha} k_\alpha,\; t_n + c_m\Delta t\right), \\
+y_{n+1} &= y_n + \sum_{\alpha=1}^{m} b_\alpha k_\alpha,
+\end{aligned}
+\qquad (\text{Runge–Kutta 方法的一般形式})
+\end{equation}
+这种写法在编程实现上更为高效。
+
+对于较低阶的格式，可以像二阶情形那样，通过将这些公式的泰勒展开与精确泰勒展开逐项匹配来确定系数。不过这样做相当繁琐，构造高阶方法有更优雅的理论工具。\footnote{Arieh Iserles，同前引。}这里我们仅列出四阶的结果，四阶在算法复杂度与精度之间取得了很好的平衡。一种非常流行的方法是\textbf{经典四阶 Runge–Kutta 方法}（classical fourth-order Runge–Kutta method），它包含四个中间步，显式写作：
+\begin{equation}
+\begin{aligned}
+k_1 &= \Delta t\,f(y_n, t_n), \\
+k_2 &= \Delta t\,f\left(y_n + \frac{k_1}{2},\; t_n + \frac{\Delta t}{2}\right), \\
+k_3 &= \Delta t\,f\left(y_n + \frac{k_2}{2},\; t_n + \frac{\Delta t}{2}\right), \\
+k_4 &= \Delta t\,f(y_n + k_3,\; t_n + \Delta t), \\
+y_{n+1} &= y_n + \frac{k_1}{6} + \frac{k_2}{3} + \frac{k_3}{3} + \frac{k_4}{6}.
+\end{aligned}
+\qquad (\text{经典四阶 Runge–Kutta 方法})
+\label{eq:rk4-classical}
+\end{equation}
+
+同样，也可以选取系数使其不仅消去直至四阶的误差，还使 $O(\Delta t^5)$ 误差项的系数最小：\footnote{Anthony Ralston，同前引。}
+\begin{equation}
+\begin{aligned}
+k_1 &= \Delta t\,f(y_n, t_n), \\
+k_2 &= \Delta t\,f(y_n + a_{21}k_1,\; t_n + c_2\Delta t), \\
+k_3 &= \Delta t\,f(y_n + a_{31}k_1 + a_{32}k_2,\; t_n + c_3\Delta t), \\
+k_4 &= \Delta t\,f(y_n + a_{41}k_1 + a_{42}k_2 + a_{43}k_3,\; t_n + \Delta t), \\
+y_{n+1} &= y_n + b_1 k_1 + b_2 k_2 + b_3 k_3 + b_4 k_4.
+\end{aligned}
+\qquad (\text{四阶 Runge–Kutta 方法})
+\end{equation}
+时间增量的系数作为自由参数，取值为
+\begin{equation}
+\begin{aligned}
+c_2 &= \frac{2}{5} \approx 0.4000\,0000\,0000\,0000, \\
+c_3 &= \frac{7}{8} - \frac{3\sqrt{5}}{16} \approx 0.4557\,3725\,4218\,7894,
+\end{aligned}
+\qquad (\text{四阶 Runge–Kutta 系数})
+\end{equation}
+线性组合的系数为
+\begin{equation}
+\begin{aligned}
+b_1 &= \frac{263 + 24\sqrt{5}}{1812} \approx 0.1747\,6028\,2262\,6904, \\
+b_2 &= \frac{125(1 - 8\sqrt{5})}{3828} \approx -0.5514\,8066\,2878\,7329, \\
+b_3 &= \frac{1024}{4869\sqrt{5} - 10038} \approx 1.2055\,3559\,9396\,5235, \\
+b_4 &= \frac{1}{9/2 + 3/\sqrt{5}} \approx 0.1711\,8478\,1219\,5190,
+\end{aligned}
+\qquad (\text{四阶 Runge–Kutta 系数})
+\end{equation}
+中间解线性组合的系数为
+\begin{equation}
+\begin{aligned}
+a_{21} &= \frac{2}{5} \approx 0.4000\,0000\,0000\,0000, \\
+a_{31} &= \frac{3(476\sqrt{5} - 963)}{1024} \approx 0.2969\,7760\,9247\,7536, \\
+a_{32} &= \frac{5(757 - 324\sqrt{5})}{1024} \approx 0.1587\,5964\,4971\,0358, \\
+a_{41} &= \frac{2094\sqrt{5} - 3365}{6040} \approx 0.2181\,0038\,8225\,9205, \\
+a_{42} &= -\frac{975 + 3046\sqrt{5}}{2552} \approx -3.0509\,6514\,8692\,9308, \\
+a_{43} &= \frac{32(14595 + 6374\sqrt{5})}{240845} \approx 3.8328\,6476\,0467\,0103.
+\end{aligned}
+\qquad (\text{四阶 Runge–Kutta 系数})
+\end{equation}
+该方法的误差上界约为经典公式~\eqref{eq:rk4-classical} 的一半，但编程略显繁琐，且多出几次算术运算。
+
+\subsection{隐式 Runge–Kutta 方法}
+\label{subsec:implicit-rk}
+
+迄今为止我们讨论的 Runge–Kutta 方法都是显式的。例如观察式~\eqref{eq:rk-general-d} 可知，第 $m$ 个中间解 $d_m$ 仅依赖于此前满足 $j < m$ 的 $d_j$。当然，这一约束可以放宽，使每个 $d_m$ 都可以依赖于所有其他 $d_j$ 处的函数求值。这种推广导出了\textbf{隐式 Runge–Kutta（Gauss–Legendre）方法}。例如，如下两级格式
+\begin{equation}
+\begin{aligned}
+d_1 &= y_n + a_{11}\Delta t\,f(d_1, t_n + c_1\Delta t) + a_{12}\Delta t\,f(d_2, t_n + c_2\Delta t), \\
+d_2 &= y_n + a_{21}\Delta t\,f(d_1, t_n + c_1\Delta t) + a_{22}\Delta t\,f(d_2, t_n + c_2\Delta t), \\
+y_{n+1} &= y_n + b_1\Delta t\,f(d_1, t_n + c_1\Delta t) + b_2\Delta t\,f(d_2, t_n + c_2\Delta t),
+\end{aligned}
+\qquad (\text{两级隐式 Runge–Kutta 方法})
+\end{equation}
+配合系数
+\begin{equation}
+\begin{aligned}
+a_{11} &= \frac{1}{4}, & a_{12} &= \frac{1}{4} - \frac{\sqrt{3}}{6}, & a_{21} &= \frac{1}{4} + \frac{\sqrt{3}}{6}, & a_{22} &= \frac{1}{4}, \\
+b_1 &= \frac{1}{2}, & b_2 &= \frac{1}{2}, & c_1 &= \frac{1}{2} - \frac{\sqrt{3}}{6}, & c_2 &= \frac{1}{2} + \frac{\sqrt{3}}{6},
+\end{aligned}
+\qquad (\text{四阶隐式 Runge–Kutta 系数})
+\end{equation}
+竟然达到四阶精度。\footnote{Arieh Iserles，同前引。}这看起来比上面的四级显式 Runge–Kutta 方法更紧凑，但代价是要迭代求解隐式方程。不过，隐式方法比对应的显式格式更稳定、更稳健，也更擅长处理刚性问题。
+
+\subsection{自适应步长}
+\label{subsec:adaptive-stepping}
+
+数值积分中的一个重要概念是\textbf{自适应时间步长}（adaptive time stepping）：在估计解的同时顺带估计误差。只要设定好局部精度的目标\textbf{容差}（tolerance），就能反馈调节步长使其刚好卡在容差附近。误差过大就拒收当前步并缩小步长；误差低于容差则在下一步放大步长，从而用最少的计算量换取目标精度。
+
+这种策略有两大好处。首先，它省去了用户手动试步长的麻烦，减少人为失误和机时浪费。更重要的是，很多问题的解时快时慢：平缓区段可以迈大步，剧烈变化区段再缩回小步。只要平缓区段够长，自适应步长省下的机时就十分可观。
+
+前面介绍的 Runge–Kutta 格式本身不带误差估计，得额外做点工作。比如用 Runge–Kutta 从 $y_n$ 算出 $y_{n+1}$ 后，再用同一算法走两个半步重算一遍——这正是 Richardson 外推（第 26.3 节）的思路。不过，Runge–Kutta 积分器更常用的办法是同时跑两个不同阶数的格式。经典选择是（显式）\textbf{Runge–Kutta–Fehlberg 方法}：\footnote{Erwin Fehlberg, ``Low-Order Classical Runge-Kutta Formulas with Stepsize Control and their Application to some Heat Transfer Problems,'' NASA Technical Report R-315 (1969), Table III. 亦可参阅 Arieh Iserles，同前引，第 84 页。}每步同时算出一个四阶解和一个五阶解，二者之差就用来估计四阶方法的 $O(\Delta t^5)$ 截断误差。它巧妙地让两种格式共用同一组函数求值，把超出基本四阶方法的额外开销压到最低。这类方法叫\textbf{嵌入式方法}（embedded methods），因为低阶格式“嵌入”在高阶格式之中。既然已知误差随步长的标度规律，反推出达到目标容差所需的步长缩放比例就水到渠成了。
+
+在显式 Runge–Kutta 方法中调整步长很直接，因为 $y_{n+1}$ 只依赖 $y_n$。下文要讲的预测–校正方法不具备这一性质，做成自适应步长程序要复杂得多。
+
+定步长 Runge–Kutta 写起来很直白，自适应版本的额外逻辑则让代码稍微繁琐些。好在已有免费的高质量现成实现，比如 Netlib 上的 \texttt{RKSUITE}。\footnote{\url{http://www.netlib.org/ode/rksuite/}}
+
+自适应步长算出来的解在时间上并非均匀采样，而实际应用往往需要等间隔输出。常见处理方式有两种：一种是先算出非均匀采样的解，再用数值插值（如三次样条）重采样到目标时刻；另一种是预先定好输出时刻表，每次调用积分器推进到下一个采样时刻——积分器在中间自适应步进，最后一步恰好收在目标输出点上。后一种方式每个输出步都要调一次积分器（前一种只需调一次），在 Fortran、C 这类编译型语言里尤为常见，不同于 Octave 等“封装式”环境。
+
+\section{多步法与预测–校正方法}
+\label{sec:multistep}
+
+另一类重要的高阶格式是\textbf{多步法}（multistep methods）。基本思路和 Runge–Kutta 类似，都是靠多点采样换取高阶精度；区别在于 Runge–Kutta 在 $t$ 到 $t + \Delta t$ 之间找中间点，而多步法直接复用过去算过的历史点（$t - \Delta t, t - 2\Delta t$ 等）。这里不展开推导，\footnote{参阅 Arieh Iserles，《A First Course in the Numerical Analysis of Differential Equations》（Cambridge，1996），第 2 章。}仅举几例：二阶 \textbf{Adams–Bashforth 方法}为
+\begin{equation}
+y_{n+1} = y_n + \Delta t \left[ \frac{3}{2}f(y_n, t_n) - \frac{1}{2}f(y_{n-1}, t_{n-1}) \right],
+\end{equation}
+三阶方法为
+\begin{equation}
+y_{n+1} = y_n + \Delta t \left[ \frac{23}{12}f(y_n, t_n) - \frac{4}{3}f(y_{n-1}, t_{n-1}) + \frac{5}{12}f(y_{n-2}, t_{n-2}) \right].
+\end{equation}
+它们常见的隐式版本是 \textbf{Adams–Moulton 方法}和\textbf{后向差分公式}（backward differentiation formulae，BDF），在需要高稳定性或求解刚性问题时表现更佳。
+
+多步法实现起来相当麻烦，自适应步长版本尤甚。既然下一步依赖前几步的历史值，每次改步长要么把历史解插值到新网格上，要么改用支持非均匀步长的复杂公式。另外，只给定初值 $y(t_0)$ 时，怎么启动一个高阶多步法？通常得先用低阶方法（如 Euler 法）向前或向后凑出几步历史数据。成熟的程序包一般从 Euler 方法起步，边推进边自适应抬升阶数并调整步长，在给定容差下榨取最高效率。
+
+多步法最大的舞台是\textbf{预测–校正方法}（predictor–corrector methods）：同时跑两个同阶方法——一个显式、一个隐式（如同阶 Adams–Bashforth 与 Adams–Moulton）。显式格式（\textbf{预测器}，predictor）先算出下一时刻的预报值，再交给隐式格式（\textbf{校正器}，corrector）迭代求解直至收敛。根据二者之差或迭代收敛快慢，就能判断步长是否合适。具体策略五花八门，实现同样不简单。好在已有成熟的开源积分器，比如经典的 \texttt{ODEPACK}\footnote{\url{http://www.netlib.org/odepack/}} 以及 Netlib 上的其他程序库。\footnote{\url{http://www.netlib.org/ode/}}这类方法在解足够光滑时能高效给出极高精度。但只要右端导数含有噪声（比如查表插值），或者积分器必须频繁重启（比如量子跃迁轨迹里解存在跳变间断，重启开销极大），它们的表现就会大打折扣。碰到这类情况，退回没那么花哨但皮实稳健的 Runge–Kutta 方法往往更明智。
+
+\section{习题}
+\label{sec:ode-exercises}
+
+\begin{description}
+\item[习题 24.1] 函数极限的另一种定义如下：称
+\begin{equation}
+y = \lim_{x \to x_0} f(x),
+\end{equation}
+如果对任意 $\epsilon > 0$，存在 $\delta > 0$，使得只要 $0 < |x - x_0| < \delta$，就有 $|f(x) - y| < \epsilon$。本质上，这表明对 $x$ 施加足够小的扰动可以使 $f(x)$ 的变化任意小。试证明这一“$\epsilon$-$\delta$”极限定义与基于数列极限的定义是等价的。
+\end{description}
